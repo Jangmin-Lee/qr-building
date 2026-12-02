@@ -5,7 +5,7 @@ description: Turn a photo of a cultural-heritage site or museum object into a ro
 
 # Heritage photo → 3D ASCII model
 
-heritage.html shows each item as a procedural low-poly model (`heritage3d.js`), rendered live as small rotating ASCII glyphs seen obliquely from above. Next to it is a QR code on desktop, or a direct link on mobile, to the item's VisitKorea page. The photo is only a modeling reference; it is never shipped.
+heritage.html opens on a KOREA title; a click turns it into a 3D ASCII map of South Korea with Seoul, Gyeongju and Busan raised as coloured plateaus, and picking one scrolls through that region's items. It shows each item as a procedural low-poly model (`heritage3d.js`), rendered live as small rotating ASCII glyphs seen obliquely from above. Next to it is a QR code on desktop, or a direct link on mobile, to the item's VisitKorea page. The photo is only a modeling reference; it is never shipped.
 
 ## 1. Study the photo
 
@@ -15,11 +15,11 @@ heritage.html shows each item as a procedural low-poly model (`heritage3d.js`), 
 
 ## 2. Add the text entry
 
-Add an object to `window.HERITAGE` in `data/heritage.js`, next to related items. The list order is the scroll order.
+Add an object to `window.HERITAGE` in `data/heritage.js`, inside its region's block. The list order is the scroll order. Each region has 10 items; if the user wants more or a swap, ask which item to replace.
 
 ```js
 {
-  key: 'celadon', nameEn: '…', nameKo: '…', era: 'Goryeo, 12th century', place: 'National Museum of Korea, Seoul',
+  key: 'celadon', region: 'seoul', nameEn: '…', nameKo: '…', era: 'Goryeo, 12th century', place: 'National Museum of Korea, Seoul',
   en: 'One or two plain sentences for a foreign visitor.',
   ko: '같은 내용의 한국어 문장.',
   url: 'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=…',   // unesco: true when it applies
@@ -28,6 +28,7 @@ Add an object to `window.HERITAGE` in `data/heritage.js`, next to related items.
 
 - `url` is always a VisitKorea English page; museum objects link to the museum's page. Reuse a URL already in the file when it fits; otherwise find the `vcontsId` on english.visitkorea.or.kr.
 - The page builds the slides, dots and panel from this list. The only other edit is the model.
+- A new region needs an entry in `window.REGIONS` (`label: 'below'` if its label would cover a neighbour) and a plateau in the `korea` model in `heritage3d.js` (`REG`: lon/lat centre, radius, colour).
 
 ## 3. Build the model
 
@@ -50,6 +51,8 @@ Build from the helpers already there rather than writing new geometry code:
 | `ball`, `tube`, `limb` | heads, joints, limbs, branches, chains |
 | `field` | terrain, water, curved pages |
 | `plaza`, `halo` | flat discs on the ground, upright halos |
+| `slab` | land or plateaus cut out along a polygon (used by the map) |
+| `pine`, `hanok`, `sea` | trees, small tiled or thatched houses, rippled water |
 | `move` | place / turn / scale a part after building it (`const f0 = mark(m); …; move(m, f0, {x, z, yaw})`) |
 
 What makes a model read well as ASCII:
@@ -65,6 +68,7 @@ What makes a model read well as ASCII:
   - desktop: 1440×900
   - mobile: 390×844, deviceScaleFactor 2
   - `page.screenshot({ clip })` uses page coordinates, so on a scrolled page crop a full screenshot instead.
+- Walk the flow: title → click → map → click each region label → slides. The crumb above the title (◂ REGION) returns to the map.
 - On desktop, decode every QR and compare it with each item's `url`. Use jsQR with `inversionAttempts: 'attemptBoth'`, because the modules are light on dark.
 - On mobile the QR button is hidden, so check the `#p-link` href instead.
 - Capture two moments to confirm the model rotates and that every side looks right.

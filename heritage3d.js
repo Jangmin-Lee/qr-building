@@ -256,12 +256,418 @@
   const GOLD = C(0xe0b043), GILT = C(0xb38d4a), INK = C(0x2a2622), WHITE = C(0xebe6da), SKIN = C(0xd29f78), HAT = C(0x3c3a38);
   const LEAF = C(0x3d6b3a), PINE = C(0x2f5a3a), BARK = C(0x5a4030), WATER = C(0x2f6f93), GRANITE = C(0xd9d3c4);
 
+  function inPoly(x, z, poly) {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, zi] = poly[i], [xj, zj] = poly[j];
+      if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+    }
+    return c;
+  }
+  // land / plateau cut out along a polygon: top y = h(x, z) on a grid, walls down to y0 along the outline
+  function slab(m, poly, step, y0, h, colAt, side) {
+    const xs = poly.map((p) => p[0]), zs = poly.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+    const nx = Math.ceil((x1 - x0) / step), nz = Math.ceil((z1 - z0) / step), base = mark(m), e = step / 4;
+    for (let j = 0; j <= nz; j++) for (let k = 0; k <= nx; k++) {
+      const x = x0 + ((x1 - x0) * k) / nx, z = z0 + ((z1 - z0) * j) / nz, y = h(x, z);
+      const n = norm3(-(h(x + e, z) - h(x - e, z)) / (2 * e), 1, -(h(x, z + e) - h(x, z - e)) / (2 * e));
+      vert(m, x, y, z, n[0], n[1], n[2], colAt(x, z, y));
+    }
+    for (let j = 0; j < nz; j++) for (let k = 0; k < nx; k++) {
+      if (!inPoly(x0 + ((x1 - x0) * (k + 0.5)) / nx, z0 + ((z1 - z0) * (j + 0.5)) / nz, poly)) continue;
+      const a = base + j * (nx + 1) + k, c = a + nx + 1;
+      m.i.push(a, a + 1, c + 1, a, c + 1, c);
+    }
+    for (let q = 0; q < poly.length; q++) {
+      const [ax, az] = poly[q], [bx, bz] = poly[(q + 1) % poly.length], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / step));
+      for (let t = 0; t < n; t++) {
+        const xa = ax + ((bx - ax) * t) / n, za = az + ((bz - az) * t) / n, xb = ax + ((bx - ax) * (t + 1)) / n, zb = az + ((bz - az) * (t + 1)) / n;
+        face(m, [[xa, y0, za], [xb, y0, zb], [xb, h(xb, zb), zb], [xa, h(xa, za), za]], side);
+      }
+    }
+  }
+
   function rng(seed) { return () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296); }
 
   // ---------------------------------------------------------------------------
   // Models
   // ---------------------------------------------------------------------------
+  function pine(m, x, y, z, s = 1) {
+    cyl(m, x, z, 0.25 * s, y, y + 2 * s, BARK, 6);
+    for (let k = 0; k < 3; k++) {
+      const f0 = mark(m);
+      lathe(m, [[0.1, 0], [2 * s * (1 - k * 0.22), 0.4 * s], [0, 2.4 * s]], 9, () => (k % 2 ? PINE : LEAF), (a) => 1 + 0.15 * Math.sin(3 * a + k));
+      move(m, f0, { x, y: y + (1.5 + k * 1.3) * s, z });
+    }
+  }
+  // small hanok house: stone base sunk into the slope, white walls, wooden posts, tiled or thatched roof
+  function hanok(m, x, y, z, yaw, w, d, thatch) {
+    const f0 = mark(m), hw = w / 2, hd = d / 2;
+    boxA(m, -hw - 0.3, -1.5, -hd - 0.3, hw + 0.3, 0.4, hd + 0.3, STONE[1]);
+    boxA(m, -hw, 0.4, -hd, hw, 2.4, hd, thatch ? C(0xd9cfb4) : CREAM);
+    for (let k = 0; k <= 3; k++) for (const sz of [-1, 1]) boxA(m, -hw + (w * k) / 3 - 0.12, 0.4, sz * hd - 0.12, -hw + (w * k) / 3 + 0.12, 2.4, sz * hd + 0.12, WOOD);
+    if (thatch) roof(m, hw + 0.7, hd + 0.7, 2.3, 1.6, 0, false, C(0xb59a5c), 0.04);
+    else roof(m, hw + 1, hd + 1, 2.4, 1.8, 0.7, true, TILE, 0.1);
+    move(m, f0, { x, y, z, yaw });
+  }
+  // rippled water surface, lighter on the crests
+  function sea(m, x0, z0, x1, z1, y, step = 1) {
+    field(m, x0, z0, x1, z1, step, (x, z) => y + 0.18 * Math.sin(x * 0.8 + z * 0.35) * Math.cos(z * 0.6 - x * 0.2),
+      (x, z, yy) => mix(WATER, C(0x7fb4d0), Math.max(0, (yy - y) / 0.18)));
+  }
+  const smoothstep = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+
+
   const MODELS = {
+    // South Korea seen from above, the three city regions raised as coloured plateaus.
+    // Not a slide: heritage.js uses it as the region picker (regions[key].at = label anchor).
+    korea() {
+      const m = mesh();
+      const P = ([lon, lat]) => [(lon - 127.75) * 8.1, -(lat - 36) * 10];
+      const LAND = [[126.15, 37.75], [126.7, 37.95], [127.1, 38.25], [127.6, 38.3], [128.1, 38.35], [128.35, 38.6], [128.6, 38.2],
+        [128.95, 37.75], [129.25, 37.3], [129.4, 36.9], [129.45, 36.3], [129.58, 36.05], [129.4, 35.55], [129.3, 35.35], [129.1, 35.1],
+        [128.8, 35.05], [128.5, 34.85], [128.0, 34.9], [127.6, 34.7], [127.3, 34.5], [126.9, 34.4], [126.5, 34.3], [126.3, 34.6],
+        [126.35, 35.0], [126.45, 35.5], [126.6, 35.95], [126.5, 36.4], [126.15, 36.8], [126.5, 37.0], [126.65, 37.35], [126.6, 37.55]].map(P);
+      // distance to a mountain ridge line, for the Taebaek and Sobaek ranges
+      const ridge = (a, b) => (x, z) => {
+        const [ax, az] = P(a), [bx, bz] = P(b), dx = bx - ax, dz = bz - az;
+        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+        return Math.hypot(x - ax - dx * t, z - az - dz * t);
+      };
+      const taebaek = ridge([128.55, 38.1], [129.05, 36.4]), sobaek = ridge([128.5, 36.9], [127.55, 35.3]);
+      const LOW = C(0x222a26), HIGH = C(0x6b7363), CLIFF = C(0x161a18);
+      const land = (x, z) => 0.8 + 3.6 * Math.exp(-((taebaek(x, z) / 2.6) ** 2)) + 2.2 * Math.exp(-((sobaek(x, z) / 2.2) ** 2))
+        + 0.3 * Math.sin(x * 1.7 + Math.sin(z * 1.3)) * Math.sin(z * 1.9);
+      slab(m, LAND, 0.45, 0, land, (x, z, y) => mix(LOW, HIGH, Math.min(1, (y - 0.5) / 4)), CLIFF);
+      // Jeju with Hallasan
+      const jeju = [];
+      for (let k = 0; k < 18; k++) { const a = (k / 18) * TAU; jeju.push(P([126.55 + 0.33 * Math.cos(a), 33.38 + 0.15 * Math.sin(a)])); }
+      const [jx, jz] = P([126.55, 33.38]);
+      slab(m, jeju, 0.4, 0, (x, z) => 0.8 + 1.8 * Math.exp(-(((x - jx) / 1.4) ** 2 + ((z - jz) / 0.9) ** 2)), (x, z, y) => mix(LOW, HIGH, (y - 0.5) / 3), CLIFF);
+
+      const REG = {
+        seoul: { c: [126.99, 37.56], r: [0.3, 0.19], col: C(0xe04b3c), css: '#e04b3c', ph: 0.4 },
+        gyeongju: { c: [129.2, 35.86], r: [0.3, 0.24], col: C(0xe8b23a), css: '#e8b23a', ph: 2.1 },
+        busan: { c: [129.0, 35.2], r: [0.3, 0.2], col: C(0x3f8fd8), css: '#3f8fd8', ph: 4.2 },
+      };
+      const regions = {};
+      for (const [key, g] of Object.entries(REG)) {
+        const [cx, cz] = P(g.c), rx = g.r[0] * 8.1, rz = g.r[1] * 10, y0 = land(cx, cz);
+        // two tiers: a wide base and a smaller cap, like a raised stamp on the map
+        for (const [s, top, col] of [[1, y0 + 3.5, mix(g.col, [0, 0, 0], 0.1)], [0.6, y0 + 5.2, mix(g.col, [1, 1, 1], 0.15)]]) {
+          const pts = [];
+          for (let k = 0; k < 24; k++) {
+            const a = (k / 24) * TAU, w = s * (1 + 0.13 * Math.sin(3 * a + g.ph) + 0.07 * Math.sin(5 * a + g.ph * 2));
+            pts.push([cx + rx * w * Math.cos(a), cz + rz * w * Math.sin(a)]);
+          }
+          slab(m, pts, 0.2, 0, () => top, () => col, mix(col, [0, 0, 0], 0.45));
+        }
+        regions[key] = { at: [cx, y0 + 5.2, cz], foot: [cx, y0, cz + rz * 1.15], color: g.css };
+      }
+      return { m, spec: 0.15, amb: 0.4, pitch: 0.85, yaws: [-0.2, 0.2], regions };
+    },
+
+    // Daereungwon: grassy royal mounds (the twin Hwangnamdaechong, Cheonmachong with its entrance), pines
+    daereungwon() {
+      const m = mesh(), G1 = C(0x6a9a46), G2 = C(0x55853a), SAND = C(0xcbb994);
+      field(m, -20, -15, 20, 15, 1, () => 0, (x, z) => (Math.abs(z - 0.35 * x - 2) < 1.1 ? SAND : hash2(Math.floor(x), Math.floor(z)) < 0.5 ? C(0x3f6a2e) : C(0x47752f)));
+      const mound = (x, z, R, H) => {
+        const f0 = mark(m), prof = [];
+        for (let j = 0; j <= 16; j++) { const r = R * (1 - j / 16); prof.push([r, H * Math.pow(1 - (r / R) ** 2, 0.65)]); }
+        lathe(m, prof, 40, (a) => (Math.floor((a / TAU) * 28) % 2 ? G1 : G2), () => 1);
+        move(m, f0, { x, z });
+      };
+      mound(-7, -5, 8, 6); mound(1.5, -8, 7.5, 5.6);
+      mound(11, 4, 5.5, 4.2);
+      mound(-12, 8, 3.8, 2.8); mound(-3, 9, 3, 2.2);
+      boxA(m, 9.2, 0, 8.6, 12.8, 2.4, 10.2, STONE[0]); boxA(m, 10.2, 0, 10.1, 11.8, 1.9, 10.3, INK);
+      for (const [x, z, s] of [[-16, -6, 0.9], [-15, 2, 1], [16, -6, 1.1], [17, 10, 0.8], [5, 12, 0.9], [-17, 12, 1]]) pine(m, x, 0, z, s);
+      return { m, spec: 0.08, amb: 0.35 };
+    },
+
+    // Donggung Palace and Wolji Pond: three pavilions on stone banks over an irregular pond with islands
+    wolji() {
+      const m = mesh(), rand = rng(43), GRASS = C(0x3f6a2e);
+      const isl = (x, z) => Math.hypot(x - 4, z - 5) < 2.6 || Math.hypot(x + 6, z - 7) < 1.8 || Math.hypot(x - 10, z - 1.5) < 1.4;
+      const pond = (x, z) => z > -4.5 + 1.2 * Math.sin(x * 0.45) && z < 11 + 1.5 * Math.sin(x * 0.3 + 1) && x > -15 + Math.sin(z * 0.6) && x < 16 && !isl(x, z);
+      field(m, -18, -12, 18, 14, 0.5, (x, z) => (pond(x, z) ? -1 : 0),
+        (x, z, y) => (y < -0.5 ? mix(WATER, C(0x5f9cc0), 0.5 + 0.5 * Math.sin(x * 0.8 + z * 0.5)) : GRASS));
+      for (const [x, w] of [[-9.5, 7], [0, 9], [9.5, 7]]) {
+        const f0 = mark(m);
+        stoneMass(m, -w / 2 - 0.6, w / 2 + 0.6, -1, 1, -3, 3, [], rand, 0.5, 1.4);
+        pavilion(m, { w, d: 4.6, y0: 1, h: 2.6, bays: 3, roof: [w / 2 + 1.4, 3.6, 2.6, 1.2], ridge: true });
+        move(m, f0, { x, z: -6.5 });
+      }
+      pine(m, 4, 0, 5, 0.7); pine(m, -6, 0, 7, 0.55); pine(m, 10, 0, 1.5, 0.45);
+      return { m, spec: 0.2 };
+    },
+
+    // Bunhwangsa stone brick pagoda: dark andesite "bricks", stepped eaves, doorways, lions on the base
+    bunhwangsa() {
+      const m = mesh(), rand = rng(47), GR = [C(0x6b6a66), C(0x7a7872), C(0x5f5e5a)], STN = C(0xa8a296);
+      stoneMass(m, -7.5, 7.5, 0, 1.2, -7.5, 7.5, [], rand, 0.6, 2.5);
+      let y = 1.2, n = 0;
+      const course = (w, h) => { boxA(m, -w / 2, y, -w / 2, w / 2, y + h, w / 2, GR[n++ % 3]); y += h; };
+      for (const [w, h] of [[8, 5.1], [6.8, 2.9], [6, 2.3]]) {
+        for (let t = 0; t < h - 1e-6; t += 0.34) course(w + (n % 2 ? 0.08 : 0), 0.34);
+        for (let k = 1; k <= 4; k++) course(w + k * 0.45, 0.24);
+        for (let k = 5; k >= 1; k--) course(w - 1.4 + k * 0.4, 0.22);
+      }
+      for (let k = 0; k < 4; k++) course(4 - k * 0.8, 0.3);
+      { const f0 = mark(m); lathe(m, [[0.9, 0], [1.3, 0.5], [0.6, 0.9], [0.5, 1.5], [0.8, 1.9], [0, 2.3]], 12, () => STN, () => 1); move(m, f0, { y }); }
+      for (let q = 0; q < 4; q++) {
+        const f0 = mark(m);
+        boxA(m, -0.8, 2, 3.95, 0.8, 4.3, 4.12, INK);
+        for (const sx of [-1, 1]) boxA(m, sx * 1.3 - 0.4, 1.8, 3.95, sx * 1.3 + 0.4, 4.1, 4.2, STN);
+        move(m, f0, { yaw: (q * Math.PI) / 2 });
+      }
+      for (const [x, z] of [[-6, -6], [6, -6], [6, 6], [-6, 6]]) {
+        const d = norm2(x, z);
+        ball(m, x, 2, z, 0.85, STN, { sx: 1.3, sz: 1.3 });
+        ball(m, x + d[0] * 0.8, 3, z + d[1] * 0.8, 0.6, STN);
+      }
+      return { m, spec: 0.12 };
+    },
+
+    // Yangdong Village: tiled gentry houses along the ridge, thatched houses down the slopes
+    yangdong() {
+      const m = mesh();
+      const hill = (x, z) => 6.5 * Math.exp(-((x + 2) ** 2) / 90 - ((z + 5) ** 2) / 30) + 3.5 * Math.exp(-((x - 10) ** 2) / 30 - ((z + 6) ** 2) / 25);
+      field(m, -20, -15, 20, 14, 0.8, hill, (x, z, y) => mix(C(0x3d6630), C(0x6b8a45), Math.min(1, y / 6)));
+      for (const [x, z, yaw] of [[-4, -6, 0.1], [4, -6.5, -0.2], [-11, -3.5, 0.4], [11, -7, -0.1]]) hanok(m, x, hill(x, z), z, yaw, 6, 4, false);
+      for (const [x, z, yaw] of [[-12, 6, 0.3], [-5, 5, 0], [2, 7, -0.2], [9, 5, -0.4], [15, 1, -0.6], [-16, 0, 0.6], [-1, 11, 0.1]]) hanok(m, x, hill(x, z), z, yaw, 4.4, 3.4, true);
+      for (const [x, z] of [[0, -11], [-8, -10.5], [8, -11.5], [14, 9], [-14, 11]]) pine(m, x, hill(x, z), z, 0.9);
+      return { m, spec: 0.08, amb: 0.35 };
+    },
+
+    // Woljeonggyo: roofed wooden bridge on stone piers, gate towers at both ends
+    woljeonggyo() {
+      const m = mesh(), rand = rng(59);
+      sea(m, -24, -10, 24, 10, -2.2);
+      for (const x of [-9, -3, 3, 9]) stoneMass(m, x - 1, x + 1, -2.6, 1.6, -3.4, 3.4, [], rand, 0.5, 1.2);
+      boxA(m, -15, 1.6, -3, 15, 2.1, 3, WOOD);
+      for (let x = -14; x <= 14.01; x += 2) for (const z of [-2.6, 2.6]) cyl(m, x, z, 0.25, 2.1, 5.4, RED, 8);
+      for (const z of [-2.6, 2.6]) {
+        boxA(m, -15, 2.9, z - 0.08, 15, 3.05, z + 0.08, CREAM);
+        boxA(m, -15, 5.2, z - 0.35, 15, 5.9, z + 0.35, GREEN);
+      }
+      roof(m, 15.5, 3.8, 5.8, 2.2, 0.9, true);
+      for (const sx of [-1, 1]) {
+        const f0 = mark(m);
+        stoneMass(m, -4, 4, -2.6, 2.1, -4, 4, [{ cx: 0, hw: 1.6, spring: 0.4 }], rand, 0.5, 1.4);
+        pavilion(m, { w: 7, d: 6, y0: 2.1, h: 3, bays: 3, roof: [5.4, 4.4, 3.2, 1.3], ridge: true });
+        move(m, f0, { x: sx * 19, yaw: Math.PI / 2 });
+      }
+      return { m, spec: 0.1 };
+    },
+
+    // Haedong Yonggungsa: halls, a stone pagoda and a golden Buddha on sea rocks
+    yonggungsa() {
+      const m = mesh(), rand = rng(61), ROCK = [C(0x6e665c), C(0x857b6e), C(0x5b544c)];
+      sea(m, -22, -14, 22, 16, 0);
+      for (let k = 0; k < 24; k++) {
+        const x = -17 + rand() * 34, z = -9 + rand() * 15;
+        ball(m, x, -0.5, z, 2 + rand() * 2.2, ROCK[k % 3], { sx: 1.2, sy: 0.7 + rand() * 0.8, sz: 1 + rand() * 0.4, seg: 9 });
+      }
+      { const f0 = mark(m); stoneMass(m, -7, 7, -1, 3, -4, 4, [], rand, 0.5, 1.6); pavilion(m, { w: 11, d: 5.6, y0: 3, h: 2.8, bays: 3, roof: [7.8, 4.6, 3, 1.6], ridge: true }); move(m, f0, { x: -2, z: -6 }); }
+      { const f0 = mark(m); stoneMass(m, -3.8, 3.8, -1, 2, -3, 3, [], rand, 0.5, 1.4); pavilion(m, { w: 6, d: 4.4, y0: 2, h: 2.4, bays: 2, roof: [4.6, 3.3, 2.3, 1.2] }); move(m, f0, { x: 10, z: -3, yaw: -0.5 }); }
+      // three-storey stone pagoda near the water
+      { const f0 = mark(m), S = C(0xc9c2b2);
+        boxA(m, -1.8, -1, -1.8, 1.8, 2.2, 1.8, S);
+        let y = 2.2;
+        for (const w of [2.4, 2, 1.7]) { boxA(m, -w / 2, y, -w / 2, w / 2, y + 1.3, w / 2, S); boxA(m, -w / 2 - 0.6, y + 1.3, -w / 2 - 0.6, w / 2 + 0.6, y + 1.6, w / 2 + 0.6, C(0xb5ae9e)); y += 1.6; }
+        tube(m, [0, y, 0], [0, y + 1.6, 0], 0.2, S, 0.1);
+        move(m, f0, { x: 4, z: 6 }); }
+      // seated golden Buddha on a lotus
+      { const f0 = mark(m);
+        stoneMass(m, -2.4, 2.4, -1, 2.4, -2.4, 2.4, [], rand, 0.6, 1.6);
+        const f1 = mark(m);
+        lathe(m, [[1.6, 0], [2.2, 0.5], [1.4, 0.9], [0, 1]], 16, () => GILT, (a) => 1 + 0.12 * Math.abs(Math.cos(4 * a)));
+        ball(m, 0, 1.8, 0, 1, GOLD, { sx: 1.7, sy: 0.9, sz: 1.2 }); ball(m, 0, 3.3, 0, 1, GOLD, { sx: 1, sy: 1.25, sz: 0.8 }); ball(m, 0, 4.9, 0, 0.65, GOLD); ball(m, 0, 5.6, 0, 0.3, GOLD);
+        move(m, f1, { y: 2.4 });
+        move(m, f0, { x: -13, z: 1, yaw: 0.6 }); }
+      return { m, spec: 0.25 };
+    },
+
+    // Beomeosa Iljumun: four stone pillars in a single row holding up one heavy painted roof
+    beomeosa() {
+      const m = mesh(), rand = rng(67), S = C(0xb9b2a2);
+      stoneMass(m, -12, 12, 0, 0.8, -5, 5, [], rand, 0.4, 2.2);
+      for (let k = 0; k < 3; k++) boxA(m, -3.2, 0, 5, 3.2, 0.8 - (k + 1) * 0.2, 5 + (k + 1) * 0.8, STONE[k]);
+      for (const x of [-6, -2, 2, 6]) {
+        const f0 = mark(m);
+        lathe(m, [[1.1, 0], [1.1, 0.6], [0.75, 0.8], [0.72, 6.2], [0.8, 6.4], [0.8, 6.6]], 14, () => S, () => 1);
+        move(m, f0, { x, y: 0.8 });
+        cyl(m, x, 0, 0.55, 7.4, 10, RED, 10);
+      }
+      boxA(m, -8.5, 10, -0.7, 8.5, 11, 0.7, GREEN);
+      const paint = [RED, BLUE, YELLOW, GREEN];
+      for (let x = -8.4, n = 0; x <= 8.41; x += 0.7, n++) for (const sz of [-1, 1]) for (let t = 0; t < 2; t++) {
+        const z = sz * (0.8 + t * 0.5);
+        boxA(m, x - 0.25, 11 + t * 0.5, z - 0.3, x + 0.25, 11.5 + t * 0.5, z + 0.3, paint[(n + t) % 4]);
+      }
+      boxA(m, -1.6, 8.2, 0.7, 1.6, 10, 0.78, GOLD); boxA(m, -1.35, 8.4, 0.76, 1.35, 9.8, 0.95, INK);
+      roof(m, 11, 4.4, 12, 3.6, 2, true);
+      for (const [x, z, s] of [[-15, -3, 1.3], [15, -2, 1.2], [-13, 5, 1], [14, 5, 1.1]]) pine(m, x, 0, z, s);
+      return { m, spec: 0.1 };
+    },
+
+    // Dongnae Eupseong: north gate with its pavilion, walls curving away over the hill
+    dongnae() {
+      const m = mesh(), rand = rng(71);
+      field(m, -22, -14, 22, 14, 1, () => 0, (x, z) => (hash2(Math.floor(x / 2), Math.floor(z / 2)) < 0.5 ? C(0x3f6a2e) : C(0x47752f)));
+      stoneMass(m, -6, 6, 0, 5, -4.5, 4.5, [{ cx: 0, hw: 1.8, spring: 2.6 }], rand, 0.5, 1.6);
+      for (let x = -5.6; x < 5.6; x += 1.6) for (const z of [-4.3, 4.3]) boxA(m, x, 5, z - 0.25, x + 1.1, 5.8, z + 0.25, STONE[2]);
+      pavilion(m, { w: 9, d: 5.4, y0: 5, h: 2.6, bays: 3, roof: [6.8, 4.2, 2.8, 1.5], ridge: true });
+      for (const sx of [-1, 1]) {
+        const pts = [];
+        for (let k = 0; k <= 7; k++) pts.push([sx * (6 + k * 2), -0.18 * k * k]);
+        wallPath(m, pts, 4.4, 3, rand, -1);
+      }
+      for (const [x, z, s] of [[-9, -9, 1.1], [9, -10, 1], [0, -12, 1.2], [-15, 4, 0.9], [15, 4, 1]]) pine(m, x, 0, z, s);
+      return { m, spec: 0.1 };
+    },
+
+    // Busan Tower on Yongdusan hill: ribbed shaft, glass observation deck, stacked rings, flower clock
+    busantower() {
+      const m = mesh(), CON = C(0xdcdad2), CON2 = C(0xaeaca3), GLASS = C(0x3a5a78);
+      lathe(m, [[16, 0], [14, 1.4], [10, 2.6], [5, 3.2], [0, 3.25]], 36, (a, y) => (y > 3.1 ? C(0x9c9686) : Math.floor((a / TAU) * 20) % 2 ? C(0x3f6a2e) : C(0x4a7a35)), () => 1);
+      { const f0 = mark(m); lathe(m, [[1.7, 0], [1.4, 10], [1.2, 22], [1.1, 29]], 16, (a) => (Math.floor((a / TAU) * 16) % 2 ? CON : CON2), () => 1); move(m, f0, { y: 3.2 }); }
+      { const f0 = mark(m);
+        lathe(m, [[1.1, 0], [3.4, 1.2], [3.6, 1.4], [3.6, 3.6], [3.2, 4], [3.4, 4.4], [1.6, 5.2], [0, 5.3]], 28,
+          (a, y) => (y > 1.3 && y < 3.7 ? (Math.floor((a / TAU) * 28) % 2 ? GLASS : C(0x2c4a66)) : CON), () => 1);
+        move(m, f0, { y: 32.2 }); }
+      for (let k = 0; k < 5; k++) { const f0 = mark(m); lathe(m, [[0.4, 0], [1.4 - k * 0.18, 0.25], [1.4 - k * 0.18, 0.45], [0.4, 0.7]], 14, () => CON2, () => 1); move(m, f0, { y: 37.6 + k * 0.9 }); }
+      tube(m, [0, 37.5, 0], [0, 46, 0], 0.25, CON, 0.06);
+      { const f0 = mark(m); plaza(m, 1.6, 3, 24, (j, k) => [RED, YELLOW, C(0xd86aa0), CREAM][(j + k) % 4]); move(m, f0, { x: 3.2, y: 3.3, z: 2.8 }); }
+      for (const [x, z] of [[-3.5, -2.5], [-3.8, 2.6], [2.8, -3.4]]) pine(m, x, 3.2, z, 0.6);
+      return { m, spec: 0.3, amb: 0.4 };
+    },
+
+    // Jagalchi Market: glass hall under a white roof of seagull wings, quay and fishing boats
+    jagalchi() {
+      const m = mesh(), GL = C(0x5d7f9a), WH = C(0xeeeee8);
+      boxA(m, -16, -1, -12, 16, 0, -1.5, C(0x8a8a86));
+      sea(m, -18, -1.5, 18, 12, -0.6);
+      boxA(m, -12, 0, -9, 12, 4.4, -3, GL);
+      for (let y = 1.4; y < 4.4; y += 1.5) boxA(m, -12.05, y, -9.05, 12.05, y + 0.15, -2.95, CREAM);
+      field(m, -13.5, -10.5, 13.5, -1.5, 0.4, (x, z) => 4.6 + 2.3 * Math.pow(Math.abs(Math.sin((Math.PI * x) / 6.75)), 2) * (0.6 + 0.4 * Math.cos((z + 6) * 0.35)), () => WH);
+      const HULL = [RED, BLUE, C(0x2f8f6a), YELLOW];
+      for (const [x, z, yaw, k] of [[-11, 4, 0.2, 0], [-4, 7, -0.15, 1], [3, 4.5, 0.1, 2], [10, 7.5, -0.25, 3], [14, 3.5, 0.3, 1]]) {
+        box(m, x, -0.7, z, 5, 1, 1.8, HULL[k], yaw);
+        box(m, x - 0.6 * Math.cos(yaw), 0.3, z + 0.6 * Math.sin(yaw), 1.8, 1.1, 1.3, WHITE, yaw);
+        tube(m, [x + 1.2 * Math.cos(yaw), 0.3, z - 1.2 * Math.sin(yaw)], [x + 1.2 * Math.cos(yaw), 3, z - 1.2 * Math.sin(yaw)], 0.08, INK);
+      }
+      return { m, spec: 0.35 };
+    },
+
+    // Yeongdo Bridge: Korea's first drawbridge, its lifting span raised over open water
+    yeongdo() {
+      const m = mesh(), rand = rng(73), DECK = C(0x8c8f96), RAIL = C(0x3f78b8);
+      sea(m, -24, -10, 24, 10, -2.5);
+      for (const x of [-18, -12.5, -7.5, 7.5, 12.5, 18]) stoneMass(m, x - 1, x + 1, -3, 1.6, -3, 3, [], rand, 0.5, 1.4);
+      for (const [a, b] of [[-23, -6.5], [6.5, 23]]) {
+        boxA(m, a, 1.6, -2.6, b, 2.4, 2.6, DECK);
+        for (const z of [-2.5, 2.5]) boxA(m, a, 2.4, z - 0.1, b, 3.2, z + 0.1, RAIL);
+        for (let x = a + 2; x < b; x += 4) for (const z of [-2.5, 2.5]) { tube(m, [x, 3.2, z], [x, 6, z], 0.1, INK); ball(m, x, 6.2, z, 0.3, YELLOW, { seg: 6 }); }
+      }
+      boxA(m, 6.5, 1.6, -3.4, 9.5, 5.4, 3.4, C(0x6d7a8a));
+      const th = 1.0, L = 13, ux = -Math.cos(th), uy = Math.sin(th), nx = Math.sin(th), ny = Math.cos(th);
+      const P = (t, h, z) => [6.5 + ux * t + nx * h, 2.4 + uy * t + ny * h, z];
+      face(m, [P(0, 0, -2.6), P(L, 0, -2.6), P(L, 0, 2.6), P(0, 0, 2.6)], C(0xb8c4d0));
+      face(m, [P(0, -0.8, -2.6), P(L, -0.8, -2.6), P(L, -0.8, 2.6), P(0, -0.8, 2.6)], C(0x5a5d63));
+      for (const z of [-2.6, 2.6]) face(m, [P(0, 0, z), P(L, 0, z), P(L, -0.8, z), P(0, -0.8, z)], RAIL);
+      face(m, [P(L, 0, -2.6), P(L, 0, 2.6), P(L, -0.8, 2.6), P(L, -0.8, -2.6)], DECK);
+      for (const z of [-2.5, 2.5]) tube(m, P(0, 0.8, z), P(L, 0.8, z), 0.12, RAIL);
+      for (let t = 1; t < L - 0.5; t += 2) face(m, [P(t, 0.03, -0.15), P(t + 1, 0.03, -0.15), P(t + 1, 0.03, 0.15), P(t, 0.03, 0.15)], YELLOW);
+      return { m, spec: 0.25 };
+    },
+
+    // Gamcheon Culture Village: pastel box houses stacked in terraces up the hillside
+    gamcheon() {
+      const m = mesh(), rand = rng(79);
+      const PASTEL = [C(0xf2a7a0), C(0x9fd8c8), C(0xf4d77a), C(0x9cc3ee), C(0xc7a8e0), C(0xf6efe0), C(0xf0b483)];
+      const ground = (z) => ((9 - z) / 3) * 2.2 - 0.6;
+      field(m, -18, -12, 18, 10.5, 1, (x, z) => ground(z), () => C(0x56604a));
+      for (let r = 0; r < 7; r++) {
+        const z = 9 - r * 3, y = ground(z);
+        for (let x = -17 + rand() * 1.5; x < 16;) {
+          const w = 2.2 + rand() * 1.4, h = 2 + rand() * 1.4, col = PASTEL[(rand() * PASTEL.length) | 0];
+          boxA(m, x, y - 1.6, z - 1.3, x + w, y + h, z + 1.3, col);
+          boxA(m, x + w * 0.3, y + h * 0.45, z + 1.3, x + w * 0.62, y + h * 0.8, z + 1.38, C(0x2a2f3a));
+          if (rand() < 0.35) cyl(m, x + w * 0.7, z - 0.3, 0.45, y + h, y + h + 0.9, BLUE, 8);
+          x += w + 0.25;
+        }
+      }
+      return { m, spec: 0.1, amb: 0.4 };
+    },
+
+    // UN Memorial Cemetery: lawns with rows of flat markers and roses, flags along the front, memorial hall
+    unmemorial() {
+      const m = mesh(), LAWN = C(0x4f8a3c), LAWN2 = C(0x5c9846), PLAQ = C(0xc9c5bb), ROSE = C(0xc23a52);
+      field(m, -18, -14, 18, 13, 1, () => 0, (x, z) => (Math.abs(x) < 1.4 ? C(0xcfc8b6) : (Math.floor(x / 2) + Math.floor(z / 2)) % 2 ? LAWN : LAWN2));
+      for (const sx of [-1, 1]) for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) {
+        const x = sx * (3.6 + i * 2.8), z = -5 + j * 2.4;
+        boxA(m, x - 0.8, 0, z - 0.25, x + 0.8, 0.35, z + 0.45, PLAQ);
+        ball(m, x, 0.15, z - 0.7, 0.32, ROSE, { sy: 0.6, seg: 6 });
+      }
+      const FLAG = [RED, BLUE, C(0xf2efe6), YELLOW, C(0x2f8f6a), C(0x203f8a), C(0xd96a2a)];
+      for (let k = 0, x = -16; x <= 16; x += 2.3, k++) {
+        if (Math.abs(x) < 1.5) continue;
+        tube(m, [x, 0, 11], [x, 7, 11], 0.07, C(0xd8d8d8), 0.05, 5);
+        const c = FLAG[k % FLAG.length];
+        face(m, [[x, 6.9, 11], [x + 0.9, 6.8, 11.15], [x + 0.9, 5.9, 11.15], [x, 6, 11]], c);
+        face(m, [[x + 0.9, 6.8, 11.15], [x + 1.7, 6.9, 11], [x + 1.7, 6, 11], [x + 0.9, 5.9, 11.15]], c);
+      }
+      boxA(m, -6, 0, -13, 6, 0.4, -9.5, GRANITE);
+      boxA(m, -5.4, 0.4, -12.6, 5.4, 3.4, -10.4, WHITE);
+      for (let x = -5; x <= 5.01; x += 1.25) cyl(m, x, -10, 0.2, 0.4, 3.4, WHITE, 8);
+      boxA(m, -6.2, 3.4, -13, 6.2, 3.9, -9.6, C(0xd8d3c6));
+      return { m, spec: 0.1, amb: 0.35 };
+    },
+
+    // Taejongdae: layered rock cliffs over the sea, pines on top, white lighthouse at the edge
+    taejongdae() {
+      const m = mesh();
+      const coast = (x) => -1 + 2.6 * Math.sin(x * 0.22 + 0.5) + 1.2 * Math.sin(x * 0.61);
+      const h = (x, z) => {
+        const d = coast(x) - z;
+        if (d <= 0) return Math.hypot(x - 7, z - coast(7) - 3.5) < 3 ? 0.35 : -1.2; // flat rock shelf below the cliff
+        return 9 * smoothstep(d / 1.4) + 1.6 * Math.exp(-((x + 6) ** 2 + (z + 8) ** 2) / 40);
+      };
+      const STRATA = [C(0x8a6f58), C(0x6f5a4a), C(0xa08670)];
+      field(m, -20, -16, 20, 12, 0.5, h, (x, z, y) => (y > 8.6 ? C(0x3f6a2e) : y > 0.2 ? STRATA[Math.floor(y / 0.6) % 3] : C(0x4a423a)));
+      sea(m, -20, -4, 20, 12, 0);
+      const lx = 2, lz = coast(2) - 2.2, ly = h(lx, lz);
+      { const f0 = mark(m);
+        lathe(m, [[1.4, 0], [1.2, 5], [1.0, 7], [1.5, 7.2], [1.5, 7.5], [0.9, 7.5], [0.9, 8.8], [1.1, 9], [0.6, 9.6], [0, 10]], 18,
+          (a, y) => (y > 7.6 && y < 8.9 ? C(0x2e4a63) : y > 8.9 ? RED : WHITE), () => 1);
+        move(m, f0, { x: lx, y: ly, z: lz }); }
+      for (const [x, z, s] of [[-8, -8, 1.1], [-12, -6, 0.9], [-4, -11, 1], [8, -9, 1.2], [13, -10, 0.9], [-15, -12, 1]]) pine(m, x, h(x, z), z, s);
+      return { m, spec: 0.12 };
+    },
+
+    // Gwangan Bridge: double-deck suspension bridge, two towers, LED-coloured cables over the bay
+    gwangan() {
+      const m = mesh(), ST = C(0xd5d8de), DK = C(0x707680), LED = [C(0x4f7cff), C(0x9a5cff), C(0x37c6d9)];
+      sea(m, -26, -10, 26, 10, 0);
+      boxA(m, -26, 5, -1.6, 26, 5.5, 1.6, DK); boxA(m, -26, 7, -1.6, 26, 7.5, 1.6, DK);
+      for (const z of [-1.62, 1.62]) { boxA(m, -26, 7.5, z - 0.08, 26, 7.62, z + 0.08, LED[0]); boxA(m, -26, 5.5, z - 0.08, 26, 5.62, z + 0.08, LED[2]); }
+      for (let x = -24; x <= 24; x += 4) if (Math.abs(x) > 11) boxA(m, x - 0.5, 0, -1.3, x + 0.5, 5, 1.3, ST);
+      for (let x = -24; x <= 24; x += 2) for (const z of [-1.5, 1.5]) boxA(m, x - 0.1, 5.5, z - 0.1, x + 0.1, 7, z + 0.1, ST);
+      for (const x of [-10, 10]) {
+        for (const z of [-1.9, 1.9]) boxA(m, x - 0.5, 0, z - 0.35, x + 0.5, 22, z + 0.35, ST);
+        for (const y of [8.5, 15, 21]) boxA(m, x - 0.45, y, -1.9, x + 0.45, y + 0.8, 1.9, ST);
+      }
+      const cab = (x) => (Math.abs(x) <= 10 ? 9 + 13 * (x / 10) ** 2 : 22 - (Math.abs(x) - 10));
+      for (const z of [-1.9, 1.9]) {
+        for (let x = -24; x < 24; x += 1) tube(m, [x, cab(x), z], [x + 1, cab(x + 1), z], 0.14, LED[1], 0.14, 5);
+        for (let x = -23; x <= 23; x += 2) if (cab(x) > 8) tube(m, [x, cab(x), z], [x, 7.5, z], 0.05, LED[2], 0.05, 4);
+      }
+      return { m, spec: 0.3 };
+    },
+
     // Gwanghwamun, the main gate of Gyeongbokgung
     gyeongbokgung() {
       const m = mesh(), rand = rng(7);
@@ -271,32 +677,6 @@
       for (let z = -4.9; z < 4.9; z += 1.7) for (const x of [-14.8, 14.8]) boxA(m, x - 0.25, 7, z, x + 0.25, 7.8, z + 1.2, STONE[2]);
       pavilion(m, { w: 20, d: 8.4, y0: 7, h: 3.2, bays: 5, roof: [14, 8.2, 3.4, 2] });
       pavilion(m, { w: 14, d: 6, y0: 13.8, h: 3, bays: 3, roof: [10.5, 6.4, 5.2, 1.8], ridge: true });
-      return { m, spec: 0.1 };
-    },
-
-    // Suwon Hwaseong: gate tower, half-moon outer wall (ongseong), battlemented walls, banners
-    hwaseong() {
-      const m = mesh(), rand = rng(11);
-      stoneMass(m, -6, 6, 0, 7, -5, 5, [{ cx: 0, hw: 2, spring: 3.4 }], rand, 0.5, 1.6);
-      for (let x = -5.8; x < 5.8; x += 1.6) for (const z of [-4.8, 4.8]) boxA(m, x, 7, z - 0.25, x + 1.1, 7.9, z + 0.25, STONE[2]);
-      const flags = [RED, YELLOW, BLUE, C(0x3fa36a), C(0xf2efe6)];
-      let f = 0;
-      for (const sgn of [-1, 1]) {
-        const pts = [];
-        for (let k = 0; k <= 8; k++) { const ax = 6 + k * 1.6; pts.push([sgn * ax, -0.02 * (ax - 6) * (ax - 6)]); }
-        wallPath(m, pts, 5, 3.2, rand, sgn);
-        for (const k of [2, 6]) {
-          const [px, pz] = pts[k];
-          cyl(m, px, pz - 1.2, 0.12, 5, 10, CREAM, 6);
-          face(m, [[px, 10, pz - 1.2], [px + sgn * 2.4, 9.3, pz - 1.2], [px, 8.4, pz - 1.2]], flags[f++ % flags.length]);
-        }
-      }
-      // half-moon outer wall in front of the gate, open on one side
-      const ring = [];
-      for (let k = 0; k <= 14; k++) { const a = 0.55 + ((Math.PI - 0.55) * k) / 14; ring.push([9 * Math.cos(a), 1.5 + 9 * Math.sin(a)]); }
-      wallPath(m, ring.reverse(), 4.2, 1.6, rand, 1);
-      pavilion(m, { w: 10, d: 6, y0: 7, h: 2.8, bays: 3, roof: [7.6, 4.8, 2.8, 1.5] });
-      pavilion(m, { w: 7, d: 4, y0: 12.9, h: 2.4, bays: 3, roof: [6, 3.8, 3.8, 1.4], ridge: true });
       return { m, spec: 0.1 };
     },
 
@@ -441,54 +821,6 @@
       return { m, spec: 0.1 };
     },
 
-    // Janggyeong Panjeon, Haeinsa: twin halls with slatted windows that keep the Tripitaka Koreana dry
-    haeinsa() {
-      const m = mesh(), rand = rng(23), PLASTER = C(0xe6dfcd), POST = C(0x6b4a33);
-      for (const zc of [-6.5, 6.5]) {
-        const f0 = mark(m);
-        stoneMass(m, -15.6, 15.6, 0, 0.7, -3.6, 3.6, [], rand, 0.35, 2);
-        boxA(m, -15, 0.7, -3, 15, 4.6, 3, PLASTER);
-        for (let k = 0; k <= 10; k++) for (const z of [-3.05, 3.05]) cyl(m, -15 + k * 3, z, 0.22, 0.7, 4.6, POST, 6);
-        for (const z of [-3.08, 3.08]) {
-          boxA(m, -15, 4.2, z - 0.06, 15, 4.6, z + 0.06, POST);
-          for (let k = 0; k < 10; k++) {
-            const x0 = -15 + k * 3 + 0.5, big = (z > 0) === (zc > 0);
-            const [ya, yb] = big ? [1.2, 3.2] : [3.4, 4.0];
-            boxA(m, x0, ya, z - 0.07, x0 + 2, ya + 0.1, z + 0.07, POST); boxA(m, x0, yb, z - 0.07, x0 + 2, yb + 0.1, z + 0.07, POST);
-            for (let x = x0 + 0.15; x < x0 + 2; x += 0.3) boxA(m, x - 0.05, ya, z - 0.08, x + 0.05, yb, z + 0.08, POST);
-          }
-        }
-        roof(m, 16.6, 4.6, 4.9, 2.6, 0.5, true);
-        move(m, f0, { z: zc });
-      }
-      return { m, spec: 0.1 };
-    },
-
-    // Hahoe Village: thatched and tiled houses inside the bend of the river, the old zelkova at its heart
-    hahoe() {
-      const m = mesh(), STRAW = C(0xb39a5e), EARTH = [C(0x5a4a33), C(0x4c3f2c)];
-      plaza(m, 18, 6, 48, (j, k) => EARTH[(j + k) % 2]);
-      for (let k = 0; k < 40; k++) {
-        const a0 = -2.5 + (k / 40) * 5, a1 = -2.5 + ((k + 1) / 40) * 5;
-        face(m, [[18 * Math.cos(a0), -0.2, 18 * Math.sin(a0)], [23 * Math.cos(a0), -0.2, 23 * Math.sin(a0)], [23 * Math.cos(a1), -0.2, 23 * Math.sin(a1)], [18 * Math.cos(a1), -0.2, 18 * Math.sin(a1)]], k % 2 ? WATER : C(0x3a7fa3));
-      }
-      // Buyongdae cliff across the water
-      for (let k = 0; k < 7; k++) { const f0 = mark(m), a = -0.3 + k * 0.1; boxA(m, -2.2, 0, -1.5, 2.2, 6 + 3 * hash2(k, 3), 1.5, STONE[k % 4]); move(m, f0, { x: -25 * Math.cos(a), z: -25 * Math.sin(a), yaw: a }); }
-      const spots = [[-9, -6, 0.3, 0], [-4, -11, 1.2, 1], [5, -10, -0.4, 0], [10, -3, 1.6, 0], [9, 6, 0.2, 1], [2, 11, 2.8, 0], [-7, 8, -1, 0], [-12, 2, 1.4, 0], [3, -3, 0.8, 1]];
-      for (const [x, z, yaw, tiled] of spots) {
-        const f0 = mark(m);
-        boxA(m, -2.2, 0, -1.4, 2.2, 0.5, 1.4, STONE[1]);
-        boxA(m, -1.9, 0.5, -1.1, 1.9, 2.3, 1.1, WHITE);
-        for (const px of [-1.9, 0, 1.9]) for (const pz of [-1.1, 1.1]) boxA(m, px - 0.12, 0.5, pz - 0.12, px + 0.12, 2.3, pz + 0.12, C(0x6b4a33));
-        if (tiled) roof(m, 3.4, 2.4, 2.4, 1.8, 0.6, true); else roof(m, 2.9, 2.1, 2.2, 1.7, 0, false, STRAW, 0.05);
-        move(m, f0, { x, z, yaw });
-      }
-      tube(m, [0, 0, 0], [0.3, 3.5, 0.2], 0.75, BARK, 0.55); tube(m, [0.3, 3.5, 0.2], [-1.4, 5.4, 0.6], 0.4, BARK); tube(m, [0.3, 3.5, 0.2], [1.6, 5.6, -0.6], 0.4, BARK);
-      for (const [x, y, z, r] of [[0, 6.6, 0, 3.2], [-2, 5.8, 1, 2.2], [2.1, 6, -1, 2.3], [0.5, 7.8, 0.3, 2]]) ball(m, x, y, z, r, LEAF, { sy: 0.7 });
-      for (let k = 0; k < 6; k++) { const a = (k / 6) * TAU + 0.4; boxA(m, 3.6 * Math.cos(a) - 0.4, 0, 3.6 * Math.sin(a) - 0.4, 3.6 * Math.cos(a) + 0.4, 0.5, 3.6 * Math.sin(a) + 0.4, STONE[2]); }
-      return { m, spec: 0.08 };
-    },
-
     // Gilt-bronze Pensive Bodhisattva: half cross-legged, fingers resting at the cheek
     pensive() {
       const m = mesh(), B = C(0xa98a52), B2 = C(0x8c7142);
@@ -586,29 +918,6 @@
       return { m, spec: 0.05, amb: 0.45 };
     },
 
-    // Baekje gilt-bronze incense burner: coiled dragon, lotus bowl, mountain lid, phoenix
-    incense() {
-      const m = mesh(), B = C(0xb89250), B2 = C(0x93743f);
-      let prev = null;
-      for (let k = 0; k <= 24; k++) {
-        const t = k / 24, a = t * 3.2 * Math.PI, r = 2.6 - 1.6 * t, p = [r * Math.cos(a), 0.45 + 1.2 * t + 0.25 * Math.sin(t * 20), r * Math.sin(a)];
-        if (prev) tube(m, prev, p, 0.55 - 0.25 * t, B2, 0.55 - 0.25 * (t + 1 / 24), 7);
-        prev = p;
-      }
-      ball(m, 0.6, 2.1, 0.3, 0.55, B2, { sx: 1.5 }); tube(m, [0.6, 2.3, 0.3], [0.1, 3.2, 0], 0.32, B2);
-      for (const sz of [-1, 1]) tube(m, [0.9, 2.5, 0.3 + sz * 0.25], [1.3, 3.1, 0.3 + sz * 0.5], 0.08, B, 0.04, 5);
-      lathe(m, [[0.3, 3.2], [1.6, 3.6], [3, 4.6], [3.6, 5.6], [3.5, 6.2]], 64, () => B,
-        (a, y) => 0.8 * (1 + 0.16 * Math.pow(Math.abs(Math.cos(6 * a + Math.floor((y - 3.2) / 0.9) * 0.52)), 4)));
-      lathe(m, [[3.6, 6.2], [3.7, 6.35], [3.3, 6.5], [3.1, 7.2], [2.6, 8], [2.6, 8.1], [2, 8.9], [1.2, 9.6], [0.6, 10], [0, 10.2]], 64, () => B,
-        (a, y) => 0.8 * (1 + 0.32 * Math.pow(Math.max(0, Math.sin(5 * a + Math.floor((y - 6.2) * 1.6) * 1.9)), 4) * Math.min(1, (y - 6.4) * 2)));
-      for (let k = 0; k < 5; k++) { const a = (k / 5) * TAU; ball(m, 1.1 * Math.cos(a), 9.7, 1.4 * Math.sin(a), 0.28, B2, { sy: 1.4 }); }
-      ball(m, 0, 10.8, 0, 0.75, B, { sx: 0.8, sz: 1.3 });
-      tube(m, [0, 11.1, 0.6], [0, 12.2, 1.1], 0.22, B, 0.15); ball(m, 0, 12.35, 1.2, 0.3, B);
-      tube(m, [0, 10.9, -0.6], [0, 12, -2.1], 0.2, B, 0.08);
-      for (const sx of [-1, 1]) face(m, [[sx * 0.5, 11, 0.2], [sx * 2.4, 12.3, -0.2], [sx * 2.6, 11.4, -0.8], [sx * 0.5, 10.8, -0.5]], GOLD);
-      return { m, spec: 0.6, amb: 0.3 };
-    },
-
     // Sacred Bell of King Seongdeok hanging in its painted frame
     bell() {
       const m = mesh(), BR = C(0x7f7d5e), BR2 = C(0x99977a), rand = rng(37);
@@ -693,7 +1002,7 @@
   // Renderer
   // ---------------------------------------------------------------------------
   function create(key) {
-    const { m, spec, amb = 0.3 } = MODELS[key]();
+    const { m, spec, amb = 0.3, pitch = PITCH, yaws = null, regions = null } = MODELS[key]();
     const P = Float32Array.from(m.p), Nn = Float32Array.from(m.n), Cc = Float32Array.from(m.c), I = Uint32Array.from(m.i);
     const nv = P.length / 3;
     let minY = Infinity, maxY = -Infinity, rad = 0;
@@ -709,7 +1018,8 @@
     let ext = null;
     function extents() {
       let mx = 0, lo = Infinity, hi = -Infinity;
-      for (let a = 0; a < TAU; a += TAU / 16) {
+      const turns = yaws ? [0, 1, 2, 3, 4, 5, 6, 7, 8].map((q) => yaws[0] + ((yaws[1] - yaws[0]) * q) / 8) : [...Array(16).keys()].map((q) => (q * TAU) / 16);
+      for (const a of turns) {
         transform(a, 1, 0, 0, 1, 1, false);
         for (let v = 0; v < nv; v++) { mx = Math.max(mx, Math.abs(vx[v])); lo = Math.min(lo, vy[v]); hi = Math.max(hi, vy[v]); }
       }
@@ -718,7 +1028,7 @@
 
     // to sample space (x right, y down); lighting per vertex
     function transform(yaw, k, ox, oy, sw, sh, light = true) {
-      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(PITCH), sp = Math.sin(PITCH);
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       for (let v = 0; v < nv; v++) {
         const x = P[v * 3], y = P[v * 3 + 1] - yc, z = P[v * 3 + 2];
         const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
@@ -743,7 +1053,8 @@
       }
     }
 
-    const out = { canvas: document.createElement('canvas'), cols: 0, rows: 0, rgb: null };
+    const out = { canvas: document.createElement('canvas'), cols: 0, rows: 0, rgb: null, regions };
+    let lastYaw = 0;
     let B = null; // buffers for the current size
 
     function setup(bw, bh, cellW) {
@@ -866,10 +1177,17 @@
 
     out.frame = (bw, bh, cellW, yaw) => {
       if (!B || B.bw !== bw || B.bh !== bh || B.cw !== Math.max(3, Math.round(cellW))) setup(bw, bh, cellW);
+      lastYaw = yaw;
       transform(yaw, B.k, B.ox, B.oy, B.cw / SS, B.ch / SS);
       raster();
       cellsToPixels();
       return out;
+    };
+    // model point -> pixel in the last frame's canvas
+    out.project = ([x, y, z]) => {
+      const cy = Math.cos(lastYaw), sy = Math.sin(lastYaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = (y - yc) * cp - z1 * sp, z2 = (y - yc) * sp + z1 * cp, f = D / (D - z2);
+      return [B.x0 + B.ox + x1 * f * B.k, B.y0 + B.oy - y2 * f * B.k];
     };
     return out;
   }

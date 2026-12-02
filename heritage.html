@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Korea in ASCII</title>
-  <meta name="description" content="Korean cultural heritage as rotating 3D ASCII art, with visitor information on VisitKorea.">
+  <meta name="description" content="Heritage of Seoul, Gyeongju and Busan as rotating 3D ASCII art, with visitor information on VisitKorea.">
   <link rel="stylesheet" href="heritage.css">
 </head>
 <body>
@@ -14,11 +14,13 @@
 
       <header id="hero" class="hero">
         <h1>Korea in ASCII</h1>
-        <span class="scroll-cue" aria-hidden="true">↓</span>
+        <span class="cue" aria-hidden="true">click</span>
       </header>
 
+      <div id="regions" class="regions" aria-label="Regions"></div>
+
       <section id="panel" class="panel" aria-live="polite" hidden>
-        <p class="index"><span id="p-index"></span><span id="p-unesco" class="unesco" hidden>UNESCO</span></p>
+        <p class="index"><button id="p-region" type="button" class="crumb" aria-label="Back to the map"></button><span id="p-index"></span><span id="p-unesco" class="unesco" hidden>UNESCO</span></p>
         <h2 id="p-name"></h2>
         <p id="p-name-ko" class="name-ko"></p>
         <p id="p-meta" class="meta"></p>

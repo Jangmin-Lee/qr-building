@@ -2,6 +2,7 @@
   'use strict';
 
   const ITEMS = window.HERITAGE || [];
+  const REGIONS = window.REGIONS || [];
   const CELL_ASPECT = 0.59;
   const FONT_STACK = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
   const BG = '#05060a';
@@ -17,13 +18,18 @@
   const heroEl = document.getElementById('hero');
   const panelEl = document.getElementById('panel');
   const hintEl = document.getElementById('hint');
+  const cueEl = heroEl.querySelector('.cue');
   let hintUsed = false; // the cue goes away for good once the visitor has found the QR
   const $ = (id) => document.getElementById(id);
 
-  // slide 0 is the "KOREA" title; slides 1..n are heritage items
-  const slides = [{ hero: true }, ...ITEMS.map((item) => ({ item }))];
-  slides.forEach((s) => Object.assign(s, { cells: null, palette: null, bmp: null, bmpKey: '', showQR: false, t: 0, qr: null }));
-  const N = slides.length;
+  // slide 0 is home: the "KOREA" title, which turns into the region map on click (mt 0 -> 1).
+  // Picking a region fills slides 1..n with that region's items.
+  const home = { hero: true, map: false, mt: 0, t: 0, bmp: null, bmpKey: '', anchors: [] };
+  const newSlide = (item) => ({ item, cells: null, palette: null, bmp: null, bmpKey: '', showQR: false, t: 0, qr: null });
+  let slides = [home];
+  let N = 1;
+  let region = null;
+  const mapR = Heritage3D.create('korea');
   const CELL_W_3D = { desktop: 4.5, mobile: 3.2 }; // css px per character
   const SPIN = 0.22; // rad/s
 
@@ -46,7 +52,11 @@
       hero: mobile
         ? { x: 12, y: H * 0.14, w: W - 24, h: H * 0.42 }
         : { x: W * 0.05, y: H * 0.1, w: W * 0.9, h: H * 0.56 },
+      map: mobile
+        ? { x: 8, y: H * 0.07, w: W - 16, h: H * 0.84 }
+        : { x: W * 0.22, y: H * 0.05, w: W * 0.56, h: H * 0.88 },
     });
+    cueEl.textContent = mobile ? 'tap' : 'click';
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -180,6 +190,39 @@
     if (!s.palette) { s.cells = { cols: out.cols, rows: out.rows, rgb: out.rgb }; s.palette = buildPalette(s.cells); }
   }
 
+  // Region map, swaying gently; labels follow the projected region tops
+  function drawHome(s, d, now) {
+    const ad = Math.min(1, Math.abs(d)), dx = d * L.W * 0.85, scale = 1 - 0.12 * ad;
+    const alpha = 1 - smooth(Math.min(1, ad * 1.15)), mt = smooth(s.mt);
+    const place = (box) => [box.x + dx + (box.w * (1 - scale)) / 2, box.y + (box.h * (1 - scale)) / 2, box.w * scale, box.h * scale];
+    if (mt < 1) {
+      ensureTitle(s, L.hero);
+      ctx.globalAlpha = alpha * (1 - mt);
+      ctx.drawImage(s.bmp, ...place(L.hero));
+    }
+    if (mt > 0) {
+      const box = L.map, bw = Math.round(box.w * L.dpr), bh = Math.round(box.h * L.dpr);
+      mapR.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr, reducedMotion ? 0 : 0.17 * Math.sin(now * 0.35));
+      const [x, y, w, h] = place(box), k = w / bw;
+      ctx.globalAlpha = alpha * mt;
+      ctx.drawImage(mapR.canvas, x, y, w, h);
+      s.anchors = REGIONS.map((r) => {
+        const g = mapR.regions[r.key], [px, py] = mapR.project(g.at), [lx, ly] = mapR.project(r.label === 'below' ? g.foot : g.at);
+        return { key: r.key, x: x + px * k, y: y + py * k, lx: x + lx * k, ly: y + ly * k };
+      });
+    }
+    ctx.globalAlpha = 1;
+    const la = alpha * mt;
+    regionEls.forEach((el, i) => {
+      const a = s.anchors[i];
+      if (!a) return;
+      el.style.transform = `translate(${a.lx}px, ${a.ly}px) translate(-50%, ${REGIONS[i].label === 'below' ? '0' : '-100%'})`;
+      el.style.opacity = String(la);
+      el.style.pointerEvents = la > 0.6 ? 'auto' : 'none';
+      el.tabIndex = la > 0.6 ? 0 : -1;
+    });
+  }
+
   function drawQR(s, box, dx, t) {
     if (!s.qr) {
       const q = qrcode(0, 'M');
@@ -227,8 +270,9 @@
       const s = slides[i];
       const d = i - state.p;
       if (Math.abs(d) > 1.25) continue;
-      const box = s.hero ? L.hero : L.art;
-      if (s.hero) ensureTitle(s, box); else ensureModel(s, box, now);
+      if (s.hero) { drawHome(s, d, now); continue; }
+      const box = L.art;
+      ensureModel(s, box, now);
       const ad = Math.min(1, Math.abs(d));
       const dx = d * L.W * 0.85;
       const scale = 1 - 0.12 * ad;
@@ -238,7 +282,7 @@
         ctx.drawImage(s.bmp, box.x + dx + (box.w * (1 - scale)) / 2, box.y + (box.h * (1 - scale)) / 2, box.w * scale, box.h * scale);
         ctx.globalAlpha = 1;
       }
-      if (s.t > 0.001 && !s.hero) drawQR(s, box, dx, s.t);
+      if (s.t > 0.001) drawQR(s, box, dx, s.t);
     }
   }
 
@@ -246,17 +290,51 @@
   // Panel + navigation
   // ---------------------------------------------------------------------------
   const dotsEl = $('dots');
-  ITEMS.forEach((it, k) => {
-    const li = document.createElement('li');
+  let dotEls = [];
+  function buildDots() {
+    dotsEl.replaceChildren();
+    dotEls = slides.slice(1).map(({ item: it }, k) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `${it.nameEn} · ${it.nameKo}`);
+      b.title = `${it.nameEn} · ${it.nameKo}`;
+      b.addEventListener('click', () => go(k + 1));
+      li.appendChild(b);
+      dotsEl.appendChild(li);
+      return b;
+    });
+  }
+
+  const regionEls = REGIONS.map((r) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('aria-label', `${it.nameEn} · ${it.nameKo}`);
-    b.title = `${it.nameEn} · ${it.nameKo}`;
-    b.addEventListener('click', () => go(k + 1));
-    li.appendChild(b);
-    dotsEl.appendChild(li);
+    b.className = `region ${r.label || ''}`;
+    b.tabIndex = -1;
+    b.style.setProperty('--c', mapR.regions[r.key].color);
+    b.innerHTML = '<b></b><span></span>';
+    b.firstChild.textContent = r.nameEn;
+    b.lastChild.textContent = r.nameKo;
+    b.addEventListener('click', () => setRegion(r.key));
+    $('regions').appendChild(b);
+    return b;
   });
-  const dotEls = [...dotsEl.querySelectorAll('button')];
+
+  function openMap() {
+    home.map = true;
+    state.dirty = true;
+  }
+
+  function setRegion(key) {
+    region = REGIONS.find((r) => r.key === key);
+    slides = [home, ...ITEMS.filter((it) => it.region === key).map(newSlide)];
+    N = slides.length;
+    $('p-region').textContent = region.nameEn;
+    $('p-region').style.setProperty('--c', mapR.regions[key].color);
+    buildDots();
+    resize();
+    go(1);
+  }
 
   let panelTimer = 0;
   function setCurrent(k) {
@@ -281,7 +359,7 @@
   }
 
   function fillPanel(it, k) {
-    $('p-index').textContent = `${String(k).padStart(2, '0')} / ${String(ITEMS.length).padStart(2, '0')}`;
+    $('p-index').textContent = `${String(k).padStart(2, '0')} / ${String(N - 1).padStart(2, '0')}`;
     $('p-unesco').hidden = !it.unesco;
     $('p-name').textContent = it.nameEn;
     $('p-name-ko').textContent = it.nameKo;
@@ -326,16 +404,32 @@
   canvas.addEventListener('click', (e) => {
     const s = slides[state.cur];
     if (!s) return;
-    if (s.hero) { go(1); return; }
+    if (s.hero) {
+      if (!home.map) openMap();
+      else { const k = regionAt(e); if (k) setRegion(k); }
+      return;
+    }
     if (onArt(e)) toggleQR();
   });
-  canvas.addEventListener('mousemove', (e) => { canvas.style.cursor = state.cur > 0 && onArt(e) ? 'pointer' : ''; });
+  canvas.addEventListener('mousemove', (e) => {
+    const hot = state.cur === 0 ? !home.map || !!regionAt(e) : onArt(e);
+    canvas.style.cursor = hot ? 'pointer' : '';
+  });
+  // nearest region top within reach of the pointer
+  function regionAt(e) {
+    let best = null, bd = Math.min(L.W, L.H) * 0.09;
+    for (const a of home.anchors) { const dd = Math.hypot(e.clientX - a.x, e.clientY - a.y - 10); if (dd < bd) { bd = dd; best = a.key; } }
+    return best;
+  }
+  $('p-region').addEventListener('click', () => go(0));
+  window.addEventListener('wheel', (e) => { if (!home.map && e.deltaY > 0) openMap(); }, { passive: true });
   function onArt(e) {
     const b = L.art;
     return !L.mobile && e.clientX >= b.x && e.clientX <= b.x + b.w && e.clientY >= b.y && e.clientY <= b.y + b.h;
   }
   window.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (!home.map && ['Enter', ' ', 'ArrowRight', 'ArrowDown'].includes(e.key)) { e.preventDefault(); openMap(); return; }
     if (e.key === 'ArrowRight') { e.preventDefault(); go(state.cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(state.cur - 1); }
     if ((e.key === 'q' || e.key === 'Q') && state.cur > 0 && !L.mobile) toggleQR();
@@ -357,7 +451,10 @@
     panelEl.classList.toggle('moving', moving);
     hintEl.classList.toggle('off', hintUsed || moving || state.cur === 0);
 
-    heroEl.style.opacity = String(clamp(1 - p * 2.2, 0, 1));
+    heroEl.style.opacity = String(clamp(1 - p * 2.2, 0, 1) * (1 - home.mt));
+    const mtTarget = home.map ? 1 : 0;
+    if (home.mt !== mtTarget) { home.mt = clamp(home.mt + Math.sign(mtTarget - home.mt) * (dt / 0.9), 0, 1); state.dirty = true; }
+    if (home.mt > 0 && p < 1.25 && !reducedMotion) state.dirty = true;
 
     for (const s of slides) {
       const target = s.showQR ? 1 : 0;
