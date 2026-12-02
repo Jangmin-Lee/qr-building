@@ -8,14 +8,12 @@
 // Objects held in museums link to the museum's VisitKorea page.
 const fs = require('fs');
 const path = require('path');
-const sharp = require('sharp');
+const { grid } = require('./ascii-grid');
 
 const ROOT = path.join(__dirname, '..');
 const CACHE = path.join(ROOT, '.cache', 'heritage');
 const UA = 'qr-building-artworks/0.1 (build script)';
 const VK = (id) => `https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=${id}`;
-const CELL_BUDGET = 8000;
-const CELL_ASPECT = 0.59;
 
 const VISITKOREA = {
   gyeongbokgung: VK(87740), changdeokgung: VK(94399), jongmyo: VK(94412), sungnyemun: VK(111038),
@@ -163,18 +161,6 @@ async function commonsInfo(file) {
   const m = ii.extmetadata || {};
   const strip = (s) => (s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   return { page: ii.descriptionurl, thumb: ii.thumburl, license: strip(m.LicenseShortName?.value), credit: strip(m.Artist?.value).slice(0, 160) };
-}
-
-// flat = our own SVG illustration: more, smaller cells and a clean empty background
-async function grid(file, flat = false) {
-  const img = sharp(file).flatten({ background: '#000000' });
-  const { width, height } = await img.metadata();
-  const ratio = (height / width) * CELL_ASPECT;
-  const budget = flat ? CELL_BUDGET * 2.5 : CELL_BUDGET;
-  const cols = Math.max(40, Math.min(flat ? 280 : 170, Math.round(Math.sqrt(budget / ratio))));
-  const rows = Math.max(24, Math.min(flat ? 220 : 140, Math.round(cols * ratio)));
-  const data = await img.resize(cols, rows, { fit: 'fill', kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
-  return { c: cols, r: rows, d: data.toString('base64'), ...(flat && { flat: true }) };
 }
 
 (async () => {
