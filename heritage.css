@@ -151,19 +151,34 @@ a { color: inherit; }
 }
 .places button:hover, .places button:focus-visible { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
-.crumb {
-  padding: 0;
+/* Breadcrumb, top left: Korea (title) › Map › Region */
+.crumbs {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dim);
+  font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.crumbs button {
+  padding: 6px 0;
   border: 0;
   background: none;
-  color: var(--c, var(--yellow));
+  color: var(--muted);
   font: inherit;
   letter-spacing: inherit;
-  text-transform: uppercase;
+  text-transform: inherit;
   cursor: pointer;
 }
-.crumb::before { content: "◂ "; }
-.crumb:hover { text-decoration: underline; text-underline-offset: 4px; }
-.crumb:focus-visible { outline: 1px solid var(--yellow); outline-offset: 3px; }
+.crumbs button:hover { color: var(--text); }
+.crumbs button.in-region { color: var(--c); }
+.crumbs [aria-current="page"] { color: var(--text); cursor: default; }
+.crumbs button:focus-visible { outline: 1px solid var(--yellow); outline-offset: 3px; }
 
 .index {
   display: flex;
@@ -242,6 +257,7 @@ a { color: inherit; }
     transform: none;
   }
   .panel.out { transform: translateY(16px); }
+  .crumbs { top: 12px; left: 16px; font-size: 11px; }
   .places { display: none; }
   .index { margin-bottom: 8px; }
   .meta { margin: 6px 0 8px; }

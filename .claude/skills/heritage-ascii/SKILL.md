@@ -68,7 +68,7 @@ What makes a model read well as ASCII:
   - desktop: 1440×900
   - mobile: 390×844, deviceScaleFactor 2
   - `page.screenshot({ clip })` uses page coordinates, so on a scrolled page crop a full screenshot instead.
-- Walk the flow: title → click → map → click each region label → slides. The crumb above the title (◂ REGION) returns to the map.
+- Walk the flow: title → click → map → click each region label → slides, and back up with the top-left breadcrumb (Korea › Map › Region) and the browser back button.
 - On desktop, decode every QR and compare it with each item's `url`. Use jsQR with `inversionAttempts: 'attemptBoth'`, because the modules are light on dark.
 - On mobile the QR button is hidden, so check the `#p-link` href instead.
 - Capture two moments to confirm the model rotates and that every side looks right.

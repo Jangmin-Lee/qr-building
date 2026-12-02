@@ -12,6 +12,14 @@
     <div class="stage">
       <canvas id="art" aria-hidden="true"></canvas>
 
+      <nav id="crumbs" class="crumbs" aria-label="Breadcrumb" hidden>
+        <button type="button" data-to="title">Korea</button>
+        <span aria-hidden="true">›</span>
+        <button type="button" data-to="map">Map</button>
+        <span class="in-region" aria-hidden="true">›</span>
+        <button type="button" data-to="region" class="in-region"></button>
+      </nav>
+
       <header id="hero" class="hero">
         <h1>Korea in ASCII</h1>
         <span class="cue" aria-hidden="true">click</span>
@@ -20,7 +28,7 @@
       <div id="regions" class="regions" aria-label="Regions"></div>
 
       <section id="panel" class="panel" aria-live="polite" hidden>
-        <p class="index"><button id="p-region" type="button" class="crumb" aria-label="Back to the map"></button><span id="p-index"></span><span id="p-unesco" class="unesco" hidden>UNESCO</span></p>
+        <p class="index"><span id="p-index"></span><span id="p-unesco" class="unesco" hidden>UNESCO</span></p>
         <h2 id="p-name"></h2>
         <p id="p-name-ko" class="name-ko"></p>
         <p id="p-meta" class="meta"></p>
@@ -35,7 +43,7 @@
       <button id="hint" type="button" class="hint off" aria-pressed="false" aria-label="Show QR code for this place">click for QR</button>
 
       <section id="rpanel" class="panel rpanel out" aria-live="polite" hidden>
-        <p class="index"><button id="r-back" type="button" class="crumb">Map</button><span id="r-count"></span></p>
+        <p class="index"><span id="r-count"></span></p>
         <h2 id="r-name"></h2>
         <p id="r-name-ko" class="name-ko"></p>
         <p id="r-en" class="desc"></p>

@@ -323,22 +323,57 @@
     return b;
   });
 
+  // Levels: title -> map -> region. Each step down is a history entry, so the browser / phone
+  // back button and the breadcrumb both walk back up.
+  const crumbsEl = $('crumbs');
+  const level = () => (home.focus ? 2 : home.map ? 1 : 0);
   function openMap() {
+    if (home.map) return;
     home.map = true;
+    history.pushState({ v: 'map' }, '');
+    syncCrumbs();
     state.dirty = true;
   }
+  function up(to) { // to: 0 title, 1 map
+    if (level() > to) history.go(to - level());
+  }
+  window.addEventListener('popstate', (e) => {
+    const st = e.state || {};
+    if (st.v === 'region') { if (home.focus !== st.key) focusRegion(st.key, false); }
+    else if (home.focus) unfocus();
+    home.map = !!st.v;
+    go(0);
+    syncCrumbs();
+    state.dirty = true;
+  });
+  history.scrollRestoration = 'manual'; // levels decide the scroll position, not the browser
+  if (history.state) history.replaceState(null, ''); // a reload starts at the title again
+  function syncCrumbs() {
+    crumbsEl.hidden = !home.map;
+    const at = home.focus ? (state.cur === 0 ? 'region' : '') : 'map';
+    for (const b of crumbsEl.querySelectorAll('button')) {
+      if (b.dataset.to === at) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    }
+    for (const el of crumbsEl.querySelectorAll('.in-region')) el.hidden = !home.focus;
+  }
+  crumbsEl.addEventListener('click', (e) => {
+    const to = e.target.dataset && e.target.dataset.to;
+    if (!to || e.target.getAttribute('aria-current')) return;
+    if (to === 'region') go(0); else up(to === 'map' ? 1 : 0);
+  });
 
   // Zoom into a region: its slides are built right away, so scrolling on also enters them
   const rpanelEl = $('rpanel');
-  function focusRegion(key) {
+  function focusRegion(key, push = true) {
     region = REGIONS.find((r) => r.key === key);
     home.focus = home.fkey = key;
     slides = [home, ...ITEMS.filter((it) => it.region === key).map(newSlide)];
     N = slides.length;
     const color = mapR.regions[key].color;
-    $('p-region').textContent = region.nameEn;
-    $('p-region').style.setProperty('--c', color);
     rpanelEl.style.setProperty('--c', color);
+    crumbsEl.style.setProperty('--c', color);
+    crumbsEl.querySelector('button.in-region').textContent = region.nameEn;
+    if (push) history.pushState({ v: 'region', key }, '');
     $('r-count').textContent = `${N - 1} places`;
     $('r-name').textContent = region.nameEn;
     $('r-name-ko').textContent = region.nameKo;
@@ -356,6 +391,7 @@
     rpanelEl.hidden = false;
     buildDots();
     resize();
+    syncCrumbs();
   }
   function unfocus() {
     home.focus = null;
@@ -365,7 +401,6 @@
     resize();
   }
   $('r-go').addEventListener('click', () => go(1));
-  $('r-back').addEventListener('click', unfocus);
 
   let panelTimer = 0;
   function setCurrent(k) {
@@ -374,6 +409,7 @@
     if (prev) prev.showQR = false;
     hintEl.setAttribute('aria-pressed', 'false');
     state.cur = k;
+    syncCrumbs();
     dotEls.forEach((d, i) => d.setAttribute('aria-current', String(i + 1 === k)));
     clearTimeout(panelTimer);
     if (k === 0) {
@@ -439,7 +475,7 @@
       if (!home.map) openMap();
       else {
         const k = regionAt(e);
-        if (home.focus) { if (k === home.focus) go(1); else unfocus(); }
+        if (home.focus) { if (k === home.focus) go(1); else up(1); }
         else if (k) focusRegion(k);
       }
       return;
@@ -460,7 +496,6 @@
     }
     return best;
   }
-  $('p-region').addEventListener('click', () => go(0));
   window.addEventListener('wheel', (e) => { if (!home.map && e.deltaY > 0) openMap(); }, { passive: true });
   function onArt(e) {
     const b = L.art;
@@ -469,7 +504,7 @@
   window.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input, textarea')) return;
     if (!home.map && ['Enter', ' ', 'ArrowRight', 'ArrowDown'].includes(e.key)) { e.preventDefault(); openMap(); return; }
-    if (e.key === 'Escape' && state.cur === 0 && home.focus) { unfocus(); return; }
+    if (e.key === 'Escape') { if (state.cur > 0) go(0); else if (level() > 0) up(level() - 1); return; }
     if (e.key === 'ArrowRight') { e.preventDefault(); go(state.cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(state.cur - 1); }
     if ((e.key === 'q' || e.key === 'Q') && state.cur > 0 && !L.mobile) toggleQR();
