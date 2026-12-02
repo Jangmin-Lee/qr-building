@@ -50,17 +50,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stage.style.height = `${H}px`;
     track.style.height = `${N * H}px`;
-    snaps.forEach((s, i) => { s.style.top = `${i * H}px`; s.style.height = `${H}px`; });
     state.dirty = true;
   }
-
-  // Invisible snap points, one per slide
-  const snaps = slides.map(() => {
-    const d = document.createElement('div');
-    d.className = 'snap';
-    track.appendChild(d);
-    return d;
-  });
 
   // ---------------------------------------------------------------------------
   // Cells (character + color per grid cell)
@@ -377,6 +368,22 @@
     k = clamp(k, 0, N - 1);
     window.scrollTo({ top: k * L.H, behavior: reducedMotion ? 'auto' : 'smooth' });
   }
+
+  // Flick to the next slide: when scrolling stops, finish the move in the direction the user
+  // started, however small. (CSS snapping springs back to the nearest slide on small swipes.)
+  let anchor = 0, touching = false, settleTimer = 0;
+  function settle() {
+    if (touching) return;
+    const p = window.scrollY / L.H;
+    if (p > N - 1 + 0.01) return; // footer scrolls freely
+    const k = Math.round(p);
+    if (Math.abs(p - k) < 0.01) { anchor = k; return; }
+    go(p > anchor ? Math.ceil(p) : Math.floor(p));
+  }
+  window.addEventListener('scroll', () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); }, { passive: true });
+  window.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  window.addEventListener('touchend', () => { touching = false; settle(); }, { passive: true });
+  window.addEventListener('touchcancel', () => { touching = false; }, { passive: true });
 
   qrBtn.addEventListener('click', toggleQR);
   canvas.addEventListener('click', (e) => {

@@ -15,7 +15,6 @@
 
 html {
   background: var(--bg);
-  scroll-snap-type: y proximity;
 }
 
 body {
@@ -30,7 +29,6 @@ a { color: inherit; }
 
 /* Tall scroll track; the stage stays pinned while the page scrolls through it */
 .track { position: relative; }
-.snap { position: absolute; left: 0; width: 1px; height: 100vh; scroll-snap-align: start; pointer-events: none; }
 
 .stage {
   position: sticky;
@@ -166,7 +164,6 @@ a { color: inherit; }
   font-size: 13px;
   line-height: 1.7;
   color: var(--muted);
-  scroll-snap-align: start;
 }
 .footer h2 { margin: 0 0 10px; font-size: 15px; color: var(--text); }
 .footer summary { cursor: pointer; color: var(--text); margin: 6px 0; }
@@ -200,7 +197,6 @@ a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-snap-type: none; }
   .scroll-cue { animation: none; }
 }
 
