@@ -319,6 +319,33 @@
   const smoothstep = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 
 
+  const BASALT = C(0x45423f), BASALT2 = C(0x5b5752);
+  const porous = (a, y) => (hash2(Math.floor(a * 9), Math.floor(y * 5)) < 0.3 ? BASALT : BASALT2);
+  // dol hareubang: basalt "stone grandfather" with a brimmed hat, bulging eyes, hands on the belly
+  function hareubang(m, x, z, s = 1, yaw = 0) {
+    const f0 = mark(m);
+    boxA(m, -1.3, 0, -1.3, 1.3, 0.5, 1.3, BASALT);
+    lathe(m, [[1.1, 0.5], [1.25, 1.5], [1.15, 3], [0.95, 3.6], [0, 3.7]], 14, porous, () => 1);
+    ball(m, 0, 4.4, 0, 1.05, BASALT2, { sy: 1.1, sz: 0.95 });
+    { const f1 = mark(m); lathe(m, [[1.2, 0], [1.25, 0.2], [0.9, 0.5], [0.85, 1.4], [0.5, 1.75], [0, 1.8]], 14, porous, () => 1); move(m, f1, { y: 5.1 }); }
+    for (const sx of [-1, 1]) ball(m, sx * 0.42, 4.7, 0.82, 0.3, BASALT2);
+    ball(m, 0, 4.25, 0.95, 0.32, BASALT2, { sy: 1.4 });
+    boxA(m, -0.35, 3.75, 0.88, 0.35, 3.85, 1.0, INK);
+    ball(m, -0.45, 2.9, 1.0, 0.5, BASALT2, { sx: 1.3, sy: 0.55, sz: 0.6 });
+    ball(m, 0.35, 2.3, 1.05, 0.5, BASALT2, { sx: 1.3, sy: 0.55, sz: 0.6 });
+    move(m, f0, { x, z, yaw, sx: s, sy: s, sz: s });
+  }
+  // dry-stacked basalt wall along a segment
+  function stoneWall(m, ax, az, bx, bz, rand, rows = 2) {
+    const len = Math.hypot(bx - ax, bz - az), yaw = Math.atan2(-(bz - az), bx - ax);
+    for (let r = 0; r < rows; r++) for (let t = (r % 2) * 0.4; t < len - 0.2;) {
+      const l = Math.min(len - t, 0.7 + rand() * 0.5), c = (t + l / 2) / len;
+      box(m, ax + (bx - ax) * c, r * 0.45, az + (bz - az) * c, l - 0.06, 0.45, 0.55, rand() < 0.5 ? BASALT : BASALT2, yaw);
+      t += l;
+    }
+  }
+
+
   const MODELS = {
     // South Korea seen from above, the three city regions raised as coloured plateaus.
     // Not a slide: heritage.js uses it as the region picker (regions[key].at = label anchor).
@@ -340,16 +367,12 @@
       const land = (x, z) => 0.8 + 3.6 * Math.exp(-((taebaek(x, z) / 2.6) ** 2)) + 2.2 * Math.exp(-((sobaek(x, z) / 2.2) ** 2))
         + 0.3 * Math.sin(x * 1.7 + Math.sin(z * 1.3)) * Math.sin(z * 1.9);
       slab(m, LAND, 0.45, 0, land, (x, z, y) => mix(LOW, HIGH, Math.min(1, (y - 0.5) / 4)), CLIFF);
-      // Jeju with Hallasan
-      const jeju = [];
-      for (let k = 0; k < 18; k++) { const a = (k / 18) * TAU; jeju.push(P([126.55 + 0.33 * Math.cos(a), 33.38 + 0.15 * Math.sin(a)])); }
-      const [jx, jz] = P([126.55, 33.38]);
-      slab(m, jeju, 0.4, 0, (x, z) => 0.8 + 1.8 * Math.exp(-(((x - jx) / 1.4) ** 2 + ((z - jz) / 0.9) ** 2)), (x, z, y) => mix(LOW, HIGH, (y - 0.5) / 3), CLIFF);
 
       const REG = {
         seoul: { c: [126.99, 37.56], r: [0.3, 0.19], col: C(0xe04b3c), css: '#e04b3c', ph: 0.4 },
         gyeongju: { c: [129.2, 35.86], r: [0.3, 0.24], col: C(0xe8b23a), css: '#e8b23a', ph: 2.1 },
         busan: { c: [129.0, 35.2], r: [0.3, 0.2], col: C(0x3f8fd8), css: '#3f8fd8', ph: 4.2 },
+        jeju: { c: [126.55, 33.38], r: [0.36, 0.17], col: C(0x46b37a), css: '#46b37a', ph: 1.3 }, // the whole island
       };
       const regions = {};
       for (const [key, g] of Object.entries(REG)) {
@@ -666,6 +689,198 @@
         for (let x = -23; x <= 23; x += 2) if (cab(x) > 8) tube(m, [x, cab(x), z], [x, 7.5, z], 0.05, LED[2], 0.05, 4);
       }
       return { m, spec: 0.3 };
+    },
+
+    // Hallasan: broad shield volcano, crater lake Baengnokdam at the top, small parasitic cones (oreum) around
+    hallasan() {
+      const m = mesh(), rand = rng(107), prof = [];
+      for (let j = 0; j <= 24; j++) { const u = j / 24; prof.push([18 * (1 - u) + 3.2 * u, 9.5 * Math.pow(u, 1.25)]); }
+      prof.push([2.9, 9.9]);
+      const slope = (a, y) => {
+        const base = y < 3 ? C(0x2f5a33) : y < 6.5 ? C(0x3f6a38) : y < 8.6 ? C(0x7c7a55) : C(0x8f8a80);
+        return mix(base, [0, 0, 0], 0.18 * (0.5 + 0.5 * Math.sin(9 * a)));
+      };
+      lathe(m, prof, 72, slope, (a, y) => 1 + (0.05 * Math.sin(5 * a + 1) + 0.03 * Math.sin(13 * a)) * (y / 9.5));
+      lathe(m, [[2.9, 9.9], [2.4, 9.7], [2.1, 8.8], [0, 8.75]], 32, (a, y) => (y < 8.85 ? WATER : C(0x8f8a80)), () => 1);
+      for (let k = 0; k < 9; k++) {
+        const a = (k / 9) * TAU + rand() * 0.4, r = 11 + rand() * 5, u = (18 - r) / 14.8, y = 9.5 * Math.pow(Math.max(0, u), 1.25);
+        const f0 = mark(m);
+        lathe(m, [[2.2, 0], [1.4, 1.6], [0.9, 1.8], [0.5, 1.4], [0, 1.4]], 12, () => C(0x4f7a3a), () => 1);
+        move(m, f0, { x: r * Math.cos(a), y: y - 0.3, z: r * Math.sin(a) });
+      }
+      return { m, spec: 0.08 };
+    },
+
+    // Seongsan Ilchulbong: tuff cone rising from the sea, grassy crater bowl, jagged rim
+    seongsan() {
+      const m = mesh(), rand = rng(109), TUFF = [C(0x8b7357), C(0x9c8466), C(0x7a6450)];
+      sea(m, -20, -16, 20, 16, 0);
+      field(m, -20, -3.5, -9, 3.5, 1, (x, z) => 0.7 + 0.15 * Math.sin(x * 0.8) - 0.04 * z * z, () => C(0x4f7a3a));
+      const wob = (a) => 1 + 0.06 * Math.sin(3 * a + 0.4) + 0.04 * Math.sin(7 * a);
+      const strata = (a, y) => TUFF[((Math.floor(y / 0.7 + Math.sin(a * 5) * 0.5) % 3) + 3) % 3];
+      lathe(m, [[11, -0.5], [10.5, 1.5], [9.6, 4.5], [8.8, 7], [8.4, 8]], 64, strata, wob);
+      lathe(m, [[8.4, 8], [7.6, 7.4], [6.5, 4.5], [4, 3], [0, 2.8]], 64, (a, y) => (y < 4.3 ? C(0x5f8f45) : strata(a, y)), wob);
+      for (let k = 0; k < 24; k++) {
+        const a = (k / 24) * TAU, r = 8.2 * wob(a), h = 1 + rand() * 1.4, f0 = mark(m);
+        lathe(m, [[0.9, 0], [0.5, h * 0.7], [0, h]], 6, () => TUFF[k % 3], () => 1);
+        move(m, f0, { x: r * Math.cos(a), y: 7.6, z: r * Math.sin(a) });
+      }
+      return { m, spec: 0.08 };
+    },
+
+    // Manjanggul: lava tube cut open on one side; ropy lava floor, the 7.6 m lava column, lamps
+    manjanggul() {
+      const m = mesh(), B1 = C(0x3f3c39), B2 = C(0x55504a), B3 = C(0x6b5a48), LAMP = C(0xffc860);
+      const R = 5, Lz = 7, nA = 22, nZ = 16, base = mark(m);
+      for (let j = 0; j <= nZ; j++) for (let i = 0; i <= nA; i++) {
+        const a = Math.PI * 0.3 + (Math.PI * 0.7 * i) / nA, z = -Lz + (2 * Lz * j) / nZ, w = 1 + 0.06 * Math.sin(3 * z + a * 4);
+        vert(m, R * Math.cos(a) * w, 0.8 * R * Math.sin(a) * w, z, Math.cos(a), Math.sin(a), 0, hash2(i, j) < 0.4 ? B1 : (Math.sin(a) * 4) % 1 < 0.2 ? B3 : B2);
+      }
+      for (let j = 0; j < nZ; j++) for (let i = 0; i < nA; i++) { const a = base + j * (nA + 1) + i, c = a + nA + 1; m.i.push(a, a + 1, c + 1, a, c + 1, c); }
+      field(m, -R, -Lz, R, Lz, 0.6, (x, z) => 0.15 * Math.sin(z * 1.3 + x * 0.5), (x, z, y) => (y > 0.08 ? B3 : B1));
+      // arched rim at both open ends so the tube reads as a tunnel
+      for (const z of [-Lz, Lz]) for (let i = 0; i < 12; i++) {
+        const a0 = Math.PI * (0.3 + (0.7 * i) / 12), a1 = Math.PI * (0.3 + (0.7 * (i + 1)) / 12);
+        tube(m, [R * 1.05 * Math.cos(a0), 0.84 * R * Math.sin(a0), z], [R * 1.05 * Math.cos(a1), 0.84 * R * Math.sin(a1), z], 0.35, B3);
+      }
+      { const f0 = mark(m);
+        lathe(m, [[1.5, 0], [1.1, 0.8], [0.9, 2.2], [1.0, 3.2], [1.6, 3.7], [2.4, 3.95]], 16, (a) => (Math.floor((a / TAU) * 16) % 2 ? B2 : B3), (a, y) => 1 + 0.1 * Math.sin(5 * a + y * 2));
+        move(m, f0, { x: 0.6, z: 2 }); }
+      for (let z = -6; z <= 6; z += 3) ball(m, -R + 0.7, 0.5, z, 0.25, LAMP, { seg: 6 });
+      return { m, spec: 0.15, amb: 0.45 };
+    },
+
+    // Daepo Jusangjeolli: hexagonal basalt columns stepping down into the waves
+    jusangjeolli() {
+      const m = mesh(), rand = rng(97), COL = [C(0x4a4744), C(0x585450), C(0x3d3a37)], TOP = C(0x86817a);
+      sea(m, -18, -3, 18, 14, 0);
+      boxA(m, -17.5, -1, -17, 17.5, 9.6, -12.8, BASALT);
+      boxA(m, -17.5, 9.6, -17, 17.5, 10.1, -12.8, C(0x4f7a3a));
+      const r = 0.9, dx = r * Math.sqrt(3);
+      for (let j = 0; j < 12; j++) for (let i = 0; i < 20; i++) {
+        const x = -16.5 + i * dx + ((j % 2) * dx) / 2, z = -12.4 + j * r * 1.5;
+        const hgt = 9 - Math.max(0, z + 5) * 1.05 + rand() * 1.4 + 1.2 * Math.sin(x * 0.5);
+        if (hgt < -0.4) continue;
+        const f0 = mark(m);
+        lathe(m, [[0, hgt], [r * 0.97, hgt], [r * 0.97, -1]], 6, (a, y) => (y > hgt - 0.01 ? TOP : COL[(i + j) % 3]), () => 1);
+        move(m, f0, { x, z, yaw: Math.PI / 6 });
+      }
+      for (let k = 0; k < 10; k++) ball(m, -15 + k * 3.3 + rand(), 0.2, 4.2 + rand() * 2, 0.7, WHITE, { sy: 0.4, seg: 8 });
+      return { m, spec: 0.15 };
+    },
+
+    // Jeongbang Waterfall: a white sheet of water falling from a basalt cliff straight into the sea
+    jeongbang() {
+      const m = mesh(), rand = rng(113), FOAM = C(0xe8f2f6);
+      const cliffZ = (x) => -2 + 0.8 * Math.sin(x * 0.4);
+      const h = (x, z) => {
+        const d = cliffZ(x) - z;
+        if (d <= 0) return -1;
+        return 10 * smoothstep(d / 1.2) - (Math.abs(x) < 1.8 ? 0.6 * smoothstep(d / 1.2) : 0) + 1.2 * Math.exp(-((x + 8) ** 2 + (z + 9) ** 2) / 30);
+      };
+      field(m, -18, -14, 18, 10, 0.5, h, (x, z, y) => (y > 9.3 ? C(0x3f6a2e) : y > 0.1 ? (hash2(Math.floor(x * 2), Math.floor(y * 1.5)) < 0.5 ? BASALT : BASALT2) : C(0x3a3632)));
+      sea(m, -18, -3, 18, 10, 0);
+      const z0 = cliffZ(0) + 0.35;
+      for (let k = 0; k < 8; k++) { const x0 = -1.8 + k * 0.45; face(m, [[x0, 9.4, z0], [x0 + 0.45, 9.4, z0], [x0 + 0.45, 0.2, z0 + 0.7], [x0, 0.2, z0 + 0.7]], k % 2 ? WHITE : C(0xbfe0ee)); }
+      for (let k = 0; k < 7; k++) ball(m, -1.8 + k * 0.6, 0.2, z0 + 1.2 + rand(), 0.65, FOAM, { sy: 0.5, seg: 8 });
+      for (const [x, z, s] of [[-7, -7, 1.1], [-12, -5, 0.9], [6, -8, 1], [12, -6, 1.1], [3, -11, 0.9]]) pine(m, x, h(x, z), z, s);
+      return { m, spec: 0.2 };
+    },
+
+    // Yongduam: a lava rock like a dragon's head rising from the sea, mouth open
+    yongduam() {
+      const m = mesh(), rand = rng(101);
+      sea(m, -16, -12, 16, 12, 0);
+      const spine = [[-4, -1, 0], [-3, 3, 0], [-1.5, 6.5, 0.3], [0.8, 8.5, 0.6]], rad = [3, 2.6, 2.1, 1.8];
+      for (let k = 0; k < spine.length - 1; k++) tube(m, spine[k], spine[k + 1], rad[k], BASALT2, rad[k + 1], 12);
+      for (let k = 0; k < spine.length; k++) ball(m, ...spine[k], rad[k], k % 2 ? BASALT : BASALT2);
+      ball(m, 2.6, 8.6, 0.6, 2, BASALT2, { sx: 1.6, sy: 0.9 });
+      ball(m, 5.2, 9.1, 0.6, 1.1, BASALT, { sx: 1.7, sy: 0.6 });
+      ball(m, 4.8, 7.4, 0.6, 1, BASALT, { sx: 1.5, sy: 0.5 });
+      ball(m, 4.7, 8.25, 0.6, 0.75, INK, { sx: 1.5, sy: 0.3 });
+      for (const sz of [-1, 1]) ball(m, 3.4, 9.5, 0.6 + sz * 1.55, 0.3, C(0x2a2622));
+      for (let k = 0; k < 6; k++) {
+        const t = k / 6, p = [-3.6 + t * 5.5, 2 + t * 8, 0.3], f0 = mark(m);
+        lathe(m, [[0.7, 0], [0, 1.4 - t * 0.5]], 6, () => BASALT, () => 1);
+        move(m, f0, { x: p[0] - 1.6 * (1 - t), y: p[1] + 1.4, z: p[2] });
+      }
+      for (let k = 0; k < 14; k++) { const a = rand() * TAU, r = 4 + rand() * 6; ball(m, r * Math.cos(a) - 1, -0.3, r * Math.sin(a), 0.8 + rand() * 1.2, k % 2 ? BASALT : BASALT2, { sy: 0.6, seg: 8 }); }
+      for (let k = 0; k < 12; k++) { const a = (k / 12) * TAU; ball(m, -3.5 + 3.6 * Math.cos(a), 0.15, 3.6 * Math.sin(a), 0.6, WHITE, { sy: 0.35, seg: 8 }); }
+      return { m, spec: 0.15, amb: 0.4 };
+    },
+
+    // Dol hareubang: two basalt "stone grandfathers" guarding a gate
+    dolhareubang() {
+      const m = mesh(), rand = rng(127);
+      boxA(m, -6, -0.4, -4, 6, 0, 4, C(0x8f877a));
+      hareubang(m, -2.6, 0, 1, 0.15); hareubang(m, 2.6, 0, 1, -0.15);
+      stoneWall(m, -6, -2.6, -4.2, -2.6, rand, 3); stoneWall(m, 4.2, -2.6, 6, -2.6, rand, 3);
+      return { m, spec: 0.12, amb: 0.42 };
+    },
+
+    // Seongeup Folk Village: thatched houses behind black basalt walls, an old tree, hareubang at the gate
+    seongeup() {
+      const m = mesh(), rand = rng(89);
+      field(m, -20, -15, 20, 15, 1, () => 0, (x, z) => (Math.abs(z - 1) < 1.2 ? C(0x9c8f78) : C(0x4a7a35)));
+      for (const [x, z] of [[-10, -7], [0, -8], [10, -7], [-11, 8], [-1, 9], [10, 8]]) {
+        hanok(m, x, 0, z, 0, 5.6, 3.6, true);
+        const s = z < 0 ? 1 : -1, x0 = x - 4.4, x1 = x + 4.4, zb = z - s * 3.6, zf = z + s * 3.4;
+        stoneWall(m, x0, zb, x1, zb, rand); stoneWall(m, x0, zb, x0, zf, rand); stoneWall(m, x1, zb, x1, zf, rand);
+        stoneWall(m, x0, zf, x - 0.9, zf, rand); stoneWall(m, x + 0.9, zf, x1, zf, rand);
+      }
+      tube(m, [5, 0, 2.8], [5.3, 3.5, 3], 0.45, BARK); limb(m, [[5.3, 3.5, 3], [3.5, 5.5, 2.5]], 0.25, BARK); limb(m, [[5.3, 3.5, 3], [7, 5.2, 3.6]], 0.25, BARK);
+      for (const [x, y, z, r] of [[5.2, 6.2, 3, 2.6], [3.4, 5.8, 2.4, 1.8], [7.1, 5.7, 3.6, 1.9]]) ball(m, x, y, z, r, LEAF, { sy: 0.7, seg: 10 });
+      hareubang(m, -17.5, -1.2, 0.45, Math.PI / 2); hareubang(m, -17.5, 3.2, 0.45, Math.PI / 2);
+      return { m, spec: 0.08, amb: 0.36 };
+    },
+
+    // Gwandeokjeong, Jeju Mokgwana: the island's oldest building, wide eaves on a stone terrace
+    mokgwana() {
+      const m = mesh(), rand = rng(103);
+      boxA(m, -16, -0.4, -12, 16, 0, 12, C(0x9c9686));
+      stoneMass(m, -9, 9, 0, 1.2, -6, 6, [], rand, 0.4, 1.8);
+      for (let k = 0; k < 3; k++) boxA(m, -2.5, 0, 6, 2.5, 1.2 - (k + 1) * 0.3, 6 + (k + 1) * 0.6, STONE[k]);
+      pavilion(m, { w: 14, d: 8, y0: 1.2, h: 3.2, bays: 5, roof: [11, 7, 3.4, 1.6], ridge: true });
+      hareubang(m, -4.5, 9.5, 0.5); hareubang(m, 4.5, 9.5, 0.5);
+      stoneWall(m, -15, -10, 15, -10, rand, 3);
+      for (const [x, z] of [[-13, -6], [13, -5], [-13, 6]]) pine(m, x, 0, z, 1);
+      return { m, spec: 0.1 };
+    },
+
+    // Jeju haenyeo: divers' stone shelter (bulteok) on the black shore, orange floats and divers at sea
+    haenyeo() {
+      const m = mesh(), rand = rng(83), ORANGE = C(0xf07a2a), SUIT = C(0x1e2226);
+      sea(m, -12, -6, 15, 10, 0);
+      field(m, -12, -13.5, 15, -5.5, 1, (x, z) => 0.6 + 0.3 * Math.sin(x * 0.7) * Math.cos(z * 0.9), (x, z) => (hash2(Math.floor(x), Math.floor(z)) < 0.5 ? BASALT : BASALT2));
+      for (let k = 0; k < 14; k++) ball(m, -11 + rand() * 25, -0.3, -6 + rand() * 2, 1 + rand() * 1.2, k % 2 ? BASALT : BASALT2, { sx: 1.3, sy: 0.5 + rand() * 0.4, seg: 8 });
+      for (let t = 0; t < 3; t++) for (let k = 0; k < 22; k++) {
+        const a = (k / 22) * TAU + t * 0.15;
+        if (a > 1.2 && a < 1.9) continue;
+        box(m, -8 + 3.4 * Math.cos(a), 0.6 + t * 0.55, -10 + 3.4 * Math.sin(a), 0.9, 0.55, 0.7, (k + t) % 2 ? BASALT : BASALT2, -a);
+      }
+      ball(m, -8, 0.8, -10, 0.5, ORANGE, { seg: 6 });
+      for (const [x, z] of [[2, 4], [8, 7], [13, 3]]) {
+        ball(m, x, 0.3, z, 0.9, ORANGE);
+        tube(m, [x, 0, z], [x, -1.4, z], 0.05, INK);
+        ball(m, x, -0.7, z + 0.3, 0.5, C(0x3a6a4a), { sy: 0.8, seg: 6 });
+      }
+      // a haenyeo standing on the rocks with her float and net bag
+      { const f0 = mark(m), SKN = SKIN;
+        limb(m, [[-0.4, 0, 0], [-0.4, 1.6, 0], [-0.35, 3.1, 0]], 0.38, SUIT); limb(m, [[0.4, 0, 0], [0.45, 1.6, 0.1], [0.35, 3.1, 0]], 0.38, SUIT);
+        { const f1 = mark(m); lathe(m, [[0.85, 0], [1.0, 0.8], [0.9, 1.8], [0.55, 2.3], [0, 2.4]], 14, () => SUIT, () => 1); move(m, f1, { y: 3 }); }
+        ball(m, 0, 6.1, 0, 0.62, SKN); ball(m, 0, 6.35, 0, 0.66, SUIT, { sy: 0.85 });
+        box(m, 0, 6.45, 0.5, 1.0, 0.35, 0.2, C(0x9fd0e8));
+        limb(m, [[-0.9, 5.1, 0], [-1.5, 3.9, 0.4], [-1.9, 3.1, 0.9]], 0.26, SUIT);
+        limb(m, [[0.9, 5.1, 0], [1.4, 4.0, 0.2], [1.5, 3.2, 0.3]], 0.26, SUIT);
+        ball(m, -2.4, 2.3, 1.2, 1.15, ORANGE);
+        ball(m, 1.6, 2.0, 0.4, 0.8, C(0x3a6a4a), { sy: 1.2, seg: 8 });
+        move(m, f0, { x: -1, y: 0.8, z: -8, yaw: 0.3, sx: 1.8, sy: 1.8, sz: 1.8 }); }
+      ball(m, 3.2, 0.35, 4.6, 0.45, SUIT);
+      box(m, 3.2, 0.25, 5.0, 0.6, 0.25, 0.1, C(0x9fd0e8));
+      ball(m, 3.2, -0.15, 4.6, 0.6, SUIT, { sx: 1.4, sy: 0.6 });
+      limb(m, [[9.2, -0.3, 8.5], [9.5, 1.3, 8.6]], 0.2, SUIT); limb(m, [[9.7, -0.3, 8.5], [10.1, 1.2, 8.3]], 0.2, SUIT);
+      box(m, 9.5, 1.3, 8.6, 0.5, 0.7, 0.08, SUIT); box(m, 10.1, 1.2, 8.3, 0.5, 0.7, 0.08, SUIT);
+      return { m, spec: 0.2 };
     },
 
     // Gwanghwamun, the main gate of Gyeongbokgung
