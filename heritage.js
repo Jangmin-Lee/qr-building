@@ -16,7 +16,8 @@
   const stage = track.querySelector('.stage');
   const heroEl = document.getElementById('hero');
   const panelEl = document.getElementById('panel');
-  const qrBtn = document.getElementById('p-qr');
+  const hintEl = document.getElementById('hint');
+  let hintUsed = false; // the cue goes away for good once the visitor has found the QR
   const $ = (id) => document.getElementById(id);
 
   // slide 0 is the "KOREA" title; slides 1..n are heritage items
@@ -51,6 +52,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stage.style.height = `${H}px`;
     track.style.height = `${N * H}px`;
+    hintEl.style.left = `${L.art.x + L.art.w / 2}px`;
+    hintEl.style.top = `${L.art.y + L.art.h}px`;
     state.dirty = true;
   }
 
@@ -260,6 +263,7 @@
     if (k === state.cur) return;
     const prev = slides[state.cur];
     if (prev) prev.showQR = false;
+    hintEl.setAttribute('aria-pressed', 'false');
     state.cur = k;
     dotEls.forEach((d, i) => d.setAttribute('aria-current', String(i + 1 === k)));
     clearTimeout(panelTimer);
@@ -288,21 +292,14 @@
     note.hidden = !it.note;
     note.textContent = it.note ? `${it.note} ${it.noteKo || ''}` : '';
     $('p-link').href = it.url;
-    syncQrButton();
-  }
-
-  function syncQrButton() {
-    const s = slides[state.cur];
-    const on = !!(s && s.showQR);
-    qrBtn.setAttribute('aria-pressed', String(on));
-    qrBtn.textContent = on ? '3D' : 'QR';
   }
 
   function toggleQR() {
     const s = slides[state.cur];
     if (!s || s.hero) return;
     s.showQR = !s.showQR;
-    syncQrButton();
+    hintUsed = true;
+    hintEl.setAttribute('aria-pressed', String(s.showQR));
   }
 
   function go(k) {
@@ -325,14 +322,18 @@
   window.addEventListener('touchend', () => { touching = false; settle(); }, { passive: true });
   window.addEventListener('touchcancel', () => { touching = false; }, { passive: true });
 
-  qrBtn.addEventListener('click', toggleQR);
+  hintEl.addEventListener('click', toggleQR);
   canvas.addEventListener('click', (e) => {
     const s = slides[state.cur];
     if (!s) return;
     if (s.hero) { go(1); return; }
-    const b = L.art;
-    if (!L.mobile && e.clientX >= b.x && e.clientX <= b.x + b.w && e.clientY >= b.y && e.clientY <= b.y + b.h) toggleQR();
+    if (onArt(e)) toggleQR();
   });
+  canvas.addEventListener('mousemove', (e) => { canvas.style.cursor = state.cur > 0 && onArt(e) ? 'pointer' : ''; });
+  function onArt(e) {
+    const b = L.art;
+    return !L.mobile && e.clientX >= b.x && e.clientX <= b.x + b.w && e.clientY >= b.y && e.clientY <= b.y + b.h;
+  }
   window.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input, textarea')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(state.cur + 1); }
@@ -352,7 +353,9 @@
     const p = clamp(window.scrollY / L.H, 0, N - 1);
     if (p !== state.p) { state.p = p; state.dirty = true; }
     setCurrent(Math.round(p));
-    panelEl.classList.toggle('moving', Math.abs(p - Math.round(p)) > 0.18);
+    const moving = Math.abs(p - Math.round(p)) > 0.18;
+    panelEl.classList.toggle('moving', moving);
+    hintEl.classList.toggle('off', hintUsed || moving || state.cur === 0);
 
     heroEl.style.opacity = String(clamp(1 - p * 2.2, 0, 1));
 

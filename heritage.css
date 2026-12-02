@@ -70,6 +70,27 @@ a { color: inherit; }
 }
 @keyframes bob { 50% { transform: translateY(6px); } }
 
+/* "click for QR" cue under the model; fades for good after first use */
+.hint {
+  position: absolute;
+  transform: translate(-50%, 0);
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--yellow);
+  font: 500 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.6s ease;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+.hint::before { content: "▸ "; }
+.hint.off { opacity: 0; animation: none; pointer-events: none; }
+.hint.off:focus-visible { opacity: 1; pointer-events: auto; }
+.hint:focus-visible { outline: 1px solid var(--yellow); outline-offset: 2px; }
+@keyframes breathe { 50% { opacity: 0.45; } }
+
 /* Info panel */
 .panel {
   position: absolute;
@@ -164,7 +185,7 @@ a { color: inherit; }
   .desc.ko { font-size: 12.5px; }
   .actions { margin: 10px 0 6px; }
   /* a QR on the phone you are holding is no use: link straight to the visitor page */
-  #p-qr { display: none; }
+  .hint { display: none; }
   #p-link { color: #0b0c10; background: var(--yellow); border-color: var(--yellow); }
   .btn { padding: 8px 12px; font-size: 12.5px; }
   .progress { bottom: 12px; }
@@ -177,7 +198,7 @@ a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-cue { animation: none; }
+  .scroll-cue, .hint { animation: none; }
 }
 
 .panel.moving { opacity: 0; pointer-events: none; }
