@@ -877,5 +877,5 @@
   function norm3(x, y, z) { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; }
   function norm2(x, y) { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; }
 
-  window.Heritage3D = { has: (key) => key in MODELS, create };
+  window.Heritage3D = { create };
 })();

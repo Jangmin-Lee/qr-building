@@ -2,7 +2,6 @@
   'use strict';
 
   const ITEMS = window.HERITAGE || [];
-  const RAMP = ' .:-=+*#%@';
   const CELL_ASPECT = 0.59;
   const FONT_STACK = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
   const BG = '#05060a';
@@ -22,14 +21,13 @@
 
   // slide 0 is the "KOREA" title; slides 1..n are heritage items
   const slides = [{ hero: true }, ...ITEMS.map((item) => ({ item }))];
-  slides.forEach((s) => Object.assign(s, { cells: null, palette: null, bmp: null, bmpKey: '', geo: null, showQR: false, t: 0, qr: null }));
-  slides.forEach((s) => { s.has3d = !!(s.item && window.Heritage3D && Heritage3D.has(s.item.key)); });
+  slides.forEach((s) => Object.assign(s, { cells: null, palette: null, bmp: null, bmpKey: '', showQR: false, t: 0, qr: null }));
   const N = slides.length;
-  const CELL_W_3D = { desktop: 4.5, mobile: 3.2 }; // css px per character on 3D slides
+  const CELL_W_3D = { desktop: 4.5, mobile: 3.2 }; // css px per character
   const SPIN = 0.22; // rad/s
 
   const L = {};
-  const state = { p: 0, cur: -1, lastSweep: 0, sweepStart: -10, dirty: true };
+  const state = { p: 0, cur: -1, dirty: true };
 
   // ---------------------------------------------------------------------------
   // Layout
@@ -57,37 +55,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Cells (character + color per grid cell)
-  // ---------------------------------------------------------------------------
-  function ensureCells(s) {
-    if (s.cells) return;
-    s.cells = s.hero ? heroCells() : decode(s.item);
-    s.palette = buildPalette(s.cells);
-  }
-
-  function decode(item) {
-    const { c: cols, r: rows, d, flat } = item.grid;
-    const jitter = flat ? 0 : 0.9; // no jitter keeps flat shapes crisp
-    const bin = atob(d);
-    const n = cols * rows;
-    const chars = new Uint8Array(n);
-    const colors = new Array(n);
-    const rgb = new Uint8Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      const r = bin.charCodeAt(i * 3);
-      const g = bin.charCodeAt(i * 3 + 1);
-      const b = bin.charCodeAt(i * 3 + 2);
-      rgb[i * 3] = r; rgb[i * 3 + 1] = g; rgb[i * 3 + 2] = b;
-      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-      const idx = flat && lum < 0.04 ? 0 // illustrations keep a clean, empty background
-        : clamp(Math.floor(Math.pow(lum, 0.6) * (RAMP.length - 1) + 0.8 + (hash(i, 7) - 0.5) * jitter), 1, RAMP.length - 1);
-      chars[i] = RAMP.charCodeAt(idx);
-      colors[i] = liftColor(r, g, b, 0.28);
-    }
-    return { cols, rows, chars, colors, rgb };
-  }
-
-  // Big "KOREA" lettering filled with dancheong colors
+  // Title: big "KOREA" lettering filled with dancheong colors
   function heroCells() {
     const cols = L.mobile ? 64 : 120;
     const rows = L.mobile ? 26 : 34;
@@ -169,11 +137,10 @@
     return { cw, ch, fs: ch * 1.02, x0: (box.w - cw * cells.cols) / 2, y0: (box.h - ch * cells.rows) / 2 };
   }
 
-  function ensureBitmap(s, box) {
+  function ensureTitle(s, box) {
     const key = `${Math.round(box.w)}x${Math.round(box.h)}@${L.dpr}`;
     if (s.bmp && s.bmpKey === key) return;
-    if (s.hero) s.cells = null; // hero grid size depends on the viewport
-    ensureCells(s);
+    s.cells = heroCells(); // grid size depends on the viewport
     const off = document.createElement('canvas');
     off.width = Math.round(box.w * L.dpr);
     off.height = Math.round(box.h * L.dpr);
@@ -196,11 +163,10 @@
     }
     s.bmp = off;
     s.bmpKey = key;
-    s.geo = geo;
   }
 
   // Rotating 3D model, re-rendered at most 30 times a second
-  function ensure3D(s, box, now) {
+  function ensureModel(s, box, now) {
     const bw = Math.round(box.w * L.dpr), bh = Math.round(box.h * L.dpr), key = `${bw}x${bh}`;
     if (s.bmp && s.bmpKey === key && now - s.t3d < 1 / 30) return;
     if (!s.r3d) s.r3d = Heritage3D.create(s.item.key);
@@ -209,32 +175,6 @@
     s.bmpKey = key;
     s.t3d = now;
     if (!s.palette) { s.cells = { cols: out.cols, rows: out.rows, rgb: out.rgb }; s.palette = buildPalette(s.cells); }
-  }
-
-  function drawSweep(s, box, prog) {
-    const { cols, rows, chars, rgb } = s.cells;
-    const geo = s.geo;
-    const band = 0.05;
-    const pos = -0.1 + prog * 1.2;
-    ctx.font = `700 ${geo.fs}px ${FONT_STACK}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const d = (c / cols) * 0.6 + (r / rows) * 0.4 - pos;
-        if (d > band || d < -band) continue;
-        const i = r * cols + c;
-        if (chars[i] === 32 || chars[i] === 46 || chars[i] === 58) continue; // leave faint background alone
-        const k = 1 - Math.abs(d) / band;
-        const x = box.x + geo.x0 + (c + 0.5) * geo.cw;
-        const y = box.y + geo.y0 + (r + 0.5) * geo.ch;
-        ctx.fillStyle = BG;
-        ctx.fillRect(x - geo.cw / 2, y - geo.ch / 2, geo.cw, geo.ch);
-        const m = 0.15 + 0.4 * k;
-        ctx.fillStyle = `rgb(${mixc(rgb[i * 3], m)}, ${mixc(rgb[i * 3 + 1], m)}, ${mixc(rgb[i * 3 + 2], m)})`;
-        ctx.fillText(String.fromCharCode(chars[i]), x, y);
-      }
-    }
   }
 
   function drawQR(s, box, dx, t) {
@@ -255,7 +195,7 @@
     const size = Math.min(box.w, box.h) * 0.74;
     const m = size / n;
     const x0 = box.x + dx + (box.w - size) / 2;
-    const y0 = box.y + (box.h - size) / 2 - m * 2;
+    const y0 = box.y + (box.h - size) / 2;
 
     ctx.globalAlpha = smooth(clamp(t * 2.2, 0, 1));
     ctx.fillStyle = BG;
@@ -274,13 +214,6 @@
         ctx.fillRect(x0 + c * m + (m - sz) / 2, y0 + r * m + (m - sz) / 2, sz, sz);
       }
     }
-    ctx.globalAlpha = clamp((t - 0.6) / 0.4, 0, 1) * 0.8;
-    ctx.fillStyle = '#c9c6bd';
-    ctx.font = `500 ${L.mobile ? 11 : 13}px ui-sans-serif, system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    ctx.fillText('Scan for visitor info · 방문 정보 (VisitKorea)', x0 + size / 2, y0 + size + m * 2 + 8);
-    ctx.globalAlpha = 1;
   }
 
   function draw(now) {
@@ -292,7 +225,7 @@
       const d = i - state.p;
       if (Math.abs(d) > 1.25) continue;
       const box = s.hero ? L.hero : L.art;
-      if (s.has3d) ensure3D(s, box, now); else ensureBitmap(s, box);
+      if (s.hero) ensureTitle(s, box); else ensureModel(s, box, now);
       const ad = Math.min(1, Math.abs(d));
       const dx = d * L.W * 0.85;
       const scale = 1 - 0.12 * ad;
@@ -301,11 +234,6 @@
         ctx.globalAlpha = artAlpha;
         ctx.drawImage(s.bmp, box.x + dx + (box.w * (1 - scale)) / 2, box.y + (box.h * (1 - scale)) / 2, box.w * scale, box.h * scale);
         ctx.globalAlpha = 1;
-      }
-      const settled = Math.abs(d) < 0.01;
-      if (settled && s.t === 0 && !reducedMotion && !s.has3d) {
-        const prog = (now - state.sweepStart) / 1.4;
-        if (prog >= 0 && prog <= 1) drawSweep(s, box, prog);
       }
       if (s.t > 0.001 && !s.hero) drawQR(s, box, dx, s.t);
     }
@@ -333,7 +261,6 @@
     const prev = slides[state.cur];
     if (prev) prev.showQR = false;
     state.cur = k;
-    state.sweepStart = performance.now() / 1000 + 0.4;
     dotEls.forEach((d, i) => d.setAttribute('aria-current', String(i + 1 === k)));
     clearTimeout(panelTimer);
     if (k === 0) {
@@ -361,9 +288,6 @@
     note.hidden = !it.note;
     note.textContent = it.note ? `${it.note} ${it.noteKo || ''}` : '';
     $('p-link').href = it.url;
-    const credit = $('p-credit');
-    credit.href = it.image.page;
-    credit.textContent = slides[k].has3d ? 'Original 3D model · 직접 만든 3D 모델' : it.grid.flat ? 'Original illustration · 직접 그린 일러스트' : `Image: Wikimedia Commons · ${it.image.license}`;
     syncQrButton();
   }
 
@@ -371,7 +295,7 @@
     const s = slides[state.cur];
     const on = !!(s && s.showQR);
     qrBtn.setAttribute('aria-pressed', String(on));
-    qrBtn.textContent = on ? 'Show artwork · 작품 보기' : 'Show QR · QR 보기';
+    qrBtn.textContent = on ? '3D' : 'QR';
   }
 
   function toggleQR() {
@@ -392,7 +316,6 @@
   function settle() {
     if (touching) return;
     const p = window.scrollY / L.H;
-    if (p > N - 1 + 0.01) return; // footer scrolls freely
     const k = Math.round(p);
     if (Math.abs(p - k) < 0.01) { anchor = k; return; }
     go(p > anchor ? Math.ceil(p) : Math.floor(p));
@@ -408,13 +331,13 @@
     if (!s) return;
     if (s.hero) { go(1); return; }
     const b = L.art;
-    if (e.clientX >= b.x && e.clientX <= b.x + b.w && e.clientY >= b.y && e.clientY <= b.y + b.h) toggleQR();
+    if (!L.mobile && e.clientX >= b.x && e.clientX <= b.x + b.w && e.clientY >= b.y && e.clientY <= b.y + b.h) toggleQR();
   });
   window.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input, textarea')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(state.cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(state.cur - 1); }
-    if ((e.key === 'q' || e.key === 'Q') && state.cur > 0) toggleQR();
+    if ((e.key === 'q' || e.key === 'Q') && state.cur > 0 && !L.mobile) toggleQR();
   });
 
   // ---------------------------------------------------------------------------
@@ -440,12 +363,7 @@
         state.dirty = true;
       }
     }
-    // light sweep across the current artwork every few seconds
-    if (!reducedMotion) {
-      if (now - state.sweepStart > 7) state.sweepStart = now;
-      if (now - state.sweepStart >= 0 && now - state.sweepStart <= 1.45) state.dirty = true;
-    }
-    if (!reducedMotion && slides.some((s, i) => s.has3d && Math.abs(i - p) < 1.25 && s.t < 1)) state.dirty = true;
+    if (!reducedMotion && slides.some((s, i) => !s.hero && Math.abs(i - p) < 1.25 && s.t < 1)) state.dirty = true;
     if (state.dirty) {
       state.dirty = false;
       draw(now);
@@ -454,27 +372,11 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Credits
-  // ---------------------------------------------------------------------------
-  const creditsEl = $('credits');
-  for (const it of ITEMS) {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = it.image.page;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = it.image.file;
-    li.append(`${it.nameEn} (${it.nameKo}) — `, a, ` · ${it.image.credit || 'unknown'} · ${it.image.license}`);
-    creditsEl.appendChild(li);
-  }
-
-  // ---------------------------------------------------------------------------
   // Helpers
   // ---------------------------------------------------------------------------
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smooth(t) { return t * t * (3 - 2 * t); }
   function easeOutBack(t) { const k = 1.7; return 1 + (k + 1) * Math.pow(t - 1, 3) + k * Math.pow(t - 1, 2); }
-  function mixc(v, k) { return Math.round(v + (255 - v) * k); }
   function hash(a, b) {
     let h = Math.imul(a | 0, 374761393) ^ Math.imul((b | 0) + 0x9e37, 668265263);
     h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -493,10 +395,6 @@
     return [h * 60, s, l];
   }
   function hsl(h, s, l) { return `hsl(${Math.round(h)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%)`; }
-  function liftColor(r, g, b, floor) {
-    const [h, s, l] = rgbToHsl(r, g, b);
-    return hsl(h, s * Math.min(1, 0.4 + l * 2), floor + (1 - floor) * Math.pow(l, 0.75));
-  }
   function roundRect(g, x, y, w, h, r) {
     g.beginPath();
     g.moveTo(x + r, y);

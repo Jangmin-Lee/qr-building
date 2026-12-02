@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Korea in ASCII</title>
-  <meta name="description" content="Korean cultural heritage drawn in ASCII art. Scroll to travel from site to site and scan a QR code for visitor information on VisitKorea.">
+  <meta name="description" content="Korean cultural heritage as rotating 3D ASCII art, with visitor information on VisitKorea.">
   <link rel="stylesheet" href="heritage.css">
 </head>
 <body>
@@ -13,9 +13,7 @@
       <canvas id="art" aria-hidden="true"></canvas>
 
       <header id="hero" class="hero">
-        <p class="eyebrow">Korean Heritage · 한국의 문화유산</p>
         <h1>Korea in ASCII</h1>
-        <p class="sub">아스키로 만나는 한국 · Scroll to explore</p>
         <span class="scroll-cue" aria-hidden="true">↓</span>
       </header>
 
@@ -28,10 +26,9 @@
         <p id="p-ko" class="desc ko"></p>
         <p id="p-note" class="note" hidden></p>
         <div class="actions">
-          <button id="p-qr" type="button" class="btn primary" aria-pressed="false">Show QR · QR 보기</button>
+          <button id="p-qr" type="button" class="btn primary" aria-pressed="false">QR</button>
           <a id="p-link" class="btn" target="_blank" rel="noopener">VisitKorea ↗</a>
         </div>
-        <a id="p-credit" class="credit" target="_blank" rel="noopener"></a>
       </section>
 
       <nav class="progress" aria-label="Heritage list">
@@ -40,27 +37,8 @@
     </div>
   </div>
 
-  <footer class="footer">
-    <h2>About · 안내</h2>
-    <p>
-      QR codes open the place's page on <a href="https://english.visitkorea.or.kr/" target="_blank" rel="noopener">VisitKorea</a>,
-      the Korea Tourism Organization's official English site. Objects held in museums link to the museum's page.<br>
-      QR 코드는 한국관광공사 공식 영문 사이트(VisitKorea)의 해당 장소 페이지로 연결됩니다. 박물관 소장품은 박물관 페이지로 연결됩니다.
-    </p>
-    <p>
-      Every piece is an original low-poly 3D model drawn live in ASCII. 모든 작품은 이 페이지를 위해 직접 만든 3D 모델입니다.<br>
-      If 3D rendering is unavailable, ASCII versions of the photos below (Wikimedia Commons: public domain, CC0, KOGL Type 1, CC BY, CC BY-SA) are shown instead;
-      ASCII versions of CC BY-SA images are shared under the same license.
-    </p>
-    <details>
-      <summary>Fallback image credits · 대체 이미지 출처</summary>
-      <ol id="credits"></ol>
-    </details>
-    <p class="links"><a href="gallery.html">ASCII Masterpieces →</a> · <a href="index.html">🎄 Tree</a></p>
-  </footer>
-
   <script src="vendor/qrcode.js"></script>
-  <script src="data/heritage-data.js"></script>
+  <script src="data/heritage.js"></script>
   <script src="heritage3d.js"></script>
   <script src="heritage.js"></script>
 </body>
