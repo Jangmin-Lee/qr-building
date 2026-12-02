@@ -1,0 +1,101 @@
+﻿id,titleKo,title,artist,year,type,museumKo,museum,city,country,museumUrl,linkStatus,note
+1,모나리자,Mona Lisa,Leonardo da Vinci,c. 1503–1519,painting,루브르 박물관,Musée du Louvre,Paris,France,https://www.louvre.fr/en,ok,
+2,밀로의 비너스,Venus de Milo,Alexandros of Antioch (attr.),c. 150–125 BC,sculpture,루브르 박물관,Musée du Louvre,Paris,France,https://www.louvre.fr/en,ok,
+3,사모트라케의 니케,Winged Victory of Samothrace,Unknown,c. 190 BC,sculpture,루브르 박물관,Musée du Louvre,Paris,France,https://www.louvre.fr/en,ok,
+4,민중을 이끄는 자유의 여신,Liberty Leading the People,Eugène Delacroix,1830,painting,루브르 박물관,Musée du Louvre,Paris,France,https://www.louvre.fr/en,ok,
+5,메두사호의 뗏목,The Raft of the Medusa,Théodore Géricault,1818–1819,painting,루브르 박물관,Musée du Louvre,Paris,France,https://www.louvre.fr/en,ok,
+6,화가의 어머니 (휘슬러의 어머니),Whistler's Mother,James McNeill Whistler,1871,painting,오르세 미술관,Musée d'Orsay,Paris,France,https://www.musee-orsay.fr/en,bot-protected,
+7,풀밭 위의 점심 식사,Le Déjeuner sur l'herbe,Édouard Manet,1863,painting,오르세 미술관,Musée d'Orsay,Paris,France,https://www.musee-orsay.fr/en,bot-protected,
+8,올랭피아,Olympia,Édouard Manet,1863,painting,오르세 미술관,Musée d'Orsay,Paris,France,https://www.musee-orsay.fr/en,bot-protected,
+9,물랭 드 라 갈레트의 무도회,Bal du moulin de la Galette,Pierre-Auguste Renoir,1876,painting,오르세 미술관,Musée d'Orsay,Paris,France,https://www.musee-orsay.fr/en,bot-protected,
+10,자화상 (1889),Self-Portrait,Vincent van Gogh,1889,painting,오르세 미술관,Musée d'Orsay,Paris,France,https://www.musee-orsay.fr/en,bot-protected,
+11,이삭 줍는 여인들,The Gleaners,Jean-François Millet,1857,painting,오르세 미술관,Musée d'Orsay,Paris,France,https://www.musee-orsay.fr/en,bot-protected,
+12,론강의 별이 빛나는 밤,Starry Night Over the Rhône,Vincent van Gogh,1888,painting,오르세 미술관,Musée d'Orsay,Paris,France,https://www.musee-orsay.fr/en,bot-protected,
+13,수련 연작,Water Lilies (Nymphéas),Claude Monet,1914–1926,painting,오랑주리 미술관,Musée de l'Orangerie,Paris,France,https://www.musee-orangerie.fr/en,bot-protected,오랑주리의 대형 수련 연작. 다른 수련 작품은 여러 미술관에 흩어져 있음
+14,"인상, 해돋이","Impression, Sunrise",Claude Monet,1872,painting,마르모탕 모네 미술관,Musée Marmottan Monet,Paris,France,https://www.marmottan.fr/en/,ok,
+15,생각하는 사람,The Thinker,Auguste Rodin,1904 (cast),sculpture,로댕 미술관,Musée Rodin,Paris,France,https://www.musee-rodin.fr/en,ok,여러 주조본이 있으며 대표작은 로댕 미술관 소장
+16,귀부인과 일각수,The Lady and the Unicorn,Unknown,c. 1500,tapestry,클뤼니 중세 박물관,Musée de Cluny,Paris,France,https://www.musee-moyenage.fr/en/,ok,
+17,이젠하임 제단화,Isenheim Altarpiece,Matthias Grünewald,1512–1516,painting,운터린덴 미술관,Musée Unterlinden,Colmar,France,https://www.musee-unterlinden.com/en/,ok,
+18,별이 빛나는 밤,The Starry Night,Vincent van Gogh,1889,painting,뉴욕 현대미술관(MoMA),The Museum of Modern Art,New York,USA,https://www.moma.org/,bot-protected,
+19,기억의 지속,The Persistence of Memory,Salvador Dalí,1931,painting,뉴욕 현대미술관(MoMA),The Museum of Modern Art,New York,USA,https://www.moma.org/,bot-protected,
+20,아비뇽의 처녀들,Les Demoiselles d'Avignon,Pablo Picasso,1907,painting,뉴욕 현대미술관(MoMA),The Museum of Modern Art,New York,USA,https://www.moma.org/,bot-protected,
+21,캠벨 수프 캔,Campbell's Soup Cans,Andy Warhol,1962,painting,뉴욕 현대미술관(MoMA),The Museum of Modern Art,New York,USA,https://www.moma.org/,bot-protected,
+22,크리스티나의 세계,Christina's World,Andrew Wyeth,1948,painting,뉴욕 현대미술관(MoMA),The Museum of Modern Art,New York,USA,https://www.moma.org/,bot-protected,
+23,가나가와 해변의 높은 파도 아래,The Great Wave off Kanagawa,Katsushika Hokusai,c. 1830–1832,woodblock print,메트로폴리탄 미술관,The Metropolitan Museum of Art,New York,USA,https://www.metmuseum.org/,ok,"판화라 여러 소장처에 인쇄본이 있음(영국박물관, 도쿄국립박물관 등). 빛에 약해 상시 전시되지 않음"
+24,델라웨어강을 건너는 워싱턴,Washington Crossing the Delaware,Emanuel Leutze,1851,painting,메트로폴리탄 미술관,The Metropolitan Museum of Art,New York,USA,https://www.metmuseum.org/,ok,
+25,마담 X,Madame X,John Singer Sargent,1883–1884,painting,메트로폴리탄 미술관,The Metropolitan Museum of Art,New York,USA,https://www.metmuseum.org/,ok,
+26,아메리칸 고딕,American Gothic,Grant Wood,1930,painting,시카고 미술관,Art Institute of Chicago,Chicago,USA,https://www.artic.edu/,bot-protected,
+27,그랑드 자트 섬의 일요일 오후,A Sunday on La Grande Jatte,Georges Seurat,1884–1886,painting,시카고 미술관,Art Institute of Chicago,Chicago,USA,https://www.artic.edu/,bot-protected,
+28,밤을 지새우는 사람들,Nighthawks,Edward Hopper,1942,painting,시카고 미술관,Art Institute of Chicago,Chicago,USA,https://www.artic.edu/,bot-protected,
+29,구성 8,Composition VIII,Wassily Kandinsky,1923,painting,솔로몬 R. 구겐하임 미술관,Solomon R. Guggenheim Museum,New York,USA,https://www.guggenheim.org/,ok,
+30,아델레 블로흐바우어의 초상 I,Portrait of Adele Bloch-Bauer I,Gustav Klimt,1907,painting,노이에 갤러리,Neue Galerie New York,New York,USA,https://www.neuegalerie.org/,ok,
+31,지네브라 데 벤치,Ginevra de' Benci,Leonardo da Vinci,c. 1474–1478,painting,미국 국립미술관,National Gallery of Art,"Washington, D.C.",USA,https://www.nga.gov/,bot-protected,아메리카 대륙에 있는 유일한 다빈치 회화
+32,양산을 든 여인,Woman with a Parasol,Claude Monet,1875,painting,미국 국립미술관,National Gallery of Art,"Washington, D.C.",USA,https://www.nga.gov/,bot-protected,
+33,뱃놀이 일행의 점심,Luncheon of the Boating Party,Pierre-Auguste Renoir,1880–1881,painting,필립스 컬렉션,The Phillips Collection,"Washington, D.C.",USA,https://www.phillipscollection.org/,ok,
+34,우리는 어디서 왔는가? 우리는 무엇인가? 우리는 어디로 가는가?,Where Do We Come From? What Are We? Where Are We Going?,Paul Gauguin,1897–1898,painting,보스턴 미술관,"Museum of Fine Arts, Boston",Boston,USA,https://www.mfa.org/,bot-protected,
+35,붓꽃,Irises,Vincent van Gogh,1889,painting,게티 센터,J. Paul Getty Museum,Los Angeles,USA,https://www.getty.edu/,ok,
+36,이미지의 배반 (이것은 파이프가 아니다),The Treachery of Images,René Magritte,1929,painting,로스앤젤레스 카운티 미술관(LACMA),Los Angeles County Museum of Art,Los Angeles,USA,https://www.lacma.org/,ok,
+37,타오르는 6월,Flaming June,Frederic Leighton,1895,painting,폰세 미술관,Museo de Arte de Ponce,Ponce,Puerto Rico,https://www.museoarteponce.org/,ok,
+38,두 명의 프리다,The Two Fridas,Frida Kahlo,1939,painting,멕시코시티 현대미술관,Museo de Arte Moderno,Mexico City,Mexico,https://mam.inba.gob.mx/,bot-protected,
+39,해바라기,Sunflowers,Vincent van Gogh,1888,painting,런던 내셔널 갤러리,The National Gallery,London,UK,https://www.nationalgallery.org.uk/,ok,"해바라기는 여러 버전이 있음(반 고흐 미술관, 필라델피아, 뮌헨, 도쿄 등). 여기서는 런던 버전"
+40,아르놀피니 부부의 초상,The Arnolfini Portrait,Jan van Eyck,1434,painting,런던 내셔널 갤러리,The National Gallery,London,UK,https://www.nationalgallery.org.uk/,ok,
+41,건초 마차,The Hay Wain,John Constable,1821,painting,런던 내셔널 갤러리,The National Gallery,London,UK,https://www.nationalgallery.org.uk/,ok,
+42,전함 테메레르,The Fighting Temeraire,J. M. W. Turner,1839,painting,런던 내셔널 갤러리,The National Gallery,London,UK,https://www.nationalgallery.org.uk/,ok,
+43,대사들,The Ambassadors,Hans Holbein the Younger,1533,painting,런던 내셔널 갤러리,The National Gallery,London,UK,https://www.nationalgallery.org.uk/,ok,
+44,오필리아,Ophelia,John Everett Millais,1851–1852,painting,테이트 브리튼,Tate Britain,London,UK,https://www.tate.org.uk/visit/tate-britain,ok,
+45,꽝!,Whaam!,Roy Lichtenstein,1963,painting,테이트 모던,Tate Modern,London,UK,https://www.tate.org.uk/visit/tate-modern,ok,
+46,마릴린 두 폭,Marilyn Diptych,Andy Warhol,1962,painting,테이트 모던,Tate Modern,London,UK,https://www.tate.org.uk/visit/tate-modern,ok,
+47,로제타석,Rosetta Stone,Unknown,196 BC,artifact,영국박물관,The British Museum,London,UK,https://www.britishmuseum.org/,bot-protected,
+48,바이외 태피스트리,Bayeux Tapestry,Unknown,c. 1070s,tapestry,영국박물관,The British Museum,London,UK,https://www.britishmuseum.org/,bot-protected,원 소장처는 프랑스 바이외 박물관(bayeuxmuseum.com). 2026-09-10 ~ 2027-07-11 영국박물관 대여 전시 중. 이후에는 바이외로 링크를 바꿔야 함
+49,야경,The Night Watch,Rembrandt van Rijn,1642,painting,암스테르담 국립미술관,Rijksmuseum,Amsterdam,Netherlands,https://www.rijksmuseum.nl/en,ok,"2026년 현재 'Operation Night Watch' 복원 중이며, 유리 부스 안에서 복원 과정을 공개함"
+50,우유를 따르는 여인,The Milkmaid,Johannes Vermeer,c. 1658,painting,암스테르담 국립미술관,Rijksmuseum,Amsterdam,Netherlands,https://www.rijksmuseum.nl/en,ok,
+51,진주 귀고리를 한 소녀,Girl with a Pearl Earring,Johannes Vermeer,c. 1665,painting,마우리츠하위스 미술관,Mauritshuis,The Hague,Netherlands,https://www.mauritshuis.nl/en/,ok,
+52,델프트 풍경,View of Delft,Johannes Vermeer,c. 1660–1661,painting,마우리츠하위스 미술관,Mauritshuis,The Hague,Netherlands,https://www.mauritshuis.nl/en/,ok,
+53,툴프 박사의 해부학 강의,The Anatomy Lesson of Dr. Nicolaes Tulp,Rembrandt van Rijn,1632,painting,마우리츠하위스 미술관,Mauritshuis,The Hague,Netherlands,https://www.mauritshuis.nl/en/,ok,
+54,아를의 침실,The Bedroom,Vincent van Gogh,1888,painting,반 고흐 미술관,Van Gogh Museum,Amsterdam,Netherlands,https://www.vangoghmuseum.nl/en,ok,
+55,감자 먹는 사람들,The Potato Eaters,Vincent van Gogh,1885,painting,반 고흐 미술관,Van Gogh Museum,Amsterdam,Netherlands,https://www.vangoghmuseum.nl/en,ok,
+56,밤의 카페 테라스,Café Terrace at Night,Vincent van Gogh,1888,painting,크뢸러뮐러 미술관,Kröller-Müller Museum,Otterlo,Netherlands,https://krollermuller.nl/en,ok,
+57,겐트 제단화,Ghent Altarpiece,Hubert & Jan van Eyck,1432,painting,성 바보 대성당,St Bavo's Cathedral,Ghent,Belgium,https://www.sintbaafskathedraal.be/en/,ok,
+58,마라의 죽음,The Death of Marat,Jacques-Louis David,1793,painting,벨기에 왕립미술관,Royal Museums of Fine Arts of Belgium,Brussels,Belgium,https://fine-arts-museum.be/en,ok,
+59,시녀들,Las Meninas,Diego Velázquez,1656,painting,프라도 미술관,Museo Nacional del Prado,Madrid,Spain,https://www.museodelprado.es/en,bot-protected,
+60,쾌락의 정원,The Garden of Earthly Delights,Hieronymus Bosch,c. 1490–1510,painting,프라도 미술관,Museo Nacional del Prado,Madrid,Spain,https://www.museodelprado.es/en,bot-protected,
+61,1808년 5월 3일,The Third of May 1808,Francisco Goya,1814,painting,프라도 미술관,Museo Nacional del Prado,Madrid,Spain,https://www.museodelprado.es/en,bot-protected,
+62,아들을 잡아먹는 사투르누스,Saturn Devouring His Son,Francisco Goya,c. 1819–1823,painting,프라도 미술관,Museo Nacional del Prado,Madrid,Spain,https://www.museodelprado.es/en,bot-protected,
+63,게르니카,Guernica,Pablo Picasso,1937,painting,레이나 소피아 미술관,Museo Nacional Centro de Arte Reina Sofía,Madrid,Spain,https://www.museoreinasofia.es/en,ok,
+64,비너스의 탄생,The Birth of Venus,Sandro Botticelli,c. 1484–1486,painting,우피치 미술관,Gallerie degli Uffizi,Florence,Italy,https://www.uffizi.it/en,ok,
+65,봄 (프리마베라),Primavera,Sandro Botticelli,c. 1480,painting,우피치 미술관,Gallerie degli Uffizi,Florence,Italy,https://www.uffizi.it/en,ok,
+66,우르비노의 비너스,Venus of Urbino,Titian,1538,painting,우피치 미술관,Gallerie degli Uffizi,Florence,Italy,https://www.uffizi.it/en,ok,
+67,다비드,David,Michelangelo,1501–1504,sculpture,아카데미아 미술관,Galleria dell'Accademia,Florence,Italy,https://www.galleriaaccademiafirenze.it/en/,ok,
+68,다비드 (청동),David (bronze),Donatello,c. 1440s,sculpture,바르젤로 국립미술관,Museo Nazionale del Bargello,Florence,Italy,https://www.bargellomusei.it/en/,ok,
+69,비트루비우스적 인간,Vitruvian Man,Leonardo da Vinci,c. 1490,drawing,아카데미아 미술관(베네치아),Gallerie dell'Accademia,Venice,Italy,https://www.gallerieaccademia.it/en,ok,"빛에 약한 드로잉이라 평소에는 전시되지 않고, 수년에 한 번 잠깐 공개됨"
+70,스크로베니 예배당 프레스코,Scrovegni Chapel frescoes,Giotto,c. 1305,fresco,스크로베니 예배당,Cappella degli Scrovegni,Padua,Italy,https://www.cappelladegliscrovegni.it/,ok,예약제로 입장 시간이 제한됨
+71,최후의 만찬,The Last Supper,Leonardo da Vinci,1495–1498,mural,산타 마리아 델레 그라치에 (최후의 만찬),Museo del Cenacolo Vinciano,Milan,Italy,https://cenacolovinciano.org/en/,ok,사전 예약 필수
+72,아폴론과 다프네,Apollo and Daphne,Gian Lorenzo Bernini,1622–1625,sculpture,보르게세 미술관,Galleria Borghese,Rome,Italy,https://galleriaborghese.cultura.gov.it/en/,unverified,사전 예약 필수
+73,아담의 창조 (시스티나 예배당 천장화),The Creation of Adam,Michelangelo,c. 1508–1512,fresco,바티칸 박물관,Musei Vaticani,Vatican City,Vatican City,https://www.museivaticani.va/,ok,
+74,최후의 심판,The Last Judgment,Michelangelo,1536–1541,fresco,바티칸 박물관,Musei Vaticani,Vatican City,Vatican City,https://www.museivaticani.va/,ok,
+75,아테네 학당,The School of Athens,Raphael,1509–1511,fresco,바티칸 박물관,Musei Vaticani,Vatican City,Vatican City,https://www.museivaticani.va/,ok,
+76,라오콘 군상,Laocoön and His Sons,"Hagesandros, Athenodoros, Polydoros",c. 1st century BC,sculpture,바티칸 박물관,Musei Vaticani,Vatican City,Vatican City,https://www.museivaticani.va/,ok,
+77,피에타,Pietà,Michelangelo,1498–1499,sculpture,성 베드로 대성전,St. Peter's Basilica,Vatican City,Vatican City,https://www.basilicasanpietro.va/en/,ok,
+78,키스,The Kiss,Gustav Klimt,1907–1908,painting,벨베데레 궁전,Belvedere,Vienna,Austria,https://www.belvedere.at/en,ok,
+79,바벨탑,The Tower of Babel,Pieter Bruegel the Elder,1563,painting,빈 미술사 박물관,Kunsthistorisches Museum,Vienna,Austria,https://www.khm.at/en/,ok,더 작은 버전은 로테르담 보이만스 판뵈닝언 미술관 소장
+80,눈 속의 사냥꾼,The Hunters in the Snow,Pieter Bruegel the Elder,1565,painting,빈 미술사 박물관,Kunsthistorisches Museum,Vienna,Austria,https://www.khm.at/en/,ok,
+81,어린 산토끼,Young Hare,Albrecht Dürer,1502,drawing,알베르티나 미술관,Albertina,Vienna,Austria,https://www.albertina.at/en/,ok,빛에 약해 원본은 드물게 공개되고 평소에는 복제본을 전시함
+82,빌렌도르프의 비너스,Venus of Willendorf,Unknown,"c. 25,000 BC",sculpture,빈 자연사 박물관,Naturhistorisches Museum Wien,Vienna,Austria,https://www.nhm.at/en,ok,
+83,안개 바다 위의 방랑자,Wanderer above the Sea of Fog,Caspar David Friedrich,c. 1818,painting,함부르크 미술관,Hamburger Kunsthalle,Hamburg,Germany,https://www.hamburger-kunsthalle.de/en,ok,
+84,시스티나의 성모,The Sistine Madonna,Raphael,1512–1513,painting,드레스덴 고전 거장 회화관,Gemäldegalerie Alte Meister,Dresden,Germany,https://gemaeldegalerie.skd.museum/en/,ok,
+85,모피 코트를 입은 자화상,Self-Portrait at Twenty-Eight,Albrecht Dürer,1500,painting,알테 피나코테크,Alte Pinakothek,Munich,Germany,https://www.pinakothek.de/en,ok,
+86,네페르티티 흉상,Bust of Nefertiti,Thutmose,c. 1345 BC,sculpture,베를린 신 박물관,Neues Museum,Berlin,Germany,https://www.smb.museum/en/museums-institutions/neues-museum/home/,ok,
+87,네덜란드 속담,Netherlandish Proverbs,Pieter Bruegel the Elder,1559,painting,베를린 회화관,Gemäldegalerie,Berlin,Germany,https://www.smb.museum/en/museums-institutions/gemaeldegalerie/home/,ok,
+88,"빨강, 파랑, 노랑의 구성","Composition with Red, Blue and Yellow",Piet Mondrian,1930,painting,취리히 미술관,Kunsthaus Zürich,Zurich,Switzerland,https://www.kunsthaus.ch/en/,ok,
+89,절규,The Scream,Edvard Munch,1893,painting,노르웨이 국립미술관,Nasjonalmuseet,Oslo,Norway,https://www.nasjonalmuseet.no/en/,ok,1893년 회화 버전. 다른 버전은 오슬로 뭉크 미술관(MUNCH)에 있음
+90,흰 담비를 안은 여인,Lady with an Ermine,Leonardo da Vinci,c. 1489–1491,painting,차르토리스키 박물관 (크라쿠프 국립박물관),"Princes Czartoryski Museum, National Museum in Kraków",Kraków,Poland,https://mnk.pl/branch/the-princes-czartoryski-museum,ok,
+91,춤,The Dance,Henri Matisse,1910,painting,에르미타주 박물관,State Hermitage Museum,St. Petersburg,Russia,https://www.hermitagemuseum.org/,ok,러시아 소재로 해외 방문이 제한될 수 있음
+92,돌아온 탕자,The Return of the Prodigal Son,Rembrandt van Rijn,c. 1668,painting,에르미타주 박물관,State Hermitage Museum,St. Petersburg,Russia,https://www.hermitagemuseum.org/,ok,러시아 소재로 해외 방문이 제한될 수 있음
+93,아홉 번째 파도,The Ninth Wave,Ivan Aivazovsky,1850,painting,러시아 국립미술관,State Russian Museum,St. Petersburg,Russia,https://en.rusmuseum.ru/,ok,러시아 소재로 해외 방문이 제한될 수 있음
+94,검은 사각형,Black Square,Kazimir Malevich,1915,painting,트레티야코프 미술관,State Tretyakov Gallery,Moscow,Russia,https://www.tretyakovgallery.ru/en/,ok,1915년 원본. 러시아 소재로 해외 방문이 제한될 수 있음
+95,아가멤논의 황금 가면,Mask of Agamemnon,Unknown (Mycenaean),c. 1550–1500 BC,artifact,아테네 국립고고학박물관,National Archaeological Museum,Athens,Greece,https://www.namuseum.gr/en/,ok,
+96,투탕카멘 황금 마스크,Mask of Tutankhamun,Unknown,c. 1323 BC,artifact,대이집트박물관(GEM),Grand Egyptian Museum,Giza,Egypt,https://gem.eg/en,ok,2025년 카이로 이집트 박물관에서 대이집트박물관(2025-11 전면 개관)으로 옮겨짐
+97,병마용,Terracotta Army,Unknown,c. 210 BC,sculpture,진시황릉 박물원,Emperor Qinshihuang's Mausoleum Site Museum,Xi'an,China,http://www.bmy.com.cn/,ok,
+98,청명상하도,Along the River During the Qingming Festival,Zhang Zeduan,12th century,handscroll,고궁박물원,The Palace Museum,Beijing,China,https://intl.dpm.org.cn/,ok,빛에 약해 드물게 특별전에서만 공개됨
+99,금동 반가사유상 (국보),Pensive Bodhisattva,Unknown,6th–7th century,sculpture,국립중앙박물관,National Museum of Korea,Seoul,South Korea,https://www.museum.go.kr/,ok,국보 반가사유상 2점을 상설 전시관 '사유의 방'에서 볼 수 있음
+100,인왕제색도,Inwang jesaekdo (Clearing after Rain on Mount Inwang),Jeong Seon,1751,painting,국립중앙박물관,National Museum of Korea,Seoul,South Korea,https://www.museum.go.kr/,ok,2021년 이건희 컬렉션으로 기증됨. 상설 전시가 아니라 교체 전시
