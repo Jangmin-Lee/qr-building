@@ -5,7 +5,7 @@ description: Turn a photo of a cultural-heritage site or museum object into a ro
 
 # Heritage photo → 3D ASCII model
 
-heritage.html opens on a KOREA title; a click turns it into a 3D ASCII map of South Korea with Seoul, Gyeongju and Busan raised as coloured plateaus, and picking one scrolls through that region's items. It shows each item as a procedural low-poly model (`heritage3d.js`), rendered live as small rotating ASCII glyphs seen obliquely from above. Next to it is a QR code on desktop, or a direct link on mobile, to the item's VisitKorea page. The photo is only a modeling reference; it is never shipped.
+heritage.html opens on a KOREA title; a click turns it into a 3D ASCII map of South Korea with Seoul, Gyeongju and Busan raised as coloured plateaus, and picking one zooms in on it with its description and an Explore button that scrolls through its items. It shows each item as a procedural low-poly model (`heritage3d.js`), rendered live as small rotating ASCII glyphs seen obliquely from above. Next to it is a QR code on desktop, or a direct link on mobile, to the item's VisitKorea page. The photo is only a modeling reference; it is never shipped.
 
 ## 1. Study the photo
 
@@ -28,7 +28,7 @@ Add an object to `window.HERITAGE` in `data/heritage.js`, inside its region's bl
 
 - `url` is always a VisitKorea English page; museum objects link to the museum's page. Reuse a URL already in the file when it fits; otherwise find the `vcontsId` on english.visitkorea.or.kr.
 - The page builds the slides, dots and panel from this list. The only other edit is the model.
-- A new region needs an entry in `window.REGIONS` (`label: 'below'` if its label would cover a neighbour) and a plateau in the `korea` model in `heritage3d.js` (`REG`: lon/lat centre, radius, colour).
+- A new region needs an entry in `window.REGIONS` (`en`/`ko` description for its zoomed view, `label: 'below'` if its label would cover a neighbour) and a plateau in the `korea` model in `heritage3d.js` (`REG`: lon/lat centre, radius, colour).
 
 ## 3. Build the model
 

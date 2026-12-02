@@ -363,7 +363,7 @@
           }
           slab(m, pts, 0.2, 0, () => top, () => col, mix(col, [0, 0, 0], 0.45));
         }
-        regions[key] = { at: [cx, y0 + 5.2, cz], foot: [cx, y0, cz + rz * 1.15], color: g.css };
+        regions[key] = { r: Math.max(rx, rz), at: [cx, y0 + 5.2, cz], foot: [cx, y0, cz + rz * 1.15], color: g.css };
       }
       return { m, spec: 0.15, amb: 0.4, pitch: 0.85, yaws: [-0.2, 0.2], regions };
     },
@@ -1046,7 +1046,8 @@
         const sp2 = spec * Math.pow(Math.max(0, nx * HALF[0] + ny * HALF[1] + nz * HALF[2]), 36);
         const fog = 0.62 + 0.38 * ((z2 + Rs) / (2 * Rs));
         const fill = 0.3 * Math.max(0, nx * FILL[0] + ny * FILL[1] + nz * FILL[2]);
-        const li = (amb + (1.15 - amb) * dif + fill) * fog;
+        let li = (amb + (1.15 - amb) * dif + fill) * fog;
+        if (focus) li *= 1 - focus.dim * smoothstep((Math.hypot(P[v * 3] - focus.at[0], P[v * 3 + 2] - focus.at[2]) - focus.r) / (focus.r * 1.5));
         const r = Cc[v * 3], g = Cc[v * 3 + 1], b = Cc[v * 3 + 2];
         vr[v] = r * li + sp2; vg[v] = g * li + sp2; vb[v] = b * li + sp2;
         vl[v] = li * (0.5 + 0.5 * (0.2126 * r + 0.7152 * g + 0.0722 * b)) + sp2;
@@ -1054,7 +1055,7 @@
     }
 
     const out = { canvas: document.createElement('canvas'), cols: 0, rows: 0, rgb: null, regions };
-    let lastYaw = 0;
+    let lastYaw = 0, view = { k: 0, ox: 0, oy: 0 }, focus = null;
     let B = null; // buffers for the current size
 
     function setup(bw, bh, cellW) {
@@ -1175,19 +1176,37 @@
       B.g.putImageData(B.img, 0, 0);
     }
 
-    out.frame = (bw, bh, cellW, yaw) => {
+    out.frame = (bw, bh, cellW, yaw, v) => {
       if (!B || B.bw !== bw || B.bh !== bh || B.cw !== Math.max(3, Math.round(cellW))) setup(bw, bh, cellW);
+      // optional zoom: v = { at, r, e (0..1), fit (px radius for r at e = 1), sx, sy (px target for at), dim }
+      let k = B.k, ox = B.ox, oy = B.oy;
+      focus = null;
+      if (v && v.e > 0) {
+        const [ax, ay] = unit(v.at, yaw), [rx, ry] = unit([v.at[0] + v.r, v.at[1], v.at[2]], yaw);
+        const z = Math.pow(Math.max(1, v.fit / (Math.hypot(rx - ax, ry - ay) * B.k)), v.e);
+        const sx0 = B.x0 + B.ox + ax * B.k, sy0 = B.y0 + B.oy - ay * B.k;
+        k = B.k * z;
+        ox = sx0 + (v.sx - sx0) * v.e - B.x0 - ax * k;
+        oy = sy0 + (v.sy - sy0) * v.e - B.y0 + ay * k;
+        if (v.dim) focus = { at: v.at, r: v.r, dim: v.dim * v.e };
+      }
+      view = { k, ox, oy };
       lastYaw = yaw;
-      transform(yaw, B.k, B.ox, B.oy, B.cw / SS, B.ch / SS);
+      transform(yaw, k, ox, oy, B.cw / SS, B.ch / SS);
       raster();
       cellsToPixels();
       return out;
     };
     // model point -> pixel in the last frame's canvas
-    out.project = ([x, y, z]) => {
-      const cy = Math.cos(lastYaw), sy = Math.sin(lastYaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    // model point -> [x * f, y * f] at unit scale (perspective included)
+    function unit([x, y, z], yaw) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = (y - yc) * cp - z1 * sp, z2 = (y - yc) * sp + z1 * cp, f = D / (D - z2);
-      return [B.x0 + B.ox + x1 * f * B.k, B.y0 + B.oy - y2 * f * B.k];
+      return [x1 * f, y2 * f];
+    }
+    out.project = (p) => {
+      const [ux, uy] = unit(p, lastYaw);
+      return [B.x0 + view.ox + ux * view.k, B.y0 + view.oy - uy * view.k];
     };
     return out;
   }

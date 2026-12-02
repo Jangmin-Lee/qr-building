@@ -34,6 +34,18 @@
 
       <button id="hint" type="button" class="hint off" aria-pressed="false" aria-label="Show QR code for this place">click for QR</button>
 
+      <section id="rpanel" class="panel rpanel out" aria-live="polite" hidden>
+        <p class="index"><button id="r-back" type="button" class="crumb">Map</button><span id="r-count"></span></p>
+        <h2 id="r-name"></h2>
+        <p id="r-name-ko" class="name-ko"></p>
+        <p id="r-en" class="desc"></p>
+        <p id="r-ko" class="desc ko"></p>
+        <ol id="r-places" class="places"></ol>
+        <div class="actions">
+          <button id="r-go" type="button" class="btn primary">Explore · 보러가기 →</button>
+        </div>
+      </section>
+
       <nav class="progress" aria-label="Heritage list">
         <ol id="dots"></ol>
       </nav>

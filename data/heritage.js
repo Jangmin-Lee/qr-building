@@ -2,9 +2,15 @@
 // Each item key needs a model in heritage3d.js; each region key needs a plateau in its 'korea' model.
 // url: the place's VisitKorea (English) page; museum objects link to the museum's page.
 window.REGIONS = [
-  { key: 'seoul', nameEn: 'Seoul', nameKo: '서울' },
-  { key: 'gyeongju', nameEn: 'Gyeongju', nameKo: '경주' },
-  { key: 'busan', nameEn: 'Busan', nameKo: '부산', label: 'below' }, // above it would sit on Gyeongju
+  { key: 'seoul', nameEn: 'Seoul', nameKo: '서울',
+    en: 'Capital of Korea for over 600 years. Royal palaces and shrines stand among the towers, and the National Museum keeps the country\'s treasures.',
+    ko: '600년 넘게 이어진 한국의 수도. 빌딩 숲 사이에 궁궐과 종묘가 있고, 국립중앙박물관에 나라의 보물이 모여 있습니다.' },
+  { key: 'gyeongju', nameEn: 'Gyeongju', nameKo: '경주',
+    en: 'Capital of Silla for nearly a thousand years. Royal tombs, temples and an ancient observatory make the city an open-air museum.',
+    ko: '천 년 가까이 신라의 수도였던 곳. 왕릉과 사찰, 천문대가 어우러진 지붕 없는 박물관입니다.' },
+  { key: 'busan', nameEn: 'Busan', nameKo: '부산', label: 'below', // above it would sit on Gyeongju
+    en: 'Korea\'s great port city. Temples on sea rocks, hillside villages built by war refugees, and bridges across the bay.',
+    ko: '한국을 대표하는 항구 도시. 바닷가 바위 위의 사찰, 피란민이 일군 산비탈 마을, 바다를 가로지르는 다리가 있습니다.' },
 ];
 window.HERITAGE = [
   {"key":"gyeongbokgung","region":"seoul","nameEn":"Gyeongbokgung Palace","nameKo":"경복궁","era":"Joseon, 1395","place":"Seoul","en":"The main royal palace of the Joseon dynasty. Its throne hall, Geunjeongjeon, is where kings held state ceremonies.","ko":"조선 왕조의 법궁. 근정전은 왕이 나라의 큰 의식을 치르던 정전입니다.","url":"https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740"},

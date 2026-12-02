@@ -24,7 +24,8 @@
 
   // slide 0 is home: the "KOREA" title, which turns into the region map on click (mt 0 -> 1).
   // Picking a region fills slides 1..n with that region's items.
-  const home = { hero: true, map: false, mt: 0, t: 0, bmp: null, bmpKey: '', anchors: [] };
+  // focus: region zoomed in on the map (zt 0 -> 1); fkey keeps it while zooming back out.
+  const home = { hero: true, map: false, mt: 0, focus: null, fkey: null, zt: 0, t: 0, bmp: null, bmpKey: '', anchors: [] };
   const newSlide = (item) => ({ item, cells: null, palette: null, bmp: null, bmpKey: '', showQR: false, t: 0, qr: null });
   let slides = [home];
   let N = 1;
@@ -52,9 +53,9 @@
       hero: mobile
         ? { x: 12, y: H * 0.14, w: W - 24, h: H * 0.42 }
         : { x: W * 0.05, y: H * 0.1, w: W * 0.9, h: H * 0.56 },
-      map: mobile
-        ? { x: 8, y: H * 0.07, w: W - 16, h: H * 0.84 }
-        : { x: W * 0.22, y: H * 0.05, w: W * 0.56, h: H * 0.88 },
+      map: { x: 0, y: H * 0.03, w: W, h: H * 0.94 },
+      // where the focused region lands, and how big (px radius)
+      focus: mobile ? { x: W * 0.5, y: H * 0.26, r: W * 0.2 } : { x: W * 0.3, y: H * 0.52, r: Math.min(W, H) * 0.17 },
     });
     cueEl.textContent = mobile ? 'tap' : 'click';
     canvas.width = Math.round(W * dpr);
@@ -202,7 +203,9 @@
     }
     if (mt > 0) {
       const box = L.map, bw = Math.round(box.w * L.dpr), bh = Math.round(box.h * L.dpr);
-      mapR.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr, reducedMotion ? 0 : 0.17 * Math.sin(now * 0.35));
+      const zt = smooth(s.zt), g = s.fkey && mapR.regions[s.fkey];
+      const view = g ? { at: g.at, r: g.r, e: zt, fit: L.focus.r * L.dpr, sx: (L.focus.x - box.x) * L.dpr, sy: (L.focus.y - box.y) * L.dpr, dim: 0.88 } : null;
+      mapR.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr, reducedMotion ? 0 : 0.17 * (1 - 0.7 * zt) * Math.sin(now * 0.35), view);
       const [x, y, w, h] = place(box), k = w / bw;
       ctx.globalAlpha = alpha * mt;
       ctx.drawImage(mapR.canvas, x, y, w, h);
@@ -212,7 +215,7 @@
       });
     }
     ctx.globalAlpha = 1;
-    const la = alpha * mt;
+    const la = alpha * mt * (1 - smooth(s.zt));
     regionEls.forEach((el, i) => {
       const a = s.anchors[i];
       if (!a) return;
@@ -315,7 +318,7 @@
     b.innerHTML = '<b></b><span></span>';
     b.firstChild.textContent = r.nameEn;
     b.lastChild.textContent = r.nameKo;
-    b.addEventListener('click', () => setRegion(r.key));
+    b.addEventListener('click', () => focusRegion(r.key));
     $('regions').appendChild(b);
     return b;
   });
@@ -325,16 +328,44 @@
     state.dirty = true;
   }
 
-  function setRegion(key) {
+  // Zoom into a region: its slides are built right away, so scrolling on also enters them
+  const rpanelEl = $('rpanel');
+  function focusRegion(key) {
     region = REGIONS.find((r) => r.key === key);
+    home.focus = home.fkey = key;
     slides = [home, ...ITEMS.filter((it) => it.region === key).map(newSlide)];
     N = slides.length;
+    const color = mapR.regions[key].color;
     $('p-region').textContent = region.nameEn;
-    $('p-region').style.setProperty('--c', mapR.regions[key].color);
+    $('p-region').style.setProperty('--c', color);
+    rpanelEl.style.setProperty('--c', color);
+    $('r-count').textContent = `${N - 1} places`;
+    $('r-name').textContent = region.nameEn;
+    $('r-name-ko').textContent = region.nameKo;
+    $('r-en').textContent = region.en;
+    $('r-ko').textContent = region.ko;
+    $('r-places').replaceChildren(...slides.slice(1).map((s, k) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = s.item.nameEn;
+      b.addEventListener('click', () => go(k + 1));
+      li.appendChild(b);
+      return li;
+    }));
+    rpanelEl.hidden = false;
     buildDots();
     resize();
-    go(1);
   }
+  function unfocus() {
+    home.focus = null;
+    slides = [home];
+    N = 1;
+    buildDots();
+    resize();
+  }
+  $('r-go').addEventListener('click', () => go(1));
+  $('r-back').addEventListener('click', unfocus);
 
   let panelTimer = 0;
   function setCurrent(k) {
@@ -406,7 +437,11 @@
     if (!s) return;
     if (s.hero) {
       if (!home.map) openMap();
-      else { const k = regionAt(e); if (k) setRegion(k); }
+      else {
+        const k = regionAt(e);
+        if (home.focus) { if (k === home.focus) go(1); else unfocus(); }
+        else if (k) focusRegion(k);
+      }
       return;
     }
     if (onArt(e)) toggleQR();
@@ -417,8 +452,12 @@
   });
   // nearest region top within reach of the pointer
   function regionAt(e) {
-    let best = null, bd = Math.min(L.W, L.H) * 0.09;
-    for (const a of home.anchors) { const dd = Math.hypot(e.clientX - a.x, e.clientY - a.y - 10); if (dd < bd) { bd = dd; best = a.key; } }
+    let best = null, bd = Infinity;
+    for (const a of home.anchors) {
+      const reach = a.key === home.focus && home.zt > 0.5 ? L.focus.r * 1.4 : Math.min(L.W, L.H) * 0.09;
+      const dd = Math.hypot(e.clientX - a.x, e.clientY - a.y - 10);
+      if (dd < reach && dd < bd) { bd = dd; best = a.key; }
+    }
     return best;
   }
   $('p-region').addEventListener('click', () => go(0));
@@ -430,6 +469,7 @@
   window.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input, textarea')) return;
     if (!home.map && ['Enter', ' ', 'ArrowRight', 'ArrowDown'].includes(e.key)) { e.preventDefault(); openMap(); return; }
+    if (e.key === 'Escape' && state.cur === 0 && home.focus) { unfocus(); return; }
     if (e.key === 'ArrowRight') { e.preventDefault(); go(state.cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(state.cur - 1); }
     if ((e.key === 'q' || e.key === 'Q') && state.cur > 0 && !L.mobile) toggleQR();
@@ -455,6 +495,13 @@
     const mtTarget = home.map ? 1 : 0;
     if (home.mt !== mtTarget) { home.mt = clamp(home.mt + Math.sign(mtTarget - home.mt) * (dt / 0.9), 0, 1); state.dirty = true; }
     if (home.mt > 0 && p < 1.25 && !reducedMotion) state.dirty = true;
+    const ztTarget = home.focus ? 1 : 0;
+    if (home.zt !== ztTarget) {
+      home.zt = clamp(home.zt + Math.sign(ztTarget - home.zt) * (dt / 0.8), 0, 1);
+      if (home.zt === 0) home.fkey = null;
+      state.dirty = true;
+    }
+    rpanelEl.classList.toggle('out', !(state.cur === 0 && home.focus && home.zt > 0.6 && !moving));
 
     for (const s of slides) {
       const target = s.showQR ? 1 : 0;
