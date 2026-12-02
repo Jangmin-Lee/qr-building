@@ -29,7 +29,7 @@ const HERITAGE = [
     key: 'gyeongbokgung', nameEn: 'Gyeongbokgung Palace', nameKo: '경복궁', era: 'Joseon, 1395', place: 'Seoul', placeKo: '서울',
     en: 'The main royal palace of the Joseon dynasty. Its throne hall, Geunjeongjeon, is where kings held state ceremonies.',
     ko: '조선 왕조의 법궁. 근정전은 왕이 나라의 큰 의식을 치르던 정전입니다.',
-    file: 'Gyeongbokgung(palace) Geunjeongjeon(hall).jpg', url: VISITKOREA.gyeongbokgung,
+    file: 'Gyeongbokgung(palace) Geunjeongjeon(hall).jpg', url: VISITKOREA.gyeongbokgung, art: 'art/heritage/gyeongbokgung.svg',
   },
   {
     key: 'changdeokgung', nameEn: 'Changdeokgung Palace', nameKo: '창덕궁', era: 'Joseon, 1405', place: 'Seoul', placeKo: '서울', unesco: true,
@@ -53,7 +53,7 @@ const HERITAGE = [
     key: 'hwaseong', nameEn: 'Suwon Hwaseong Fortress', nameKo: '수원 화성', era: 'Joseon, 1796', place: 'Suwon', placeKo: '수원', unesco: true,
     en: 'A 5.7 km fortress built by King Jeongjo, combining Eastern and Western engineering. A UNESCO World Heritage Site.',
     ko: '정조가 쌓은 약 5.7km의 성곽으로, 동서양의 축성 기술이 어우러졌습니다. 유네스코 세계유산.',
-    file: 'The Wall and a Watchtower of Suwon Hwasung.jpg', url: VISITKOREA.hwaseong,
+    file: 'The Wall and a Watchtower of Suwon Hwasung.jpg', url: VISITKOREA.hwaseong, art: 'art/heritage/hwaseong.svg',
   },
   {
     key: 'bulguksa', nameEn: 'Dabotap Pagoda, Bulguksa Temple', nameKo: '불국사 다보탑', era: 'Unified Silla, 8th century', place: 'Gyeongju', placeKo: '경주', unesco: true,
@@ -107,7 +107,7 @@ const HERITAGE = [
     key: 'moonjar', nameEn: 'White Porcelain Moon Jar', nameKo: '백자 달항아리', era: 'Joseon, 17th–18th century', place: 'National Museum of Korea, Seoul', placeKo: '국립중앙박물관, 서울',
     en: 'A large, softly uneven white jar named for its resemblance to the full moon; a symbol of Joseon simplicity.',
     ko: '보름달을 닮은 넉넉하고 은은한 백자 항아리로, 조선의 소박한 미를 상징합니다.',
-    file: '백자 달항아리(보물 제1437호).jpg', url: VISITKOREA.nmk,
+    file: '백자 달항아리(보물 제1437호).jpg', url: VISITKOREA.nmk, art: 'art/heritage/moonjar.svg',
   },
   {
     key: 'hunminjeongeum', nameEn: 'Hunminjeongeum Haerye', nameKo: '훈민정음 해례본', era: 'Joseon, 1446', place: 'Kansong Art Museum, Seoul', placeKo: '간송미술관, 서울',
@@ -165,14 +165,16 @@ async function commonsInfo(file) {
   return { page: ii.descriptionurl, thumb: ii.thumburl, license: strip(m.LicenseShortName?.value), credit: strip(m.Artist?.value).slice(0, 160) };
 }
 
-async function grid(file) {
+// flat = our own SVG illustration: more, smaller cells and a clean empty background
+async function grid(file, flat = false) {
   const img = sharp(file).flatten({ background: '#000000' });
   const { width, height } = await img.metadata();
   const ratio = (height / width) * CELL_ASPECT;
-  const cols = Math.max(40, Math.min(170, Math.round(Math.sqrt(CELL_BUDGET / ratio))));
-  const rows = Math.max(24, Math.min(140, Math.round(cols * ratio)));
+  const budget = flat ? CELL_BUDGET * 2.5 : CELL_BUDGET;
+  const cols = Math.max(40, Math.min(flat ? 280 : 170, Math.round(Math.sqrt(budget / ratio))));
+  const rows = Math.max(24, Math.min(flat ? 220 : 140, Math.round(cols * ratio)));
   const data = await img.resize(cols, rows, { fit: 'fill', kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
-  return { c: cols, r: rows, d: data.toString('base64') };
+  return { c: cols, r: rows, d: data.toString('base64'), ...(flat && { flat: true }) };
 }
 
 (async () => {
@@ -181,6 +183,12 @@ async function grid(file) {
   const meta = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, 'utf8')) : {};
   const items = [];
   for (const h of HERITAGE) {
+    if (h.art) {
+      const { file, art, ...rest } = h;
+      items.push({ ...rest, image: { file: path.basename(art), page: art, license: 'Original illustration', credit: 'qr-building' }, grid: await grid(path.join(ROOT, art), true) });
+      console.log(`${h.key.padEnd(15)} illustration   ${art}`);
+      continue;
+    }
     let info = meta[h.key];
     const imgPath = path.join(CACHE, `${h.key}.img`);
     if (!info || info.file !== h.file || !fs.existsSync(imgPath)) {

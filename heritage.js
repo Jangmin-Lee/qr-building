@@ -23,7 +23,10 @@
   // slide 0 is the "KOREA" title; slides 1..n are heritage items
   const slides = [{ hero: true }, ...ITEMS.map((item) => ({ item }))];
   slides.forEach((s) => Object.assign(s, { cells: null, palette: null, bmp: null, bmpKey: '', geo: null, showQR: false, t: 0, qr: null }));
+  slides.forEach((s) => { s.has3d = !!(s.item && window.Heritage3D && Heritage3D.has(s.item.key)); });
   const N = slides.length;
+  const CELL_W_3D = { desktop: 4.5, mobile: 3.2 }; // css px per character on 3D slides
+  const SPIN = 0.22; // rad/s
 
   const L = {};
   const state = { p: 0, cur: -1, lastSweep: 0, sweepStart: -10, dirty: true };
@@ -63,7 +66,8 @@
   }
 
   function decode(item) {
-    const { c: cols, r: rows, d } = item.grid;
+    const { c: cols, r: rows, d, flat } = item.grid;
+    const jitter = flat ? 0 : 0.9; // no jitter keeps flat shapes crisp
     const bin = atob(d);
     const n = cols * rows;
     const chars = new Uint8Array(n);
@@ -75,7 +79,8 @@
       const b = bin.charCodeAt(i * 3 + 2);
       rgb[i * 3] = r; rgb[i * 3 + 1] = g; rgb[i * 3 + 2] = b;
       const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-      const idx = clamp(Math.floor(Math.pow(lum, 0.6) * (RAMP.length - 1) + 0.8 + (hash(i, 7) - 0.5) * 0.9), 1, RAMP.length - 1);
+      const idx = flat && lum < 0.04 ? 0 // illustrations keep a clean, empty background
+        : clamp(Math.floor(Math.pow(lum, 0.6) * (RAMP.length - 1) + 0.8 + (hash(i, 7) - 0.5) * jitter), 1, RAMP.length - 1);
       chars[i] = RAMP.charCodeAt(idx);
       colors[i] = liftColor(r, g, b, 0.28);
     }
@@ -194,6 +199,18 @@
     s.geo = geo;
   }
 
+  // Rotating 3D model, re-rendered at most 30 times a second
+  function ensure3D(s, box, now) {
+    const bw = Math.round(box.w * L.dpr), bh = Math.round(box.h * L.dpr), key = `${bw}x${bh}`;
+    if (s.bmp && s.bmpKey === key && now - s.t3d < 1 / 30) return;
+    if (!s.r3d) s.r3d = Heritage3D.create(s.item.key);
+    const out = s.r3d.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr, 0.7 + (reducedMotion ? 0 : now * SPIN));
+    s.bmp = out.canvas;
+    s.bmpKey = key;
+    s.t3d = now;
+    if (!s.palette) { s.cells = { cols: out.cols, rows: out.rows, rgb: out.rgb }; s.palette = buildPalette(s.cells); }
+  }
+
   function drawSweep(s, box, prog) {
     const { cols, rows, chars, rgb } = s.cells;
     const geo = s.geo;
@@ -275,7 +292,7 @@
       const d = i - state.p;
       if (Math.abs(d) > 1.25) continue;
       const box = s.hero ? L.hero : L.art;
-      ensureBitmap(s, box);
+      if (s.has3d) ensure3D(s, box, now); else ensureBitmap(s, box);
       const ad = Math.min(1, Math.abs(d));
       const dx = d * L.W * 0.85;
       const scale = 1 - 0.12 * ad;
@@ -286,7 +303,7 @@
         ctx.globalAlpha = 1;
       }
       const settled = Math.abs(d) < 0.01;
-      if (settled && s.t === 0 && !reducedMotion) {
+      if (settled && s.t === 0 && !reducedMotion && !s.has3d) {
         const prog = (now - state.sweepStart) / 1.4;
         if (prog >= 0 && prog <= 1) drawSweep(s, box, prog);
       }
@@ -346,7 +363,7 @@
     $('p-link').href = it.url;
     const credit = $('p-credit');
     credit.href = it.image.page;
-    credit.textContent = `Image: Wikimedia Commons · ${it.image.license}`;
+    credit.textContent = slides[k].has3d ? 'Original 3D model · 직접 만든 3D 모델' : it.grid.flat ? 'Original illustration · 직접 그린 일러스트' : `Image: Wikimedia Commons · ${it.image.license}`;
     syncQrButton();
   }
 
@@ -428,6 +445,7 @@
       if (now - state.sweepStart > 7) state.sweepStart = now;
       if (now - state.sweepStart >= 0 && now - state.sweepStart <= 1.45) state.dirty = true;
     }
+    if (!reducedMotion && slides.some((s, i) => s.has3d && Math.abs(i - p) < 1.25 && s.t < 1)) state.dirty = true;
     if (state.dirty) {
       state.dirty = false;
       draw(now);
