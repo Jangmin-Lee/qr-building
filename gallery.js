@@ -1,7 +1,9 @@
 (() => {
   'use strict';
 
-  const DATA = window.GALLERY || [];
+  // Western works are deactivated (data kept); remove a country from this list to re-check, or empty the filter to restore all.
+  const ACTIVE_COUNTRIES = ['Egypt', 'China', 'South Korea'];
+  const DATA = (window.GALLERY || []).filter((it) => ACTIVE_COUNTRIES.includes(it.country));
   const RAMP = ' .:-=+*#%@';
   const FONT_STACK = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
   const BG = '#000000';

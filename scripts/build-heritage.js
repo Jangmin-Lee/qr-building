@@ -98,6 +98,12 @@ const HERITAGE = [
     file: 'Gold crown from Cheonmachong.jpg', url: VISITKOREA.gyeongjuMuseum,
   },
   {
+    key: 'celadon', nameEn: 'Celadon Incense Burner with Openwork Design', nameKo: '청자 투각 칠보무늬 향로', era: 'Goryeo, 12th century', place: 'National Museum of Korea, Seoul', placeKo: '국립중앙박물관, 서울',
+    en: 'Goryeo celadon, prized for its jade-green glaze. A pierced sphere sits on a lotus held up by three little rabbits.',
+    ko: '비취색 유약으로 이름난 고려청자. 세 마리 토끼가 받친 연꽃 위에 구멍을 뚫은 둥근 뚜껑이 얹혀 있습니다.',
+    file: 'Korea - Seoul - National Museum - Incense Burner 0252-06a.jpg', url: VISITKOREA.nmk,
+  },
+  {
     key: 'moonjar', nameEn: 'White Porcelain Moon Jar', nameKo: '백자 달항아리', era: 'Joseon, 17th–18th century', place: 'National Museum of Korea, Seoul', placeKo: '국립중앙박물관, 서울',
     en: 'A large, softly uneven white jar named for its resemblance to the full moon; a symbol of Joseon simplicity.',
     ko: '보름달을 닮은 넉넉하고 은은한 백자 항아리로, 조선의 소박한 미를 상징합니다.',
