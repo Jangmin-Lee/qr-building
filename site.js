@@ -1,0 +1,94 @@
+// Guide pages: draws every <canvas data-model> with the heritage3d.js renderer.
+// data-spin canvases turn while on screen; card thumbnails turn on hover / focus only.
+// data-focus="<region>" zooms the 'korea' map onto that region.
+(() => {
+  'use strict';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const SPIN = 0.22; // rad/s, same as heritage.html
+  const views = [];
+
+  function view(cv) {
+    const v = { cv, ctx: cv.getContext('2d'), r: null, on: false, hover: false, spin: cv.hasAttribute('data-spin'), t: 0, yaw0: 0.7, drawn: false };
+    v.draw = (now) => {
+      const bw = Math.round(cv.clientWidth * dpr), bh = Math.round(cv.clientHeight * dpr);
+      if (!bw || !bh) return;
+      if (!v.r) v.r = Heritage3D.create(cv.dataset.model);
+      if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+      const small = cv.clientWidth < 500;
+      const cell = (small ? 3.4 : window.innerWidth < 900 ? 3.2 : 4.5) * dpr;
+      let yaw = v.yaw0 + v.t * SPIN, zoom = null;
+      const g = cv.dataset.focus && v.r.regions && v.r.regions[cv.dataset.focus];
+      if (g) {
+        yaw = reduced ? 0 : 0.05 * Math.sin(v.t * 0.35);
+        // barely zoomed: the whole peninsula stays readable, everything but the region is dimmed (dim is scaled by e)
+        zoom = { at: g.at, r: g.r, e: 0.03, fit: Math.min(bw, bh) * 0.3, sx: bw * 0.5, sy: bh * 0.5, dim: 18 };
+      }
+      const out = v.r.frame(bw, bh, cell, yaw, zoom);
+      v.ctx.clearRect(0, 0, bw, bh);
+      v.ctx.drawImage(out.canvas, 0, 0);
+      if (g) { // label over the raised region, like the map on heritage.html
+        const [x, y] = out.project(g.at), c = v.ctx, fs = 13 * dpr;
+        c.font = `700 ${fs}px ui-monospace, Menlo, Consolas, monospace`;
+        c.textAlign = 'center';
+        c.fillStyle = g.color;
+        c.fillText(cv.dataset.label.toUpperCase().split('').join(' '), x, y - fs * 2.2);
+        c.fillRect(x - dpr / 2, y - fs * 1.6, dpr, fs * 1.2);
+      }
+      v.drawn = true;
+    };
+    return v;
+  }
+
+  document.querySelectorAll('canvas[data-model]').forEach((cv) => {
+    const v = view(cv);
+    views.push(v);
+    const host = cv.closest('a') || cv;
+    host.addEventListener('pointerenter', () => { v.hover = true; });
+    host.addEventListener('pointerleave', () => { v.hover = false; });
+    host.addEventListener('focus', () => { v.hover = true; });
+    host.addEventListener('blur', () => { v.hover = false; });
+  });
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = views.find((x) => x.cv === e.target);
+    v.on = e.isIntersecting;
+  }), { rootMargin: '200px' });
+  views.forEach((v) => io.observe(v.cv));
+  window.addEventListener('resize', () => views.forEach((v) => { v.drawn = false; }));
+
+  // one loop for all canvases, at most ~30 fps; first frames are spread out so the page stays responsive
+  let last = 0;
+  function loop(ms) {
+    requestAnimationFrame(loop);
+    const now = ms / 1000, dt = Math.min(0.1, now - last);
+    if (dt < 1 / 31) return;
+    last = now;
+    let fresh = 0;
+    for (const v of views) {
+      if (!v.on) continue;
+      const moving = !reduced && (v.spin || v.hover);
+      if (moving) v.t += dt;
+      if (moving || !v.drawn) {
+        if (!v.drawn && ++fresh > 2) continue;
+        v.draw(now);
+      }
+    }
+  }
+  requestAnimationFrame(loop);
+
+  // Copy the Korean name for taxi / map apps
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-copy]');
+    if (b) {
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; } catch { b.textContent = b.dataset.copy; }
+      setTimeout(() => { b.textContent = 'Copy Korean name'; }, 1800);
+      return;
+    }
+    // Affiliate placeholders: record the click for analytics, go nowhere until partner links exist
+    const a = e.target.closest('[data-affiliate]');
+    if (!a) return;
+    (window.dataLayer = window.dataLayer || []).push({ event: 'affiliate_click', partner: a.dataset.affiliate, slot: a.dataset.slot });
+    if (a.getAttribute('href') === '#') e.preventDefault();
+  });
+})();

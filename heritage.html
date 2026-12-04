@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Korea in ASCII</title>
-  <meta name="description" content="Heritage of Seoul, Gyeongju and Busan as rotating 3D ASCII art, with visitor information on VisitKorea.">
+  <meta name="description" content="Heritage of Seoul, Gyeongju, Busan and Jeju as rotating 3D ASCII art, with visitor information on VisitKorea.">
+  <link rel="canonical" href="https://korea-in-ascii.example/heritage.html">
   <link rel="stylesheet" href="heritage.css">
 </head>
 <body>
@@ -26,6 +27,7 @@
       </header>
 
       <div id="regions" class="regions" aria-label="Regions"></div>
+      <a class="guide-link" href="places/">Visitor guide →</a>
 
       <section id="panel" class="panel" aria-live="polite" hidden>
         <p class="index"><span id="p-index"></span><span id="p-unesco" class="unesco" hidden>UNESCO</span></p>
@@ -37,6 +39,7 @@
         <p id="p-note" class="note" hidden></p>
         <div class="actions">
           <a id="p-link" class="btn" target="_blank" rel="noopener">VisitKorea ↗</a>
+          <a id="p-guide" class="btn">Visitor guide →</a>
         </div>
       </section>
 
@@ -51,6 +54,7 @@
         <ol id="r-places" class="places"></ol>
         <div class="actions">
           <button id="r-go" type="button" class="btn primary">Explore · 보러가기 →</button>
+          <a id="r-guide" class="btn">Travel guide</a>
         </div>
       </section>
 

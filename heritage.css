@@ -118,6 +118,22 @@ a { color: inherit; }
 .hint:focus-visible { outline: 1px solid var(--yellow); outline-offset: 2px; }
 @keyframes breathe { 50% { opacity: 0.45; } }
 
+/* Link to the static guide pages, top right */
+.guide-link {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 2;
+  padding: 6px 0;
+  color: var(--muted);
+  font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.guide-link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.guide-link:focus-visible { outline: 1px solid var(--yellow); outline-offset: 3px; }
+
 /* Info panel */
 .panel {
   position: absolute;
@@ -258,6 +274,7 @@ a { color: inherit; }
   }
   .panel.out { transform: translateY(16px); }
   .crumbs { top: 12px; left: 16px; font-size: 11px; }
+  .guide-link { top: 12px; right: 16px; font-size: 11px; }
   .places { display: none; }
   .index { margin-bottom: 8px; }
   .meta { margin: 6px 0 8px; }

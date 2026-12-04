@@ -379,6 +379,7 @@
     $('r-name-ko').textContent = region.nameKo;
     $('r-en').textContent = region.en;
     $('r-ko').textContent = region.ko;
+    $('r-guide').href = `regions/${key}.html`;
     $('r-places').replaceChildren(...slides.slice(1).map((s, k) => {
       const li = document.createElement('li');
       const b = document.createElement('button');
@@ -437,6 +438,7 @@
     note.hidden = !it.note;
     note.textContent = it.note ? `${it.note} ${it.noteKo || ''}` : '';
     $('p-link').href = it.url;
+    $('p-guide').href = `places/${it.key}.html`;
   }
 
   function toggleQR() {

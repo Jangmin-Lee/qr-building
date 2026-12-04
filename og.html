@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>OG card</title>
+  <link rel="icon" href="data:,">
+  <!-- Social card template, 1200x630. og.html?key=<item> or og.html?region=<region>; scripts/build-og.mjs screenshots it into og/*.jpg -->
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #05060a; color: #ece9e2; font-family: ui-sans-serif, system-ui, "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; }
+    canvas { position: absolute; left: 0; top: 0; width: 640px; height: 630px; }
+    .txt { position: absolute; left: 640px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; }
+    .k { font: 700 18px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c); }
+    h1 { margin: 18px 0 0; font-size: 60px; line-height: 1.05; font-weight: 800; }
+    .ko { margin: 14px 0 0; font-size: 36px; font-weight: 700; color: #a3a092; }
+    .brand { position: absolute; left: 640px; bottom: 40px; font: 800 22px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; }
+    .brand small { font-size: 15px; color: #a3a092; }
+    .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(90deg, #d9473a 0 20%, #3fa36a 0 40%, #3b7cc4 0 60%, #e8b23a 0 80%, #f2efe6 0); }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="640" height="630"></canvas>
+  <div class="txt"><p class="k" id="k"></p><h1 id="t"></h1><p class="ko" id="ko"></p></div>
+  <p class="brand"><span style="color:#d9473a">K</span><span style="color:#3fa36a">O</span><span style="color:#3b7cc4">R</span><span style="color:#e8b23a">E</span><span style="color:#f2efe6">A</span> <small>IN ASCII</small></p>
+  <div class="bar"></div>
+  <script src="data/heritage.js"></script>
+  <script src="heritage3d.js"></script>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const COLOR = { seoul: '#e04b3c', gyeongju: '#e8b23a', busan: '#3f8fd8', jeju: '#46b37a' };
+    const it = HERITAGE.find((x) => x.key === q.get('key'));
+    const reg = REGIONS.find((r) => r.key === (it ? it.region : q.get('region')));
+    document.body.style.setProperty('--c', COLOR[reg.key]);
+    document.getElementById('k').textContent = it ? `${reg.nameEn}${it.unesco ? ' · UNESCO' : ''}` : `Things to do in`;
+    document.getElementById('t').textContent = it ? it.nameEn : reg.nameEn;
+    document.getElementById('ko').textContent = it ? it.nameKo : reg.nameKo;
+    const r = Heritage3D.create(it ? it.key : 'korea');
+    const g = !it && r.regions[reg.key];
+    const out = r.frame(640, 630, 4, it ? 0.7 : 0, g ? { at: g.at, r: g.r, e: 0.03, fit: 190, sx: 320, sy: 315, dim: 18 } : null);
+    document.getElementById('c').getContext('2d').drawImage(out.canvas, 0, 0);
+    document.body.dataset.ready = '1';
+  </script>
+</body>
+</html>
