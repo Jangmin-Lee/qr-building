@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Korea in ASCII — Heritage Posters, Tees &amp; Totes</title>
+  <meta name="description" content="Korean heritage posters, t-shirts and tote bags cut from live 3D ASCII models of 40 palaces, temples and national treasures. Pick a colourway, freeze your angle, take Korea home. Free phone wallpaper.">
+  <meta property="og:title" content="Korea in ASCII — Heritage Posters, Tees &amp; Totes">
+  <meta property="og:description" content="40 Korean landmarks as rotating 3D ASCII art. Freeze your angle, print it.">
+  <meta property="og:type" content="website">
+  <!-- og:image / og:url: OG_IMAGE_TODO once the shop has a domain -->
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="proto" role="note">Prototype · example prices · no real orders or emails</p>
+
+  <header class="top">
+    <a class="logo" href="#" aria-label="Korea in ASCII shop, home"><span class="logo-mark" aria-hidden="true">▚</span> KOREA<span class="slash">/</span>ASCII <small>SHOP</small></a>
+    <nav class="nav" aria-label="Shop">
+      <a href="#collection">Collection</a>
+      <a href="#wallpaper">Free wallpaper</a>
+      <a href="heritage.html">3D map ↗</a>
+    </nav>
+    <button id="motion" class="icon-btn" type="button" aria-pressed="false" title="Pause animation">❚❚<span class="sr">Pause animation</span></button>
+    <button id="bag-btn" class="bag-btn" type="button" aria-controls="bag" aria-expanded="false">Bag <span id="bag-count" class="count">0</span></button>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <div id="home">
+      <section class="hero" aria-labelledby="hero-h">
+        <div class="hero-copy">
+          <p class="eyebrow">Heritage print shop · 문화유산 아스키 굿즈</p>
+          <h1 id="hero-h">Korea,<br>rendered in&nbsp;type.</h1>
+          <p class="lede">Posters, tees and totes cut from live 3D ASCII models of 40 Korean palaces, temples and national treasures. Pick a colourway, <strong>freeze your own angle</strong>, take Korea home.</p>
+          <p class="lede ko" lang="ko">살아 움직이는 3D 아스키 문화유산 — 원하는 각도에서 멈춰 나만의 포스터로.</p>
+          <div class="cta">
+            <a class="btn primary" href="#collection">Shop the collection</a>
+            <a class="btn" href="#wallpaper">Free wallpaper</a>
+          </div>
+        </div>
+        <div class="wall hero-wall" aria-label="Three framed posters on a gallery wall">
+          <figure class="frame f-side"><canvas data-live="moonjar" data-cw="hanji" data-layout="poster"></canvas></figure>
+          <figure class="frame f-main"><canvas data-live="gyeongbokgung" data-cw="dancheong" data-layout="poster"></canvas></figure>
+          <figure class="frame f-side"><canvas data-live="bulguksa" data-cw="gold" data-layout="poster"></canvas></figure>
+          <div class="floor" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <ul class="usp" aria-label="Why these prints">
+        <li><b>40</b> designs from Seoul, Gyeongju, Busan &amp; Jeju</li>
+        <li><b>5</b> colourways, from dancheong to celadon</li>
+        <li><b>360°</b> — you choose the angle that gets printed</li>
+        <li><b>↗</b> every design links to the real place on VisitKorea</li>
+      </ul>
+
+      <section id="collection" class="collection" aria-labelledby="col-h">
+        <div class="sec-head">
+          <h2 id="col-h">The Collection</h2>
+          <p class="sub">Every card is a live model. Tap one to choose a product, colourway and angle.</p>
+          <div id="filters" class="chips" role="group" aria-label="Filter by region"></div>
+        </div>
+        <ul id="grid" class="grid"></ul>
+      </section>
+
+      <section id="wallpaper" class="lead" aria-labelledby="wp-h">
+        <div class="phone-wrap">
+          <div class="phone"><canvas id="wp-canvas" data-layout="wall" role="img"></canvas><div class="clock" aria-hidden="true"><b>09:41</b><span>Friday, 4 December</span></div></div>
+        </div>
+        <div class="lead-copy">
+          <p class="eyebrow">Free · 무료 배경화면</p>
+          <h2 id="wp-h">A free phone wallpaper, cut at your angle.</h2>
+          <p class="sub">Pick a design and we render a full-resolution 1170 × 2532 PNG right in your browser. Leave your email for new drops (one email a month, no spam).</p>
+          <label class="field">Design
+            <select id="wp-design"></select>
+          </label>
+          <form class="wp-form" novalidate data-esp="ESP_TODO">
+            <label class="field">Email
+              <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label class="check"><input type="checkbox" name="consent" required> Send me new designs. Unsubscribe any time.</label>
+            <button class="btn primary" type="submit">Get my wallpaper ↓</button>
+            <p class="form-msg" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="gift" aria-labelledby="gift-h">
+        <h2 id="gift-h">A souvenir that fits in a suitcase.</h2>
+        <p>Visited Gyeongbokgung? Fell for Jeju? Order from your hotel and it ships to your home — or send one to a friend who loves Korea. Prints are made on demand near the buyer by a print partner, so nothing sits in a warehouse.</p>
+        <p class="ko" lang="ko">여행 기념품, 그리고 해외 K-컬처 팬을 위한 선물.</p>
+        <aside class="sponsor" data-sponsor-slot="home-1" aria-label="Partner slot">
+          <span>Partner slot</span> Tourism board · museum shop · airline — SPONSOR_TODO
+        </aside>
+      </section>
+    </div>
+
+    <!-- PRODUCT -->
+    <div id="product" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Shop</a> › <a id="pd-region" href="#/"></a> › <span id="pd-crumb" aria-current="page"></span></nav>
+      <div class="pd">
+        <div class="stage-col">
+          <div id="stage" class="stage">
+            <div class="scene s-poster wall">
+              <svg class="sofa" viewBox="0 0 600 190" aria-hidden="true"><rect x="40" y="18" width="520" height="110" rx="20" fill="#3f4e55"/><rect x="66" y="0" width="232" height="112" rx="22" fill="#55676f"/><rect x="302" y="0" width="232" height="112" rx="22" fill="#55676f"/><rect x="66" y="0" width="232" height="10" rx="5" fill="#64777f"/><rect x="302" y="0" width="232" height="10" rx="5" fill="#64777f"/><rect x="18" y="96" width="564" height="68" rx="16" fill="#4a5b63"/><line x1="300" y1="100" x2="300" y2="160" stroke="#38454c" stroke-width="3"/><rect x="0" y="54" width="76" height="116" rx="24" fill="#506169"/><rect x="524" y="54" width="76" height="116" rx="24" fill="#506169"/><rect x="44" y="166" width="14" height="22" fill="#2a2420"/><rect x="542" y="166" width="14" height="22" fill="#2a2420"/></svg>
+              <div class="floor" aria-hidden="true"></div>
+              <figure class="frame" id="pd-frame"></figure>
+            </div>
+            <div class="scene s-tee studio">
+              <div class="garment tee">
+                <svg viewBox="0 0 400 440" aria-hidden="true"><defs><linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><path class="cloth" d="M140 28 Q200 64 260 28 L334 56 L394 130 L340 172 L312 148 L314 422 Q200 434 86 422 L88 148 L60 172 L6 130 L66 56 Z"/><path d="M140 28 Q200 64 260 28 L334 56 L394 130 L340 172 L312 148 L314 422 Q200 434 86 422 L88 148 L60 172 L6 130 L66 56 Z" fill="url(#fold)"/><path d="M140 28 Q200 78 260 28" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="7"/></svg>
+                <div class="print" id="pd-tee"></div>
+              </div>
+            </div>
+            <div class="scene s-tote studio">
+              <div class="garment tote">
+                <svg viewBox="0 0 360 460" aria-hidden="true"><path d="M112 150 V70 Q112 22 180 22 Q248 22 248 70 V150" fill="none" class="strap" stroke-width="16"/><rect class="cloth" x="40" y="130" width="280" height="320" rx="4"/><rect x="40" y="130" width="280" height="320" rx="4" fill="url(#fold)"/><rect x="40" y="130" width="280" height="10" fill="#000" fill-opacity=".18"/></svg>
+                <div class="print" id="pd-tote"></div>
+              </div>
+            </div>
+            <div class="scene s-wall studio">
+              <div class="phone" id="pd-phone"><div class="clock" aria-hidden="true"><b>09:41</b><span>Friday, 4 December</span></div></div>
+            </div>
+            <button id="pd-play" class="play" type="button" aria-pressed="false">❚❚ Freeze angle</button>
+          </div>
+          <p class="stage-note">Live preview — the model keeps turning until you freeze it. The frame you freeze is the one that gets printed.</p>
+        </div>
+
+        <div class="buy">
+          <p class="eyebrow" id="pd-eyebrow"></p>
+          <h1 id="pd-name"></h1>
+          <p class="name-ko" id="pd-ko" lang="ko"></p>
+          <p class="meta" id="pd-meta"></p>
+          <p class="price"><span id="pd-price"></span> <small>example price</small></p>
+
+          <fieldset class="opt">
+            <legend>Product</legend>
+            <div id="pd-types" class="seg"></div>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>Colourway <span id="pd-cw-name" class="val"></span></legend>
+            <div id="pd-cws" class="swatches"></div>
+          </fieldset>
+          <div class="opt">
+            <label for="pd-angle">Angle <span id="pd-angle-val" class="val"></span></label>
+            <input id="pd-angle" type="range" min="0" max="359" step="1" value="40">
+          </div>
+          <div class="opt" id="pd-size-row">
+            <label for="pd-size">Size</label>
+            <select id="pd-size"></select>
+          </div>
+
+          <button id="pd-add" class="btn primary wide" type="button">Add to bag</button>
+          <form class="wp-form" id="pd-wp-form" novalidate data-esp="ESP_TODO" hidden>
+            <label class="field">Email
+              <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label class="check"><input type="checkbox" name="consent" required> Send me new designs. Unsubscribe any time.</label>
+            <button class="btn primary wide" type="submit">Get my free wallpaper ↓</button>
+            <p class="form-msg" role="status"></p>
+          </form>
+          <p class="ship">Printed on demand by PRINT_PARTNER_TODO · ships worldwide (rates TODO)</p>
+
+          <details open>
+            <summary>About the place</summary>
+            <p id="pd-en"></p>
+            <p id="pd-ko-desc" class="ko" lang="ko"></p>
+            <p class="links"><a id="pd-visit" target="_blank" rel="noopener">Plan a visit on VisitKorea ↗</a> · <a href="heritage.html">See it on the 3D map</a></p>
+          </details>
+          <details>
+            <summary>Print &amp; materials</summary>
+            <p>Specs depend on the print partner (TODO): e.g. museum-grade matte paper for posters, 100% cotton tees, heavy canvas totes. Every design is rendered from the live model as a high-resolution file at the angle you froze.</p>
+          </details>
+        </div>
+      </div>
+
+      <section class="more" aria-labelledby="more-h">
+        <h2 id="more-h"></h2>
+        <ul id="more" class="grid small"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p><b>KOREA/ASCII</b> — heritage rendered in type. Descriptions and links via VisitKorea. Not affiliated with the Korea Tourism Organization.</p>
+    <p class="todo">Shipping · Returns · Privacy · Terms — LEGAL_PAGES_TODO</p>
+  </footer>
+
+  <!-- BAG DRAWER -->
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="bag" class="bag" role="dialog" aria-modal="true" aria-labelledby="bag-h" hidden>
+    <div class="bag-head"><h2 id="bag-h">Your bag</h2><button id="bag-close" class="icon-btn" type="button" aria-label="Close bag">✕</button></div>
+    <ul id="bag-lines" class="bag-lines"></ul>
+    <p id="bag-empty" class="bag-empty">Your bag is empty. Each design can be a poster, tee or tote.</p>
+    <div class="bag-foot">
+      <p class="subtotal"><span>Subtotal</span> <b id="bag-sub">$0</b></p>
+      <p class="fine">Example prices. Shipping &amp; tax at checkout.</p>
+      <a id="checkout" class="btn primary wide" href="#" data-checkout="stripe-payment-link" data-payment-link="STRIPE_PAYMENT_LINK_TODO" data-pod="printful" data-partner-id="PARTNER_ID_TODO">Checkout</a>
+      <p id="checkout-msg" class="form-msg" role="status"></p>
+    </div>
+  </aside>
+
+  <script src="data/heritage.js"></script>
+  <script src="heritage3d.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

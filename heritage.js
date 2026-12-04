@@ -437,6 +437,7 @@
     note.hidden = !it.note;
     note.textContent = it.note ? `${it.note} ${it.noteKo || ''}` : '';
     $('p-link').href = it.url;
+    $('p-shop').href = `shop.html#/design/${it.key}`;
   }
 
   function toggleQR() {
