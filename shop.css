@@ -245,7 +245,8 @@ details .ko { color: var(--muted); }
   .stage-col { position: static; }
   .stage { width: 100%; }
   .seg { grid-template-columns: repeat(2, 1fr); }
-  .lead .phone-wrap { order: 2; }
+  .lead .phone { width: min(200px, 52vw); }
+  .phone-wrap { padding: 20px; }
 }
 @media (max-width: 480px) {
   .hero h1 { font-size: 44px; }
