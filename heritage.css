@@ -1,0 +1,284 @@
+:root {
+  --bg: #05060a;
+  --text: #ece9e2;
+  --muted: #9a9789;
+  --dim: #67655c;
+  --line: rgba(255, 255, 255, 0.1);
+  --red: #d9473a;
+  --green: #3fa36a;
+  --blue: #3b7cc4;
+  --yellow: #e8b23a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* Tall scroll track; the stage stays pinned while the page scrolls through it */
+.track { position: relative; }
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+#art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hero */
+.hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9vh;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.2s linear;
+}
+.hero h1 {
+  margin: 0;
+  font: 700 clamp(26px, 4vw, 44px)/1.1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+.cue {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--yellow);
+  font: 500 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+.cue::before { content: "▸ "; }
+
+/* Region labels on the map, placed by heritage.js over each raised region */
+.regions { position: absolute; inset: 0; pointer-events: none; }
+.region {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 10px 10px;
+  border: 0;
+  background: none;
+  color: var(--c);
+  cursor: pointer;
+  opacity: 0;
+  will-change: transform;
+}
+.region b { font: 700 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+.region span { font-size: 12px; color: var(--muted); }
+.region::after { content: ""; width: 1px; height: 14px; margin-top: 2px; background: var(--c); }
+.region.below { flex-direction: column-reverse; padding: 10px 10px 6px; }
+.region:hover b, .region:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
+.region:focus-visible { outline: none; }
+
+/* "click for QR" cue under the model; fades for good after first use */
+.hint {
+  position: absolute;
+  transform: translate(-50%, 0);
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--yellow);
+  font: 500 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.6s ease;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+.hint::before { content: "▸ "; }
+.hint.off { opacity: 0; animation: none; pointer-events: none; }
+.hint.off:focus-visible { opacity: 1; pointer-events: auto; }
+.hint:focus-visible { outline: 1px solid var(--yellow); outline-offset: 2px; }
+@keyframes breathe { 50% { opacity: 0.45; } }
+
+/* Info panel */
+.panel {
+  position: absolute;
+  top: 50%;
+  right: 4vw;
+  width: min(32vw, 440px);
+  transform: translateY(-50%);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.panel.out { opacity: 0; transform: translate(24px, -50%); pointer-events: none; }
+
+/* Region panel (zoomed map): accent follows the region colour */
+.rpanel h2 { color: var(--c); }
+.rpanel .btn.primary { background: var(--c); border-color: var(--c); }
+.places {
+  columns: 2;
+  column-gap: 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.places button {
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.places button:hover, .places button:focus-visible { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Breadcrumb, top left: Korea (title) › Map › Region */
+.crumbs {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dim);
+  font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.crumbs button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.crumbs button:hover { color: var(--text); }
+.crumbs button.in-region { color: var(--c); }
+.crumbs [aria-current="page"] { color: var(--text); cursor: default; }
+.crumbs button:focus-visible { outline: 1px solid var(--yellow); outline-offset: 3px; }
+
+.index {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font: 600 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--yellow);
+  letter-spacing: 0.1em;
+}
+.unesco {
+  padding: 3px 8px;
+  font: 600 10px/1.2 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  color: #0b0c10;
+  background: #7fb6e8;
+  border-radius: 999px;
+}
+.panel h2 { margin: 0; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; font-weight: 750; }
+.name-ko { margin: 6px 0 0; font-size: clamp(18px, 1.7vw, 22px); color: var(--muted); font-weight: 600; }
+.meta { margin: 12px 0 18px; font-size: 13px; color: var(--dim); }
+.desc { margin: 0 0 10px; font-size: 15px; line-height: 1.6; }
+.desc.ko { color: var(--muted); font-size: 14px; }
+.note { margin: 0 0 10px; font-size: 12px; color: var(--yellow); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn:hover { background: rgba(255, 255, 255, 0.11); }
+.btn.primary { color: #0b0c10; background: var(--yellow); border-color: var(--yellow); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+/* Progress dots */
+.progress {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  transition: opacity 0.3s;
+}
+.progress ol { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.progress button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.progress button[aria-current="true"] { background: var(--yellow); transform: scale(1.35); }
+.progress button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+
+@media (max-width: 899px) {
+  .panel {
+    top: auto;
+    bottom: 34px;
+    right: 18px;
+    left: 18px;
+    width: auto;
+    transform: none;
+  }
+  .panel.out { transform: translateY(16px); }
+  .crumbs { top: 12px; left: 16px; font-size: 11px; }
+  .places { display: none; }
+  .index { margin-bottom: 8px; }
+  .meta { margin: 6px 0 8px; }
+  .desc { font-size: 13.5px; line-height: 1.5; margin-bottom: 6px; }
+  .desc.ko { font-size: 12.5px; }
+  .actions { margin: 10px 0 6px; }
+  /* a QR on the phone you are holding is no use: link straight to the visitor page */
+  .hint { display: none; }
+  #p-link { color: #0b0c10; background: var(--yellow); border-color: var(--yellow); }
+  .btn { padding: 8px 12px; font-size: 12.5px; }
+  .progress { bottom: 12px; }
+  .progress ol { gap: 4px; }
+  .progress button { width: 6px; height: 6px; }
+}
+
+@media (max-width: 899px) and (max-height: 700px) {
+  .desc.ko { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue, .hint { animation: none; }
+}
+
+.panel.moving { opacity: 0; pointer-events: none; }

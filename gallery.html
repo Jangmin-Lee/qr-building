@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCII Masterpieces</title>
+  <meta name="description" content="명작들을 아스키 아트로 보여주고, 탭하면 작품이 있는 미술관 웹사이트로 가는 QR 코드로 바뀌는 갤러리">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>ASCII Masterpieces</h1>
+      <p>작품을 탭하면 그 작품이 있는 미술관으로 가는 QR 코드가 나타나요.</p>
+    </div>
+    <nav class="tools">
+      <input id="q" type="search" placeholder="작품, 작가, 미술관, 도시 검색" autocomplete="off" aria-label="검색">
+      <div class="chips" role="group" aria-label="종류">
+        <button type="button" class="chip" data-type="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-type="painting" aria-pressed="false">회화</button>
+        <button type="button" class="chip" data-type="sculpture" aria-pressed="false">조각</button>
+        <button type="button" class="chip" data-type="other" aria-pressed="false">기타</button>
+      </div>
+      <span id="count" class="count" aria-live="polite"></span>
+      <a class="tree-link" href="index.html">🎄 트리</a>
+    </nav>
+  </header>
+
+  <main id="grid" class="grid" aria-label="작품 목록"></main>
+  <p id="empty" class="empty" hidden>검색 결과가 없어요.</p>
+
+  <footer class="credits">
+    <h2>이미지 출처</h2>
+    <p>
+      작품 이미지는 <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>의
+      퍼블릭 도메인 또는 자유 라이선스 파일을 아스키 아트로 변환한 것입니다. CC BY / CC BY-SA 사진에서 변환한 이미지는
+      원 라이선스 조건(저작자 표시, 동일조건변경허락)을 따릅니다. 작가 사후 70년이 지나지 않은 작품은 이미지 대신 제목 카드로 표시합니다.
+    </p>
+    <details>
+      <summary>작품별 이미지 출처 보기</summary>
+      <ol id="credit-list" class="credit-list"></ol>
+    </details>
+  </footer>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="data/gallery-data.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

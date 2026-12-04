@@ -1,0 +1,14 @@
+{
+  "name": "qr-building",
+  "private": true,
+  "description": "ASCII-art artworks that turn into QR codes linking to their museums",
+  "scripts": {
+    "data": "node scripts/build-artworks.js",
+    "images": "node scripts/fetch-art-images.js",
+    "grids": "node scripts/build-art-grids.js",
+    "build": "npm run data && npm run images && npm run grids"
+  },
+  "devDependencies": {
+    "sharp": "0.33.5"
+  }
+}

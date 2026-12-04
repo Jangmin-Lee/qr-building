@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Korea in ASCII</title>
+  <meta name="description" content="Heritage of Seoul, Gyeongju and Busan as rotating 3D ASCII art, with visitor information on VisitKorea.">
+  <link rel="stylesheet" href="heritage.css">
+</head>
+<body>
+  <div id="track" class="track">
+    <div class="stage">
+      <canvas id="art" aria-hidden="true"></canvas>
+
+      <nav id="crumbs" class="crumbs" aria-label="Breadcrumb" hidden>
+        <button type="button" data-to="title">Korea</button>
+        <span aria-hidden="true">›</span>
+        <button type="button" data-to="map">Map</button>
+        <span class="in-region" aria-hidden="true">›</span>
+        <button type="button" data-to="region" class="in-region"></button>
+      </nav>
+
+      <header id="hero" class="hero">
+        <h1>Korea in ASCII</h1>
+        <span class="cue" aria-hidden="true">click</span>
+      </header>
+
+      <div id="regions" class="regions" aria-label="Regions"></div>
+
+      <section id="panel" class="panel" aria-live="polite" hidden>
+        <p class="index"><span id="p-index"></span><span id="p-unesco" class="unesco" hidden>UNESCO</span></p>
+        <h2 id="p-name"></h2>
+        <p id="p-name-ko" class="name-ko"></p>
+        <p id="p-meta" class="meta"></p>
+        <p id="p-en" class="desc"></p>
+        <p id="p-ko" class="desc ko"></p>
+        <p id="p-note" class="note" hidden></p>
+        <div class="actions">
+          <a id="p-link" class="btn" target="_blank" rel="noopener">VisitKorea ↗</a>
+        </div>
+      </section>
+
+      <button id="hint" type="button" class="hint off" aria-pressed="false" aria-label="Show QR code for this place">click for QR</button>
+
+      <section id="rpanel" class="panel rpanel out" aria-live="polite" hidden>
+        <p class="index"><span id="r-count"></span></p>
+        <h2 id="r-name"></h2>
+        <p id="r-name-ko" class="name-ko"></p>
+        <p id="r-en" class="desc"></p>
+        <p id="r-ko" class="desc ko"></p>
+        <ol id="r-places" class="places"></ol>
+        <div class="actions">
+          <button id="r-go" type="button" class="btn primary">Explore · 보러가기 →</button>
+        </div>
+      </section>
+
+      <nav class="progress" aria-label="Heritage list">
+        <ol id="dots"></ol>
+      </nav>
+    </div>
+  </div>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="data/heritage.js"></script>
+  <script src="heritage3d.js"></script>
+  <script src="heritage.js"></script>
+</body>
+</html>
