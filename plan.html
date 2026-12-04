@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Korea Heritage Trip Planner: Seoul, Gyeongju, Busan, Jeju itinerary | Korea in ASCII</title>
+  <meta name="description" content="Pick palaces, temples and volcano trails from 40 Korean heritage sites. Get a day-by-day route with KTX and flight hints, then share it as an ASCII travel poster.">
+  <meta property="og:title" content="Plan your Korea heritage trip">
+  <meta property="og:description" content="40 heritage sites as rotating ASCII 3D models. Pick, get a day-by-day route, share your poster.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="stylesheet" href="plan.css">
+</head>
+<body>
+  <a class="skip" href="#trip">Skip to your route</a>
+
+  <header class="top">
+    <a class="brand" href="heritage.html" aria-label="Korea in ASCII home"><span aria-hidden="true">▚</span> KOREA IN ASCII</a>
+    <nav aria-label="Main">
+      <a href="heritage.html">3D tour</a>
+      <a href="plan.html" aria-current="page">Trip planner</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="main">
+      <section class="intro">
+        <figure class="hero-art" aria-hidden="true">
+          <canvas id="hero-art"></canvas>
+          <figcaption id="hero-cap"></figcaption>
+        </figure>
+        <p class="kicker">Trip planner · 여행 플래너</p>
+        <h1>Plan your Korea<br><span>heritage trip</span></h1>
+        <p class="lede">Tap <b class="h">♥</b> on the places you want to see. We sort them into a day-by-day route with train and flight hints, then turn it into an ASCII travel poster you can share.</p>
+        <p class="lede ko">가고 싶은 유산을 담으면 지역별 일정과 공유용 아스키 포스터를 만들어 드립니다.</p>
+        <div class="presets" role="group" aria-label="Sample trips">
+          <span>Start from a sample:</span>
+          <button type="button" data-preset="palaces">Seoul palaces · 2 days</button>
+          <button type="button" data-preset="classic">Seoul → Silla → Busan · 5 days</button>
+          <button type="button" data-preset="jeju">Jeju volcano island · 3 days</button>
+        </div>
+      </section>
+
+      <section id="pick" class="pick" aria-labelledby="pick-h">
+        <div class="sec-head">
+          <h2 id="pick-h"><span class="step">1</span> Pick places <small>40 heritage sites</small></h2>
+          <div id="filters" class="filters" role="group" aria-label="Filter by region"></div>
+        </div>
+        <div id="grid" class="grid"></div>
+      </section>
+    </main>
+
+    <aside id="trip" class="trip" aria-labelledby="trip-h" tabindex="-1">
+      <h2 id="trip-h"><span class="step">2</span> Your route</h2>
+      <div class="map-wrap">
+        <canvas id="map" role="img" aria-label="Map of South Korea with your route"></canvas>
+        <p id="route-line" class="route-line" aria-live="polite"></p>
+      </div>
+
+      <div class="controls">
+        <div class="ctl">
+          <span class="lbl" id="from-l">Arriving at</span>
+          <div id="from" class="seg" role="radiogroup" aria-labelledby="from-l"></div>
+        </div>
+        <div class="ctl">
+          <span class="lbl" id="days-l">Days</span>
+          <div class="stepper" role="group" aria-labelledby="days-l">
+            <button type="button" id="days-minus" aria-label="One day fewer">−</button>
+            <output id="days" aria-live="polite">4</output>
+            <button type="button" id="days-plus" aria-label="One day more">+</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="warn" class="warn" hidden></p>
+      <ol id="itin" class="itin"></ol>
+      <div id="empty" class="empty">
+        <pre aria-hidden="true">  .-----------------.
+  |  ♥  ·  ·  ·  ·  |
+  |  your trip is   |
+  |  still empty    |
+  '-----------------'</pre>
+        <p>Tap ♥ on a few places, or start from a sample trip.</p>
+      </div>
+
+      <div id="share" class="share" hidden>
+        <button type="button" id="poster-btn" class="btn primary">Make my ASCII poster</button>
+        <button type="button" id="copy-btn" class="btn">Copy share link</button>
+        <button type="button" id="print-btn" class="btn">Print</button>
+      </div>
+      <p class="fine">Travel times are approximate; check Korail and airline timetables. Partner links are placeholders and not yet live.<br>이동 시간은 대략적인 값이며, 제휴 링크는 아직 연결 전입니다.</p>
+    </aside>
+  </div>
+
+  <div id="tray" class="tray" hidden>
+    <span id="tray-txt"></span>
+    <a href="#trip" class="btn primary">See my route ↓</a>
+  </div>
+
+  <dialog id="poster-dlg" class="poster-dlg" aria-labelledby="poster-h">
+    <div class="dlg-head">
+      <h2 id="poster-h">Your ASCII travel poster</h2>
+      <button type="button" class="x" id="poster-close" aria-label="Close">×</button>
+    </div>
+    <img id="poster-img" alt="">
+    <div class="dlg-actions">
+      <a id="poster-dl" class="btn primary" download="korea-heritage-trip.png" href="#">Download PNG</a>
+      <button type="button" id="poster-share" class="btn" hidden>Share</button>
+    </div>
+    <p class="fine">1080 × 1920, sized for stories. The QR code opens this exact plan.</p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="data/heritage.js"></script>
+  <script src="heritage3d.js"></script>
+  <script src="trip.js"></script>
+  <script src="plan.js"></script>
+</body>
+</html>

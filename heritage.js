@@ -437,7 +437,23 @@
     note.hidden = !it.note;
     note.textContent = it.note ? `${it.note} ${it.noteKo || ''}` : '';
     $('p-link').href = it.url;
+    tripBtn(it.key);
   }
+
+  // "Add to trip" shares localStorage 'koreaTrip' with plan.html
+  const readTrip = () => { try { return JSON.parse(localStorage.getItem('koreaTrip')) || {}; } catch { return {}; } };
+  function tripBtn(key) {
+    const on = (readTrip().keys || []).includes(key), b = $('p-trip');
+    b.dataset.key = key;
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? '♥ In your trip' : '♡ Add to trip';
+  }
+  $('p-trip').addEventListener('click', (e) => {
+    const t = readTrip(), key = e.currentTarget.dataset.key, keys = t.keys || [];
+    t.keys = keys.includes(key) ? keys.filter((k) => k !== key) : [...keys, key];
+    try { localStorage.setItem('koreaTrip', JSON.stringify(t)); } catch { /* private mode */ }
+    tripBtn(key);
+  });
 
   function toggleQR() {
     const s = slides[state.cur];
