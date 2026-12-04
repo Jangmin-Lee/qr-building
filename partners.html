@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heritage Passport for partners · 관광공사·지자체·지역 상점 제휴</title>
+  <meta name="description" content="QR 스탬프 사인, 후원 보너스 도장, 방문 리포트. Heritage Passport for tourism organisations, local governments and local merchants.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="stylesheet" href="heritage.css">
+  <link rel="stylesheet" href="passport.css">
+  <link rel="stylesheet" href="partners.css">
+</head>
+<body class="pp">
+  <header class="topbar">
+    <a href="passport.html" class="top-link">← Passport</a>
+    <span class="brand" aria-hidden="true">PARTNERS · 제휴</span>
+    <a href="#contact" class="top-link">Contact</a>
+  </header>
+
+  <main>
+    <section class="b-hero">
+      <p class="kicker">관광공사 · 지자체 · 지역 상점 &nbsp;/&nbsp; For tourism boards, cities &amp; local shops</p>
+      <h1>외국인 방문을<br><em>‘찍게’</em> 만드세요.</h1>
+      <p class="en-sub">Turn heritage visits into stamps, return trips and visit data.</p>
+      <p class="lede">문화유산 현장에 QR 스탬프 사인 하나를 세우면, 외국인 방문객의 휴대폰에 그 유산의 3D 아스키 도장이 찍힙니다. 지역 완주 배지가 다음 방문지를 만들고, 공유 카드가 SNS로 퍼지며, 근처 상점은 ‘보너스 도장’으로 손님을 맞습니다.</p>
+      <ul class="facts">
+        <li><b>앱 설치 없음</b><span>No app. Phone camera → web page</span></li>
+        <li><b>회원가입 없음</b><span>No sign-up. Stamps live on the device</span></li>
+        <li><b>위치정보 미전송</b><span>Location is checked on the device only</span></li>
+      </ul>
+    </section>
+
+    <section class="b-sec" id="signage" aria-labelledby="sign-h">
+      <h2 id="sign-h" class="sec-h">01 · 현장 QR 사인 <span>On-site signage</span></h2>
+      <div class="sign-wrap">
+        <div class="sign-ctl">
+          <p>유산을 고르면 그 자리에서 쓸 사인 시안이 만들어집니다. QR은 <code>passport.html#stamp=…&amp;code=…</code> 로 연결되어 스캔 즉시 도장이 찍힙니다.</p>
+          <label for="sign-item">Heritage site · 유산</label>
+          <select id="sign-item"></select>
+          <p class="fine">시안은 A3 세로형 기준. 실제 설치 전 문화재 현상변경·옥외광고물 허가 여부를 관리 주체와 확인해야 합니다.</p>
+          <div class="actions">
+            <button id="sign-print" type="button" class="btn primary">Print this sign</button>
+            <a id="sign-test" class="btn" href="#">Open the stamp link</a>
+          </div>
+        </div>
+        <figure class="sign" id="sign" aria-label="Signage preview">
+          <p class="sign-top">KOREA HERITAGE PASSPORT · 문화유산 여권</p>
+          <canvas id="sign-art" aria-hidden="true"></canvas>
+          <h3 id="sign-en"></h3>
+          <p id="sign-ko" class="sign-ko"></p>
+          <div class="sign-qr">
+            <canvas id="sign-qr" role="img" aria-label="QR code to collect this stamp"></canvas>
+            <div>
+              <p class="scan">SCAN TO<br>COLLECT<br>THE STAMP</p>
+              <p class="scan-ko">QR을 찍고<br>도장을 받으세요</p>
+            </div>
+          </div>
+          <p class="sign-foot"><span>No app · Free · EN / 한국어</span><span class="logo-slot" data-partner-logo="PARTNER_LOGO_TODO">[ partner logo ]</span></p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="b-sec" aria-labelledby="pk-h">
+      <h2 id="pk-h" class="sec-h">02 · 제휴 상품 <span>Packages</span></h2>
+      <div class="packs">
+        <article class="pack" style="--c: var(--blue)">
+          <p class="who">B2G · 지자체 / 관광공사</p>
+          <h3>지역 스탬프 투어</h3>
+          <p class="en-sub">Regional stamp tour</p>
+          <ul>
+            <li>지역 유산 10~30곳 모델링(3D 아스키) + 도장 디자인</li>
+            <li>현장 QR 사인 시안 · 서명된 체크인 코드 발급</li>
+            <li>지역 배지·완주 보상(굿즈·입장권 연계) 설정</li>
+            <li>월간 방문 리포트 (아래 03)</li>
+          </ul>
+          <p class="price" data-price="PRICE_TODO">연간 라이선스 · 견적 협의</p>
+        </article>
+        <article class="pack" id="merchants" style="--c: var(--yellow)">
+          <p class="who">Local merchants · 지역 상점</p>
+          <h3>후원 보너스 도장</h3>
+          <p class="en-sub">Sponsored bonus stamp</p>
+          <ul>
+            <li>유적지 도보권 카페·식당·공방이 ‘보너스 도장’ 슬롯 후원</li>
+            <li>유산 상세 화면에 매장 카드 + 외국인 전용 혜택 노출</li>
+            <li>매장 카운터 QR로 도장 → 실제 방문 수 집계</li>
+            <li>유산 1곳당 슬롯 수 제한(희소성)</li>
+          </ul>
+          <p class="price" data-price="PRICE_TODO">월 구독 · 견적 협의</p>
+        </article>
+        <article class="pack" style="--c: var(--red)">
+          <p class="who">Brand sponsor · 기업 협찬</p>
+          <h3>지역 배지 스폰서</h3>
+          <p class="en-sub">Region badge sponsor</p>
+          <ul>
+            <li>‘Seoul Master’ 등 완주 배지·공유 카드에 브랜드 표기</li>
+            <li>완주자 대상 리워드(항공·eSIM·카드사·면세점 등)</li>
+            <li>시즌 한정 도장(축제·야간개장) 공동 기획</li>
+          </ul>
+          <p class="price" data-price="PRICE_TODO">시즌 단위 · 견적 협의</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="b-sec" aria-labelledby="rp-h">
+      <h2 id="rp-h" class="sec-h">03 · 방문 리포트 <span>What the report covers</span></h2>
+      <div class="report">
+        <p class="tag">Report outline · 실제 데이터 아님 — 파일럿 후 채워집니다</p>
+        <dl>
+          <div><dt>사이트별 체크인 수</dt><dd>QR / 위치 체크인, 일·주·월</dd></div>
+          <div><dt>재방문 · 다음 방문지</dt><dd>A 유산 도장 후 어느 유산으로 이동했는가</dd></div>
+          <div><dt>언어권</dt><dd>브라우저 언어 기준 (개인 식별 없음)</dd></div>
+          <div><dt>완주율</dt><dd>지역 배지 Explorer / Master 달성 비율</dd></div>
+          <div><dt>후원 상점 전환</dt><dd>보너스 도장 수 = 실제 매장 방문</dd></div>
+          <div><dt>공유 카드</dt><dd>공유 버튼 사용 수, 유입 경로</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="b-sec" aria-labelledby="hw-h">
+      <h2 id="hw-h" class="sec-h">04 · 도입 절차 <span>How a pilot runs</span></h2>
+      <ol class="steps">
+        <li><b>1주</b> 대상 유산 선정 · 좌표/동선 확인 · 허가 검토</li>
+        <li><b>2–3주</b> 3D 아스키 모델 · 도장 · 다국어 문구 제작</li>
+        <li><b>4주</b> 사인 출력·설치, 상점 온보딩, 오픈</li>
+        <li><b>8–12주</b> 리포트 · 확대 여부 결정</li>
+      </ol>
+    </section>
+
+    <section class="partner-cta" id="contact">
+      <p class="kicker">Contact · 문의</p>
+      <h2>파일럿 지역을 찾고 있습니다.</h2>
+      <p>관광공사, 지자체 관광과, 유산 관리 기관, 유적지 근처 상점이라면 연락 주세요.</p>
+      <a class="btn primary" href="mailto:PARTNER_EMAIL_TODO" data-contact="PARTNER_EMAIL_TODO">제휴 문의하기 →</a>
+    </section>
+  </main>
+
+  <footer class="pp-foot"><p>Korea in ASCII · Heritage Passport partner one-pager (prototype). Prices and partner names are placeholders.</p></footer>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="data/heritage.js"></script>
+  <script src="heritage3d.js"></script>
+  <script src="passport-core.js"></script>
+  <script src="partners.js"></script>
+</body>
+</html>
