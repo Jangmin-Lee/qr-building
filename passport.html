@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Korea Heritage Passport · Collect stamps at 40 heritage sites</title>
+  <meta name="description" content="A free stamp rally for visitors to Korea: scan the QR sign at palaces, temples and museums in Seoul, Gyeongju, Busan and Jeju, collect ASCII seals and earn region badges.">
+  <meta property="og:title" content="Korea Heritage Passport">
+  <meta property="og:description" content="Collect Korea, one stamp at a time. 40 heritage sites, 4 regions, hand-carved ASCII seals.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="stylesheet" href="heritage.css">
+  <link rel="stylesheet" href="passport.css">
+</head>
+<body class="pp">
+  <header class="topbar">
+    <a href="heritage.html" class="top-link">← Korea in ASCII</a>
+    <span class="brand" aria-hidden="true">PASSPORT · 여권</span>
+    <a href="partners.html" class="top-link">For partners</a>
+  </header>
+  <p id="demo-chip" class="demo-chip" hidden>Demo mode · sample stamps, stored separately · <a href="passport.html">exit</a></p>
+
+  <main>
+    <section class="hero-pp">
+      <div class="cover" aria-label="Passport cover: map of Korea with your stamp count per region">
+        <p class="cover-top">KOREA · 대한민국</p>
+        <div class="cover-map">
+          <canvas id="cover-map" aria-hidden="true"></canvas>
+          <div id="cover-labels" class="cover-labels"></div>
+        </div>
+        <p class="cover-title">HERITAGE<br>PASSPORT</p>
+        <p class="cover-ko">문화유산 여권</p>
+        <p class="cover-chip" aria-hidden="true">[ ▣ ]</p>
+      </div>
+      <div class="intro">
+        <p class="kicker">Free stamp rally · 무료 스탬프 랠리</p>
+        <h1>Collect Korea,<br>one stamp at a time.</h1>
+        <p class="lede">Scan the QR sign at 40 palaces, temples, museums and coastlines in Seoul, Gyeongju, Busan and Jeju. Every check-in presses a hand-carved ASCII seal into your passport.</p>
+        <p class="lede ko">서울·경주·부산·제주 문화유산 40곳에서 QR을 찍으면, 그 유산의 3D 아스키 도장이 여권에 찍힙니다.</p>
+        <div class="tally" aria-live="polite"><b id="count">0</b><span>/ <span id="total">40</span> stamps</span></div>
+        <div class="actions">
+          <a class="btn primary" href="#book">Open my passport ↓</a>
+          <button id="share-btn" type="button" class="btn">Share my card</button>
+        </div>
+        <p class="fine">No sign-up. Stamps stay on this device.</p>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h" class="sec-h">How it works <span>이용 방법</span></h2>
+      <ol>
+        <li>
+<pre aria-hidden="true">  +-----------+
+  | #=# .# #=#|
+  | #=#  # #=#|
+  | . ## #. # |
+  | #=# #.## .|
+  +-----+-----+
+        |</pre>
+          <h3>Find the sign</h3>
+          <p>Look for the Heritage Passport QR at the gate or ticket office.</p>
+        </li>
+        <li>
+<pre aria-hidden="true">   .-------.
+   | .:##:. |
+   | :####: |
+   | '#  #' |
+   |  경복궁 |
+   '-------'</pre>
+          <h3>Scan &amp; stamp</h3>
+          <p>Your camera opens this page and the site's seal lands in your book. No QR? Tap <i>I'm here</i>.</p>
+        </li>
+        <li>
+<pre aria-hidden="true">     .---.
+   .' 서울 '.
+  |  * * *  |
+  |  * * .  |
+   '. 5/10.'
+     '---'</pre>
+          <h3>Earn badges</h3>
+          <p>5 stamps in a region make you an Explorer, all 10 a Master. Share your card.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="badges-sec" aria-labelledby="badges-h">
+      <h2 id="badges-h" class="sec-h">Region badges <span>지역 배지</span></h2>
+      <ul id="badges" class="badges"></ul>
+    </section>
+
+    <nav id="tabs" class="tabs" aria-label="Passport pages"></nav>
+    <section id="book" class="book" aria-label="Passport pages"></section>
+
+    <section class="partner-cta">
+      <p class="kicker">For heritage sites, cities &amp; local shops</p>
+      <h2>Put your place in the passport.</h2>
+      <p>QR signage, sponsored bonus stamps and visit analytics for tourism organisations, local governments and the cafés next door.</p>
+      <a class="btn primary" href="partners.html">Partner one-pager →</a>
+    </section>
+  </main>
+
+  <footer class="pp-foot">
+    <p>Korea in ASCII · Heritage Passport prototype. Visitor information links go to VisitKorea (Korea Tourism Organization). Site locations are approximate.</p>
+  </footer>
+
+  <dialog id="sheet" class="sheet" aria-labelledby="s-name">
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+    <div class="sheet-art">
+      <canvas id="s-art" role="img"></canvas>
+      <span id="s-state" class="s-state"></span>
+    </div>
+    <div class="sheet-body">
+      <p class="index"><span id="s-region"></span><span id="s-unesco" class="unesco" hidden>UNESCO</span></p>
+      <h2 id="s-name"></h2>
+      <p id="s-name-ko" class="name-ko"></p>
+      <p id="s-meta" class="meta"></p>
+      <p id="s-en" class="desc"></p>
+      <div id="s-checkin" class="checkin">
+        <button id="s-here" type="button" class="btn primary">I'm here · 위치로 체크인</button>
+        <button id="s-demo" type="button" class="btn" hidden>Demo: simulate QR scan</button>
+        <p id="s-msg" class="s-msg" role="status"></p>
+        <p class="fine">Best: scan the QR sign at the site. Location is compared on your device only and never sent.</p>
+      </div>
+      <aside class="sponsor" data-sponsor-slot="nearby" data-partner-id="PARTNER_ID_TODO">
+        <p class="tag">Sponsored slot · placeholder</p>
+        <p><b>Bonus stamp nearby.</b> A café or shop near this site can sponsor a bonus stamp and a visitor offer here.</p>
+        <a href="partners.html#merchants">Become a partner →</a>
+      </aside>
+      <div class="actions">
+        <a id="s-link" class="btn" target="_blank" rel="noopener">VisitKorea ↗</a>
+        <a class="btn" href="heritage.html">Explore all in 3D</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="stamped" class="stamped" aria-labelledby="st-title">
+    <div class="st-paper">
+      <div class="st-seal"><canvas id="st-seal" role="img"></canvas><span class="ripple" aria-hidden="true"></span></div>
+      <h2 id="st-title">Stamped! <span>도장 쾅!</span></h2>
+      <p id="st-name" class="st-name"></p>
+      <p id="st-progress" class="st-progress"></p>
+      <p id="st-badge" class="st-badge" hidden></p>
+      <form method="dialog" class="actions">
+        <button class="btn primary" value="book">See my passport</button>
+        <button class="btn" value="share">Share my card</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="sharecard" class="sharecard" aria-labelledby="sc-h">
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+    <h2 id="sc-h">Your passport card</h2>
+    <img id="sc-img" alt="">
+    <div class="actions">
+      <button id="sc-share" type="button" class="btn primary">Share</button>
+      <a id="sc-dl" class="btn" download="korea-heritage-passport.png">Download PNG</a>
+    </div>
+  </dialog>
+
+  <script src="data/heritage.js"></script>
+  <script src="data/passport.js"></script>
+  <script src="heritage3d.js"></script>
+  <script src="passport-core.js"></script>
+  <script src="passport.js"></script>
+</body>
+</html>

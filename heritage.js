@@ -437,6 +437,7 @@
     note.hidden = !it.note;
     note.textContent = it.note ? `${it.note} ${it.noteKo || ''}` : '';
     $('p-link').href = it.url;
+    $('p-stamp').href = `passport.html#item=${encodeURIComponent(it.key)}`;
   }
 
   function toggleQR() {
