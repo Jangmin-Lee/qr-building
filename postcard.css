@@ -200,7 +200,7 @@ dialog p { color: var(--muted); }
 
 /* Mobile */
 @media (max-width: 899px) {
-  .top nav a:not(:last-child) { display: none; }
+  .top nav a[href^="#"] { display: none; }
   .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 18px; }
   .hero h1 { font-size: clamp(38px, 11vw, 56px); }
   .hero .lede { margin: 14px 0 18px; font-size: 16px; }

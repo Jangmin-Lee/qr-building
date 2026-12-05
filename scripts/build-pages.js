@@ -4,7 +4,10 @@
 //   regions/<key>.html  one page per region ("things to do in ...")
 //   places/index.html   hub listing every place
 //   sitemap.xml, robots.txt
-// usage: SITE_URL=https://your-domain node scripts/build-pages.js
+// and stamps the domain into the canonical / hreflang / OG tags of the hand-written pages (STATIC).
+// The domain lives in site-config.js (also read by postcard.js for the card watermark + QR).
+// usage: node scripts/build-pages.js                       (domain from site-config.js)
+//        SITE_URL=https://your-domain node scripts/build-pages.js   (also rewrites site-config.js)
 'use strict';
 
 const fs = require('fs');
@@ -12,8 +15,15 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
-// placeholder domain (.example is reserved) until the real one is chosen
-const SITE = (process.env.SITE_URL || 'https://korea-in-ascii.example').replace(/\/$/, '');
+// one domain for everything; placeholder (.example is reserved) until the real one is chosen
+const CONFIG = path.join(ROOT, 'site-config.js');
+const cfg = {};
+vm.runInNewContext(fs.readFileSync(CONFIG, 'utf8'), { window: cfg });
+const SITE = (process.env.SITE_URL || cfg.SITE_URL).replace(/\/$/, '');
+if (!/^https?:\/\/[^/\s"]+$/.test(SITE)) throw new Error(`SITE_URL must look like https://domain, got ${SITE}`);
+if (SITE !== cfg.SITE_URL) fs.writeFileSync(CONFIG, fs.readFileSync(CONFIG, 'utf8').replace(/window\.SITE_URL = '[^']*'/, `window.SITE_URL = '${SITE}'`));
+// hand-written pages whose canonical / hreflang / og:url / og:image get the domain stamped in
+const STATIC = ['korea.html', 'heritage.html', 'postcard.html'];
 const BRAND = 'Korea in ASCII';
 // hreflang skeleton: add a locale here once its translated pages exist under /<locale>/
 const LOCALES = [{ code: 'en', prefix: '' }];
@@ -162,10 +172,12 @@ function topbar(active) {
   const logo = 'KOREA'.split('').map((ch, i) => `<span style="color:${['#d9473a', '#3fa36a', '#3b7cc4', '#e8b23a', '#f2efe6'][i]}">${ch}</span>`).join('');
   return `
   <header class="top">
-    <a class="logo" href="../heritage.html" aria-label="${BRAND}: open the 3D map">${logo}<small> in ASCII</small></a>
+    <a class="logo" href="../korea.html" aria-label="${BRAND}: home">${logo}<small> in ASCII</small></a>
     <nav class="regnav" aria-label="Regions">
       ${REGIONS.map((r) => `<a href="../regions/${r.key}.html" style="--c:${COLOR[r.key]}"${active === r.key ? ' aria-current="page"' : ''}>${r.nameEn}</a>`).join('\n      ')}
       <a href="../places/"${active === 'all' ? ' aria-current="page"' : ''}>All places</a>
+      <a href="../heritage.html">3D map</a>
+      <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
   </header>`;
 }
@@ -197,7 +209,7 @@ function bookBlock(it, r, keys, where) {
 }
 
 const adSlot = (id) => `
-    <aside class="ad" data-ad-slot="${id}" aria-label="Advertisement placeholder"><span>Advertisement</span><code>AD_SLOT_TODO · ${id}</code></aside>`;
+    <aside class="ad" data-ad-slot="${id}" aria-label="Advertisement placeholder" hidden><span>Advertisement</span><code>AD_SLOT_TODO · ${id}</code></aside>`;
 
 function card(it, i, withDesc) {
   return `<li class="card">
@@ -219,6 +231,8 @@ function footer() {
       ${REGIONS.map((r) => `<a href="../regions/${r.key}.html">Things to do in ${r.nameEn}</a>`).join('\n      ')}
       <a href="../places/">All ${ITEMS.length} places</a>
       <a href="../heritage.html">3D ASCII map</a>
+      <a href="../postcard.html">Your name in Korean: postcard</a>
+      <a href="../korea.html">Home</a>
     </nav>
     <p>Visitor details on this site are drafts marked <span class="verify">to verify</span>; always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
     <p lang="ko">방문 정보는 확인이 필요한 초안입니다. 방문 전 VisitKorea 공식 페이지를 확인하세요.</p>
@@ -309,6 +323,15 @@ function placePage(it) {
         <a class="btn" href="https://map.kakao.com/?q=${ko}" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(taxiEn + ' ' + r.nameEn)}" target="_blank" rel="noopener">Google Maps ↗</a>
       </div>
+    </section>
+
+    <section class="pcta" aria-labelledby="pc-h">
+      <div>
+        <p class="kicker">Free · no sign-up</p>
+        <h2 id="pc-h">Make your name postcard with this landmark</h2>
+        <p>Type your name: we write it in Hangul, build it out of ASCII letters and set it over this rotating ${esc(short(it))}. Download it for your Story.</p>
+      </div>
+      <a class="btn primary" href="../postcard.html?m=${it.key}#make" data-track="place_postcard">Make my postcard ✉</a>
     </section>
 ${bookBlock(it, r, BOOK_BY_REGION[r.key], `place:${it.key}`)}
 ${adSlot(`place-mid-${it.key}`)}
@@ -429,6 +452,7 @@ for (const it of ITEMS) {
 for (const r of REGIONS) assert(COLOR[r.key] && BOOK_BY_REGION[r.key], `${r.key}: no colour / booking slots`);
 assert.strictEqual(ro('경복궁'), '경복궁으로'); assert.strictEqual(ro('부산타워'), '부산타워로'); assert.strictEqual(ro('한라산'), '한라산으로');
 assert.strictEqual(clip('one two three', 8), 'one two…');
+assert(placePage(ITEMS[0]).includes(`href="../postcard.html?m=${ITEMS[0].key}#make"`), 'place page: postcard CTA missing');
 
 const out = [];
 const write = (rel, html) => {
@@ -441,7 +465,7 @@ for (const r of REGIONS) write(`regions/${r.key}.html`, regionPage(r));
 write('places/index.html', hubPage());
 
 const today = new Date().toISOString().slice(0, 10);
-const locs = ['heritage.html', 'places/', ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
+const locs = ['korea.html', 'heritage.html', 'postcard.html', 'places/', ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locs.map((l) => `  <url><loc>${SITE}/${l}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
@@ -454,4 +478,11 @@ Disallow: /og.html
 
 Sitemap: ${SITE}/sitemap.xml
 `);
+// stamp the domain into the hand-written pages
+const STAMP = /(<(?:link rel="(?:canonical|alternate)"|meta property="og:(?:url|image)")[^>]*?(?:href|content)=")https?:\/\/[^/"]+/g;
+for (const f of STATIC) {
+  const html = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(STAMP, `$1${SITE}`);
+  assert(html.includes(`<link rel="canonical" href="${SITE}/${f}">`), `${f}: no canonical link to stamp`);
+  fs.writeFileSync(path.join(ROOT, f), html);
+}
 console.log(`wrote ${out.length} pages + sitemap.xml (${locs.length} urls) + robots.txt for ${SITE}`);

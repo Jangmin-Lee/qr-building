@@ -13,20 +13,22 @@
   const CELL_ASPECT = 0.59;
   const SIZES = { story: [1080, 1920], square: [1080, 1080] };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PAGE_URL = location.origin + location.pathname.replace(/[^/]*$/, '') + 'postcard.html';
+  // watermark + QR point at the public domain (site-config.js); without it, at wherever this page runs
+  const PAGE_URL = (window.SITE_URL || location.origin + location.pathname.replace(/[^/]*$/, '').replace(/\/$/, '')) + '/postcard.html';
   const PAGE_LABEL = PAGE_URL.replace(/^https?:\/\//, '').replace(/\.html$/, '');
   const $ = (id) => document.getElementById(id);
   // placeholder: analytics not connected; events queue here for whatever tag manager is added later
   const track = (event, props) => (window.dataLayer = window.dataLayer || []).push({ event, ...props });
 
   const THEMES = {
-    dancheong: { label: 'Dancheong', ko: '단청', bg: '#05060a', ink: '#f2efe6', muted: '#8d8a7e', accent: '#e8b23a', shadow: '#000000',
-      name: ['#d9473a', '#3fa36a', '#3b7cc4', '#e8b23a', '#f2efe6'], tint: null },
-    celadon: { label: 'Celadon', ko: '청자', bg: '#06120e', ink: '#e4f3ea', muted: '#7fa596', accent: '#8fd3b6', shadow: '#010605',
-      name: ['#8fd3b6', '#c9eedc', '#5fb08f', '#e4f3ea'], tint: { mode: 'color', c: '#79c9a6' } },
+    // first = default: the most legible style
     hanji: { label: 'Ink & Hanji', ko: '먹·한지', bg: '#f1ead8', ink: '#1b1a17', muted: '#6d665a', accent: '#c23a2b', shadow: '#d8cdb2',
       name: ['#c23a2b', '#c23a2b', '#a82f22'], tint: { mode: 'solid', c: '#26241f' } },
-    neon: { label: 'Neon Seoul', ko: '네온', bg: '#0b0716', ink: '#f7f0ff', muted: '#9b8fb8', accent: '#ff4fa3', shadow: '#000000',
+    dancheong: { label: 'Dancheong', ko: '단청', dark: true, bg: '#05060a', ink: '#f2efe6', muted: '#8d8a7e', accent: '#e8b23a', shadow: '#000000',
+      name: ['#d9473a', '#3fa36a', '#3b7cc4', '#e8b23a', '#f2efe6'], tint: null },
+    celadon: { label: 'Celadon', ko: '청자', dark: true, bg: '#06120e', ink: '#e4f3ea', muted: '#7fa596', accent: '#8fd3b6', shadow: '#010605',
+      name: ['#8fd3b6', '#c9eedc', '#5fb08f', '#e4f3ea'], tint: { mode: 'color', c: '#79c9a6' } },
+    neon: { label: 'Neon Seoul', ko: '네온', dark: true, bg: '#0b0716', ink: '#f7f0ff', muted: '#9b8fb8', accent: '#ff4fa3', shadow: '#000000',
       name: ['#ff4fa3', '#38e1ff', '#fff27a', '#b26bff'], tint: { mode: 'color', c: '#38e1ff' } },
   };
 
@@ -91,14 +93,15 @@
   // Name built from the letters of the Latin name, with a cut-out halo and a drop shadow
   function drawName(g, st, T, box, cw0) {
     const n = (st.hangul || '코리아').replace(/ /g, '').length;
-    const cw = cw0 * Math.min(1, Math.sqrt(4 / Math.max(1, n))); // long names: finer cells keep the letters readable
+    // long names: finer cells keep the letters readable; dark styles use bigger cells (thin glyphs on black blur together)
+    const cw = cw0 * (T.dark ? 1.15 : 1) * Math.max(0.72, Math.min(1, Math.sqrt(4 / Math.max(1, n))));
     const ch = cw / CELL_ASPECT, cols = Math.floor(box.w / cw), rows = Math.floor(box.h / ch);
     const a = nameCoverage(st.hangul || '코리아', cols, rows);
     const x0 = box.x + (box.w - cols * cw) / 2, y0 = box.y + (box.h - rows * ch) / 2;
     const letters = (st.latin || 'KOREA').toUpperCase().replace(/[^A-Z]/g, '') || 'KOREA';
     const on = (c, r) => c >= 0 && r >= 0 && c < cols && r < rows && a[r * cols + c] > 0.22;
     // halo: a blocky cut-out so the name reads over the model
-    g.fillStyle = T.bg; g.globalAlpha = 0.84;
+    g.fillStyle = T.bg; g.globalAlpha = T.dark ? 1 : 0.84;
     for (let r = -1; r <= rows; r++) for (let c = -1; c <= cols; c++) {
       let near = false;
       for (let dr = -1; dr <= 1 && !near; dr++) for (let dc = -1; dc <= 1 && !near; dc++) near = on(c + dc, r + dr);
@@ -114,6 +117,11 @@
       if (v <= 0.22) continue;
       const band = Math.floor((c + r * 0.7) / (cols / 13)) % T.name.length;
       cells.push([c, r, v > 0.5 ? letters[k++ % letters.length] : ':', T.name[band], v > 0.5 ? 1 : 0.55]);
+    }
+    // tinted block under each glyph: the Hangul reads as a solid shape from afar, ASCII up close
+    for (const [c, r, , col, al] of cells) {
+      g.globalAlpha = (al === 1 ? 0.34 : 0.14) * (T.dark ? 1 : 0.5); g.fillStyle = col;
+      g.fillRect(x0 + c * cw, y0 + r * ch, cw + 0.5, ch + 0.5);
     }
     const sx = cw * 0.22, sy = ch * 0.16; // drop shadow: a second, darker copy down-right
     g.fillStyle = T.shadow; g.globalAlpha = T === THEMES.hanji ? 0.9 : 0.75;
@@ -250,7 +258,7 @@
   // ---------------------------------------------------------------------------
   // State + controls
   // ---------------------------------------------------------------------------
-  const st = { latin: '', hangul: '', source: 'none', override: false, key: 'gyeongbokgung', theme: 'dancheong', fmt: 'story' };
+  const st = { latin: '', hangul: '', source: 'none', override: false, key: 'gyeongbokgung', theme: 'hanji', fmt: 'story' };
   const DEMO = 'Emma';
 
   const nameEl = $('name'), hangulEl = $('hangul'), placeEl = $('place'), noteEl = $('hangul-note');

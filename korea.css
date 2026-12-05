@@ -284,3 +284,7 @@ h1 em, h2 em { font-style: italic; color: var(--yellow); }
 html:not([lang="en"]) .hero h1 { font-size: clamp(40px, 5.8vw, 96px); line-height: 1.08; letter-spacing: -0.03em; }
 html:not([lang="en"]) h2 { letter-spacing: -0.02em; }
 :lang(ko) { word-break: keep-all; }
+
+/* Launch build */
+[hidden] { display: none !important; }
+.link + .link { margin-left: 20px; }

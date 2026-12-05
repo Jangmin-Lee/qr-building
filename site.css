@@ -178,3 +178,14 @@ h2 a:hover { text-decoration: underline; }
   .bcard { transition: none; }
   .bcard:hover { transform: none; }
 }
+
+/* Launch build */
+[hidden] { display: none !important; }
+.regnav a.pc { padding: 8px 12px; border-radius: 999px; color: #0b0c10; background: var(--yellow); letter-spacing: 0.04em; text-transform: none; }
+.regnav a.pc:hover { filter: brightness(1.08); }
+/* Postcard CTA on place pages: the share engine */
+.pcta { display: grid; gap: 18px; align-items: center; padding: 26px 22px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(120deg, rgba(217, 71, 58, 0.16), rgba(232, 178, 58, 0.1) 50%, rgba(59, 124, 196, 0.16)); }
+.pcta h2 { margin-bottom: 8px; }
+.pcta p:not(.kicker) { margin: 0; color: var(--muted); max-width: 60ch; }
+.pcta .btn { justify-self: start; }
+@media (min-width: 700px) { .pcta { grid-template-columns: 1fr auto; padding: 30px 36px; } }

@@ -7,6 +7,8 @@
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const SPIN = 0.22; // rad/s, same as heritage.html
   const views = [];
+  // ad slots stay hidden until sold; ?sponsor=1 shows them for sales demos
+  if (new URLSearchParams(location.search).get('sponsor') === '1') document.querySelectorAll('[data-ad-slot]').forEach((el) => { el.hidden = false; });
 
   function view(cv) {
     const v = { cv, ctx: cv.getContext('2d'), r: null, on: false, hover: false, spin: cv.hasAttribute('data-spin'), t: 0, yaw0: 0.7, drawn: false };
@@ -85,6 +87,8 @@
       setTimeout(() => { b.textContent = 'Copy Korean name'; }, 1800);
       return;
     }
+    const t = e.target.closest('[data-track]');
+    if (t) (window.dataLayer = window.dataLayer || []).push({ event: t.dataset.track, page: location.pathname });
     // Affiliate placeholders: record the click for analytics, go nowhere until partner links exist
     const a = e.target.closest('[data-affiliate]');
     if (!a) return;

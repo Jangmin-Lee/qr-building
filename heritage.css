@@ -118,21 +118,22 @@ a { color: inherit; }
 .hint:focus-visible { outline: 1px solid var(--yellow); outline-offset: 2px; }
 @keyframes breathe { 50% { opacity: 0.45; } }
 
-/* Link to the static guide pages, top right */
-.guide-link {
+/* Site nav, top right: home, guide pages, postcard maker */
+.site-nav {
   position: absolute;
-  top: 20px;
-  right: 24px;
-  z-index: 2;
-  padding: 6px 0;
-  color: var(--muted);
+  top: 14px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 18px;
   font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-decoration: none;
 }
-.guide-link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
-.guide-link:focus-visible { outline: 1px solid var(--yellow); outline-offset: 3px; }
+.site-nav a { padding: 8px 0; color: var(--muted); text-decoration: none; }
+.site-nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.site-nav a:focus-visible { outline: 1px solid var(--yellow); outline-offset: 3px; }
 
 /* Info panel */
 .panel {
@@ -273,8 +274,8 @@ a { color: inherit; }
     transform: none;
   }
   .panel.out { transform: translateY(16px); }
-  .crumbs { top: 12px; left: 16px; font-size: 11px; }
-  .guide-link { top: 12px; right: 16px; font-size: 11px; }
+  .crumbs { top: 50px; left: 16px; font-size: 11px; } /* below the site nav */
+  .site-nav { top: 8px; right: 10px; gap: 12px; font-size: 11px; letter-spacing: 0.06em; }
   .places { display: none; }
   .index { margin-bottom: 8px; }
   .meta { margin: 6px 0 8px; }
@@ -300,25 +301,15 @@ a { color: inherit; }
 
 .panel.moving { opacity: 0; pointer-events: none; }
 
-/* Entry to the postcard maker */
-.maker-link {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  z-index: 3;
+/* Postcard maker: the one filled pill in the nav */
+.site-nav .maker-link {
   padding: 8px 12px;
-  font: 700 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  letter-spacing: 0.04em;
   color: #0b0c10;
-  text-decoration: none;
   background: var(--yellow);
   border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: none;
 }
-.maker-link:hover { filter: brightness(1.08); }
-.maker-link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-.maker-link .narrow { display: none; }
-@media (max-width: 899px) {
-  .maker-link { top: 12px; right: 10px; padding: 7px 10px; font-size: 11px; }
-  .maker-link .wide { display: none; }
-  .maker-link .narrow { display: inline; }
-}
+.site-nav .maker-link:hover { color: #0b0c10; text-decoration: none; filter: brightness(1.08); }
+.site-nav .maker-link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (max-width: 899px) { .site-nav .maker-link { padding: 7px 10px; } }

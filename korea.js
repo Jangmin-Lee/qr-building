@@ -166,14 +166,16 @@
           <p class="eyebrow">${esc(ui('chapter').replace('{n}', n2(s.n + 1)))}</p>
           <h2>${esc(r.name)} <span class="alt" lang="${lang === 'ko' ? 'en' : 'ko'}">${esc(r.alt)}</span></h2>
           <p class="tag">${esc(r.tag)}</p><p>${esc(r.line)}</p>
-          <a class="link" href="heritage.html#${s.key}" data-track="atlas_region">${esc(ui('atlas_region'))} →</a></div></article>`;
+          <a class="link" href="regions/${s.key}.html" data-track="region_guide" data-key="${s.key}">${esc(ui('region_guide'))} →</a>
+          <a class="link" href="heritage.html#${s.key}" data-track="atlas_region">${esc(ui('nav_atlas'))} →</a></div></article>`;
       }
       const it = byKey[s.key], t = itemText(it), r = regionText(s.region);
       return `<article class="step item" data-i="${i}" style="--c:${c}"><div class="card">
         <p class="eyebrow">${esc(r.name)} · ${n2(s.j + 1)}/03${it.unesco ? ` <span class="badge">${esc(ui('unesco'))}</span>` : ''}</p>
         <h3>${esc(t.name)}</h3><p class="alt" lang="${lang === 'ko' ? 'en' : 'ko'}">${esc(t.alt)}</p>
         <p class="era">${esc(t.era)}</p><p>${esc(t.line)}</p>
-        <a class="link" href="${esc(it.url)}" target="_blank" rel="noopener" data-track="visitkorea" data-key="${it.key}">${esc(ui('visit'))} ↗</a></div></article>`;
+        <a class="link" href="places/${it.key}.html" data-track="place_guide" data-key="${it.key}">${esc(ui('guide'))} →</a>
+        <a class="link" href="${esc(it.url)}" target="_blank" rel="noopener" data-track="visitkorea" data-key="${it.key}">VisitKorea ↗</a></div></article>`;
     }).join('');
     story.cur = -1;
   }
@@ -259,7 +261,7 @@
   // ---------------------------------------------------------------------------
   const gridEl = $('grid');
   const ORDER = ROUTE.flatMap((k) => ITEMS.filter((it) => it.region === k));
-  gridEl.innerHTML = ORDER.map((it) => `<li><a class="tile" href="heritage.html#${it.region}" style="--c:${regionColor(it.region)}" data-key="${it.key}" data-track="tile">
+  gridEl.innerHTML = ORDER.map((it) => `<li><a class="tile" href="places/${it.key}.html" style="--c:${regionColor(it.region)}" data-key="${it.key}" data-track="tile">
     <canvas aria-hidden="true"></canvas><span class="t-name"></span><span class="t-alt"></span></a></li>`).join('');
   const tiles = [...gridEl.querySelectorAll('.tile')].map((el) => ({ el, cv: el.querySelector('canvas'), key: el.dataset.key, drawn: false, spin: false, yaw: 0.7 }));
   function buildGridLabels() {
@@ -321,6 +323,9 @@
   $('share').addEventListener('click', async () => {
     if (navigator.share) { try { await navigator.share(shareData()); } catch (e) { /* dismissed */ } } else copy();
   });
+
+  // sponsor slots stay hidden at launch; ?sponsor=1 shows them for sales demos
+  if (new URLSearchParams(location.search).get('sponsor') === '1') document.querySelectorAll('[data-sponsor]').forEach((el) => { el.hidden = false; });
 
   const bar = document.querySelector('.bar');
   const heroSec = heroCv.closest('section');

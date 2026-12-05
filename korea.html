@@ -9,12 +9,14 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Korea, drawn in text.">
   <meta property="og:description" content="40 Korean treasures as rotating 3D ASCII sculptures. Scroll from Seoul to Jeju.">
-  <meta property="og:image" content="pitch/screens/01-hero-desktop.png">
+  <link rel="canonical" href="https://korea-in-ascii.example/korea.html">
+  <meta property="og:url" content="https://korea-in-ascii.example/korea.html">
+  <meta property="og:image" content="https://korea-in-ascii.example/og/gyeongbokgung.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="en" href="korea.html?lang=en">
-  <link rel="alternate" hreflang="ja" href="korea.html?lang=ja">
-  <link rel="alternate" hreflang="zh-Hans" href="korea.html?lang=zh">
-  <link rel="alternate" hreflang="ko" href="korea.html?lang=ko">
+  <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/korea.html?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/korea.html?lang=ja">
+  <link rel="alternate" hreflang="zh-Hans" href="https://korea-in-ascii.example/korea.html?lang=zh">
+  <link rel="alternate" hreflang="ko" href="https://korea-in-ascii.example/korea.html?lang=ko">
   <link rel="stylesheet" href="korea.css">
 </head>
 <body>
@@ -26,6 +28,8 @@
       <a href="#story" data-i18n="nav_story">Journey</a>
       <a href="#collection" data-i18n="nav_collection">Collection</a>
       <a href="heritage.html" data-i18n="nav_atlas">Atlas</a>
+      <a href="places/" data-i18n="nav_guide">Guide</a>
+      <a href="postcard.html" data-i18n="nav_postcard">Postcard</a>
     </nav>
     <div class="lang" role="group" aria-label="Language"></div>
   </header>
@@ -44,7 +48,7 @@
           <a class="btn" href="heritage.html" data-track="cta_atlas"><span data-i18n="hero_cta2">Open the atlas</span> <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <p class="sponsor-tag" data-sponsor="SPONSOR_TODO"><span data-i18n="presented">Presented by</span> <b>SPONSOR_TODO</b></p>
+      <p class="sponsor-tag" data-sponsor="SPONSOR_TODO" hidden><span data-i18n="presented">Presented by</span> <b>SPONSOR_TODO</b></p>
       <p class="live" aria-live="off"><span class="rec" aria-hidden="true"></span><span class="l-full"><span data-i18n="live">Live render</span> · <span id="live-name"></span> · </span><span id="live-count">0</span> <span data-i18n="glyphs">glyphs</span></p>
     </section>
 
@@ -73,12 +77,13 @@
       <div class="ctas">
         <button id="share" type="button" class="btn primary" data-track="share"><span data-i18n="share_btn">Share</span> <span aria-hidden="true">↗</span></button>
         <button id="copy" type="button" class="btn" data-track="copy"><span data-i18n="copy_btn">Copy link</span></button>
+        <a class="btn" href="postcard.html" data-track="share_postcard"><span data-i18n="share_card">Make your name postcard</span> <span aria-hidden="true">✉</span></a>
         <span id="copied" class="copied" role="status"></span>
       </div>
     </section>
 
-    <!-- Sponsor slot: placeholder only. Replace SPONSOR_TODO / PARTNER_CONTACT_TODO after a signed deal. -->
-    <section class="sponsor" aria-labelledby="sponsor-title" data-sponsor="SPONSOR_TODO">
+    <!-- Sponsor slot: placeholder only, hidden unless ?sponsor=1 (sales demo). Replace SPONSOR_TODO / PARTNER_CONTACT_TODO after a signed deal, then drop the hidden attribute. -->
+    <section class="sponsor" aria-labelledby="sponsor-title" data-sponsor="SPONSOR_TODO" hidden>
       <p class="eyebrow" id="sponsor-title" data-i18n="sponsor_kicker">Presented by</p>
       <div class="sponsor-logo" role="img" aria-label="Sponsor logo placeholder">SPONSOR_TODO</div>
       <p data-i18n="sponsor_body"></p>
@@ -88,7 +93,7 @@
 
   <footer class="foot">
     <div class="dancheong" aria-hidden="true"></div>
-    <p><b>KOREA/ASCII</b> · <a href="heritage.html">Atlas</a> · <a href="gallery.html">Gallery</a></p>
+    <p><b>KOREA/ASCII</b> · <a href="heritage.html" data-i18n="nav_atlas">Atlas</a> · <a href="places/" data-i18n="nav_guide">Guide</a> · <a href="postcard.html" data-i18n="nav_postcard">Postcard</a> · <a href="gallery.html">Gallery</a></p>
     <p class="small" data-i18n="foot_data"></p>
   </footer>
 
