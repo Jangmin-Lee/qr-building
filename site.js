@@ -1,6 +1,7 @@
 // Guide pages: draws every <canvas data-model> with the heritage3d.js renderer.
 // data-spin canvases turn while on screen; card thumbnails turn on hover / focus only.
 // data-focus="<region>" zooms the 'korea' map onto that region.
+// data-season="<petals|rain|leaves|snow>" adds falling glyphs behind and in front of the model.
 (() => {
   'use strict';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,7 +29,14 @@
       }
       const out = v.r.frame(bw, bh, cell, yaw, zoom);
       v.ctx.clearRect(0, 0, bw, bh);
+      if (cv.dataset.season) {
+        v.fx = v.fx || Heritage3D.fx(cv.dataset.season);
+        v.fx.step(reduced || !v.fxAt ? 0 : Math.min(0.1, now - v.fxAt), bw, bh);
+        v.fxAt = now;
+        v.fx.draw(v.ctx, false, dpr);
+      }
       v.ctx.drawImage(out.canvas, 0, 0);
+      if (v.fx) v.fx.draw(v.ctx, true, dpr);
       if (g) { // label over the raised region, like the map on heritage.html
         const [x, y] = out.project(g.at), c = v.ctx, fs = 13 * dpr;
         c.font = `700 ${fs}px ui-monospace, Menlo, Consolas, monospace`;
@@ -78,6 +86,10 @@
     }
   }
   requestAnimationFrame(loop);
+
+  // season calendars: mark this month
+  const m = document.querySelector(`.cal [data-month="${new Date().getMonth() + 1}"]`);
+  if (m) { m.classList.add('now'); m.setAttribute('aria-current', 'date'); }
 
   // Copy the Korean name for taxi / map apps
   document.addEventListener('click', async (e) => {

@@ -67,7 +67,18 @@
     buildSteps();
     buildRail();
     buildGridLabels();
+    buildSeason();
     hero.name = '';
+  }
+
+  // "Now in Korea" banner: the season guide for today's month (northern-hemisphere seasons)
+  const SEASON = window.SEASONS.find((s) => s.months.includes(new Date().getMonth() + 1));
+  function buildSeason() {
+    const el = $('season-now'), [name, line] = SEASON.banner[lang] || SEASON.banner.en;
+    el.href = `seasons/${SEASON.key}.html`;
+    el.style.setProperty('--sc', SEASON.color);
+    el.innerHTML = `<i aria-hidden="true">${esc(SEASON.icon)}</i> <b>${esc(name)}</b> <span>${esc(line)}</span> <u>${esc(ui('season_cta'))} →</u>`;
+    el.hidden = false;
   }
 
   // ---------------------------------------------------------------------------
@@ -111,6 +122,7 @@
   // Hero
   // ---------------------------------------------------------------------------
   const heroCv = $('hero-art'), heroG = heroCv.getContext('2d');
+  const heroFx = Heritage3D.fx(SEASON.fx); // this season's glyphs falling through the hero
   const hero = { i: 0, prev: null, t: 1, since: 0, yawOff: 0, yawTarget: 0, name: '', visible: true, last: 0, counted: 0 };
   const heroBox = (W, H) => (mobile() ? { x: 0, y: H * 0.1, w: W, h: H * 0.46 } : { x: W * 0.34, y: H * 0.08, w: W * 0.64, h: H * 0.86 });
   heroCv.closest('section').addEventListener('pointermove', (e) => { hero.yawTarget = (e.clientX / innerWidth - 0.5) * 0.9; });
@@ -131,7 +143,10 @@
       a = R3(hero.prev).frame(bw, bh, cell, yaw).canvas;
     }
     const at = [Math.round(box.x * d), Math.round(box.y * d)];
+    heroFx.step(reduced ? 0 : dt, heroCv.width, heroCv.height);
+    heroFx.draw(heroG, false, d);
     wipe(heroG, a && [a, ...at], [b, ...at], hero.t);
+    heroFx.draw(heroG, true, d);
     bloom(heroG);
     if (hero.name !== key) {
       hero.name = key;

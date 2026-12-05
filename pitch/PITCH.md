@@ -213,6 +213,38 @@
 - **정기 재확인 주기**: `checked` 날짜가 6개월 넘으면 다시 확인하도록 운영 규칙을 정할 것.
 - `places/*.html`의 "Period" 칸은 자연 명소에서도 같은 이름이라(예: 한라산 "Volcano, 1,947 m") 라벨 정리가 필요합니다.
 
+## 라운드 3: 계절 가이드 (direction/seasonal-guides)
+
+한국 여행 검색에서 해마다 가장 크게 튀는 건 계절 검색입니다("korea cherry blossom forecast", "gyeongju cherry blossom", "korea autumn foliage", "jeju canola", "seoul winter"). 이 검색을 받을 계절 랜딩 5페이지를 만들었습니다.
+
+### 바뀐 것
+- **새 페이지**: `seasons/spring-blossom.html`, `seasons/summer.html`, `seasons/autumn-foliage.html`, `seasons/winter.html`, `seasons/index.html`("Best Time to Visit Korea"). `scripts/build-pages.js`가 새 데이터 파일 `data/seasons.js`에서 생성합니다(빌드 한 번에 기존 45페이지와 함께).
+- **히어로 = 계절 파티클**: 회전하는 3D ASCII 모델 앞뒤로 계절 글리프가 떨어집니다. 봄 `* + '` 분홍 꽃잎(불국사 다보탑), 여름 `/` 비 + 깜박이는 반딧불(광안대교), 가을 `& % @` 회전하는 단풍(창덕궁), 겨울 `* . +` 눈(한라산). 뒤쪽 층은 작고 흐리게, 앞쪽 층은 크고 밝게 그려 깊이가 생깁니다. `Heritage3D.fx(kind)`(heritage3d.js)로 한 곳에 두고 site.js·korea.js·og.html이 같이 씁니다. `prefers-reduced-motion`이면 정지 화면.
+- **정문 korea.html**: 히어로 위에 날짜로 고른 **현재 계절 배너**("Winter in Korea · Snow on Hallasan and the first sunrise · Season guide →", 4개 언어)가 뜨고, 히어로 모델에도 그 계절의 파티클이 내립니다(오늘은 눈). 상단 내비·푸터에 Seasons 추가.
+- **계절별 추천 목록**: 40점 중 그 계절에 빛나는 8–9곳씩, 한 줄 이유와 대략적 시기. 모든 시기에 **"typical, varies by year"** 표시. 일반적으로 널리 알려진 사실만 썼습니다(벚꽃 남→북, 장마 6월 말–7월 말, 단풍 10월 말–11월 중순, 성산 일출 축제, 한라산 겨울 산행 등).
+- **월별 미니 캘린더**: 12개월 한 줄씩, 해당 계절 강조, 오늘 달에 "now" 표시(런타임).
+- **제휴 자리표시자**: Cherry blossom day tours / Autumn foliage day tours / Night tours & harbour cruises / Ski & snow day trips + 한복·eSIM·제주 렌터카. 모두 `PARTNER_ID_TODO`, 클릭은 `dataLayer`에만.
+- **SEO**: Article + ItemList JSON-LD(허브는 CollectionPage), BreadcrumbList, 계절별 OG 카드 5장(`og/season-*.jpg`, `og.html?season=<key>`로 생성), 사이트맵 53개 URL, FAQ 2개씩.
+- **내부 링크**: 장소 페이지 40개와 지역 페이지 4개에 **"Best season to visit …"** 섹션(4계절 카드, 추천된 계절은 색이 켜지고 시기·이유 표시). 모든 SEO 페이지 상단 내비와 푸터에 Seasons.
+- 빌드 자체 검사 추가: 12개월이 정확히 한 계절에 속하는지, 추천 키·모델·파티클 종류·예약 슬롯이 실제로 있는지, 제목 70자·설명 160자, OG 카드 존재, 시기 라벨 존재, 장소·지역 페이지의 계절 링크.
+
+![](screens/r3-01-korea-season-banner-desktop.png)
+![](screens/r3-02-korea-season-banner-mobile.png)
+![](screens/r3-03-season-spring-desktop.png)
+![](screens/r3-04-seasons-hub-desktop.png)
+![](screens/r3-05-season-winter-mobile.png)
+![](screens/r3-06-place-best-season-desktop.png)
+
+### 검증
+- korea.html(EN·KO), seasons 5페이지, places/bulguksa.html, regions/jeju.html을 1440×900, 390×844로 열어 확인. 새 콘솔 에러 없음(korea.html의 기존 favicon 404만 남음).
+
+### 사람이 해야 할 일
+- [ ] **계절 사실 확인**: `data/seasons.js`의 시기·이유 전부. 특히 첨성대 주변 유채·핑크뮬리, 범어사 등나무 군락 시기, 동궁과 월지 연꽃, 성산 일출 축제 개최 여부, 부산 불꽃축제 시기, 한라산 탐방 예약 문구. 매년 벚꽃·단풍 예보 시즌 전에 범위를 다시 볼 것.
+- [ ] **원문 카피**: 계절 페이지는 리드 + 한 줄 이유 + FAQ 2개로 얇습니다. 계절당 600–1,000단어(일정 예시, 옷차림, 혼잡 팁)를 사람이 써야 검색 상위가 가능합니다.
+- [ ] **배너 번역 검수**: JA/ZH/KO 계절 배너 문구와 "Seasons/Season guide" 원어민 검수. 계절 페이지 자체는 영어만.
+- [ ] **제휴**: 벚꽃·단풍 투어, 스키 데이트립 상품을 실제 파트너 상품에 연결(`PARTNER_ID_TODO`).
+- [ ] 계절 배너는 방문자 기기 날짜 기준(북반구 계절 3·6·9·12월 경계)입니다. 3월 초·11월 말처럼 경계 시기의 문구가 맞는지 판단이 필요합니다.
+
 ## 출시 체크리스트
 
 ### 완료 (이 브랜치)

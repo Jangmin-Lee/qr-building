@@ -227,3 +227,62 @@ h2 a:hover { text-decoration: underline; }
 @media (min-width: 1000px) { .plan { grid-template-columns: 1fr 1fr 2fr; } .plan .tips { grid-column: auto; } }
 .guide h2 + p::first-letter { float: left; margin: 6px 10px 0 0; font: 800 3.3em/0.85 var(--mono); color: var(--c); }
 .checked a { display: inline-block; min-width: 24px; line-height: 24px; text-align: center; }
+
+
+/* Seasonal guides (seasons/*.html) and "Best season to visit" on place / region pages.
+   --sc is the season colour. */
+.typ { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; font: 700 9.5px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); vertical-align: 1px; }
+.timing { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.timing dl { display: grid; gap: 8px; margin: 0; }
+.timing div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.timing dt { color: var(--muted); font-size: 14px; }
+.timing dd { margin: 0; font: 700 13.5px/1.5 var(--mono); color: var(--text); }
+.when { margin-top: 6px; font: 700 11.5px/1.4 var(--mono); letter-spacing: 0.06em; color: var(--c); }
+.season .hero .art::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 20%, transparent), transparent); }
+.season .hero h1 { font-size: clamp(30px, 4vw, 48px); }
+
+.slist { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.slist a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border: 1px solid var(--line); border-top: 3px solid color-mix(in srgb, var(--sc) 35%, transparent); border-radius: 12px; text-decoration: none; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.slist b { font-size: 17px; color: var(--text); }
+.slist b i { font-family: var(--mono); font-style: normal; color: var(--sc); }
+.slist small { margin-left: 4px; font: 600 11px/1 var(--mono); letter-spacing: 0.08em; color: var(--dim); }
+.slist em { margin-top: auto; padding-top: 4px; font: 700 11.5px/1 var(--mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.slist .lit a { border-color: color-mix(in srgb, var(--sc) 45%, transparent); border-top-color: var(--sc); background: color-mix(in srgb, var(--sc) 9%, var(--bg)); color: var(--text); }
+.slist .lit em, .slist .when { color: var(--sc); }
+.slist a:hover { border-color: var(--sc); }
+
+.cal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cal li { padding: 12px 12px 14px; border-radius: 10px; border-top: 3px solid var(--sc); background: color-mix(in srgb, var(--sc) 10%, var(--bg)); font-size: 13px; line-height: 1.45; color: var(--muted); }
+.cal li.off { background: var(--card); border-top-color: color-mix(in srgb, var(--sc) 35%, transparent); color: var(--dim); }
+.cal b { display: block; margin-bottom: 4px; font: 800 13px/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
+.cal b i { font-style: normal; color: var(--sc); }
+.cal li.now { outline: 2px solid var(--sc); outline-offset: -2px; }
+.cal li.now b::after { content: " · now"; color: var(--sc); letter-spacing: 0.06em; text-transform: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font: 700 12px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.legend a { color: var(--muted); text-decoration: none; }
+.legend a:hover, .legend a[aria-current] { color: var(--text); }
+.legend i { font-style: normal; color: var(--sc); }
+
+.stiles { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+.stiles a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 0 18px 18px; border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 16px; background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), var(--card); text-decoration: none; color: var(--muted); font-size: 14.5px; }
+.stiles a:hover, .stiles a:focus-visible { border-color: var(--c); }
+.stiles canvas { height: 260px; margin: 0 -18px 6px; width: calc(100% + 36px); }
+.stiles .kicker { margin: 0; }
+.stiles b { font-size: 26px; line-height: 1.1; color: var(--text); }
+.stiles b i { font: 700 22px var(--mono); font-style: normal; color: var(--c); }
+.stiles small { margin-top: 6px; font: 700 12px/1.5 var(--mono); letter-spacing: 0.04em; color: var(--c); }
+
+@media (min-width: 700px) {
+  .slist { grid-template-columns: repeat(2, 1fr); }
+  .cal { grid-template-columns: repeat(4, 1fr); }
+  .stiles { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) {
+  .slist { grid-template-columns: repeat(4, 1fr); }
+  .cal { grid-template-columns: repeat(6, 1fr); }
+  .stiles { grid-template-columns: repeat(4, 1fr); }
+  .stiles canvas { height: 300px; }
+}
+/* season picks carry one more line (timing) than region cards */
+.season .wide .card a { grid-template-rows: auto auto auto auto 1fr; }
+.season .wide .thumb { grid-row: 1 / 6; }

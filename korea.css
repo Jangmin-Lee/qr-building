@@ -307,3 +307,17 @@ html:not([lang="en"]) h2 { letter-spacing: -0.02em; }
 /* Launch build */
 [hidden] { display: none !important; }
 .link + .link { margin-left: 20px; }
+
+/* "Now in Korea" season banner in the hero (korea.js picks the season by date) */
+.season-now {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 22px; padding: 9px 14px;
+  border: 1px solid color-mix(in srgb, var(--sc) 55%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--sc) 12%, rgba(5, 6, 10, 0.7)); color: var(--ink);
+  font: 500 13px/1.35 var(--mono); text-decoration: none;
+}
+.season-now i { font-style: normal; font-weight: 700; color: var(--sc); }
+.season-now b { color: var(--sc); }
+.season-now span { color: var(--muted); }
+.season-now u { text-decoration: none; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.season-now:hover, .season-now:focus-visible { background: color-mix(in srgb, var(--sc) 22%, rgba(5, 6, 10, 0.7)); }
+@media (max-width: 899px) { .season-now { border-radius: 14px; font-size: 12px; } .season-now span { display: none; } }

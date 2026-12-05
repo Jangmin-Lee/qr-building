@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex">
   <title>OG card</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- Social card template, 1200x630. og.html?key=<item> or og.html?region=<region>; scripts/build-og.mjs screenshots it into og/*.jpg -->
+  <!-- Social card template, 1200x630. og.html?key=<item>, ?region=<region> or ?season=<key|index>; scripts/build-og.mjs screenshots it into og/*.jpg -->
   <style>
     html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #05060a; color: #ece9e2; font-family: ui-sans-serif, system-ui, "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; }
     canvas { position: absolute; left: 0; top: 0; width: 640px; height: 630px; }
@@ -24,20 +24,36 @@
   <p class="brand"><span style="color:#d9473a">K</span><span style="color:#3fa36a">O</span><span style="color:#3b7cc4">R</span><span style="color:#e8b23a">E</span><span style="color:#f2efe6">A</span> <small>IN ASCII</small></p>
   <div class="bar"></div>
   <script src="data/heritage.js"></script>
+  <script src="data/seasons.js"></script>
   <script src="heritage3d.js"></script>
   <script>
     const q = new URLSearchParams(location.search);
     const COLOR = { seoul: '#e04b3c', gyeongju: '#e8b23a', busan: '#3f8fd8', jeju: '#46b37a' };
-    const it = HERITAGE.find((x) => x.key === q.get('key'));
-    const reg = REGIONS.find((r) => r.key === (it ? it.region : q.get('region')));
-    document.body.style.setProperty('--c', COLOR[reg.key]);
-    document.getElementById('k').textContent = it ? `${reg.nameEn}${it.unesco ? ' · UNESCO' : ''}` : `Things to do in`;
-    document.getElementById('t').textContent = it ? it.nameEn : reg.nameEn;
-    document.getElementById('ko').textContent = it ? it.nameKo : reg.nameKo;
-    const r = Heritage3D.create(it ? it.key : 'korea');
-    const g = !it && r.regions[reg.key];
-    const out = r.frame(640, 630, 4, it ? 0.7 : 0, g ? { at: g.at, r: g.r, e: 0.03, fit: 190, sx: 320, sy: 315, dim: 18 } : null);
-    document.getElementById('c').getContext('2d').drawImage(out.canvas, 0, 0);
+    // og.html?season=<key|index>: the model with its seasonal glyphs (og/season-*.jpg)
+    const sk = q.get('season');
+    if (sk) {
+      const s = SEASONS.find((x) => x.key === sk), M = s && s.months;
+      document.body.style.setProperty('--c', s ? s.color : '#f08fae');
+      document.getElementById('k').textContent = s ? `Season guide · ${MONTHS[M[0] - 1][0]} – ${MONTHS[M[M.length - 1] - 1][0]}` : 'Best time to visit';
+      document.getElementById('t').textContent = s ? s.banner.en[0] : 'Korea, season by season';
+      document.getElementById('ko').textContent = s ? s.banner.en[1] : 'Blossoms, summer sea, maple leaves, snow.';
+      const g = document.getElementById('c').getContext('2d');
+      const fx = (s ? [s.fx] : Heritage3D.FX_KINDS).map((k) => Heritage3D.fx(k));
+      fx.forEach((f) => { f.step(0, 640, 630); f.draw(g, false); });
+      g.drawImage(Heritage3D.create(s ? s.model : 'korea').frame(640, 630, 4, s ? 0.7 : 0).canvas, 0, 0);
+      fx.forEach((f) => f.draw(g, true));
+    } else {
+      const it = HERITAGE.find((x) => x.key === q.get('key'));
+      const reg = REGIONS.find((r) => r.key === (it ? it.region : q.get('region')));
+      document.body.style.setProperty('--c', COLOR[reg.key]);
+      document.getElementById('k').textContent = it ? `${reg.nameEn}${it.unesco ? ' · UNESCO' : ''}` : `Things to do in`;
+      document.getElementById('t').textContent = it ? it.nameEn : reg.nameEn;
+      document.getElementById('ko').textContent = it ? it.nameKo : reg.nameKo;
+      const r = Heritage3D.create(it ? it.key : 'korea');
+      const g = !it && r.regions[reg.key];
+      const out = r.frame(640, 630, 4, it ? 0.7 : 0, g ? { at: g.at, r: g.r, e: 0.03, fit: 190, sx: 320, sy: 315, dim: 18 } : null);
+      document.getElementById('c').getContext('2d').drawImage(out.canvas, 0, 0);
+    }
     document.body.dataset.ready = '1';
   </script>
 </body>

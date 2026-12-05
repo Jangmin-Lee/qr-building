@@ -1430,5 +1430,69 @@
   function norm3(x, y, z) { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; }
   function norm2(x, y) { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; }
 
-  window.Heritage3D = { create };
+  // ---------------------------------------------------------------------------
+  // Seasonal weather drawn in glyphs around a model: falling petals, rain + fireflies, maple
+  // leaves, snow. Speeds are in canvas heights per second, sizes in CSS px (times s = dpr).
+  // fx(kind) -> { step(dt, w, h), draw(ctx, front, s) }; draw the back layer before the model.
+  // ---------------------------------------------------------------------------
+  const FX = {
+    petals: [{ n: 160, g: "*+.'", c: ['#f6a9c2', '#ffd3de', '#f2efe6', '#e7869f'], vy: [0.05, 0.11], vx: 0.03, sway: 0.04, spin: 2 }],
+    rain: [{ n: 160, g: '/', c: ['#6f9fd6', '#3b7cc4', '#9cc2ea'], vy: [0.9, 1.4], vx: -0.28, sway: 0, alpha: 0.55 },
+      { n: 30, g: '.*', c: ['#f3e96b', '#c9f26b'], vy: [-0.01, 0.01], vx: 0, sway: 0.03, blink: 1, size: 0.8 }],
+    leaves: [{ n: 90, g: '&%*@', c: ['#d9473a', '#e8b23a', '#e0742c', '#b5392c'], vy: [0.06, 0.13], vx: 0.05, sway: 0.07, spin: 3, size: 1.25 }],
+    snow: [{ n: 220, g: '**.+', c: ['#f2efe6', '#ffffff', '#cfe3f5'], vy: [0.03, 0.08], vx: -0.01, sway: 0.015, spin: 0.6 }],
+  };
+  const pick = (a) => a[(Math.random() * a.length) | 0];
+  function fx(kind) {
+    const layers = FX[kind];
+    if (!layers) return null;
+    let W = 0, H = 0, t = 0;
+    const ps = [];
+    function spawn(p, top) {
+      const L = p.L;
+      p.z = Math.random(); // depth: < 0.5 behind the model, larger and brighter in front
+      p.x = Math.random() * W; p.y = top ? -0.05 * H : Math.random() * H;
+      p.v = L.vy[0] + Math.random() * (L.vy[1] - L.vy[0]);
+      p.g = pick(L.g); p.c = pick(L.c); p.ph = Math.random() * TAU; p.a = Math.random() * TAU;
+    }
+    return {
+      step(dt, w, h) {
+        if (w !== W || h !== H) { // (re)seed over the whole canvas; fewer particles on small screens
+          W = w; H = h; ps.length = 0;
+          const k = Math.min(1, Math.max(0.7, (w * h) / 900000));
+          for (const L of layers) for (let i = 0; i < Math.round(L.n * k); i++) { const p = { L }; spawn(p, false); ps.push(p); }
+        }
+        t += dt;
+        for (const p of ps) {
+          const L = p.L, d = 0.55 + p.z * 0.75; // nearer falls faster
+          p.y += p.v * d * H * dt;
+          p.x += (L.vx + L.sway * Math.sin(t * 1.3 + p.ph)) * d * H * dt;
+          p.a += (L.spin || 0) * dt * (p.ph > Math.PI ? 1 : -1);
+          if (p.y > H * 1.05 || (L.blink && Math.random() < dt * 0.05)) spawn(p, !L.blink);
+          if (p.x < -20) p.x += W + 40; else if (p.x > W + 20) p.x -= W + 40;
+        }
+      },
+      draw(ctx, front, s = 1) {
+        ctx.save();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const base = ctx.getTransform();
+        for (const p of ps) {
+          if ((p.z >= 0.5) !== front) continue;
+          const L = p.L, size = (9 + p.z * 17) * (L.size || 1) * s;
+          let a = (front ? 0.75 : 0.38) + p.z * 0.25;
+          if (L.alpha) a *= L.alpha;
+          if (L.blink) a *= 0.5 + 0.5 * Math.sin(t * 2.4 + p.ph * 3);
+          ctx.globalAlpha = Math.max(0, Math.min(1, a));
+          ctx.fillStyle = p.c;
+          ctx.font = `700 ${size.toFixed(1)}px ${FONT_STACK}`;
+          if (L.blink) { ctx.shadowColor = p.c; ctx.shadowBlur = 8 * s; } else ctx.shadowBlur = 0;
+          if (L.spin) { ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillText(p.g, 0, 0); ctx.setTransform(base); }
+          else ctx.fillText(p.g, p.x, p.y);
+        }
+        ctx.restore();
+      },
+    };
+  }
+
+  window.Heritage3D = { create, fx, FX_KINDS: Object.keys(FX) };
 })();
