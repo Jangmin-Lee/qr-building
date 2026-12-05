@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://korea-in-ascii.example/regions/jeju.html">
   <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/jeju.html">
   <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/jeju.html">
-  <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
+  <!-- hreflang: ja, zh-Hant, th pages are built but stay noindex, with no hreflang, until LOCALES_INDEXABLE (scripts/build-pages.js); ko, zh-Hans not translated yet -->
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -26,7 +26,6 @@
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/region-jeju.jpg">
   <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
   <link rel="stylesheet" href="../site.css">
-  
 </head>
 <body style="--c: #46b37a">
   <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +44,12 @@
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
+    <nav class="langs" aria-label="Language">
+      <a href="../regions/jeju.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="../ja/regions/jeju.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../zh-hant/regions/jeju.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      <a href="../th/regions/jeju.html" hreflang="th" lang="th">ไทย</a>
+    </nav>
   </header>
   <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Korea</a><span aria-hidden="true">›</span><span aria-current="page">Jeju</span></nav>
@@ -62,7 +67,7 @@
         <p class="lede">A volcanic island off the south coast. Hallasan, its lava tubes and sea cliffs are a UNESCO site; stone statues, black walls and women divers are its own.</p>
         <p class="lede ko" lang="ko">남해의 화산섬. 한라산과 용암동굴, 해안 절벽이 유네스코 자연유산이며, 돌하르방과 돌담, 해녀 문화가 고유합니다.</p>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:jeju">Jeju tours & passes →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:jeju">Jeju tours &amp; passes →</a>
           <a class="btn" href="#list">See the 10 places ↓</a>
         </div>
       </div>

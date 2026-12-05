@@ -28,11 +28,17 @@
     const q = new URLSearchParams(location.search).get('lang');
     if (CODES.includes(q)) return q;
     try { const s = localStorage.getItem('lang'); if (CODES.includes(s)) return s; } catch (e) { /* private mode */ }
-    for (const l of navigator.languages || []) { const c = l.slice(0, 2).toLowerCase(); if (CODES.includes(c)) return c; }
+    for (const l of navigator.languages || []) {
+      const s = l.toLowerCase(), c = /^zh-(hant|tw|hk|mo)/.test(s) ? 'zh-hant' : s.slice(0, 2);
+      if (CODES.includes(c)) return c;
+    }
     return 'en';
   };
   let lang = pick();
   const ui = (k) => T.ui[lang][k] ?? T.ui.en[k];
+  const htmlLang = (c) => ({ zh: 'zh-Hans', 'zh-hant': 'zh-Hant' })[c] || c;
+  // guide pages exist per locale (ja/places/…); other languages use the English guide
+  const guide = (path) => (T.guideLangs.includes(lang) ? `${lang}/${path}` : path);
 
   function regionText(key) {
     const R = REGIONS.find((r) => r.key === key), t = T.regions[key][lang] || {}, ko = lang === 'ko';
@@ -45,7 +51,7 @@
   }
 
   const langEl = document.querySelector('.lang');
-  langEl.innerHTML = T.langs.map(([c, label]) => `<button type="button" data-lang="${c}" lang="${c === 'zh' ? 'zh-Hans' : c}">${label}</button>`).join('');
+  langEl.innerHTML = T.langs.map(([c, label]) => `<button type="button" data-lang="${c}" lang="${htmlLang(c)}">${label}</button>`).join('');
   langEl.addEventListener('click', (e) => {
     const c = e.target.closest('button')?.dataset.lang;
     if (!c || c === lang) return;
@@ -59,8 +65,9 @@
   });
 
   function applyLang() {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.documentElement.lang = htmlLang(lang);
     document.title = ui('title');
+    for (const a of document.querySelectorAll('[data-guide]')) a.setAttribute('href', guide(a.dataset.guide));
     for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = ui(el.dataset.i18n);
     for (const el of document.querySelectorAll('[data-i18n-html]')) el.innerHTML = ui(el.dataset.i18nHtml); // trusted local copy
     for (const b of langEl.children) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
@@ -181,7 +188,7 @@
           <p class="eyebrow">${esc(ui('chapter').replace('{n}', n2(s.n + 1)))}</p>
           <h2>${esc(r.name)} <span class="alt" lang="${lang === 'ko' ? 'en' : 'ko'}">${esc(r.alt)}</span></h2>
           <p class="tag">${esc(r.tag)}</p><p>${esc(r.line)}</p>
-          <a class="link" href="regions/${s.key}.html" data-track="region_guide" data-key="${s.key}">${esc(ui('region_guide'))} →</a>
+          <a class="link" href="${guide(`regions/${s.key}.html`)}" data-track="region_guide" data-key="${s.key}">${esc(ui('region_guide'))} →</a>
           <a class="link" href="heritage.html#${s.key}" data-track="atlas_region">${esc(ui('nav_atlas'))} →</a></div></article>`;
       }
       const it = byKey[s.key], t = itemText(it), r = regionText(s.region);
@@ -189,7 +196,7 @@
         <p class="eyebrow">${esc(r.name)} · ${n2(s.j + 1)}/03${it.unesco ? ` <span class="badge">${esc(ui('unesco'))}</span>` : ''}</p>
         <h3>${esc(t.name)}</h3><p class="alt" lang="${lang === 'ko' ? 'en' : 'ko'}">${esc(t.alt)}</p>
         <p class="era">${esc(t.era)}</p><p>${esc(t.line)}</p>
-        <a class="link" href="places/${it.key}.html" data-track="place_guide" data-key="${it.key}">${esc(ui('guide'))} →</a>
+        <a class="link" href="${guide(`places/${it.key}.html`)}" data-track="place_guide" data-key="${it.key}">${esc(ui('guide'))} →</a>
         <a class="link" href="${esc(it.url)}" target="_blank" rel="noopener" data-track="visitkorea" data-key="${it.key}">VisitKorea ↗</a></div></article>`;
     }).join('');
     story.cur = -1;
@@ -287,6 +294,7 @@
       t.el.querySelector('.t-name').textContent = x.name;
       t.el.querySelector('.t-alt').textContent = `${x.alt} · ${regionText(it.region).name}`;
       t.el.setAttribute('aria-label', `${x.name} (${x.alt}), ${regionText(it.region).name}`);
+      t.el.setAttribute('href', guide(`places/${t.key}.html`));
     }
   }
   function drawTile(t) {

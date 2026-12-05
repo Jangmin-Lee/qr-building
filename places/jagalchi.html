@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://korea-in-ascii.example/places/jagalchi.html">
   <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jagalchi.html">
   <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jagalchi.html">
-  <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
+  <!-- hreflang: ja, zh-Hant, th pages are built but stay noindex, with no hreflang, until LOCALES_INDEXABLE (scripts/build-pages.js); ko, zh-Hans not translated yet -->
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
@@ -26,7 +26,6 @@
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/jagalchi.jpg">
   <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
   <link rel="stylesheet" href="../site.css">
-  
 </head>
 <body style="--c: #3f8fd8">
   <a class="skip" href="#main">Skip to content</a>
@@ -44,6 +43,12 @@
       <a href="../heritage.html">3D map</a>
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
+    </nav>
+    <nav class="langs" aria-label="Language">
+      <a href="../places/jagalchi.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="../ja/places/jagalchi.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../zh-hant/places/jagalchi.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      <a href="../th/places/jagalchi.html" hreflang="th" lang="th">ไทย</a>
     </nav>
   </header>
   <main id="main">
@@ -64,7 +69,7 @@
         <p class="lede ko" lang="ko">항구 앞의 대표 수산시장. 갈매기 떼를 닮은 지붕이 특징입니다.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets & tours →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=69318" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
         </div>
       </div>
@@ -120,7 +125,7 @@
         <p class="sub" lang="ko">자갈치시장으로 가 주세요 <span lang="en">· “Please take me to Jagalchi Market”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="자갈치시장">Copy Korean name</button>
+        <button type="button" class="btn" data-copy="자갈치시장" data-copied="Copied ✓">Copy Korean name</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%9E%90%EA%B0%88%EC%B9%98%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%9E%90%EA%B0%88%EC%B9%98%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jagalchi%20Market%20Busan" target="_blank" rel="noopener">Google Maps ↗</a>

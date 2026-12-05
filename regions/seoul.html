@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://korea-in-ascii.example/regions/seoul.html">
   <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/seoul.html">
   <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/seoul.html">
-  <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
+  <!-- hreflang: ja, zh-Hant, th pages are built but stay noindex, with no hreflang, until LOCALES_INDEXABLE (scripts/build-pages.js); ko, zh-Hans not translated yet -->
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -26,7 +26,6 @@
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/region-seoul.jpg">
   <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
   <link rel="stylesheet" href="../site.css">
-  
 </head>
 <body style="--c: #e04b3c">
   <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +44,12 @@
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
+    <nav class="langs" aria-label="Language">
+      <a href="../regions/seoul.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="../ja/regions/seoul.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../zh-hant/regions/seoul.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      <a href="../th/regions/seoul.html" hreflang="th" lang="th">ไทย</a>
+    </nav>
   </header>
   <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Korea</a><span aria-hidden="true">›</span><span aria-current="page">Seoul</span></nav>
@@ -62,7 +67,7 @@
         <p class="lede">Capital of Korea for over 600 years. Royal palaces and shrines stand among the towers, and the National Museum keeps the country's treasures.</p>
         <p class="lede ko" lang="ko">600년 넘게 이어진 한국의 수도. 빌딩 숲 사이에 궁궐과 종묘가 있고, 국립중앙박물관에 나라의 보물이 모여 있습니다.</p>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:seoul">Seoul tours & passes →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:seoul">Seoul tours &amp; passes →</a>
           <a class="btn" href="#list">See the 10 places ↓</a>
         </div>
       </div>
