@@ -33,6 +33,7 @@
   const mapR = Heritage3D.create('korea');
   const CELL_W_3D = { desktop: 4.5, mobile: 3.2 }; // css px per character
   const SPIN = 0.22; // rad/s
+  const pace = Heritage3D.pace; // shared DPR cap / fps / adaptive quality (heritage3d.js)
 
   const L = {};
   const state = { p: 0, cur: -1, dirty: true };
@@ -43,7 +44,7 @@
   function resize() {
     const W = window.innerWidth;
     const H = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = pace.dpr();
     const mobile = W < 900;
     Object.assign(L, {
       W, H, dpr, mobile,
@@ -53,9 +54,11 @@
       hero: mobile
         ? { x: 12, y: H * 0.14, w: W - 24, h: H * 0.42 }
         : { x: W * 0.05, y: H * 0.1, w: W * 0.9, h: H * 0.56 },
-      map: { x: 0, y: H * 0.03, w: W, h: H * 0.94 },
+      // phones: the map box is wider than the screen; the fit allows for a full turn, but the map only sways, so it fills the width
+      map: mobile ? { x: -W * 0.15, y: H * 0.03, w: W * 1.3, h: H * 0.94 } : { x: 0, y: H * 0.03, w: W, h: H * 0.94 },
       // where the focused region lands, and how big (px radius)
-      focus: mobile ? { x: W * 0.5, y: H * 0.26, r: W * 0.2 } : { x: W * 0.3, y: H * 0.52, r: Math.min(W, H) * 0.17 },
+      // desktop: a little above centre, so tall plateaus (Jeonju) end above the pager dots
+      focus: mobile ? { x: W * 0.5, y: H * 0.26, r: W * 0.2 } : { x: W * 0.3, y: H * 0.4, r: Math.min(W, H) * 0.17 },
     });
     cueEl.textContent = mobile ? 'tap' : 'click';
     canvas.width = Math.round(W * dpr);
@@ -65,6 +68,7 @@
     track.style.height = `${N * H}px`;
     hintEl.style.left = `${L.art.x + L.art.w / 2}px`;
     hintEl.style.top = `${L.art.y + L.art.h}px`;
+    regionEls.forEach((el, i) => { el.className = `region ${labelSide(REGIONS[i])}`; });
     state.dirty = true;
   }
 
@@ -182,9 +186,9 @@
   // Rotating 3D model, re-rendered at most 30 times a second
   function ensureModel(s, box, now) {
     const bw = Math.round(box.w * L.dpr), bh = Math.round(box.h * L.dpr), key = `${bw}x${bh}`;
-    if (s.bmp && s.bmpKey === key && now - s.t3d < 1 / 30) return;
+    if (s.bmp && s.bmpKey === key && now - s.t3d < 1 / pace.fps) return;
     if (!s.r3d) s.r3d = Heritage3D.create(s.item.key);
-    const out = s.r3d.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr, 0.7 + (reducedMotion ? 0 : now * SPIN));
+    const out = s.r3d.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr * pace.cell, 0.7 + (reducedMotion ? 0 : now * SPIN));
     s.bmp = out.canvas;
     s.bmpKey = key;
     s.t3d = now;
@@ -205,21 +209,25 @@
       const box = L.map, bw = Math.round(box.w * L.dpr), bh = Math.round(box.h * L.dpr);
       const zt = smooth(s.zt), g = s.fkey && mapR.regions[s.fkey];
       const view = g ? { at: g.at, r: g.r, e: zt, fit: L.focus.r * L.dpr, sx: (L.focus.x - box.x) * L.dpr, sy: (L.focus.y - box.y) * L.dpr, dim: 0.88 } : null;
-      mapR.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr, reducedMotion ? 0 : 0.17 * (1 - 0.7 * zt) * Math.sin(now * 0.35), view);
+      mapR.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr * pace.cell, reducedMotion ? 0 : 0.17 * (1 - 0.7 * zt) * Math.sin(now * 0.35), view);
       const [x, y, w, h] = place(box), k = w / bw;
       ctx.globalAlpha = alpha * mt;
       ctx.drawImage(mapR.canvas, x, y, w, h);
       s.anchors = REGIONS.map((r) => {
-        const g = mapR.regions[r.key], [px, py] = mapR.project(g.at), [lx, ly] = mapR.project(r.label === 'below' ? g.foot : g.at);
+        // label anchor: above the top (default), under the foot ('below') or beside the west edge ('left')
+        const side = labelSide(r), g = mapR.regions[r.key], [px, py] = mapR.project(g.at), [lx, ly] = mapR.project(side === 'below' ? g.foot : side === 'left' ? [g.at[0] - g.r * 1.2, g.foot[1], g.at[2]] : g.at);
         return { key: r.key, x: x + px * k, y: y + py * k, lx: x + lx * k, ly: y + ly * k };
       });
     }
     ctx.globalAlpha = 1;
     const la = alpha * mt * (1 - smooth(s.zt));
+    const widths = regionEls.map((el) => el.offsetWidth); // all layout reads before the style writes below (one layout, not one per label)
     regionEls.forEach((el, i) => {
       const a = s.anchors[i];
       if (!a) return;
-      el.style.transform = `translate(${a.lx}px, ${a.ly}px) translate(-50%, ${REGIONS[i].label === 'below' ? '0' : '-100%'})`;
+      // keep the label on screen: the phone map runs to the edges
+      const side = labelSide(REGIONS[i]), w = widths[i], x = side === 'left' ? Math.max(a.lx, w + 4) : clamp(a.lx, w / 2 + 4, L.W - w / 2 - 4);
+      el.style.transform = `translate(${x}px, ${a.ly}px) ${{ below: 'translate(-50%, 0)', left: 'translate(-100%, -50%)' }[side] || 'translate(-50%, -100%)'}`;
       el.style.opacity = String(la);
       el.style.pointerEvents = la > 0.6 ? 'auto' : 'none';
       el.tabIndex = la > 0.6 ? 0 : -1;
@@ -309,10 +317,12 @@
     });
   }
 
+  // label side: 'below' / 'left' / '' (above); labelPhone overrides it on phones (Jeju: above the island it sits on the peninsula)
+  const labelSide = (r) => (L.mobile && r.labelPhone) || r.label || '';
   const regionEls = REGIONS.map((r) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = `region ${r.label || ''}`;
+    b.className = `region ${labelSide(r)}`;
     b.tabIndex = -1;
     b.style.setProperty('--c', mapR.regions[r.key].color);
     b.innerHTML = '<b></b><span></span>';
@@ -379,6 +389,7 @@
     $('r-name-ko').textContent = region.nameKo;
     $('r-en').textContent = region.en;
     $('r-ko').textContent = region.ko;
+    $('r-guide').href = `regions/${key}.html`;
     $('r-places').replaceChildren(...slides.slice(1).map((s, k) => {
       const li = document.createElement('li');
       const b = document.createElement('button');
@@ -437,6 +448,8 @@
     note.hidden = !it.note;
     note.textContent = it.note ? `${it.note} ${it.noteKo || ''}` : '';
     $('p-link').href = it.url;
+    $('p-guide').href = `places/${it.key}.html`;
+    $('p-card').href = `postcard.html?m=${it.key}#make`;
   }
 
   function toggleQR() {
@@ -513,8 +526,10 @@
   // ---------------------------------------------------------------------------
   // Loop
   // ---------------------------------------------------------------------------
-  let lastT = performance.now() / 1000;
+  let lastT = performance.now() / 1000, lastDraw = 0;
   function frame(ms) {
+    requestAnimationFrame(frame);
+    if (!pace.tick(ms)) return;
     const now = ms / 1000;
     const dt = Math.min(0.05, now - lastT);
     lastT = now;
@@ -529,11 +544,12 @@
     heroEl.style.opacity = String(clamp(1 - p * 2.2, 0, 1) * (1 - home.mt));
     const mtTarget = home.map ? 1 : 0;
     if (home.mt !== mtTarget) { home.mt = clamp(home.mt + Math.sign(mtTarget - home.mt) * (dt / 0.9), 0, 1); state.dirty = true; }
-    if (home.mt > 0 && p < 1.25 && !reducedMotion) state.dirty = true;
+    // idle sway / spin redraws at pace.fps; scrolling and transitions (state.dirty) redraw every frame
+    let anim = home.mt > 0 && p < 1.25 && !reducedMotion;
     const ztTarget = home.focus ? 1 : 0;
     if (home.zt !== ztTarget) {
       home.zt = clamp(home.zt + Math.sign(ztTarget - home.zt) * (dt / 0.8), 0, 1);
-      if (home.zt === 0) home.fkey = null;
+      if (home.zt === 0 && !home.focus) home.fkey = null; // a first frame with dt <= 0 must not drop a new focus
       state.dirty = true;
     }
     rpanelEl.classList.toggle('out', !(state.cur === 0 && home.focus && home.zt > 0.6 && !moving));
@@ -545,12 +561,13 @@
         state.dirty = true;
       }
     }
-    if (!reducedMotion && slides.some((s, i) => !s.hero && Math.abs(i - p) < 1.25 && s.t < 1)) state.dirty = true;
-    if (state.dirty) {
+    if (!reducedMotion && slides.some((s, i) => !s.hero && Math.abs(i - p) < 1.25 && s.t < 1)) anim = true;
+    if (state.dirty || (anim && now - lastDraw >= 1 / pace.fps - 0.004)) {
       state.dirty = false;
+      lastDraw = now;
       draw(now);
+      pace.drew();
     }
-    requestAnimationFrame(frame);
   }
 
   // ---------------------------------------------------------------------------
@@ -594,5 +611,8 @@
   window.addEventListener('resize', resize);
   resize();
   setCurrent(0);
+  // deep link from the landing page (korea.html): heritage.html#seoul opens straight on that region
+  const deep = REGIONS.find((r) => `#${r.key}` === location.hash);
+  if (deep) { openMap(); home.mt = 1; focusRegion(deep.key); }
   requestAnimationFrame(frame);
 })();

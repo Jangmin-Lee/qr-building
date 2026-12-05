@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCII Tree QR</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="아스키 아트 크리스마스트리를 탭하면 링크 QR 코드로 바뀌는 페이지">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene" tabindex="0" aria-label="크리스마스트리. 탭하면 QR 코드가 보입니다."></canvas>
+  <p id="hint" class="hint">Tap the tree to see QR code</p>
+
+  <aside id="panel" class="panel">
+    <label class="field">
+      <span class="label">Paste your link</span>
+      <input id="link" type="url" inputmode="url" placeholder="https://..." autocomplete="off" spellcheck="false">
+    </label>
+
+    <div class="section">
+      <span class="label">Tree</span>
+      <div class="swatches" role="radiogroup" aria-label="Tree color">
+        <button class="swatch" type="button" role="radio" data-theme="evergreen" style="--c:#4fd66b"><i></i><span>Evergreen</span></button>
+        <button class="swatch" type="button" role="radio" data-theme="candy" style="--c:#ff3d6e"><i></i><span>Candy</span></button>
+        <button class="swatch" type="button" role="radio" data-theme="golden" style="--c:#ffa53a"><i></i><span>Golden</span></button>
+      </div>
+    </div>
+
+    <label class="toggle">
+      <input id="snow" type="checkbox" checked>
+      <span class="track" aria-hidden="true"></span>
+      <span>Snow</span>
+    </label>
+
+    <p class="credit">made with ♥ for the holidays · <a href="gallery.html">명작 갤러리 →</a> · <a href="korea.html" lang="en">Korea in ASCII →</a></p>
+  </aside>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

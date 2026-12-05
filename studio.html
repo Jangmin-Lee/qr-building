@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shortform Studio · Korea in ASCII</title>
+  <meta name="description" content="Turn any Korean heritage site into a ready-to-post 9:16 ASCII video for TikTok, Reels and Shorts, with caption and hashtags.">
+  <!-- internal tool for the social team: not indexed, not in sitemap.xml or the public nav -->
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shortform Studio · Korea in ASCII">
+  <meta property="og:url" content="https://korea-in-ascii.example/studio.html">
+  <meta property="og:image" content="https://korea-in-ascii.example/og/gyeongbokgung.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to studio</a>
+  <header class="top">
+    <a class="brand" href="heritage.html">Korea in ASCII</a>
+    <span class="sub">Shortform Studio</span>
+    <nav aria-label="Sections">
+      <a href="#calendar">Content calendar</a>
+      <a href="#partners">Creators &amp; sponsors</a>
+    </nav>
+  </header>
+
+  <main id="main" class="studio">
+    <section class="preview" aria-label="Video preview">
+      <div class="frame">
+        <canvas id="video" width="1080" height="1920" role="img" aria-label="Video preview"></canvas>
+        <div id="safe" class="safe" hidden aria-hidden="true">
+          <i class="s-top">app header</i><i class="s-right">buttons</i><i class="s-bottom">caption &amp; UI</i>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play" type="button" class="btn icon" aria-label="Pause preview">❚❚</button>
+        <input id="scrub" type="range" min="0" max="1" step="0.01" value="0" aria-label="Timeline position">
+        <output id="time" for="scrub">0.0 s</output>
+      </div>
+    </section>
+
+    <section class="controls" aria-labelledby="h-make">
+      <h1 id="h-make">Make a 9:16 video</h1>
+      <p class="lede">Any of our 52 heritage models, rendered live as coloured ASCII, ready for TikTok, Reels and Shorts.</p>
+      <fieldset class="tpls">
+        <legend>Template</legend>
+        <label><input type="radio" name="tpl" value="reveal" checked><b>Reveal</b><span>Scanline reveal, name, one fact · 13 s</span></label>
+        <label><input type="radio" name="tpl" value="spin"><b>Spin</b><span>"Can you name it?" full turn · 10 s</span></label>
+        <label><input type="radio" name="tpl" value="map"><b>Map → place</b><span>Zoom from the Korea map into the place · 14 s</span></label>
+        <label><input type="radio" name="tpl" value="top5"><b>5 to see</b><span>Countdown of five places in a region · 21 s</span></label>
+      </fieldset>
+      <label class="field" id="item-wrap">Heritage item
+        <select id="item"></select>
+      </label>
+      <label class="field" id="region-wrap" hidden>Region
+        <select id="region"></select>
+      </label>
+      <label class="field">Hook (intro card)
+        <input id="hook" type="text" maxlength="80" autocomplete="off">
+      </label>
+      <label class="check"><input id="safe-on" type="checkbox"> Show app safe zones (not recorded)</label>
+      <label class="check"><input id="sponsor-on" type="checkbox"> Sponsored series slot <small>(placeholder)</small></label>
+    </section>
+
+    <section class="export" aria-labelledby="h-export">
+      <h2 id="h-export">Export</h2>
+      <button id="rec" type="button" class="btn primary">● Record video</button>
+      <p id="fmt" class="small"></p>
+      <progress id="prog" max="1" value="0" hidden></progress>
+      <p id="rec-status" class="small" role="status" aria-live="polite"></p>
+      <a id="dl" class="btn" hidden>Download video</a>
+
+      <h3><label for="caption">Caption</label></h3>
+      <textarea id="caption" rows="12" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="copy-cap" type="button" class="btn">Copy caption</button>
+        <button id="copy-tags" type="button" class="btn">Copy hashtags</button>
+      </div>
+      <p id="copy-status" class="small" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <section id="calendar" class="calendar" aria-labelledby="h-cal">
+    <div class="cal-head">
+      <div>
+        <h2 id="h-cal">Content calendar · 52 posts</h2>
+        <p class="small">One post a day, one heritage item each, regions interleaved so the feed never repeats. Pick one to load it into the studio.</p>
+      </div>
+      <div class="row">
+        <label class="field inline">Start <input id="start" type="date"></label>
+        <button id="csv" type="button" class="btn">Download CSV</button>
+      </div>
+    </div>
+    <ol id="cal" class="cal"></ol>
+  </section>
+
+  <section id="partners" class="partners" aria-labelledby="h-partners">
+    <h2 id="h-partners">Creators &amp; sponsors</h2>
+    <div class="cards">
+      <article>
+        <h3>Free for creators</h3>
+        <p>Record and post any video. Keep the <b>Korea in ASCII</b> watermark and the end card, and credit the site in your caption.</p>
+      </article>
+      <article>
+        <h3>Creator licence <span class="tag">placeholder</span></h3>
+        <p>Watermark-free export, your own end card, commercial use in client work.</p>
+        <p class="todo">Price: LICENCE_PRICE_TODO · Checkout: LICENCE_CHECKOUT_TODO</p>
+      </article>
+      <article>
+        <h3>Sponsored series <span class="tag">placeholder</span></h3>
+        <p>A themed run (e.g. "10 days of Gyeongju") with the sponsor credited on the intro and end cards and in every caption.</p>
+        <p class="todo">Sponsor: SPONSOR_TODO · Rate card: RATE_TODO · Contact: CONTACT_TODO</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot small">Models are procedural 3D sketches, not surveys. Visitor information: <a href="https://english.visitkorea.or.kr/" target="_blank" rel="noopener">VisitKorea ↗</a> · <a href="heritage.html">Explore the 3D map →</a></footer>
+
+  <script src="site-config.js"></script>
+  <script src="data/heritage.js"></script>
+  <script src="heritage3d.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

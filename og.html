@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>OG card</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Social card template, 1200x630. og.html?key=<item>, ?region=<region>, ?season=<key|index>, ?food=<region|index> or ?page=<key>; scripts/build-og.mjs screenshots it into og/*.jpg -->
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #05060a; color: #ece9e2; font-family: ui-sans-serif, system-ui, "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; }
+    canvas { position: absolute; left: 0; top: 0; width: 640px; height: 630px; }
+    .txt { position: absolute; left: 640px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; }
+    .k { font: 700 18px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c); }
+    h1 { margin: 18px 0 0; font-size: 60px; line-height: 1.05; font-weight: 800; }
+    .ko { margin: 14px 0 0; font-size: 36px; font-weight: 700; color: #a3a092; }
+    .brand { position: absolute; left: 640px; bottom: 40px; font: 800 22px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; }
+    .brand small { font-size: 15px; color: #a3a092; }
+    .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(90deg, #d9473a 0 20%, #3fa36a 0 40%, #3b7cc4 0 60%, #e8b23a 0 80%, #f2efe6 0); }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="640" height="630"></canvas>
+  <div class="txt"><p class="k" id="k"></p><h1 id="t"></h1><p class="ko" id="ko"></p></div>
+  <p class="brand"><span style="color:#d9473a">K</span><span style="color:#3fa36a">O</span><span style="color:#3b7cc4">R</span><span style="color:#e8b23a">E</span><span style="color:#f2efe6">A</span> <small>IN ASCII</small></p>
+  <div class="bar"></div>
+  <script src="data/heritage.js"></script>
+  <script src="data/seasons.js"></script>
+  <script src="data/food.js"></script>
+  <script src="data/hangul.js"></script>
+  <script src="heritage3d.js"></script>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const COLOR = { seoul: '#e04b3c', suwon: '#a074e0', jeonju: '#e0709a', andong: '#4fc3d9', gyeongju: '#e8b23a', busan: '#3f8fd8', jeju: '#46b37a' };
+    // og.html?season=<key|index>: the model with its seasonal glyphs (og/season-*.jpg)
+    const sk = q.get('season'), fk = q.get('food'), pk = q.get('page');
+    // og.html?page=<key>: one card per hand-written / hub page (og/page-<key>.jpg): kicker, title, Korean line, model, yaw
+    const n = HERITAGE.length, regs = REGIONS.map((r) => r.nameKo).join(' · ');
+    const PAGES = {
+      home: ['Korea in ASCII', `${n} treasures in 3D text`, regs, 'korea', 0, '#e8b23a'],
+      map: ['3D ASCII map', `Fly over ${REGIONS.length} regions`, regs, 'korea', 0.5, '#3b7cc4'],
+      places: ['Korea travel guide', `${n} places to see in Korea`, regs, 'gyeongbokgung', 0.7, '#e8b23a'],
+      postcard: ['Free postcard maker', 'Your name in Korean', '이름을 한글로', 'bulguksa', 0.7, '#d9473a'],
+      hangul: [`Learn Hangul · ${HANGUL.LESSONS.length} lessons`, 'Read Korea\'s landmarks', '한글 배우기', 'hunminjeongeum', 0.7, '#3fa36a'],
+      kiosk: ['For hotels & venues', 'Korea in ASCII Live', '로비와 행사장 화면', 'hwaseong', 0.7, '#a074e0'],
+      press: ['Press & creator kit', 'Korea in ASCII', '보도 자료 · 크리에이터 키트', 'seokguram', 0.7, '#f2efe6'],
+      gallery: ['Gallery', 'ASCII Masterpieces', '아스키 명작', 'celadon', 0.7, '#e8b23a'],
+    };
+    // og.html?food=<region|index>: the first steaming dish (as on food/<region>.html) with steam glyphs (og/food-*.jpg)
+    if (pk) {
+      const [k, t, ko, model, yaw, c] = PAGES[pk];
+      document.body.style.setProperty('--c', c);
+      document.getElementById('k').textContent = k;
+      document.getElementById('t').textContent = t;
+      document.getElementById('ko').textContent = ko;
+      document.getElementById('c').getContext('2d').drawImage(Heritage3D.create(model).frame(640, 630, 4, yaw).canvas, 0, 0);
+    } else if (fk) {
+      const reg = REGIONS.find((r) => r.key === fk), list = FOOD.filter((d) => !reg || d.region === reg.key), d = list.find((x) => x.hot) || list[0];
+      document.body.style.setProperty('--c', reg ? COLOR[reg.key] : '#e8b23a');
+      document.getElementById('k').textContent = `Food guide · ${list.length} dishes`;
+      document.getElementById('t').textContent = `What to eat in ${reg ? reg.nameEn : 'Korea'}`;
+      document.getElementById('ko').textContent = list.slice(0, 3).map((x) => x.nameKo).join(' · ');
+      const g = document.getElementById('c').getContext('2d'), fx = d.hot && Heritage3D.fx('steam');
+      if (fx) { fx.step(0, 640, 630); fx.draw(g, false); }
+      g.drawImage(Heritage3D.create(d.key).frame(640, 630, 4, 0.7).canvas, 0, 0);
+      if (fx) fx.draw(g, true);
+    } else if (sk) {
+      const s = SEASONS.find((x) => x.key === sk), M = s && s.months;
+      document.body.style.setProperty('--c', s ? s.color : '#f08fae');
+      document.getElementById('k').textContent = s ? `Season guide · ${MONTHS[M[0] - 1][0]} – ${MONTHS[M[M.length - 1] - 1][0]}` : 'Best time to visit';
+      document.getElementById('t').textContent = s ? s.banner.en[0] : 'Korea, season by season';
+      document.getElementById('ko').textContent = s ? s.banner.en[1] : 'Blossoms, summer sea, maple leaves, snow.';
+      const g = document.getElementById('c').getContext('2d');
+      const fx = (s ? [s.fx] : Heritage3D.FX_KINDS).map((k) => Heritage3D.fx(k));
+      fx.forEach((f) => { f.step(0, 640, 630); f.draw(g, false); });
+      g.drawImage(Heritage3D.create(s ? s.model : 'korea').frame(640, 630, 4, s ? 0.7 : 0).canvas, 0, 0);
+      fx.forEach((f) => f.draw(g, true));
+    } else {
+      const it = HERITAGE.find((x) => x.key === q.get('key'));
+      // no / unknown key and region: the guide hub card (whole map, no region raised)
+      const reg = REGIONS.find((r) => r.key === (it ? it.region : q.get('region')));
+      document.body.style.setProperty('--c', reg ? COLOR[reg.key] : '#e8b23a');
+      document.getElementById('k').textContent = it ? `${reg.nameEn}${it.unesco ? ' · UNESCO' : ''}` : reg ? 'Things to do in' : 'Korea travel guide';
+      document.getElementById('t').textContent = it ? it.nameEn : reg ? reg.nameEn : `${HERITAGE.length} places to see in Korea`;
+      // long single words (Banghwasuryujeong) would run past the card edge at 60px (17 letters need 44px)
+      const t = document.getElementById('t');
+      if (Math.max(...t.textContent.split(' ').map((w) => w.length)) > 15) t.style.fontSize = '44px';
+      document.getElementById('ko').textContent = it ? it.nameKo : reg ? reg.nameKo : REGIONS.map((x) => x.nameKo).join(' · ');
+      const r = Heritage3D.create(it ? it.key : 'korea');
+      const g = !it && reg && r.regions[reg.key];
+      const out = r.frame(640, 630, 4, it ? 0.7 : 0, g ? { at: g.at, r: g.r, e: 0.03, fit: 190, sx: 320, sy: 315, dim: 18 } : null);
+      document.getElementById('c').getContext('2d').drawImage(out.canvas, 0, 0);
+    }
+    document.body.dataset.ready = '1';
+  </script>
+</body>
+</html>

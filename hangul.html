@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn the Korean Alphabet (Hangul) with Korea's Landmarks · Korea in ASCII</title>
+  <meta name="description" content="Learn to read Hangul, the Korean alphabet, in four short lessons: 14 consonants, 10 vowels and how syllable blocks work. Read 경복궁, 석굴암 and more, then take a 10-question quiz.">
+  <link rel="canonical" href="https://korea-in-ascii.example/hangul.html">
+  <meta property="og:url" content="https://korea-in-ascii.example/hangul.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Learn Hangul with Korea's landmarks">
+  <meta property="og:description" content="24 letters, 4 lessons. Read the names of Korea's palaces and temples, and unlock each one as a 3D ASCII model.">
+  <!-- shortcut: borrows a landmark OG card; render a 1200x630 "I can read" card before launch -->
+  <meta property="og:image" content="https://korea-in-ascii.example/og/page-hangul.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05060a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="hangul.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "Learn Hangul with Korea's landmarks",
+    "description": "Four lessons on the 14 basic consonants and 10 basic vowels of the Korean alphabet, syllable blocks, and Revised Romanization, with a 10-question quiz.",
+    "inLanguage": "en",
+    "learningResourceType": "Lesson",
+    "educationalLevel": "Beginner",
+    "teaches": ["Hangul consonants", "Hangul vowels", "Hangul syllable blocks", "Revised Romanization of Korean"],
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How many letters are in the Korean alphabet?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Modern Hangul uses 24 basic letters: 14 consonants and 10 vowels. Doubled consonants (ㄲ ㄸ ㅃ ㅆ ㅉ) and combined vowels (such as ㅐ ㅔ ㅘ) are built from them." } },
+      { "@type": "Question", "name": "Why is ㅇ silent?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every syllable block starts with a consonant. When a syllable starts with a vowel sound, ㅇ fills that place and is silent. At the bottom of a block, ㅇ is pronounced ng." } },
+      { "@type": "Question", "name": "Why do some signs say Kyongbokkung and others Gyeongbokgung?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Older signs used the McCune–Reischauer system. South Korea adopted the Revised Romanization of Korean in 2000, which writes 경복궁 as Gyeongbokgung." } },
+      { "@type": "Question", "name": "Is ㄹ an r or an l?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Both. At the start of a syllable or between vowels it is a light r (a quick tap of the tongue); at the end of a syllable it is l. Two in a row, as in 한라산 Hallasan, sound ll." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#lesson-1">Skip to lesson 1</a>
+
+  <header class="top">
+    <a class="brand" href="korea.html" aria-label="Korea in ASCII, home"><span class="brand-full">Korea in ASCII</span><span class="brand-short" aria-hidden="true">← Home</span></a>
+    <nav aria-label="Sections">
+      <a href="#lessons">Lessons</a>
+      <a href="#builder">Builder</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#card">Card</a>
+    </nav>
+    <p id="progress-chip" class="chip" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-h">
+      <p id="invite" class="invite" hidden></p>
+      <div class="hero-art">
+        <canvas id="hero-ascii" class="ascii" role="img" aria-label="The word 한글 (Hangul) drawn in coloured ASCII characters"></canvas>
+        <canvas class="model hero-model" data-model="gyeongbokgung" aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-text">
+        <p class="kicker">Free · 4 lessons · no sign-up</p>
+        <h1 id="hero-h">Learn Hangul with Korea's landmarks</h1>
+        <p class="lede">The Korean alphabet has just 24 basic letters. In four short lessons you will learn all of them, see how they stack into syllable blocks, and read the names of real places: <span lang="ko">석굴암</span>, <span lang="ko">돌하르방</span>, <span lang="ko">경복궁</span> and <span lang="ko">창덕궁</span>. Each name you read unlocks the place as a rotating 3D model drawn in ASCII.</p>
+        <p class="actions"><a class="btn primary" href="#lesson-1">Start lesson 1 →</a> <a class="btn" href="#builder">Try the block builder</a></p>
+        <blockquote>
+          <p>“A wise person can learn them before the morning is over; even a slow one can within ten days.”</p>
+          <footer>Jeong In-ji, postscript to the <cite>Hunminjeongeum Haerye</cite>, 1446 (paraphrased)</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="intro" aria-labelledby="how-h">
+      <h2 id="how-h">How Hangul works, in one minute</h2>
+      <p>King Sejong of Joseon created Hangul in 1443 and announced it in 1446 in a book called <cite>Hunminjeongeum</cite>, “the proper sounds for teaching the people”. Its letters were designed from scratch, and their shapes follow a plan:</p>
+      <ul class="facts">
+        <li><b>Consonants draw the mouth.</b> <span lang="ko">ㄱ</span> is the back of the tongue touching the roof of the mouth, <span lang="ko">ㄴ</span> the tongue tip on the gums, <span lang="ko">ㅁ</span> the closed lips, <span lang="ko">ㅅ</span> a tooth, <span lang="ko">ㅇ</span> the open throat.</li>
+        <li><b>An extra stroke makes a stronger sound.</b> <span lang="ko">ㄱ → ㅋ</span>, <span lang="ko">ㄴ → ㄷ → ㅌ</span>, <span lang="ko">ㅁ → ㅂ → ㅍ</span>, <span lang="ko">ㅅ → ㅈ → ㅊ</span>, <span lang="ko">ㅇ → ㅎ</span>.</li>
+        <li><b>Vowels are heaven, earth and person.</b> A dot (heaven, now a short stroke), a flat line <span lang="ko">ㅡ</span> (earth) and an upright line <span lang="ko">ㅣ</span> (a person standing). A second short stroke adds a “y”: <span lang="ko">ㅏ a → ㅑ ya</span>.</li>
+        <li><b>Letters stack into blocks.</b> Each block is one syllable: a consonant, a vowel, and sometimes a final consonant underneath. <span lang="ko">ㄱ + ㅏ = 가</span> (ga); <span lang="ko">ㅎ + ㅏ + ㄴ = 한</span> (han).</li>
+      </ul>
+      <p class="note">Romanization on this page follows the <b>Revised Romanization of Korean</b>, South Korea's official system since 2000 and the one you will see on road signs and on VisitKorea.</p>
+    </section>
+
+    <div id="lessons" class="lessons">
+
+    <article class="lesson" id="lesson-1" data-lesson="1" aria-labelledby="l1-h">
+      <p class="kicker">Lesson 1 · 6 vowels, 6 consonants</p>
+      <h2 id="l1-h">Six vowels and the shapes of the mouth</h2>
+      <p>Start with six simple vowels. Upright vowels sit to the <b>right</b> of the consonant; flat vowels sit <b>below</b> it. A block always starts with a consonant, so a syllable that begins with a vowel sound uses the silent <span lang="ko">ㅇ</span> as a placeholder: <span lang="ko">아</span> is just “a”.</p>
+      <h3>Vowels</h3>
+      <ul class="letters">
+        <li class="letter" data-j="ㅏ" data-rr="a"><span class="glyph" lang="ko">ㅏ</span><span class="rr">a</span><span class="tip">“a” in <i>father</i>. Upright: goes to the right, <span lang="ko">아</span>.</span><button class="say" type="button" data-say="아" hidden>▶ <span lang="ko">아</span></button></li>
+        <li class="letter" data-j="ㅓ" data-rr="eo"><span class="glyph" lang="ko">ㅓ</span><span class="rr">eo</span><span class="tip">“u” in <i>up</i>, with the mouth a little rounder. <span lang="ko">어</span>.</span><button class="say" type="button" data-say="어" hidden>▶ <span lang="ko">어</span></button></li>
+        <li class="letter" data-j="ㅗ" data-rr="o"><span class="glyph" lang="ko">ㅗ</span><span class="rr">o</span><span class="tip">“o” in <i>go</i>, lips rounded, no glide. Flat: goes below, <span lang="ko">오</span>.</span><button class="say" type="button" data-say="오" hidden>▶ <span lang="ko">오</span></button></li>
+        <li class="letter" data-j="ㅜ" data-rr="u"><span class="glyph" lang="ko">ㅜ</span><span class="rr">u</span><span class="tip">“oo” in <i>moon</i>. <span lang="ko">우</span>.</span><button class="say" type="button" data-say="우" hidden>▶ <span lang="ko">우</span></button></li>
+        <li class="letter" data-j="ㅡ" data-rr="eu"><span class="glyph" lang="ko">ㅡ</span><span class="rr">eu</span><span class="tip">Say “oo” with your lips spread flat, as if smiling. No English match. <span lang="ko">으</span>.</span><button class="say" type="button" data-say="으" hidden>▶ <span lang="ko">으</span></button></li>
+        <li class="letter" data-j="ㅣ" data-rr="i"><span class="glyph" lang="ko">ㅣ</span><span class="rr">i</span><span class="tip">“ee” in <i>see</i>. <span lang="ko">이</span>.</span><button class="say" type="button" data-say="이" hidden>▶ <span lang="ko">이</span></button></li>
+      </ul>
+      <h3>Consonants</h3>
+      <p>Five of these are the original shapes drawn from the mouth and throat; <span lang="ko">ㄹ</span> is the odd one out. A consonant can sound different at the start and at the bottom of a block (shown as start / end).</p>
+      <ul class="letters">
+        <li class="letter" data-j="ㄱ" data-rr="g" data-fin="k"><span class="glyph" lang="ko">ㄱ</span><span class="rr">g <small>/ k</small></span><span class="name"><span lang="ko">기역</span> giyeok</span><span class="tip">A soft sound between g and k. At the end of a block: k.</span><button class="say" type="button" data-say="가" hidden>▶ <span lang="ko">가</span></button></li>
+        <li class="letter" data-j="ㄴ" data-rr="n" data-fin="n"><span class="glyph" lang="ko">ㄴ</span><span class="rr">n</span><span class="name"><span lang="ko">니은</span> nieun</span><span class="tip">n, everywhere. Tongue tip on the gums, like the shape.</span><button class="say" type="button" data-say="나" hidden>▶ <span lang="ko">나</span></button></li>
+        <li class="letter" data-j="ㄹ" data-rr="r" data-fin="l"><span class="glyph" lang="ko">ㄹ</span><span class="rr">r <small>/ l</small></span><span class="name"><span lang="ko">리을</span> rieul</span><span class="tip">A quick tap of the tongue (like the tt in American <i>butter</i>) at the start; l at the end.</span><button class="say" type="button" data-say="라" hidden>▶ <span lang="ko">라</span></button></li>
+        <li class="letter" data-j="ㅁ" data-rr="m" data-fin="m"><span class="glyph" lang="ko">ㅁ</span><span class="rr">m</span><span class="name"><span lang="ko">미음</span> mieum</span><span class="tip">m, everywhere. The square is the closed mouth.</span><button class="say" type="button" data-say="마" hidden>▶ <span lang="ko">마</span></button></li>
+        <li class="letter" data-j="ㅅ" data-rr="s" data-fin="t"><span class="glyph" lang="ko">ㅅ</span><span class="rr">s <small>/ t</small></span><span class="name"><span lang="ko">시옷</span> siot</span><span class="tip">s; before <span lang="ko">ㅣ</span> it sounds like “sh” (<span lang="ko">시</span> si). At the end: t.</span><button class="say" type="button" data-say="사" hidden>▶ <span lang="ko">사</span></button></li>
+        <li class="letter" data-j="ㅇ" data-rr="" data-fin="ng"><span class="glyph" lang="ko">ㅇ</span><span class="rr">– <small>/ ng</small></span><span class="name"><span lang="ko">이응</span> ieung</span><span class="tip">Silent at the start of a block; “ng” as in <i>sing</i> at the end.</span><button class="say" type="button" data-say="앙" hidden>▶ <span lang="ko">앙</span></button></li>
+      </ul>
+      <h3>Practice</h3>
+      <ul class="practice">
+        <li><b lang="ko">가</b> ga</li><li><b lang="ko">나</b> na</li><li><b lang="ko">마</b> ma</li><li><b lang="ko">소</b> so</li>
+        <li><b lang="ko">구</b> gu</li><li><b lang="ko">그</b> geu</li><li><b lang="ko">어</b> eo</li><li><b lang="ko">시</b> si</li>
+        <li><b lang="ko">산</b> san</li><li><b lang="ko">물</b> mul</li><li><b lang="ko">강</b> gang</li><li><b lang="ko">섬</b> seom</li>
+      </ul>
+      <p class="hint-text">A final consonant goes underneath: <span lang="ko">사 + ㄴ = 산</span> (san, “mountain”). When the next block starts with silent <span lang="ko">ㅇ</span>, the final slides over into it.</p>
+      <div class="read" data-key="seokguram">
+        <h3>Read a landmark</h3>
+        <p><span lang="ko">석굴암</span> — Seokguram Grotto, Gyeongju.</p>
+      </div>
+    </article>
+
+    <article class="lesson" id="lesson-2" data-lesson="2" aria-labelledby="l2-h">
+      <p class="kicker">Lesson 2 · 4 consonants</p>
+      <h2 id="l2-h">One stroke more: ㄷ ㅂ ㅈ ㅎ</h2>
+      <p>These letters add a stroke to a shape you already know, for a stronger sound in the same place in the mouth: <span lang="ko">ㄴ → ㄷ</span>, <span lang="ko">ㅁ → ㅂ</span>, <span lang="ko">ㅅ → ㅈ</span>, <span lang="ko">ㅇ → ㅎ</span>. Like <span lang="ko">ㄱ</span>, the first three are soft at the start of a word (a little between d and t, b and p, j and ch).</p>
+      <h3>Consonants</h3>
+      <ul class="letters">
+        <li class="letter" data-j="ㄷ" data-rr="d" data-fin="t"><span class="glyph" lang="ko">ㄷ</span><span class="rr">d <small>/ t</small></span><span class="name"><span lang="ko">디귿</span> digeut</span><span class="tip">Soft d, between d and t. At the end: t.</span><button class="say" type="button" data-say="다" hidden>▶ <span lang="ko">다</span></button></li>
+        <li class="letter" data-j="ㅂ" data-rr="b" data-fin="p"><span class="glyph" lang="ko">ㅂ</span><span class="rr">b <small>/ p</small></span><span class="name"><span lang="ko">비읍</span> bieup</span><span class="tip">Soft b, between b and p. At the end: p.</span><button class="say" type="button" data-say="바" hidden>▶ <span lang="ko">바</span></button></li>
+        <li class="letter" data-j="ㅈ" data-rr="j" data-fin="t"><span class="glyph" lang="ko">ㅈ</span><span class="rr">j <small>/ t</small></span><span class="name"><span lang="ko">지읒</span> jieut</span><span class="tip">Soft j, between j and ch. At the end: t.</span><button class="say" type="button" data-say="자" hidden>▶ <span lang="ko">자</span></button></li>
+        <li class="letter" data-j="ㅎ" data-rr="h" data-fin="t"><span class="glyph" lang="ko">ㅎ</span><span class="rr">h <small>/ t</small></span><span class="name"><span lang="ko">히읗</span> hieut</span><span class="tip">h. At the end it is rarely heard on its own; it usually blends into the next sound.</span><button class="say" type="button" data-say="하" hidden>▶ <span lang="ko">하</span></button></li>
+      </ul>
+      <h3>Practice</h3>
+      <ul class="practice">
+        <li><b lang="ko">다</b> da</li><li><b lang="ko">바</b> ba</li><li><b lang="ko">자</b> ja</li><li><b lang="ko">하</b> ha</li>
+        <li><b lang="ko">돌</b> dol</li><li><b lang="ko">밥</b> bap</li><li><b lang="ko">집</b> jip</li><li><b lang="ko">한</b> han</li>
+        <li><b lang="ko">봄</b> bom</li><li><b lang="ko">달</b> dal</li><li><b lang="ko">바다</b> bada</li><li><b lang="ko">하늘</b> haneul</li>
+      </ul>
+      <div class="read" data-key="dolhareubang">
+        <h3>Read a landmark</h3>
+        <p><span lang="ko">돌하르방</span> — Dol Hareubang, the stone grandfathers of Jeju.</p>
+      </div>
+    </article>
+
+    <aside class="ad-slot" aria-label="Advertisement" data-ad-slot="AD_SLOT_TODO" hidden>
+      <span>Advertisement</span>
+      <small>Ad slot placeholder · AD_SLOT_TODO</small>
+    </aside>
+
+    <article class="lesson" id="lesson-3" data-lesson="3" aria-labelledby="l3-h">
+      <p class="kicker">Lesson 3 · 4 vowels</p>
+      <h2 id="l3-h">Add a “y”: ㅑ ㅕ ㅛ ㅠ</h2>
+      <p>Double the short stroke of a vowel and a “y” sound comes in front of it. That is the whole lesson. With these four you have all ten basic vowels.</p>
+      <h3>Vowels</h3>
+      <ul class="letters">
+        <li class="letter" data-j="ㅑ" data-rr="ya"><span class="glyph" lang="ko">ㅑ</span><span class="rr">ya</span><span class="tip"><span lang="ko">ㅏ</span> plus y: “ya” in <i>yard</i>. <span lang="ko">야</span>.</span><button class="say" type="button" data-say="야" hidden>▶ <span lang="ko">야</span></button></li>
+        <li class="letter" data-j="ㅕ" data-rr="yeo"><span class="glyph" lang="ko">ㅕ</span><span class="rr">yeo</span><span class="tip"><span lang="ko">ㅓ</span> plus y: like “yu” in <i>yummy</i>. <span lang="ko">여</span>.</span><button class="say" type="button" data-say="여" hidden>▶ <span lang="ko">여</span></button></li>
+        <li class="letter" data-j="ㅛ" data-rr="yo"><span class="glyph" lang="ko">ㅛ</span><span class="rr">yo</span><span class="tip"><span lang="ko">ㅗ</span> plus y: “yo” in <i>yoga</i>. <span lang="ko">요</span>.</span><button class="say" type="button" data-say="요" hidden>▶ <span lang="ko">요</span></button></li>
+        <li class="letter" data-j="ㅠ" data-rr="yu"><span class="glyph" lang="ko">ㅠ</span><span class="rr">yu</span><span class="tip"><span lang="ko">ㅜ</span> plus y: “you”. <span lang="ko">유</span>.</span><button class="say" type="button" data-say="유" hidden>▶ <span lang="ko">유</span></button></li>
+      </ul>
+      <h3>Practice</h3>
+      <ul class="practice">
+        <li><b lang="ko">야</b> ya</li><li><b lang="ko">여</b> yeo</li><li><b lang="ko">요</b> yo</li><li><b lang="ko">유</b> yu</li>
+        <li><b lang="ko">경</b> gyeong</li><li><b lang="ko">용</b> yong</li><li><b lang="ko">묘</b> myo</li><li><b lang="ko">별</b> byeol</li>
+        <li><b lang="ko">우유</b> uyu</li><li><b lang="ko">여름</b> yeoreum</li><li><b lang="ko">서울</b> Seoul</li><li><b lang="ko">부산</b> Busan</li>
+      </ul>
+      <div class="read" data-key="gyeongbokgung">
+        <h3>Read a landmark</h3>
+        <p><span lang="ko">경복궁</span> — Gyeongbokgung Palace, Seoul.</p>
+      </div>
+    </article>
+
+    <article class="lesson" id="lesson-4" data-lesson="4" aria-labelledby="l4-h">
+      <p class="kicker">Lesson 4 · 4 consonants</p>
+      <h2 id="l4-h">Breathy letters: ㅊ ㅋ ㅌ ㅍ</h2>
+      <p>One more stroke again, and a strong puff of air: hold your hand in front of your mouth and you should feel it. <span lang="ko">ㅈ → ㅊ</span>, <span lang="ko">ㄱ → ㅋ</span>, <span lang="ko">ㄷ → ㅌ</span>, and <span lang="ko">ㅍ</span> from <span lang="ko">ㅂ</span>. This completes the 14 basic consonants.</p>
+      <h3>Consonants</h3>
+      <ul class="letters">
+        <li class="letter" data-j="ㅊ" data-rr="ch" data-fin="t"><span class="glyph" lang="ko">ㅊ</span><span class="rr">ch <small>/ t</small></span><span class="name"><span lang="ko">치읓</span> chieut</span><span class="tip">“ch” with a puff of air. At the end: t.</span><button class="say" type="button" data-say="차" hidden>▶ <span lang="ko">차</span></button></li>
+        <li class="letter" data-j="ㅋ" data-rr="k" data-fin="k"><span class="glyph" lang="ko">ㅋ</span><span class="rr">k</span><span class="name"><span lang="ko">키읔</span> kieuk</span><span class="tip">A strong “k” with a puff of air. (<span lang="ko">ㅋㅋㅋ</span> is how Koreans type “haha”.)</span><button class="say" type="button" data-say="카" hidden>▶ <span lang="ko">카</span></button></li>
+        <li class="letter" data-j="ㅌ" data-rr="t" data-fin="t"><span class="glyph" lang="ko">ㅌ</span><span class="rr">t</span><span class="name"><span lang="ko">티읕</span> tieut</span><span class="tip">A strong “t” with a puff of air.</span><button class="say" type="button" data-say="타" hidden>▶ <span lang="ko">타</span></button></li>
+        <li class="letter" data-j="ㅍ" data-rr="p" data-fin="p"><span class="glyph" lang="ko">ㅍ</span><span class="rr">p</span><span class="name"><span lang="ko">피읖</span> pieup</span><span class="tip">A strong “p” with a puff of air.</span><button class="say" type="button" data-say="파" hidden>▶ <span lang="ko">파</span></button></li>
+      </ul>
+      <h3>Practice</h3>
+      <ul class="practice">
+        <li><b lang="ko">차</b> cha</li><li><b lang="ko">코</b> ko</li><li><b lang="ko">토</b> to</li><li><b lang="ko">파</b> pa</li>
+        <li><b lang="ko">창</b> chang</li><li><b lang="ko">탑</b> tap</li><li><b lang="ko">폭포</b> pokpo</li><li><b lang="ko">김치</b> gimchi</li>
+      </ul>
+      <p class="hint-text">Yes, <span lang="ko">김치</span> is “gimchi” in Revised Romanization; “kimchi” is the older, familiar spelling.</p>
+      <div class="read" data-key="changdeokgung">
+        <h3>Read a landmark</h3>
+        <p><span lang="ko">창덕궁</span> — Changdeokgung Palace, Seoul.</p>
+      </div>
+      <p class="next">Next steps beyond this course: doubled consonants (<span lang="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span>, tense sounds) and combined vowels (<span lang="ko">ㅐ ae, ㅔ e, ㅘ wa, ㅝ wo</span> …), which are built from the letters you now know.</p>
+    </article>
+
+    </div>
+
+    <section id="builder" class="builder" aria-labelledby="bb-h">
+      <h2 id="bb-h">Syllable block builder</h2>
+      <p>Pick a first consonant, a vowel and, if you like, a final consonant. Watch where each letter goes: upright vowels push the consonant to the left, flat vowels push it to the top, and a final always sits at the bottom.</p>
+      <div class="bb">
+        <div class="bb-view">
+          <canvas id="bb-canvas" class="ascii" role="img" aria-label="Syllable block drawn in ASCII"></canvas>
+          <div class="bb-result" aria-live="polite">
+            <span id="bb-syl" class="bb-syl" lang="ko">가</span>
+            <span id="bb-rr" class="bb-rr">ga</span>
+            <span id="bb-formula" class="bb-formula"></span>
+            <button class="say" type="button" id="bb-say" hidden>▶ Listen</button>
+            <p id="bb-found" class="bb-found"></p>
+          </div>
+        </div>
+        <div class="bb-picks">
+          <fieldset><legend><i class="sw c1"></i>First consonant</legend><div id="bb-l" class="picks"></div></fieldset>
+          <fieldset><legend><i class="sw c2"></i>Vowel</legend><div id="bb-v" class="picks"></div></fieldset>
+          <fieldset><legend><i class="sw c3"></i>Final consonant (optional)</legend><div id="bb-t" class="picks"></div></fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">The 10-question Hangul quiz</h2>
+      <p>Letters, syllables and landmark names, mixed. Your progress is saved in this browser, so you can stop and come back. Reading a landmark name right adds it to your collection.</p>
+      <div id="quiz-box" class="quiz-box" aria-live="polite"><p>The quiz needs JavaScript.</p></div>
+    </section>
+
+    <section id="collection" class="collection" aria-labelledby="col-h">
+      <h2 id="col-h">Landmarks you can read</h2>
+      <p>Every one of these names uses only the 24 letters from the lessons. Read one in a lesson or in the quiz to unlock its model.</p>
+      <ul id="col-grid" class="col-grid"></ul>
+    </section>
+
+    <section id="card" class="card" aria-labelledby="card-h">
+      <h2 id="card-h">Your “I can read” card</h2>
+      <p id="card-msg">Finish a lesson to make a card with the landmark you read.</p>
+      <div class="card-wrap">
+        <canvas id="card-canvas" width="1080" height="1350" role="img" aria-label="Share card"></canvas>
+        <div class="card-ctl">
+          <label for="card-word">Landmark</label>
+          <select id="card-word"></select>
+          <button id="card-share" type="button" class="btn primary">Share</button>
+          <button id="card-dl" type="button" class="btn">Download PNG</button>
+          <button id="card-copy" type="button" class="btn">Copy challenge link</button>
+          <p id="card-status" class="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners" aria-labelledby="partners-h">
+      <h2 id="partners-h">Keep going</h2>
+      <p class="disclosure">Partner offers coming soon. Partner links will be marked as ads; this page may earn a commission.</p>
+      <ul class="offers">
+        <li class="offer" data-partner="PARTNER_ID_TODO" data-kind="course">
+          <span class="tag">Course · coming soon</span>
+          <b>Next: Korean phrases for travellers</b>
+          <span>Partner offer coming soon.<small data-sponsor-only hidden> Slot for an online Korean course partner · PARTNER_ID_TODO</small></span>
+          <a class="btn" href="#" rel="sponsored nofollow" aria-disabled="true">See course</a>
+        </li>
+        <li class="offer" data-partner="PARTNER_ID_TODO" data-kind="app">
+          <span class="tag">App · coming soon</span>
+          <b>Practise every day on your phone</b>
+          <span>Partner offer coming soon.<small data-sponsor-only hidden> Slot for a Korean learning app partner · PARTNER_ID_TODO</small></span>
+          <a class="btn" href="#" rel="sponsored nofollow" aria-disabled="true">Get the app</a>
+        </li>
+        <li class="offer" data-partner="TOUR_PARTNER_ID_TODO" data-kind="tour">
+          <span class="tag">Trip · coming soon</span>
+          <b>Read it on the sign: palace tours in Seoul</b>
+          <span>Partner offer coming soon.<small data-sponsor-only hidden> Slot for a tour / ticket partner (<span lang="ko">경복궁</span>, <span lang="ko">창덕궁</span>) · TOUR_PARTNER_ID_TODO</small></span>
+          <a class="btn" href="#" rel="sponsored nofollow" aria-disabled="true">See tours</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <details><summary>How many letters are in the Korean alphabet?</summary><p>Modern Hangul uses 24 basic letters: 14 consonants and 10 vowels. Doubled consonants (<span lang="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span>) and combined vowels (such as <span lang="ko">ㅐ ㅔ ㅘ</span>) are built from them.</p></details>
+      <details><summary>Why is ㅇ silent?</summary><p>Every syllable block starts with a consonant. When a syllable starts with a vowel sound, <span lang="ko">ㅇ</span> fills that place and is silent. At the bottom of a block, <span lang="ko">ㅇ</span> is pronounced “ng”.</p></details>
+      <details><summary>Why do some signs say Kyongbokkung and others Gyeongbokgung?</summary><p>Older signs used the McCune–Reischauer system. South Korea adopted the Revised Romanization of Korean in 2000, which writes <span lang="ko">경복궁</span> as Gyeongbokgung.</p></details>
+      <details><summary>Is ㄹ an r or an l?</summary><p>Both. At the start of a syllable or between vowels it is a light r (a quick tap of the tongue); at the end of a syllable it is l. Two in a row, as in <span lang="ko">한라산</span> Hallasan, sound “ll”.</p></details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Part of <a href="korea.html">Korea in ASCII</a>: Korea's heritage as rotating 3D ASCII models. Place information links to VisitKorea.</p>
+    <p><a href="places/">Visitor guide</a> · <a href="postcard.html">Your name in Korean: postcard</a> · <a href="heritage.html">3D map</a></p>
+  </footer>
+
+  <script src="site-config.js" defer></script>
+  <script src="data/heritage.js" defer></script>
+  <script src="data/hangul.js" defer></script>
+  <script src="heritage3d.js" defer></script>
+  <script src="share.js" defer></script>
+  <script src="hangul.js" defer></script>
+</body>
+</html>

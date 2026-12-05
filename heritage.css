@@ -91,9 +91,13 @@ a { color: inherit; }
   will-change: transform;
 }
 .region b { font: 700 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
-.region span { font-size: 12px; color: var(--muted); }
+.region span { padding: 1px 4px; border-radius: 3px; background: rgba(5, 6, 10, 0.72); font-size: 12px; color: #cfccbf; }
+/* dark halo: the Korean sub-labels sit on the lit plateau (Suwon, Andong) and need it to stay readable */
+.region b, .region span { text-shadow: 0 0 2px var(--bg), 0 0 4px var(--bg), 0 0 8px var(--bg), 0 1px 2px var(--bg); }
 .region::after { content: ""; width: 1px; height: 14px; margin-top: 2px; background: var(--c); }
 .region.below { flex-direction: column-reverse; padding: 10px 10px 6px; }
+.region.left { align-items: flex-end; padding: 6px 4px 6px 10px; }
+.region.left::after { display: none; }
 .region:hover b, .region:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
 .region:focus-visible { outline: none; }
 
@@ -117,6 +121,23 @@ a { color: inherit; }
 .hint.off:focus-visible { opacity: 1; pointer-events: auto; }
 .hint:focus-visible { outline: 1px solid var(--yellow); outline-offset: 2px; }
 @keyframes breathe { 50% { opacity: 0.45; } }
+
+/* Site nav, top right: home, guide pages, postcard maker */
+.site-nav {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.site-nav a { padding: 8px 0; color: var(--muted); text-decoration: none; }
+.site-nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.site-nav a:focus-visible { outline: 1px solid var(--yellow); outline-offset: 3px; }
 
 /* Info panel */
 .panel {
@@ -150,6 +171,9 @@ a { color: inherit; }
   cursor: pointer;
 }
 .places button:hover, .places button:focus-visible { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* author display rules (e.g. .crumbs flex) would otherwise beat the hidden attribute; same as site.css */
+[hidden] { display: none !important; }
 
 /* Breadcrumb, top left: Korea (title) › Map › Region */
 .crumbs {
@@ -257,7 +281,8 @@ a { color: inherit; }
     transform: none;
   }
   .panel.out { transform: translateY(16px); }
-  .crumbs { top: 12px; left: 16px; font-size: 11px; }
+  .crumbs { top: 50px; left: 16px; font-size: 11px; } /* below the site nav */
+  .site-nav { top: 8px; right: 10px; gap: 12px; font-size: 11px; letter-spacing: 0.06em; }
   .places { display: none; }
   .index { margin-bottom: 8px; }
   .meta { margin: 6px 0 8px; }
@@ -282,3 +307,16 @@ a { color: inherit; }
 }
 
 .panel.moving { opacity: 0; pointer-events: none; }
+
+/* Postcard maker: the one filled pill in the nav */
+.site-nav .maker-link {
+  padding: 8px 12px;
+  color: #0b0c10;
+  background: var(--yellow);
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.site-nav .maker-link:hover { color: #0b0c10; text-decoration: none; filter: brightness(1.08); }
+.site-nav .maker-link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (max-width: 899px) { .site-nav .maker-link { padding: 7px 10px; } }

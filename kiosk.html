@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Korea in ASCII Live · kiosk</title>
+  <meta name="description" content="Full-screen attract loop of rotating 3D ASCII Korean heritage models for lobby screens, with a QR code to each place's guide.">
+  <!-- signage mode: not indexed, not in sitemap.xml; sales page is partners/kiosk.html. Config: ?region=busan&lang=ja&orientation=portrait&interval=12&brand=NAME -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#05060a">
+  <meta property="og:url" content="https://korea-in-ascii.example/kiosk.html">
+  <meta property="og:image" content="https://korea-in-ascii.example/og/gyeongbokgung.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="kiosk.css">
+</head>
+<body>
+  <main id="kiosk" class="kiosk">
+    <div class="drift">
+      <header class="bar">
+        <span class="logo" aria-label="Korea in ASCII"><b style="color:#d9473a">K</b><b style="color:#3fa36a">O</b><b style="color:#3b7cc4">R</b><b style="color:#e8b23a">E</b><b style="color:#f2efe6">A</b><small> in ASCII · Live</small></span>
+        <span id="brand" class="brand" hidden></span>
+      </header>
+      <div class="art"><canvas id="model" role="img" aria-label=""></canvas></div>
+      <section class="text" aria-live="off">
+        <p id="region" class="region"></p>
+        <h1 id="name" class="name"></h1>
+        <p id="nameko" class="nameko" lang="ko"></p>
+        <p id="line" class="line"></p>
+        <p id="meta" class="meta"></p>
+      </section>
+      <div class="qrbox">
+        <canvas id="qr" width="400" height="400" role="img" aria-label=""></canvas>
+        <p id="scan" class="scan"></p>
+      </div>
+      <footer class="foot">
+        <span id="hint" class="hint"></span>
+        <span class="progress" aria-hidden="true"><i id="bar"></i></span>
+        <span id="count" class="count" aria-hidden="true"></span>
+      </footer>
+    </div>
+    <button id="tap" class="tap" type="button" aria-haspopup="dialog">Open the place card</button>
+  </main>
+
+  <dialog id="card" class="card" aria-labelledby="c-name">
+    <div class="c-grid">
+      <canvas id="c-model" class="c-model" role="img" aria-label=""></canvas>
+      <div class="c-text">
+        <p id="c-region" class="region"></p>
+        <h2 id="c-name" class="name"></h2>
+        <p id="c-nameko" class="nameko" lang="ko"></p>
+        <p id="c-line" class="line"></p>
+        <p id="c-meta" class="meta"></p>
+      </div>
+      <div class="c-qr">
+        <canvas id="c-qrc" width="400" height="400" role="img" aria-label=""></canvas>
+        <p id="c-scan" class="scan big"></p>
+        <p id="c-url" class="url"></p>
+      </div>
+    </div>
+    <div id="c-langs" class="c-langs" role="group" aria-label="Language"></div>
+    <nav class="c-nav" aria-label="Places">
+      <button id="c-prev" type="button">‹ <span>Previous</span></button>
+      <div id="c-list" class="c-list"></div>
+      <button id="c-next" type="button"><span>Next</span> ›</button>
+    </nav>
+    <button id="c-close" class="c-close" type="button" aria-label="Close">×</button>
+  </dialog>
+
+  <script src="site-config.js"></script>
+  <script src="data/heritage.js"></script>
+  <script src="data/i18n.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="heritage3d.js"></script>
+  <script src="kiosk.js"></script>
+</body>
+</html>

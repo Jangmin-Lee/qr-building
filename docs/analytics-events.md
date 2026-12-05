@@ -1,0 +1,89 @@
+# Analytics events / 분석 이벤트 목록
+
+Every event the site sends, in one place. All events go to `window.dataLayer` only; no analytics
+tool is connected yet (`ANALYTICS_TODO` in the page heads). `node scripts/build-pages.js` fails if
+the code sends an event that is not in the table below, if the table lists one that no code sends,
+or if a name breaks the naming rule.
+
+사이트가 보내는 모든 이벤트를 한곳에 모았습니다. 이벤트는 `window.dataLayer`에만 쌓이며, 아직 연결된
+분석 도구는 없습니다(페이지 head의 `ANALYTICS_TODO`). 코드에 있는데 아래 표에 없는 이벤트, 표에 있는데
+코드가 보내지 않는 이벤트, 이름 규칙을 어긴 이벤트가 있으면 `node scripts/build-pages.js`가 실패합니다.
+
+## Naming rule / 이름 규칙
+
+- `snake_case`, `object_action`: the thing first, then what happened.
+  `snake_case`, `대상_동작` 순서: 무엇을 → 어떻게.
+- Allowed actions / 허용 동작: `click`, `copy`, `share`, `submit`, `download`, `open`, `view`, `switch`.
+- Never put personal data in an event (the newsletter event carries only the outcome, never the address).
+  이벤트에 개인정보를 넣지 않습니다(뉴스레터 이벤트는 결과만 보내고 이메일 주소는 보내지 않음).
+
+## How events are sent / 전송 방식
+
+- `data-track="<event>"` on a link or button: `site.js` (guide pages) and `korea.js` (home) push
+  `{ event, page }` / `{ event, key, lang }` on click.
+  링크·버튼의 `data-track`: 클릭 시 `site.js`(가이드 페이지), `korea.js`(홈)가 푸시합니다.
+- Direct pushes / 직접 푸시: `track('<event>', {...})` in `korea.js`, `postcard.js`, `hangul.js`, `share.js`,
+  and `{ event: '<event>' }` in `site.js`, `newsletter.js`.
+
+## Events / 이벤트
+
+| Event | Where / 위치 | When / 언제 | Payload / 값 |
+| --- | --- | --- | --- |
+| `hero_start_click` | korea.html | "Start the journey" button / 여정 시작 버튼 | key, lang |
+| `hero_atlas_click` | korea.html | "Open the atlas" button / 지도 열기 버튼 | key, lang |
+| `season_banner_click` | korea.html | Current-season banner / 현재 계절 배너 | key, lang |
+| `region_guide_click` | korea.html (korea.js) | Region chapter → region guide / 지역 장 → 지역 가이드 | key (region), lang |
+| `region_atlas_click` | korea.html (korea.js) | Region chapter → 3D map / 지역 장 → 3D 지도 | key, lang |
+| `place_guide_click` | korea.html (korea.js) | Featured place → place guide / 대표 장소 → 장소 가이드 | key (place), lang |
+| `visitkorea_link_click` | korea.html (korea.js) | Featured place → VisitKorea / 대표 장소 → VisitKorea | key, lang |
+| `place_tile_click` | korea.html (korea.js) | Collection grid tile / 전체 모아보기 타일 | key, lang |
+| `share_button_click` | korea.html | Share button (then Web Share or copy) / 공유 버튼 | key, lang |
+| `link_copy_click` | korea.html | Copy link button / 링크 복사 버튼 | key, lang |
+| `postcard_cta_click` | korea.html, places/* | "Make your postcard" links / 엽서 만들기 링크 | page or key, lang |
+| `sponsor_contact_click` | korea.html (hidden, ?sponsor=1) | Sponsor contact placeholder / 스폰서 문의 자리표시자 | key, lang |
+| `lang_switch` | korea.html (korea.js) | Language switch / 언어 전환 | lang |
+| `chapter_view` | korea.html (korea.js) | A region chapter scrolls into view / 지역 장이 화면에 들어옴 | region |
+| `hangul_lesson_click` | places/* | "Learn to read …" Hangul lesson link / 한글 레슨 링크 | page |
+| `food_guide_click` | places/*, regions/* | "What to eat in …" link / 먹거리 가이드 링크 | page |
+| `text_copy` | places/*, food/*, press.html | Copy Korean name, order phrase or press paragraph / 한국어 이름·주문 문구·보도 문단 복사 | text, page |
+| `affiliate_click` | guide pages, postcard.html | Partner placeholder (goes nowhere yet) / 제휴 자리표시자 클릭 | partner, slot or key |
+| `page_share` | places/*, food/*, seasons/*, press.html (share.js) | Share button finished: native sheet or link copied / 공유 완료(네이티브 또는 링크 복사) | channel (`native`/`copy`), page |
+| `newsletter_submit` | korea.html, seasons/*, food/index.html | Email form submitted / 이메일 폼 제출 | status (`coming_soon`/`sent`/`error`), page |
+| `postcard_quickstart_submit` | postcard.html | Name typed in the top quick form / 상단 빠른 입력 | (none) |
+| `postcard_download` | postcard.html | PNG downloaded / PNG 저장 | key, theme, fmt, source |
+| `postcard_share` | postcard.html | Card shared with Web Share / 웹 공유로 카드 공유 | key, theme, fmt |
+| `postcard_link_copy` | postcard.html | Postcard link copied / 엽서 링크 복사 | key |
+| `postcard_shared_open` | postcard.html | Someone opened a shared postcard link / 공유된 엽서 링크로 진입 | key |
+| `print_click` | postcard.html | Print upsell placeholder / 인쇄 상품 자리표시자 | product, key |
+| `hangul_card_share` | hangul.html | "I can read …" card shared / 한글 카드 공유 | key |
+| `hangul_link_copy` | hangul.html | Challenge link copied / 도전 링크 복사 | key |
+
+## Share links and UTM / 공유 링크와 UTM
+
+`shareLink(url, channel)` in `share.js` is the only place that builds share URLs. It keeps the page's
+own query (`?n=`, `?read=`, `?lang=`) and `#hash`, removes any incoming `utm_*`, and adds
+`utm_source=share&utm_medium=<channel>`.
+
+공유 URL은 `share.js`의 `shareLink(url, channel)` 한 곳에서만 만듭니다. 페이지 고유 파라미터와 `#해시`는 유지하고,
+들어올 때 붙어 있던 `utm_*`는 지운 뒤 `utm_source=share&utm_medium=<channel>`을 붙입니다.
+
+| Channel / 채널 | Used by / 사용처 |
+| --- | --- |
+| native | Web Share sheet (mobile) on guide pages, korea.html, postcard.html, hangul.html |
+| copy | Copy-link fallbacks and copy buttons on the same pages |
+
+The kiosk QR codes use `utm_source=kiosk&utm_medium=qr` (kiosk.js), unchanged.
+키오스크 QR은 기존대로 `utm_source=kiosk&utm_medium=qr`(kiosk.js)입니다.
+
+## Renamed in direction/growth-kit / 이번에 바뀐 이름
+
+Nothing was connected to the old names yet, so no reports break.
+옛 이름에 연결된 분석 도구가 없어 깨지는 리포트는 없습니다.
+
+- cta_start → hero_start_click; cta_atlas → hero_atlas_click; season_banner → season_banner_click
+- region_guide → region_guide_click; atlas_region → region_atlas_click; place_guide → place_guide_click
+- visitkorea → visitkorea_link_click; tile → place_tile_click; share → share_button_click; copy → link_copy_click
+- share_postcard, place_postcard → postcard_cta_click; sponsor_contact → sponsor_contact_click
+- place_hangul → hangul_lesson_click; place_food, region_food → food_guide_click; copy_korean → text_copy
+- postcard_link → postcard_link_copy; print_intent → print_click; affiliate_intent → affiliate_click
+- quick_start → postcard_quickstart_submit; shared_open → postcard_shared_open
