@@ -718,3 +718,25 @@
 ### 남은 것
 - 키오스크 세로에서 납작한 모델(예: 화성행궁)은 모델 상자 위아래에 여백이 남습니다. 모델 크기는 한 바퀴 돌 때의 최대 폭에 맞춰지므로(heritage3d.js), 상자를 키워도 폭이 한계입니다. 모델 쪽 맞춤 방식을 바꾸면 해결.
 - 모바일 스토리에서 카드가 바뀌는 순간(다음 카드가 아래에서 올라오는 동안)에는 다음 카드 아래쪽이 잠깐 화면 밖에 있습니다.
+
+## RC4 (direction/launch-rc4)
+
+`direction/launch-rc3`에 R8 두 갈래(`direction/visual-models`, `direction/visual-layout`)를 합쳤습니다. 충돌은 이 문서뿐이었고(두 R8 절 모두 유지), 코드 충돌은 없었습니다. 다시 빌드해도 생성 HTML은 바뀌지 않았습니다(모델 변경은 heritage3d.js 안에서만 그려지므로).
+
+### 확인
+- `node scripts/build-pages.js`(72쪽 + 사이트맵), `check-hangul.js`, `romanize.test.js` 통과.
+- 콘솔 오류 0건(헤드리스 Chromium, 포트 8915): korea, heritage, regions/jeonju, places/seongsan, places/dolhareubang, food/busan, food/jeju, partners/kiosk를 390×844와 1440×900에서 끝까지 스크롤. kiosk.html은 1920×1080과 1080×1920에서 기본·`?region=jeju`·`?region=jeonju`로 터치 카드를 열고 넘겨 봄.
+- 바뀐 모델 12개가 새 레이아웃 안에서 보이고 잘리지 않음(캔버스의 밝은 픽셀 범위로 측정, 모두 0–1 안): 장소 히어로 9개(390·1440), 음식 히어로 3개(어묵·씨앗호떡·갈치), korea.html 컬렉션 타일, 전주 지역 페이지 한옥 썸네일, 키오스크 카드 가로(모델 상자 879×906)·세로(1080×1122). 어묵·씨앗호떡은 김이 캔버스 위 끝까지 올라가는데, 모델 몸체는 다 들어옵니다.
+- 레이아웃 수정이 그대로 유지됨: 390 히어로 모델이 시즌 배지 위에서 끝남, 390 스토리 모델이 붙어 있는 카드 위에 그려짐(새 화성 모델 포함), 390 지도 라벨 7개가 화면 안에 있고 제주 라벨은 섬 아래, 전주 페이지에 'Snow on Hallasan' 없음·중립 문구 있음, 장소 'Plan your visit'은 두 칸 + Tips 전체 폭, 파트너 부제 줄간격 1.3·간격 16px.
+
+| | |
+|---|---|
+| 키오스크 세로 카드: 성산일출봉 | ![](screens/rc4-1-kiosk-portrait-seongsan.png) |
+| 키오스크 가로 카드: 전주 한옥마을 | ![](screens/rc4-2-kiosk-landscape-jeonjuhanok.png) |
+| 정문 스토리 390: 수원 화성 | ![](screens/rc4-3-story-390-hwaseong.png) |
+| 장소 페이지 390: 돌하르방 | ![](screens/rc4-4-place-390-dolhareubang.png) |
+
+### 사람이 확인할 것
+- [ ] 실기기(iPhone Safari의 sticky 카드·svh, 사이니지 플레이어)에서 모바일 스토리와 키오스크 카드. 테스트는 헤드리스 Chromium뿐.
+- [ ] 밝아진 썸네일 필터(`.thumb`)와 새 모델의 조합이 너무 밝지 않은지(특히 성읍·제주목 관아처럼 밝은 픽셀이 적은 모델은 오히려 도움이 됨).
+- [ ] 장소 페이지의 중립 계절 문구("No summer highlight listed for ...") 편집 검토.
