@@ -63,7 +63,8 @@ p { margin: 0 0 14px; }
 .top nav a { color: var(--muted); text-decoration: none; padding: 6px 0; }
 .top nav a:hover { color: var(--text); }
 .chip { margin: 0 0 0 auto; color: var(--yellow); text-transform: none; letter-spacing: 0.02em; }
-@media (max-width: 600px) { .top .brand { display: none; } .chip { flex-basis: 100%; margin: 0; } }
+.brand-short { display: none; }
+@media (max-width: 600px) { .brand-full { display: none; } .brand-short { display: inline; } .chip { flex-basis: 100%; margin: 0; } }
 
 main > section, .lessons { max-width: 1120px; margin: 0 auto; padding: 48px 18px; }
 
@@ -114,6 +115,7 @@ blockquote footer { font-style: normal; font-size: 13px; color: var(--dim); }
 .practice li { padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); font: 14px var(--mono); color: var(--muted); }
 .practice b { font-size: 20px; color: var(--text); margin-right: 6px; font-weight: 600; }
 
+.read + .next { margin-top: 24px; }
 .read { margin-top: 30px; padding: 22px 18px; border: 1px dashed rgba(232, 178, 58, 0.5); border-radius: 16px; }
 .read h3 { margin-top: 0; color: var(--yellow); }
 .tiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 18px; }

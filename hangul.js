@@ -441,8 +441,8 @@
   }
 
   // ---------------------------------------------------------------------------
-  // ad slot stays hidden until sold; ?sponsor=1 shows it for sales demos (same rule as the guide pages)
-  if (new URLSearchParams(location.search).get('sponsor') === '1') document.querySelectorAll('[data-ad-slot]').forEach((el) => { el.hidden = false; });
+  // ad slot + partner-ID placeholders stay hidden until sold; ?sponsor=1 shows them for sales demos (same rule as site.js; site.js is not loaded here because it would also draw the hero canvas)
+  if (new URLSearchParams(location.search).get('sponsor') === '1') document.querySelectorAll('[data-ad-slot], [data-sponsor-only]').forEach((el) => { el.hidden = false; });
   const invite = new URLSearchParams(location.search).get('read');
   if (invite && H.READ[invite]) {
     const el = $('invite');

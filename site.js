@@ -8,8 +8,8 @@
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const SPIN = 0.22; // rad/s, same as heritage.html
   const views = [];
-  // ad slots stay hidden until sold; ?sponsor=1 shows them for sales demos
-  if (new URLSearchParams(location.search).get('sponsor') === '1') document.querySelectorAll('[data-ad-slot]').forEach((el) => { el.hidden = false; });
+  // ad slots and partner-ID placeholders stay hidden until sold; ?sponsor=1 shows them for sales demos (hangul.js has the same rule)
+  if (new URLSearchParams(location.search).get('sponsor') === '1') document.querySelectorAll('[data-ad-slot], [data-sponsor-only]').forEach((el) => { el.hidden = false; });
 
   function view(cv) {
     const v = { cv, ctx: cv.getContext('2d'), r: null, on: false, hover: false, spin: cv.hasAttribute('data-spin'), t: 0, yaw0: 0.7, drawn: false };
@@ -37,13 +37,13 @@
       }
       v.ctx.drawImage(out.canvas, 0, 0);
       if (v.fx) v.fx.draw(v.ctx, true, dpr);
-      if (g) { // label over the raised region, like the map on heritage.html
-        const [x, y] = out.project(g.at), c = v.ctx, fs = 13 * dpr;
+      if (g) { // label over the raised region, like the map on heritage.html; data-label-pos="below" hangs it under the foot (Busan: above sits on Gyeongju)
+        const below = cv.dataset.labelPos === 'below', [x, y] = out.project(below ? g.foot : g.at), c = v.ctx, fs = 13 * dpr;
         c.font = `700 ${fs}px ui-monospace, Menlo, Consolas, monospace`;
         c.textAlign = 'center';
         c.fillStyle = g.color;
-        c.fillText(cv.dataset.label.toUpperCase().split('').join(' '), x, y - fs * 2.2);
-        c.fillRect(x - dpr / 2, y - fs * 1.6, dpr, fs * 1.2);
+        c.fillText(cv.dataset.label.toUpperCase().split('').join(' '), x, below ? y + fs * 2.6 : y - fs * 2.2);
+        c.fillRect(x - dpr / 2, below ? y + fs * 0.4 : y - fs * 1.6, dpr, fs * 1.2);
       }
       v.drawn = true;
     };

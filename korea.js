@@ -124,7 +124,13 @@
   const heroCv = $('hero-art'), heroG = heroCv.getContext('2d');
   const heroFx = Heritage3D.fx(SEASON.fx); // this season's glyphs falling through the hero
   const hero = { i: 0, prev: null, t: 1, since: 0, yawOff: 0, yawTarget: 0, name: '', visible: true, last: 0, counted: 0 };
-  const heroBox = (W, H) => (mobile() ? { x: 0, y: H * 0.1, w: W, h: H * 0.46 } : { x: W * 0.34, y: H * 0.08, w: W * 0.64, h: H * 0.86 });
+  const heroCopy = document.querySelector('.hero-copy');
+  // desktop: the model box starts right of the text column, so pill / headline / lead never sit on the glyphs
+  const heroBox = (W, H) => {
+    if (mobile()) return { x: 0, y: H * 0.1, w: W, h: H * 0.46 };
+    const x = Math.max(W * 0.34, heroCopy.getBoundingClientRect().right + 16);
+    return { x, y: H * 0.08, w: W * 0.98 - x, h: H * 0.86 };
+  };
   heroCv.closest('section').addEventListener('pointermove', (e) => { hero.yawTarget = (e.clientX / innerWidth - 0.5) * 0.9; });
 
   function drawHero(now, dt) {
@@ -236,8 +242,10 @@
     // items sit in a box beside the card; the map gets a bigger box that runs off screen when zoomed
     // on mobile the chapter rail is a row under the header: items start below it
     const top = m ? railEl.parentElement.offsetTop + railEl.parentElement.offsetHeight + 12 : 0;
-    const ibox = m ? { x: 0, y: top, w: W, h: H * 0.56 - top } : { x: W * 0.32, y: H * 0.06, w: W * 0.58, h: H * 0.9 };
-    const mbox = m ? { x: -8, y: 0, w: W + 16, h: H * 0.62 } : { x: W * 0.14, y: H * 0.07, w: W * 0.86, h: H * 0.92 };
+    // desktop: the item box ends left of the chapter rail, so wide models never run under it
+    const ibox = m ? { x: 0, y: top, w: W, h: H * 0.56 - top } : { x: W * 0.32, y: H * 0.06, w: Math.min(W * 0.58, railEl.getBoundingClientRect().left - 16 - W * 0.32), h: H * 0.9 };
+    // the map starts below the rail too (overview labels sit above each region, so leave them room)
+    const mbox = m ? { x: -8, y: top + 18, w: W + 16, h: H * 0.62 - top - 18 } : { x: W * 0.14, y: H * 0.07, w: W * 0.86, h: H * 0.92 };
     const px = (b) => [Math.round(b.w * d), Math.round(b.h * d)], cell = (m ? 3.4 : 4.6) * d;
     const [ibw, ibh] = px(ibox), [mbw, mbh] = px(mbox), box = mbox;
     const isMap = s.type !== 'item';

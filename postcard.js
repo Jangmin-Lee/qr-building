@@ -294,11 +294,12 @@
   });
   $('hangul-reset').addEventListener('click', () => { st.override = false; setName(nameEl.value); hangulEl.focus(); });
 
-  // landmarks grouped by region
+  // landmarks grouped by region; phones get the English name only so the whole name fits the closed select
+  const shortLabels = matchMedia('(max-width: 600px)').matches;
   for (const r of REGIONS) {
     const og = document.createElement('optgroup');
     og.label = `${r.nameEn} · ${r.nameKo}`;
-    for (const it of ITEMS.filter((i) => i.region === r.key)) og.appendChild(new Option(`${it.nameEn} · ${it.nameKo}`, it.key));
+    for (const it of ITEMS.filter((i) => i.region === r.key)) og.appendChild(new Option(shortLabels ? it.nameEn : `${it.nameEn} · ${it.nameKo}`, it.key));
     placeEl.appendChild(og);
   }
   placeEl.addEventListener('change', () => { st.key = placeEl.value; changed(); });

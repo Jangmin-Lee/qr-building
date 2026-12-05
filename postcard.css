@@ -138,6 +138,10 @@ input:focus, select:focus { border-color: var(--yellow); outline: none; box-shad
 .field small { color: var(--muted); font-weight: 500; margin-left: 6px; }
 #hangul { font-size: 24px; font-weight: 800; letter-spacing: 0.06em; color: var(--yellow); }
 .hangul-row, .place-row { display: flex; gap: 8px; align-items: center; }
+/* the backdrop name needs ~18em to be readable; when the row is narrower, Surprise me wraps below */
+.place-row { flex-wrap: wrap; }
+#place { flex: 1 1 18em; min-width: 0; }
+@media (max-width: 600px) { #place { font-size: 14px; padding-left: 12px; } }
 #hangul-note[data-source="rules"] { color: #e7c77a; }
 
 .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }

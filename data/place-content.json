@@ -61,7 +61,7 @@
   "time_needed": "About 1-1.5 hours for the palace buildings, plus about 1.5 hours for the Secret Garden tour.",
   "best_time": "Book a morning English Secret Garden slot. Online booking opens at 10:00 six days before. Spring (Apr-May) and autumn (Oct-Nov) slots sell out fast.",
   "tips": [
-   "Secret Garden tickets: half are sold online, from 10:00 six days ahead until the day before. The other half go on sale at the ticket office from 09:00 on the day. Each entry time takes up to 100 people.",
+   "Secret Garden tickets: each entry time takes up to 100 people, 50 booked online and 50 sold at the ticket office.",
    "During foreign-language Secret Garden slots, Korean nationals can enter only as companions of a foreign visitor, and at most two of them.",
    "Closed Mondays, so plan Gyeongbokgung or Jongmyo for that day."
   ],
@@ -602,10 +602,10 @@
    ],
    "closed": [
     "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94436",
+    "https://seokguram.org/bbs/content.php?co_id=price",
     "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car"
    ],
    "admission": [
-    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94436",
     "https://seokguram.org/bbs/content.php?co_id=price",
     "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car"
    ],

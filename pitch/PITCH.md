@@ -308,6 +308,37 @@
 - [ ] **분석**: `ANALYTICS_TODO`에 동의 정책에 맞는 도구 연결(이벤트는 이미 `dataLayer`로 나감).
 - [ ] 계절 시기("typical, varies by year")와 2027년 전시 일정(인왕제색도 반환, 간송 전시) 재확인.
 
+## RC2 polish (direction/launch-rc2)
+
+`direction/launch-rc` QA 지적 10건을 재현한 뒤 고쳤습니다. 10건 모두 재현됐습니다(10번은 지역 페이지가 아니라 정문 모바일 스토리의 지도에서 재현).
+
+1. **TODO 토큰 노출 제거**: 장소·지역·계절 페이지의 "Partner links (placeholder, PARTNER_ID_TODO)"를 "Partner offers coming soon."으로, 한글 페이지 제휴 카드의 `PARTNER_ID_TODO`/`TOUR_PARTNER_ID_TODO`도 같은 문구로 바꿨습니다. `data-partner-id`/`data-partner` 속성은 그대로 둡니다. 토큰 문구는 `data-sponsor-only hidden` 요소에 남아 `?sponsor=1`일 때만 보입니다(site.js, hangul.js 같은 규칙. hangul.html은 site.js가 히어로 캔버스를 이중으로 그려서 hangul.js에 같은 한 줄을 둠). 엽서 결제 미리보기의 `PRINT_PARTNER_TODO` 문구도 뺐습니다. 빌드 검사: 생성 페이지와 공개 정적 페이지의 보이는 텍스트에 `*_TODO`가 있으면 실패.
+2. **정문 히어로 겹침(900–1440px)**: 3D 모델 상자가 텍스트 열 오른쪽 끝(+16px)에서 시작하도록 korea.js에서 실제 위치를 재서 맞춥니다. 계절 배지·리드 문단이 모델 위에 올라가지 않습니다.
+3. **챕터 레일 겹침(1024px)**: 스토리 아이템 상자가 레일 왼쪽 끝 16px 앞에서 끝납니다.
+4. **부산 지도 라벨**: 지역 데이터의 기존 `label: 'below'`(heritage.html 지도와 같은 값)를 `data-label-pos`로 넘겨, 부산 라벨을 마커 아래에 그립니다. 4개 지역 페이지 모두 확인.
+5. **계절 페이지**: H1 아래 여백 16px. WHEN 표는 700px 미만에서 항목명 한 줄 + 날짜 한 줄, 이상에서는 두 열(항목명은 자기 칸에서 줄바꿈, 날짜는 한 줄 오른쪽 정렬).
+6. **한글 페이지**: "Next steps" 문단과 점선 박스 사이 24px. 600px 미만 상단 바에 "← Home" 링크.
+7. **엽서 390px**: 배경 선택 칸이 좁으면 "Surprise me"가 아래 줄로 내려가고, 600px 이하에서는 선택지 이름을 영문만 표시해 전체 이름이 보입니다.
+8. **og.html 쿼리 없음**: 오류 대신 허브 카드("40 places to see in Korea", 전체 지도).
+9. **사실 수정**: 창덕궁 팁 1번에서 출처(royal.khs.go.kr 관람시간 페이지)에 없는 예매 시작 시각("10:00 six days ahead", 현장 09:00)을 빼고 출처에 있는 내용(회당 100명 = 인터넷 50 + 현장 50)만 남김. 겨울 계절 추천의 금관(경주박물관)·달항아리(국립중앙박물관)에 1월 1일 휴관 추가, 국립중앙박물관은 공식 페이지와 대조해 12월 첫 월요일 상설전시실 휴관도 추가. 석굴암: VisitKorea 94436은 주차요금(경차 1,000원)이 공식 사이트(소·중형 2,000원)와 달라 요금 칸에서 빼고, 공식과 같은 "연중무휴" 휴무 칸에만 남김(공식 출처도 휴무 칸에 추가). 이 셋 모두 빌드 assert로 재발 방지. 창덕궁 best_time의 같은 예매 문구는 원래 "to verify" 칸이라 그대로 둠.
+10. **모바일 지도 상자**: 정문 모바일 스토리에서 지도 상자가 y=0에서 시작해 "01 SEOUL" 라벨이 챕터 레일 줄과 겹쳤습니다. 지도 상자를 레일 아래에서 시작하게 했습니다. 지역 페이지(390px)는 지도가 헤더·빵부스러기 아래(y=106)에서 시작해 문제없음을 측정으로 확인.
+
+검증: `node scripts/build-pages.js`(새 assert 포함), `check-hangul.js`, `romanize.test.js` 통과. 헤드리스 Chromium으로 korea.html(900/1024/1150/1280/1440, 모바일 390/375), 지역 4곳(1440, 390), 계절(390/1024), hangul(1440/390/320, `?sponsor=1`), postcard(390/1440), og.html(쿼리 없음, region, key, season) 콘솔 에러 0건, 서버 404 0건.
+
+| | 전 | 후 |
+|---|---|---|
+| 1 TODO 토큰 | ![](screens/rc2-1-partner-before.png) | ![](screens/rc2-1-partner-after.png) |
+| 1 한글 제휴 카드 | ![](screens/rc2-1-hangul-before.png) | ![](screens/rc2-1-hangul-after.png) |
+| 2 히어로 1150px | ![](screens/rc2-2-hero-1150-before.png) | ![](screens/rc2-2-hero-1150-after.png) |
+| 3 레일 1024px | ![](screens/rc2-3-rail-1024-before.png) | ![](screens/rc2-3-rail-1024-after.png) |
+| 4 부산 라벨 | ![](screens/rc2-4-busan-label-before.png) | ![](screens/rc2-4-busan-label-after.png) |
+| 5 계절 1024px | ![](screens/rc2-5-season-1024-before.png) | ![](screens/rc2-5-season-1024-after.png) |
+| 5 계절 390px | ![](screens/rc2-5-season-390-before.png) | ![](screens/rc2-5-season-390-after.png) |
+| 7 엽서 390px | ![](screens/rc2-7-postcard-390-before.png) | ![](screens/rc2-7-postcard-390-after.png) |
+| 10 모바일 지도 | ![](screens/rc2-10-mobile-map-before.png) | ![](screens/rc2-10-mobile-map-after.png) |
+
+남은 것: 엽서 선택 칸의 가장 긴 이름("Celadon Incense Burner with Openwork Design")은 테스트 환경의 넓은 DejaVu 글꼴에서는 끝 몇 글자가 잘리고, Arial 계열 폭(실기기 SF/Roboto에 가까움)으로 재면 295px < 308px로 들어갑니다. 실기기 확인 필요.
+
 ## 출시 체크리스트
 
 ### 완료 (이 브랜치)

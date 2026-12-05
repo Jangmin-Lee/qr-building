@@ -234,12 +234,17 @@ h2 a:hover { text-decoration: underline; }
 .typ { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; font: 700 9.5px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); vertical-align: 1px; }
 .timing { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 .timing dl { display: grid; gap: 8px; margin: 0; }
-.timing div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+/* narrow: label on its own line, date below; wide: two columns, label wraps in its column, date stays on one line */
+.timing div { display: grid; gap: 2px 12px; }
 .timing dt { color: var(--muted); font-size: 14px; }
 .timing dd { margin: 0; font: 700 13.5px/1.5 var(--mono); color: var(--text); }
+@media (min-width: 700px) {
+  .timing div { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+  .timing dd { text-align: right; white-space: nowrap; }
+}
 .when { margin-top: 6px; font: 700 11.5px/1.4 var(--mono); letter-spacing: 0.06em; color: var(--c); }
 .season .hero .art::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 20%, transparent), transparent); }
-.season .hero h1 { font-size: clamp(30px, 4vw, 48px); }
+.season .hero h1 { margin-bottom: 16px; font-size: clamp(30px, 4vw, 48px); }
 
 .slist { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .slist a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border: 1px solid var(--line); border-top: 3px solid color-mix(in srgb, var(--sc) 35%, transparent); border-radius: 12px; text-decoration: none; color: var(--muted); font-size: 14px; line-height: 1.5; }

@@ -271,7 +271,7 @@ function bookBlock(it, r, keys, where) {
         </a>`;
         }).join('\n        ')}
       </div>
-      <p class="disclose">Partner links (placeholder, <code>PARTNER_ID_TODO</code>). When live, we may earn a commission at no extra cost to you.</p>
+      <p class="disclose">Partner offers coming soon<span data-sponsor-only hidden> (placeholder, <code>PARTNER_ID_TODO</code>)</span>. When live, we may earn a commission at no extra cost to you.</p>
     </section>`;
 }
 
@@ -477,7 +477,7 @@ function regionPage(r) {
   ${itemList}
     <section class="hero region">
       <div class="art">
-        <canvas class="model" data-model="korea" data-focus="${r.key}" data-label="${esc(r.nameEn)}" data-spin role="img" aria-label="3D ASCII map of South Korea with ${esc(r.nameEn)} raised"></canvas>
+        <canvas class="model" data-model="korea" data-focus="${r.key}" data-label="${esc(r.nameEn)}"${r.label === 'below' ? ' data-label-pos="below"' : ''} data-spin role="img" aria-label="3D ASCII map of South Korea with ${esc(r.nameEn)} raised"></canvas>
       </div>
       <div class="intro">
         <p class="kicker">Region guide · ${list.length} places</p>
@@ -785,6 +785,10 @@ for (const s of SEASONS) {
   assert(seasonPage(s).includes('typical, varies by year'), `${s.key}: timing not labelled typical`);
   assert(/favicon\.svg[\s\S]*aria-controls="site-menu"[\s\S]*menu\.js/.test(seasonPage(s)), `${s.key}: favicon / Menu missing`);
 }
+// RC2 facts: booking window is not on the cited royal.khs.go.kr page; VisitKorea 94436 disagrees with seokguram.org on parking fees; museum picks name the 1 January closure
+assert(!/six days/.test(CONTENT.changdeokgung.tips.join(' ')) && !doubted(CONTENT.changdeokgung, 'tips'), 'changdeokgung: unsupported booking window in checked tips');
+assert(!ownSources(CONTENT.seokguram, 'admission').some((u) => u.includes('vcontsId=94436')) && ownSources(CONTENT.seokguram, 'closed').some((u) => u.includes('seokguram.org')), 'seokguram: VisitKorea cited where it disagrees with the official site');
+for (const k of ['moonjar', 'crown']) assert(/1 January/.test(SEASONS.find((s) => s.key === 'winter').picks.find(([p]) => p === k)[2]), `winter ${k}: 1 January closure missing`);
 assert(placePage(ITEMS.find((x) => x.key === 'bulguksa')).includes('class="lit"'), 'place page: best-season block not lit for a pick');
 assert(regionPage(REGIONS[0]).includes('../seasons/winter.html'), 'region page: no season links');
 // Hallasan: seasonal copy and the place page say the same thing as the sourced data (summit trails need a reservation)
@@ -827,6 +831,13 @@ for (const f of STATIC) {
   else assert(html.includes(`<link rel="canonical" href="${SITE}/${f}">`), `${f}: no canonical link to stamp`);
   assert(html.includes('<link rel="icon" href="favicon.svg"'), `${f}: no favicon`);
   fs.writeFileSync(path.join(ROOT, f), html);
+}
+// visitors never see placeholder tokens: only attributes, comments and hidden (?sponsor=1) elements may carry *_TODO
+const visibleText = (html) => html.replace(/<!--[\s\S]*?-->|<script[\s\S]*?<\/script>/g, '').replace(/<(\w+)[^>]*\shidden[\s>][\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, '');
+assert(!/_TODO/.test(visibleText('<p>a<span data-sponsor-only hidden> <code>X_TODO</code></span>.<!-- Y_TODO --></p><a data-partner-id="Z_TODO">')) && /_TODO/.test(visibleText('<p>X_TODO</p>')), 'visibleText self-check');
+for (const f of [...out, ...STATIC.filter((x) => !NOINDEX.includes(x))]) {
+  const leak = visibleText(fs.readFileSync(path.join(ROOT, f), 'utf8')).match(/\w*_TODO\w*/);
+  assert(!leak, `${f}: placeholder token visible to visitors: ${leak && leak[0]}`);
 }
 const filled = ITEMS.flatMap((it) => FIELDS.filter((f) => CONTENT[it.key][f] != null).map((f) => doubted(CONTENT[it.key], f)));
 console.log(`facts: ${filled.filter((d) => !d).length} checked, ${filled.filter(Boolean).length} to verify, ${ITEMS.length * FIELDS.length - filled.length} with no data (of ${ITEMS.length * FIELDS.length} fields)`);

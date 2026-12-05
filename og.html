@@ -44,13 +44,14 @@
       fx.forEach((f) => f.draw(g, true));
     } else {
       const it = HERITAGE.find((x) => x.key === q.get('key'));
+      // no / unknown key and region: the guide hub card (whole map, no region raised)
       const reg = REGIONS.find((r) => r.key === (it ? it.region : q.get('region')));
-      document.body.style.setProperty('--c', COLOR[reg.key]);
-      document.getElementById('k').textContent = it ? `${reg.nameEn}${it.unesco ? ' · UNESCO' : ''}` : `Things to do in`;
-      document.getElementById('t').textContent = it ? it.nameEn : reg.nameEn;
-      document.getElementById('ko').textContent = it ? it.nameKo : reg.nameKo;
+      document.body.style.setProperty('--c', reg ? COLOR[reg.key] : '#e8b23a');
+      document.getElementById('k').textContent = it ? `${reg.nameEn}${it.unesco ? ' · UNESCO' : ''}` : reg ? 'Things to do in' : 'Korea travel guide';
+      document.getElementById('t').textContent = it ? it.nameEn : reg ? reg.nameEn : '40 places to see in Korea';
+      document.getElementById('ko').textContent = it ? it.nameKo : reg ? reg.nameKo : '서울 · 경주 · 부산 · 제주';
       const r = Heritage3D.create(it ? it.key : 'korea');
-      const g = !it && r.regions[reg.key];
+      const g = !it && reg && r.regions[reg.key];
       const out = r.frame(640, 630, 4, it ? 0.7 : 0, g ? { at: g.at, r: g.r, e: 0.03, fit: 190, sx: 320, sy: 315, dim: 18 } : null);
       document.getElementById('c').getContext('2d').drawImage(out.canvas, 0, 0);
     }

@@ -128,8 +128,8 @@ window.SEASONS = [
       ['gyeongbokgung', 'Dec – Feb', 'Snow on the palace roofs is a rare and prized photo; crisp, clear days in between.'],
       ['gamcheon', 'Dec – Feb', 'Busan is usually milder than Seoul in winter, which makes the hillside alleys easier to walk.'],
       ['wolji', 'Dec – Feb', 'The pond\'s night view, with fewer crowds than in the warmer months. Dress warmly.'],
-      ['crown', 'all winter', 'Warm indoor time at the Gyeongju National Museum. Which Silla crowns are on show changes, so check before you go; closed on Seollal day.'],
-      ['moonjar', 'all winter', 'Seoul\'s museums are warm refuges on the coldest days (the National Museum of Korea closes on Seollal day).'],
+      ['crown', 'all winter', 'Warm indoor time at the Gyeongju National Museum. Which Silla crowns are on show changes, so check before you go; closed 1 January and on Seollal day.'],
+      ['moonjar', 'all winter', 'Seoul\'s museums are warm refuges on the coldest days. The National Museum of Korea closes on 1 January and Seollal day; its permanent galleries also close on the first Monday of December.'],
     ],
     book: ['ski', 'esim', 'car'],
     faq: [
