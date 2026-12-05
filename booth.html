@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCII Photo Booth · Turn your Korea trip photo into ASCII art | Korea in ASCII</title>
+  <meta name="description" content="Turn your Korea travel photo into coloured ASCII art with a heritage frame and a 3D landmark badge. Free, works in your browser, your photo never leaves your device.">
+  <meta property="og:title" content="ASCII-fy your Korea trip photo">
+  <meta property="og:description" content="Dancheong, hanji ink or neon Seoul. Story and square PNGs for #KoreaInASCII. Your photo stays on your device.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="stylesheet" href="booth.css">
+</head>
+<body>
+  <a class="skip" href="#booth">Skip to the photo booth</a>
+
+  <header class="top">
+    <a class="brand" href="heritage.html">Korea in ASCII</a>
+    <nav aria-label="Site">
+      <a href="#booth">Booth</a>
+      <a href="#how">How it works</a>
+      <a href="heritage.html">40 landmarks in 3D</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">ASCII Photo Booth · 아스키 포토부스</p>
+        <h1 id="hero-title">Your Korea trip,<br><span class="grad">in ASCII.</span></h1>
+        <p class="lede">Drop in a travel photo. Get it back as coloured ASCII art in a dancheong, hanji-ink or neon-Seoul frame, with a spinning 3D landmark badge and its name in Hangul. Sized for Stories and feeds.</p>
+        <div class="cta">
+          <button type="button" class="btn primary js-upload">Upload a photo</button>
+          <button type="button" class="btn js-camera">Take a photo</button>
+        </div>
+        <p class="privacy"><b>On-device only.</b> Your photo is converted inside your browser. It is never uploaded, stored or sent anywhere, and the saved PNG has no location data.</p>
+      </div>
+      <div class="samples" aria-label="Sample results made from computer-drawn scenes">
+        <!-- filled by booth.js: procedural scenes, no stock photos -->
+      </div>
+    </section>
+
+    <section id="booth" class="booth" aria-labelledby="booth-title">
+      <h2 id="booth-title" class="sr-only">Photo booth</h2>
+      <div class="stagewrap">
+        <div id="drop" class="drop">
+          <canvas id="out" role="img" aria-label="Preview"></canvas>
+          <p class="drag-hint" aria-hidden="true">drag to reposition · drop a photo here</p>
+        </div>
+      </div>
+
+      <form class="controls" id="controls" onsubmit="return false">
+        <div class="row src">
+          <button type="button" class="btn primary js-upload">Upload photo</button>
+          <button type="button" class="btn js-camera">Camera</button>
+          <input id="file" type="file" accept="image/*" hidden>
+        </div>
+        <p id="src-name" class="srcname" aria-live="polite"></p>
+
+        <fieldset>
+          <legend>Style</legend>
+          <div class="chips" id="styles"></div>
+          <div class="chips locked" aria-label="More frames, coming soon">
+            <!-- PREMIUM_TODO: paid frame packs; PRICE_TODO -->
+            <span class="chip lock" title="Coming soon">Royal gold <small>Premium · soon</small></span>
+            <!-- SPONSOR_TODO: frames sponsored by cities / brands; no sponsor signed -->
+            <span class="chip lock" title="Coming soon">City partner frame <small>Sponsor slot</small></span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Format</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="fmt" value="story" checked><span>Story 9:16</span></label>
+            <label class="chip"><input type="radio" name="fmt" value="square"><span>Square 1:1</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span>Landmark badge</span>
+          <select id="landmark"></select>
+        </label>
+
+        <label class="field">
+          <span>Detail <output id="detail-out">100</output> columns</span>
+          <input id="detail" type="range" min="50" max="160" step="2" value="100">
+        </label>
+
+        <div class="row act">
+          <button type="button" id="save" class="btn primary">Save PNG</button>
+          <button type="button" id="share" class="btn" hidden>Share</button>
+          <button type="button" id="copy" class="btn">Copy caption</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p class="fine">Post it with <b>#KoreaInASCII</b>. Processing happens on your device; nothing is uploaded.</p>
+      </form>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><b>1 · Pick a photo</b><span>Upload one from your trip or use the camera. Drag the preview to choose what stays in the frame.</span></li>
+        <li><b>2 · Choose a look</b><span>Dancheong colours from palace eaves, hanji ink like a brush painting, or the neon of Seoul at night.</span></li>
+        <li><b>3 · Add a landmark</b><span>40 heritage sites from Seoul, Gyeongju, Busan and Jeju, each a 3D model drawn in ASCII.</span></li>
+        <li><b>4 · Save and share</b><span>1080×1920 for Stories and Reels, 1080×1080 for the feed. Tag <b>#KoreaInASCII</b>.</span></li>
+      </ol>
+      <div class="privacy-box">
+        <h3>Your photo stays with you</h3>
+        <p>The booth is a static page. Your image is read, converted and saved by JavaScript in this tab; there is no server that receives it. The camera is only switched on when you press <i>Camera</i>, and switched off when you close it. Exported PNGs are re-drawn from scratch, so GPS and other EXIF data are not carried over.</p>
+      </div>
+    </section>
+
+    <section class="more" aria-labelledby="more-title">
+      <h2 id="more-title">More from the booth</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Premium frame packs</h3>
+          <p>Royal gold, Joseon court costume, Jeju haenyeo blue. Coming soon.</p>
+          <!-- PRICE_TODO / PAYMENT_PROVIDER_TODO -->
+          <button type="button" class="btn" disabled>Coming soon</button>
+        </article>
+        <article class="card">
+          <h3>Print it as a postcard</h3>
+          <p>Your ASCII photo on a real postcard, mailed home. We are looking for a print partner.</p>
+          <!-- PRINT_PARTNER_ID_TODO -->
+          <button type="button" class="btn" disabled>Coming soon</button>
+        </article>
+        <article class="card">
+          <h3>Cities &amp; brands</h3>
+          <p>Sponsor a frame for your city, festival or venue, seen on every photo that uses it.</p>
+          <!-- PARTNER_CONTACT_TODO: real contact address -->
+          <a class="btn" href="mailto:PARTNER_CONTACT_TODO">Get in touch</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="heritage.html">Explore all 40 landmarks as rotating 3D ASCII →</a>
+    <span>Sample images are drawn by code, not photographs.</span>
+  </footer>
+
+  <dialog id="cam" class="cam" aria-labelledby="cam-title">
+    <h2 id="cam-title" class="sr-only">Camera</h2>
+    <video id="video" playsinline muted></video>
+    <div class="row">
+      <button type="button" id="snap" class="btn primary">Take photo</button>
+      <button type="button" id="flip" class="btn">Flip</button>
+      <button type="button" id="cam-close" class="btn">Close</button>
+    </div>
+  </dialog>
+
+  <script src="data/heritage.js"></script>
+  <script src="heritage3d.js"></script>
+  <script src="booth.js"></script>
+</body>
+</html>
