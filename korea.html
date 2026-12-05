@@ -29,6 +29,7 @@
       <a href="#collection" data-i18n="nav_collection">Collection</a>
       <a href="heritage.html" data-i18n="nav_atlas">Atlas</a>
       <a href="places/" data-i18n="nav_guide">Guide</a>
+      <a href="seasons/" data-i18n="nav_seasons">Seasons</a>
       <a href="postcard.html" data-i18n="nav_postcard">Postcard</a>
     </nav>
     <div class="lang" role="group" aria-label="Language"></div>
@@ -40,6 +41,8 @@
       <canvas id="hero-art" class="art" role="img" aria-label="Rotating 3D ASCII model of a Korean heritage site"></canvas>
       <div class="scan" aria-hidden="true"></div>
       <div class="hero-copy">
+        <!-- current season, picked by date in korea.js from data/seasons.js -->
+        <a class="season-now" id="season-now" href="seasons/" data-track="season_banner" hidden></a>
         <p class="eyebrow" data-i18n="hero_eyebrow">An interactive atlas · 4 regions · 40 treasures</p>
         <h1 id="hero-title" data-i18n-html="hero_title">Korea,<br><em>drawn in text.</em></h1>
         <p class="lead" data-i18n="hero_lead">Palaces, pagodas and a volcanic island, rebuilt as rotating 3D sculptures made only of characters. Scroll to travel from Seoul to Jeju.</p>
@@ -93,12 +96,13 @@
 
   <footer class="foot">
     <div class="dancheong" aria-hidden="true"></div>
-    <p><b>KOREA/ASCII</b> · <a href="heritage.html" data-i18n="nav_atlas">Atlas</a> · <a href="places/" data-i18n="nav_guide">Guide</a> · <a href="postcard.html" data-i18n="nav_postcard">Postcard</a> · <a href="gallery.html">Gallery</a></p>
+    <p><b>KOREA/ASCII</b> · <a href="heritage.html" data-i18n="nav_atlas">Atlas</a> · <a href="places/" data-i18n="nav_guide">Guide</a> · <a href="seasons/" data-i18n="nav_seasons">Seasons</a> · <a href="postcard.html" data-i18n="nav_postcard">Postcard</a> · <a href="gallery.html">Gallery</a></p>
     <p class="small" data-i18n="foot_data"></p>
   </footer>
 
   <script src="data/heritage.js"></script>
   <script src="data/i18n.js"></script>
+  <script src="data/seasons.js"></script>
   <script src="heritage3d.js"></script>
   <script src="korea.js"></script>
 </body>

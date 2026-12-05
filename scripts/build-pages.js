@@ -3,6 +3,7 @@
 //   places/<key>.html   one page per heritage item (live 3D ASCII model + visitor info)
 //   regions/<key>.html  one page per region ("things to do in ...")
 //   places/index.html   hub listing every place
+//   seasons/<key>.html  one page per season (data/seasons.js), seasons/index.html
 //   sitemap.xml, robots.txt
 // and stamps the domain into the canonical / hreflang / OG tags of the hand-written pages (STATIC).
 // The domain lives in site-config.js (also read by postcard.js for the card watermark + QR).
@@ -30,7 +31,8 @@ const LOCALES = [{ code: 'en', prefix: '' }];
 
 const win = {};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/heritage.js'), 'utf8'), { window: win });
-const { REGIONS, HERITAGE: ITEMS } = win;
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/seasons.js'), 'utf8'), { window: win });
+const { REGIONS, HERITAGE: ITEMS, SEASONS, MONTHS } = win;
 const models = fs.readFileSync(path.join(ROOT, 'heritage3d.js'), 'utf8');
 
 // Region accent colours: same as the plateaus of the 'korea' model in heritage3d.js
@@ -92,6 +94,10 @@ const BOOK = {
   hanbok: { partner: 'kkday', icon: '[/\\]', title: () => 'Hanbok rental', text: () => 'Rent traditional dress for the day and take your photos in the palace courtyards.' },
   rail: { partner: 'klook', icon: '[==>', title: () => 'KTX train tickets', text: (it, r) => `High-speed rail between Seoul and ${r.nameEn}, booked ahead in English.` },
   car: { partner: 'klook', icon: '[o-o]', title: () => 'Car rental on Jeju', text: () => 'Most of the island\'s sights sit far apart; a car makes a loop of them possible.' },
+  blossom: { partner: 'klook', icon: '[**]', title: () => 'Cherry blossom day tours', text: () => 'Day trips to blossom spots with transport from Seoul or Busan.' },
+  foliage: { partner: 'klook', icon: '[&&]', title: () => 'Autumn foliage day tours', text: () => 'Day trips to mountain and temple foliage with transport included.' },
+  night: { partner: 'klook', icon: '[~~]', title: () => 'Night tours & harbour cruises', text: () => 'Evening city tours and cruises, when the summer heat drops.' },
+  ski: { partner: 'klook', icon: '[/\\/]', title: () => 'Ski & snow day trips', text: () => 'Day trips to ski resorts with transport, gear and lift passes in one booking.' },
   esim: { partner: 'airalo', icon: '[((]', title: () => 'Korea eSIM / data', text: () => 'Mobile data for maps, translation and ride apps from the moment you land.' },
 };
 const BOOK_BY_REGION = { seoul: ['tours', 'hanbok', 'hotels'], gyeongju: ['tours', 'rail', 'hotels'], busan: ['tours', 'hotels', 'esim'], jeju: ['tours', 'car', 'hotels'] };
@@ -105,6 +111,7 @@ const TAXI = {
 };
 // "(으)로": 으로 after a final consonant other than ㄹ
 const ro = (ko) => { const j = (ko.charCodeAt(ko.length - 1) - 0xac00) % 28; return ko + (j > 0 && j !== 8 ? '으로' : '로'); };
+const today = new Date().toISOString().slice(0, 10);
 const short = (it) => SHORT[it.key] || it.nameEn.replace(/,.*$/, '').replace(/ \(.*\)$/, '');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
@@ -176,6 +183,7 @@ function topbar(active) {
     <nav class="regnav" aria-label="Regions">
       ${REGIONS.map((r) => `<a href="../regions/${r.key}.html" style="--c:${COLOR[r.key]}"${active === r.key ? ' aria-current="page"' : ''}>${r.nameEn}</a>`).join('\n      ')}
       <a href="../places/"${active === 'all' ? ' aria-current="page"' : ''}>All places</a>
+      <a href="../seasons/"${active === 'seasons' ? ' aria-current="page"' : ''}>Seasons</a>
       <a href="../heritage.html">3D map</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
@@ -211,14 +219,14 @@ function bookBlock(it, r, keys, where) {
 const adSlot = (id) => `
     <aside class="ad" data-ad-slot="${id}" aria-label="Advertisement placeholder" hidden><span>Advertisement</span><code>AD_SLOT_TODO · ${id}</code></aside>`;
 
-function card(it, i, withDesc) {
+function card(it, i, withDesc, extra = '') {
   return `<li class="card">
           <a href="../places/${it.key}.html">
             <canvas class="thumb" data-model="${it.key}" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">${String(i + 1).padStart(2, '0')}${it.unesco ? ' · UNESCO' : ''}</span>
             <b>${esc(it.nameEn)}</b>
             <span class="ko" lang="ko">${esc(it.nameKo)}</span>
-            ${withDesc ? `<span class="cdesc">${esc(it.en)}</span>` : ''}
+            ${extra}${withDesc ? `<span class="cdesc">${esc(withDesc === true ? it.en : withDesc)}</span>` : ''}
           </a>
         </li>`;
 }
@@ -230,6 +238,7 @@ function footer() {
     <nav aria-label="Guides">
       ${REGIONS.map((r) => `<a href="../regions/${r.key}.html">Things to do in ${r.nameEn}</a>`).join('\n      ')}
       <a href="../places/">All ${ITEMS.length} places</a>
+      <a href="../seasons/">Best time to visit: Korea by season</a>
       <a href="../heritage.html">3D ASCII map</a>
       <a href="../postcard.html">Your name in Korean: postcard</a>
       <a href="../korea.html">Home</a>
@@ -309,6 +318,7 @@ function placePage(it) {
         ${facts.map(([k, v, tv]) => `<div><dt>${k}${tv ? ' <span class="verify">to verify</span>' : ''}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}
       </dl>
     </section>
+${seasonBlock(it, r)}
 
     <section class="taxi" aria-labelledby="taxi-h">
       <div>
@@ -399,6 +409,7 @@ function regionPage(r) {
     </section>
 ${adSlot(`region-mid-${r.key}`)}
 ${bookBlock({ key: r.key, nameEn: r.nameEn }, r, BOOK_BY_REGION[r.key].concat('esim').filter((k, i, a) => a.indexOf(k) === i).slice(0, 3), `region:${r.key}`)}
+${seasonBlock(null, r)}
 
     <section class="nearby" aria-labelledby="other-h">
       <p class="kicker">Keep going</p>
@@ -437,6 +448,148 @@ ${adSlot('hub-bottom')}
 ${footer()}`;
 }
 
+
+// ---------------------------------------------------------------------------
+// Seasons (data/seasons.js)
+// ---------------------------------------------------------------------------
+const seasonUrl = (s) => `${SITE}/seasons/${s.key}.html`;
+const monthSpan = (s) => `${MONTHS[s.months[0] - 1][0]} – ${MONTHS[s.months[s.months.length - 1] - 1][0]}`;
+const seasonOfMonth = (m) => SEASONS.find((s) => s.months.includes(m));
+const picksOf = (s, rk) => s.picks.map(([key, when, why]) => ({ it: ITEMS.find((x) => x.key === key), when, why })).filter((p) => !rk || p.it.region === rk);
+const TYP = '<span class="typ">typical, varies by year</span>';
+const fitTitle = (t) => [`${t} | ${BRAND}`, t].find((x) => x.length <= 70) || t;
+const FX_NAME = { petals: 'cherry petals', rain: 'rain and fireflies', leaves: 'maple leaves', snow: 'snow' };
+
+// "Best season to visit": four season cards; the ones where this place (or region) is a pick light up
+function seasonBlock(it, r) {
+  const where = it ? short(it) : r.nameEn;
+  return `
+    <section class="bseason" aria-labelledby="bs-h">
+      <p class="kicker">When to go</p>
+      <h2 id="bs-h">Best season to visit ${esc(where)}</h2>
+      <ul class="slist">
+        ${SEASONS.map((s) => {
+          const ps = it ? picksOf(s).filter((p) => p.it === it) : picksOf(s, r.key);
+          const body = !ps.length ? `<span>${esc(s.banner.en[1])}</span>`
+            : it ? `<span class="when">${esc(ps[0].when)}</span><span>${esc(ps[0].why)}</span>`
+            : `<span>${ps.map((p) => esc(short(p.it))).join(' · ')}</span>`;
+          const tag = !ps.length ? 'Season guide' : it ? 'A good time to go' : `${ps.length} highlight${ps.length > 1 ? 's' : ''} here`;
+          return `<li${ps.length ? ' class="lit"' : ''} style="--sc:${s.color}"><a href="../seasons/${s.key}.html"><b><i aria-hidden="true">${esc(s.icon)}</i> ${s.name} <small>${monthSpan(s)}</small></b>${body}<em>${tag} →</em></a></li>`;
+        }).join('\n        ')}
+      </ul>
+      <p class="disclose">Seasonal timing is typical and varies by year. <a href="../seasons/">Korea season by season →</a></p>
+    </section>`;
+}
+
+function calendar(cur) {
+  return `
+    <section class="calsec" aria-labelledby="cal-h">
+      <p class="kicker">Month by month · ${TYP}</p>
+      <h2 id="cal-h">The year in Korea</h2>
+      <ol class="cal">
+        ${MONTHS.map(([m, note], i) => {
+          const s = seasonOfMonth(i + 1);
+          return `<li data-month="${i + 1}" class="${cur && s !== cur ? 'off' : 'in'}" style="--sc:${s.color}"><b>${m} <i aria-hidden="true">${esc(s.icon)}</i></b><span>${esc(note)}</span></li>`;
+        }).join('\n        ')}
+      </ol>
+      <p class="legend">${SEASONS.map((s) => `<a href="${s.key}.html" style="--sc:${s.color}"${s === cur ? ' aria-current="page"' : ''}><i aria-hidden="true">■</i> ${s.name}</a>`).join(' ')}</p>
+    </section>`;
+}
+
+function seasonPage(s) {
+  const url = seasonUrl(s), picks = picksOf(s), image = `${SITE}/og/season-${s.key}.jpg`, hero = BOOK[s.book[0]];
+  const org = { '@type': 'Organization', name: BRAND, url: `${SITE}/korea.html` };
+  const article = ld({
+    '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.desc, url, mainEntityOfPage: url, image, inLanguage: 'en',
+    dateModified: today, about: { '@type': 'Country', name: 'South Korea' }, author: org, publisher: org,
+  });
+  const list = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: `${s.name} in Korea: heritage highlights`, itemListElement: picks.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: placeUrl(p.it), name: p.it.nameEn })) });
+  return `${head({ title: fitTitle(s.title), desc: s.desc, url, image, type: 'article', color: s.color })}
+  ${topbar('seasons')}
+  <main id="main" class="season">
+  ${crumbs([['Korea', '../places/', `${SITE}/places/`], ['Seasons', './', `${SITE}/seasons/`], [s.name, '', url]])}
+  ${article}
+  ${list}
+    <section class="hero">
+      <div class="art">
+        <canvas class="model" data-model="${s.model}" data-season="${s.fx}" data-spin role="img" aria-label="Rotating 3D ASCII model of ${esc(ITEMS.find((x) => x.key === s.model).nameEn)} with ${FX_NAME[s.fx]} falling in ASCII"></canvas>
+        <p class="artcap" aria-hidden="true">live 3D · ${s.name.toLowerCase()} · ${monthSpan(s).toLowerCase()}</p>
+      </div>
+      <div class="intro">
+        <p class="kicker">Season guide · ${monthSpan(s)}</p>
+        <h1>${esc(s.h1)}</h1>
+        <p class="lede">${esc(s.lede)}</p>
+        <div class="timing">
+          <p class="kicker">When · ${TYP}</p>
+          <dl>
+            ${s.timing.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n            ')}
+          </dl>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="${hero.partner}" data-partner-id="PARTNER_ID_TODO" data-slot="season-hero:${s.key}">${esc(hero.title())} →</a>
+          <a class="btn" href="#picks">See the ${picks.length} picks ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="nearby" id="picks" aria-labelledby="picks-h">
+      <p class="kicker">${picks.length} places · ${TYP}</p>
+      <h2 id="picks-h">Where ${s.name.toLowerCase()} shines</h2>
+      <ol class="grid wide">
+        ${picks.map((p, i) => card(p.it, i, p.why, `<span class="when">${esc(p.when)} · ${esc(regionOf(p.it).nameEn)}</span>`)).join('\n        ')}
+      </ol>
+    </section>
+${calendar(s)}
+${bookBlock({ key: s.key, nameEn: 'Korea' }, { nameEn: 'Korea' }, s.book, `season:${s.key}`)}
+${adSlot(`season-mid-${s.key}`)}
+
+    <section class="faq" aria-labelledby="faq-h">
+      <p class="kicker">FAQ</p>
+      <h2 id="faq-h">${s.name} questions</h2>
+      ${s.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
+    </section>
+
+    <section class="nearby" aria-labelledby="other-h">
+      <p class="kicker">Keep going</p>
+      <h2 id="other-h">Other seasons</h2>
+      <ul class="regions">
+        ${SEASONS.filter((x) => x !== s).map((x) => `<li><a href="${x.key}.html" style="--c:${x.color}"><b>${x.name}</b> <span>${esc(x.banner.en[1])}</span><small>${monthSpan(x)} →</small></a></li>`).join('\n        ')}
+      </ul>
+    </section>
+  </main>
+${footer()}`;
+}
+
+function seasonsHub() {
+  const url = `${SITE}/seasons/`;
+  const title = 'Best Time to Visit Korea: A Season-by-Season Travel Guide';
+  const desc = 'Cherry blossoms, summer sea, autumn leaves and winter snow: when to visit Korea (typical timing) and which heritage sights shine in each season.';
+  const json = ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, hasPart: SEASONS.map((s) => ({ '@type': 'Article', headline: s.title, url: seasonUrl(s) })) });
+  return `${head({ title: fitTitle(title), desc, url, image: `${SITE}/og/season-index.jpg` })}
+  ${topbar('seasons')}
+  <main id="main" class="season">
+  ${crumbs([['Korea', '../places/', `${SITE}/places/`], ['Seasons', '', url]])}
+  ${json}
+    <section class="hubhead">
+      <p class="kicker">Best time to visit</p>
+      <h1>Korea, season by season</h1>
+      <p class="lede">The same palaces, temples and coasts change with every season. Pick yours: each guide lists the places that shine, with typical timing that varies by year.</p>
+    </section>
+    <ul class="stiles">
+      ${SEASONS.map((s) => `<li style="--c:${s.color}"><a href="${s.key}.html">
+        <canvas class="model" data-model="${s.model}" data-season="${s.fx}" data-spin aria-hidden="true"></canvas>
+        <span class="kicker">${monthSpan(s)}</span>
+        <b>${s.name} <i aria-hidden="true">${esc(s.icon)}</i></b>
+        <span>${esc(s.banner.en[1])}</span>
+        <small>${picksOf(s).slice(0, 3).map((p) => esc(short(p.it))).join(' · ')} →</small>
+      </a></li>`).join('\n      ')}
+    </ul>
+${calendar(null)}
+${adSlot('seasons-hub')}
+  </main>
+${footer()}`;
+}
+
 // ---------------------------------------------------------------------------
 // Self-check, then write
 // ---------------------------------------------------------------------------
@@ -453,6 +606,25 @@ for (const r of REGIONS) assert(COLOR[r.key] && BOOK_BY_REGION[r.key], `${r.key}
 assert.strictEqual(ro('경복궁'), '경복궁으로'); assert.strictEqual(ro('부산타워'), '부산타워로'); assert.strictEqual(ro('한라산'), '한라산으로');
 assert.strictEqual(clip('one two three', 8), 'one two…');
 assert(placePage(ITEMS[0]).includes(`href="../postcard.html?m=${ITEMS[0].key}#make"`), 'place page: postcard CTA missing');
+// seasons: every month in exactly one season, picks are real items, titles fit, OG cards exist
+assert.strictEqual(MONTHS.length, 12);
+for (let m = 1; m <= 12; m++) assert.strictEqual(SEASONS.filter((s) => s.months.includes(m)).length, 1, `month ${m} must be in exactly one season`);
+assert.strictEqual(seasonOfMonth(12).key, 'winter'); assert.strictEqual(seasonOfMonth(4).key, 'spring-blossom');
+assert.strictEqual(monthSpan(seasonOfMonth(1)), 'Dec – Feb');
+assert(fs.existsSync(path.join(ROOT, 'og/season-index.jpg')), 'og/season-index.jpg missing (screenshot og.html?season=index)');
+for (const s of SEASONS) {
+  assert(new RegExp(`\\b${s.fx}: \\[`).test(models), `${s.key}: no fx '${s.fx}' in heritage3d.js`);
+  assert(ITEMS.some((x) => x.key === s.model), `${s.key}: unknown model ${s.model}`);
+  assert(s.picks.length >= 5, `${s.key}: too few picks`);
+  for (const [k] of s.picks) assert(ITEMS.some((x) => x.key === k), `${s.key}: unknown pick ${k}`);
+  assert(fitTitle(s.title).length <= 70 && s.desc.length <= 160, `${s.key}: title / description too long`);
+  for (const b of s.book) assert(BOOK[b], `${s.key}: unknown booking slot ${b}`);
+  for (const l of ['en', 'ja', 'zh', 'ko']) assert(s.banner[l] && s.banner[l].length === 2, `${s.key}: banner.${l}`);
+  assert(fs.existsSync(path.join(ROOT, `og/season-${s.key}.jpg`)), `og/season-${s.key}.jpg missing (screenshot og.html?season=${s.key})`);
+  assert(seasonPage(s).includes('typical, varies by year'), `${s.key}: timing not labelled typical`);
+}
+assert(placePage(ITEMS.find((x) => x.key === 'bulguksa')).includes('class="lit"'), 'place page: best-season block not lit for a pick');
+assert(regionPage(REGIONS[0]).includes('../seasons/winter.html'), 'region page: no season links');
 
 const out = [];
 const write = (rel, html) => {
@@ -463,9 +635,10 @@ const write = (rel, html) => {
 for (const it of ITEMS) write(`places/${it.key}.html`, placePage(it));
 for (const r of REGIONS) write(`regions/${r.key}.html`, regionPage(r));
 write('places/index.html', hubPage());
+for (const s of SEASONS) write(`seasons/${s.key}.html`, seasonPage(s));
+write('seasons/index.html', seasonsHub());
 
-const today = new Date().toISOString().slice(0, 10);
-const locs = ['korea.html', 'heritage.html', 'postcard.html', 'places/', ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
+const locs = ['korea.html', 'heritage.html', 'postcard.html', 'places/', 'seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`), ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locs.map((l) => `  <url><loc>${SITE}/${l}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
