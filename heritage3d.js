@@ -1366,8 +1366,9 @@
         if (!cover[id]) continue;
         let code;
         // outline: this cell sits clearly in front of a neighbour (depth step) or on a sharp light change
-        const zl = c > 0 ? cd[id - 1] : -2 * Rs, zr = c < cols - 1 ? cd[id + 1] : -2 * Rs;
-        const zu = r > 0 ? cd[id - cols] : -2 * Rs, zd = r < rows - 1 ? cd[id + cols] : -2 * Rs;
+        // the buffer border is not an edge of the model (matters when the zoomed map runs off it)
+        const zl = c > 0 ? cd[id - 1] : cd[id], zr = c < cols - 1 ? cd[id + 1] : cd[id];
+        const zu = r > 0 ? cd[id - cols] : cd[id], zd = r < rows - 1 ? cd[id + cols] : cd[id];
         const gx = (c < cols - 1 ? cl[id + 1] : 0) - (c > 0 ? cl[id - 1] : 0);
         const gy = (r < rows - 1 ? cl[id + cols] : 0) - (r > 0 ? cl[id - cols] : 0);
         const front = cd[id] - Math.min(zl, zr, zu, zd) > dz;

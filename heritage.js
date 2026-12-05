@@ -535,7 +535,7 @@
     const ztTarget = home.focus ? 1 : 0;
     if (home.zt !== ztTarget) {
       home.zt = clamp(home.zt + Math.sign(ztTarget - home.zt) * (dt / 0.8), 0, 1);
-      if (home.zt === 0) home.fkey = null;
+      if (home.zt === 0 && !home.focus) home.fkey = null; // a first frame with dt <= 0 must not drop a new focus
       state.dirty = true;
     }
     rpanelEl.classList.toggle('out', !(state.cur === 0 && home.focus && home.zt > 0.6 && !moving));
@@ -596,5 +596,8 @@
   window.addEventListener('resize', resize);
   resize();
   setCurrent(0);
+  // deep link from the landing page (korea.html): heritage.html#seoul opens straight on that region
+  const deep = REGIONS.find((r) => `#${r.key}` === location.hash);
+  if (deep) { openMap(); home.mt = 1; focusRegion(deep.key); }
   requestAnimationFrame(frame);
 })();
