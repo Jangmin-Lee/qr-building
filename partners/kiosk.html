@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Korea in ASCII Live: Lobby &amp; Event Screen Loop | Korea in ASCII</title>
+  <meta name="description" content="A looping 3D ASCII display of Korean heritage for hotel lobbies, arrival halls, tourist information centres and Korea events, with a QR code to each guide.">
+  <link rel="canonical" href="https://korea-in-ascii.example/partners/kiosk.html">
+  <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/partners/kiosk.html">
+  <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/partners/kiosk.html">
+  <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
+  <meta name="theme-color" content="#05060a">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Korea in ASCII">
+  <meta property="og:title" content="Korea in ASCII Live: Lobby &amp; Event Screen Loop | Korea in ASCII">
+  <meta property="og:description" content="A looping 3D ASCII display of Korean heritage for hotel lobbies, arrival halls, tourist information centres and Korea events, with a QR code to each guide.">
+  <meta property="og:url" content="https://korea-in-ascii.example/partners/kiosk.html">
+  <meta property="og:image" content="https://korea-in-ascii.example/og/gyeongbokgung.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Korea in ASCII Live: Lobby &amp; Event Screen Loop | Korea in ASCII">
+  <meta name="twitter:description" content="A looping 3D ASCII display of Korean heritage for hotel lobbies, arrival halls, tourist information centres and Korea events, with a QR code to each guide.">
+  <meta name="twitter:image" content="https://korea-in-ascii.example/og/gyeongbokgung.jpg">
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <link rel="stylesheet" href="../site.css">
+  
+</head>
+<body style="--c: #e8b23a">
+  <a class="skip" href="#main">Skip to content</a>
+  
+  <header class="top">
+    <a class="logo" href="../korea.html" aria-label="Korea in ASCII: home"><span style="color:#d9473a">K</span><span style="color:#3fa36a">O</span><span style="color:#3b7cc4">R</span><span style="color:#e8b23a">E</span><span style="color:#f2efe6">A</span><small> in ASCII</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">≡</span></button>
+    <nav class="regnav" id="site-menu" aria-label="Site">
+      <a href="../regions/seoul.html" style="--c:#e04b3c">Seoul</a>
+      <a href="../regions/gyeongju.html" style="--c:#e8b23a">Gyeongju</a>
+      <a href="../regions/jeju.html" style="--c:#46b37a">Jeju</a>
+      <a href="../regions/busan.html" style="--c:#3f8fd8">Busan</a>
+      <a href="../places/">All places</a>
+      <a href="../seasons/">Seasons</a>
+      <a href="../heritage.html">3D map</a>
+      <a href="../hangul.html">Learn Hangul</a>
+      <a class="pc" href="../postcard.html">Postcard ✉</a>
+    </nav>
+  </header>
+  <main id="main" class="partners">
+    <section class="hero">
+      <div class="art">
+        <canvas class="model" data-model="gyeongbokgung" data-spin role="img" aria-label="Rotating 3D ASCII model of Gyeongbokgung Palace, as shown on the kiosk"></canvas>
+        <p class="artcap" aria-hidden="true">live 3D · kiosk preview</p>
+      </div>
+      <div class="intro">
+        <p class="kicker">For hotels, airports &amp; events</p>
+        <h1>Korea in ASCII Live</h1>
+        <p class="nameko">Korean heritage, turning on your screen</p>
+        <p class="lede">A full-screen loop of Korean palaces, temples, volcanoes and national treasures (40 to choose from), each a rotating 3D model drawn in text. Every place comes with a big bilingual title and a QR code that opens its visitor guide on the guest's own phone: hours, how to get there, and the Korean name to show a taxi driver.</p>
+        <p class="lede">Made for hotel lobbies, airport arrival halls, tourist information centres and Korea events abroad. It runs in a browser: nothing to install, no camera, no sign-in.</p>
+        <div class="cta">
+          <a class="btn primary" href="../kiosk.html" target="_blank" rel="noopener">Open the live demo ↗</a>
+          <a class="btn" href="../kiosk.html?orientation=portrait&amp;region=busan&amp;lang=ja" target="_blank" rel="noopener">Portrait · Busan · 日本語 ↗</a>
+        </div>
+        <p class="disclose">To arrange a pilot: contact details coming soon<span data-sponsor-only hidden> (<code>PARTNER_CONTACT_TODO</code>)</span>.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="what-h">
+      <p class="kicker">On the screen</p>
+      <h2 id="what-h">What guests see</h2>
+      <dl class="facts">
+        <div><dt>Attract loop</dt><dd>One place every 12 seconds (you choose 6–120), with a progress line and a cross-fade.</dd></div>
+        <div><dt>Bilingual titles</dt><dd>The name in English, 日本語, 中文 or ไทย above the Korean name in Hangul. Places without a translation yet show English.</dd></div>
+        <div><dt>QR to the guide</dt><dd>A dark-on-white code for each place, linking to its guide page on this site.</dd></div>
+        <div><dt>Touch mode</dt><dd>A tap opens a place card: a larger QR code, "scan to read on your phone", language buttons and the other places.</dd></div>
+        <div><dt>Portrait or landscape</dt><dd>Laid out for 1080×1920 totems and 1920×1080 wall screens; it follows the screen unless you fix it.</dd></div>
+        <div><dt>Built for always-on</dt><dd>Slow drift against burn-in, no network after load, no data collected on the screen.</dd></div>
+      </dl>
+    </section>
+
+    <section class="book" aria-labelledby="pkg-h">
+      <p class="kicker">Packages</p>
+      <h2 id="pkg-h">Three ways to run it</h2>
+      <div class="cards">
+        <div class="bcard" data-package="lobby-loop">
+          <span class="bicon" aria-hidden="true">[==]</span>
+          <b>Lobby loop</b>
+          <span>A screen in a hotel lobby, lounge or tourist information centre.</span>
+          <ul class="pkg"><li>The attract loop on any screen with a browser</li><li>Your venue name on screen</li><li>Region, language, layout and timing set in the link</li></ul>
+          <p class="disclose">Pricing on request<span data-sponsor-only hidden> · <code>KIOSK_PRICE_TODO</code></span></p>
+        </div>
+        <div class="bcard" data-package="touch-point">
+          <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
+          <b>Touch point</b>
+          <span>A touch screen where guests stop and plan.</span>
+          <ul class="pkg"><li>Everything in Lobby loop</li><li>Tap to open a place card with a large QR code</li><li>Guests switch between EN, 日本語, 中文 and ไทย on the card</li></ul>
+          <p class="disclose">Pricing on request<span data-sponsor-only hidden> · <code>KIOSK_PRICE_TODO</code></span></p>
+        </div>
+        <div class="bcard" data-package="event-edition">
+          <span class="bicon" aria-hidden="true">[**]</span>
+          <b>Event edition</b>
+          <span>Korea weeks, K-culture festivals and trade fairs abroad.</span>
+          <ul class="pkg"><li>A playlist chosen for the event</li><li>Headline language for the host country</li><li>A new 3D ASCII model of a place you choose (quoted separately)</li></ul>
+          <p class="disclose">Pricing on request<span data-sponsor-only hidden> · <code>KIOSK_PRICE_TODO</code></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="setup-h">
+      <p class="kicker">Setup</p>
+      <h2 id="setup-h">Running in five steps</h2>
+      <ol class="steps">
+        <li><b>Pick a screen.</b> Any display driven by a recent desktop browser (Chrome or Edge) runs the loop; a touch screen adds the place card. Signage players with a web-page app should work too, but each model is still to be tested.</li>
+        <li><b>Build your link.</b> Start from <code>https://korea-in-ascii.example/kiosk.html</code> and add the settings below, e.g. <code>kiosk.html?region=busan&amp;lang=ja&amp;orientation=portrait&amp;brand=Hotel%20Name</code>.</li>
+        <li><b>Open it full screen.</b> In Chrome, start the browser with <code>--kiosk</code> and the link, or use your player's full-screen web app. Turn off the screen saver and sleep.</li>
+        <li><b>Let it load once.</b> After the first load the loop makes no further network requests, so a weak lobby connection does not stall it. A browser restart needs the network again.</li>
+        <li><b>Leave it running.</b> The layout drifts a few pixels over minutes against burn-in, and a touched card closes itself after 60 seconds without input.</li>
+      </ol>
+      <div class="tablewrap">
+      <table class="params">
+        <caption>Link settings for kiosk.html</caption>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Values</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>region</code></th><td>seoul | gyeongju | jeju | busan</td><td>Loop one region's 10 places. Default: 12 highlights from all 4 regions.</td></tr>
+          <tr><th scope="row"><code>lang</code></th><td>en | ja | zh | th</td><td>Fix the headline language. Default: rotate EN → 日本語 → 中文 → ไทย, one per place.</td></tr>
+          <tr><th scope="row"><code>orientation</code></th><td>portrait | landscape</td><td>Force a layout. Default: follow the screen (1080×1920 or 1920×1080).</td></tr>
+          <tr><th scope="row"><code>interval</code></th><td>6–120</td><td>Seconds per place. Default: 12.</td></tr>
+          <tr><th scope="row"><code>brand</code></th><td>text, up to 40 characters</td><td>Your venue name in the top corner, e.g. brand=Hotel%20Name.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <details><summary>Does the screen collect any data?</summary><p>No. There is no camera, microphone, sign-in or form. The QR links carry <code>utm_source=kiosk</code>, so scans can be counted on the guide site once its analytics are connected.</p></details>
+      <details><summary>Are the facts on the guide pages checked?</summary><p>Each guide page marks which visitor facts were compared with official sources and on what date, and which are still to verify. Hours and fees change, so the pages also point to VisitKorea and the 1330 Korea Travel Hotline.</p></details>
+      <details><summary>Which languages are there?</summary><p>Headlines and the scan prompt rotate through English, Japanese, Chinese (Simplified) and Thai. Japanese and Chinese place names exist for the 12 highlights in the default loop; other places show their English name. Translations are awaiting native review.</p></details>
+      <details><summary>What hardware has it been tested on?</summary><p>So far only a desktop Chromium browser, at 1920×1080, 1080×1920, 1440×900 and a 390×844 phone size. Tests on signage players, smart TVs and kiosk tablets are still to do.</p></details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="ascii" aria-hidden="true">· · · ─── ✦ ─── · · ·</p>
+    <nav aria-label="Guides">
+      <a href="../regions/seoul.html">Things to do in Seoul</a>
+      <a href="../regions/gyeongju.html">Things to do in Gyeongju</a>
+      <a href="../regions/jeju.html">Things to do in Jeju</a>
+      <a href="../regions/busan.html">Things to do in Busan</a>
+      <a href="../places/">All 40 places</a>
+      <a href="../seasons/">Best time to visit: Korea by season</a>
+      <a href="../heritage.html">3D ASCII map</a>
+      <a href="../postcard.html">Your name in Korean: postcard</a>
+      <a href="../hangul.html">Learn to read Hangul in 4 lessons</a>
+      <a href="../korea.html">Home</a>
+      <a href="../partners/kiosk.html">For hotels &amp; venues: Korea in ASCII Live</a>
+    </nav>
+    <p>Facts marked <i>Checked</i> were compared with the linked sources on that date; details marked <span class="verify">to verify</span> are not yet confirmed. Hours, fees and closures change at short notice: always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
+    <p lang="ko">방문 정보는 표시된 날짜에 출처와 대조했지만 바뀔 수 있습니다. 방문 전 VisitKorea 공식 페이지를 확인하거나 1330 관광안내전화에 문의하세요.</p>
+  </footer>
+  <script src="../heritage3d.js"></script>
+  <script src="../site.js"></script>
+  <script src="../menu.js"></script>
+</body>
+</html>
