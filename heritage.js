@@ -33,6 +33,7 @@
   const mapR = Heritage3D.create('korea');
   const CELL_W_3D = { desktop: 4.5, mobile: 3.2 }; // css px per character
   const SPIN = 0.22; // rad/s
+  const pace = Heritage3D.pace; // shared DPR cap / fps / adaptive quality (heritage3d.js)
 
   const L = {};
   const state = { p: 0, cur: -1, dirty: true };
@@ -43,7 +44,7 @@
   function resize() {
     const W = window.innerWidth;
     const H = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = pace.dpr();
     const mobile = W < 900;
     Object.assign(L, {
       W, H, dpr, mobile,
@@ -185,9 +186,9 @@
   // Rotating 3D model, re-rendered at most 30 times a second
   function ensureModel(s, box, now) {
     const bw = Math.round(box.w * L.dpr), bh = Math.round(box.h * L.dpr), key = `${bw}x${bh}`;
-    if (s.bmp && s.bmpKey === key && now - s.t3d < 1 / 30) return;
+    if (s.bmp && s.bmpKey === key && now - s.t3d < 1 / pace.fps) return;
     if (!s.r3d) s.r3d = Heritage3D.create(s.item.key);
-    const out = s.r3d.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr, 0.7 + (reducedMotion ? 0 : now * SPIN));
+    const out = s.r3d.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr * pace.cell, 0.7 + (reducedMotion ? 0 : now * SPIN));
     s.bmp = out.canvas;
     s.bmpKey = key;
     s.t3d = now;
@@ -208,7 +209,7 @@
       const box = L.map, bw = Math.round(box.w * L.dpr), bh = Math.round(box.h * L.dpr);
       const zt = smooth(s.zt), g = s.fkey && mapR.regions[s.fkey];
       const view = g ? { at: g.at, r: g.r, e: zt, fit: L.focus.r * L.dpr, sx: (L.focus.x - box.x) * L.dpr, sy: (L.focus.y - box.y) * L.dpr, dim: 0.88 } : null;
-      mapR.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr, reducedMotion ? 0 : 0.17 * (1 - 0.7 * zt) * Math.sin(now * 0.35), view);
+      mapR.frame(bw, bh, (L.mobile ? CELL_W_3D.mobile : CELL_W_3D.desktop) * L.dpr * pace.cell, reducedMotion ? 0 : 0.17 * (1 - 0.7 * zt) * Math.sin(now * 0.35), view);
       const [x, y, w, h] = place(box), k = w / bw;
       ctx.globalAlpha = alpha * mt;
       ctx.drawImage(mapR.canvas, x, y, w, h);
@@ -220,11 +221,12 @@
     }
     ctx.globalAlpha = 1;
     const la = alpha * mt * (1 - smooth(s.zt));
+    const widths = regionEls.map((el) => el.offsetWidth); // all layout reads before the style writes below (one layout, not one per label)
     regionEls.forEach((el, i) => {
       const a = s.anchors[i];
       if (!a) return;
       // keep the label on screen: the phone map runs to the edges
-      const side = labelSide(REGIONS[i]), w = el.offsetWidth, x = side === 'left' ? Math.max(a.lx, w + 4) : clamp(a.lx, w / 2 + 4, L.W - w / 2 - 4);
+      const side = labelSide(REGIONS[i]), w = widths[i], x = side === 'left' ? Math.max(a.lx, w + 4) : clamp(a.lx, w / 2 + 4, L.W - w / 2 - 4);
       el.style.transform = `translate(${x}px, ${a.ly}px) ${{ below: 'translate(-50%, 0)', left: 'translate(-100%, -50%)' }[side] || 'translate(-50%, -100%)'}`;
       el.style.opacity = String(la);
       el.style.pointerEvents = la > 0.6 ? 'auto' : 'none';
@@ -524,8 +526,10 @@
   // ---------------------------------------------------------------------------
   // Loop
   // ---------------------------------------------------------------------------
-  let lastT = performance.now() / 1000;
+  let lastT = performance.now() / 1000, lastDraw = 0;
   function frame(ms) {
+    requestAnimationFrame(frame);
+    if (!pace.tick(ms)) return;
     const now = ms / 1000;
     const dt = Math.min(0.05, now - lastT);
     lastT = now;
@@ -540,7 +544,8 @@
     heroEl.style.opacity = String(clamp(1 - p * 2.2, 0, 1) * (1 - home.mt));
     const mtTarget = home.map ? 1 : 0;
     if (home.mt !== mtTarget) { home.mt = clamp(home.mt + Math.sign(mtTarget - home.mt) * (dt / 0.9), 0, 1); state.dirty = true; }
-    if (home.mt > 0 && p < 1.25 && !reducedMotion) state.dirty = true;
+    // idle sway / spin redraws at pace.fps; scrolling and transitions (state.dirty) redraw every frame
+    let anim = home.mt > 0 && p < 1.25 && !reducedMotion;
     const ztTarget = home.focus ? 1 : 0;
     if (home.zt !== ztTarget) {
       home.zt = clamp(home.zt + Math.sign(ztTarget - home.zt) * (dt / 0.8), 0, 1);
@@ -556,12 +561,13 @@
         state.dirty = true;
       }
     }
-    if (!reducedMotion && slides.some((s, i) => !s.hero && Math.abs(i - p) < 1.25 && s.t < 1)) state.dirty = true;
-    if (state.dirty) {
+    if (!reducedMotion && slides.some((s, i) => !s.hero && Math.abs(i - p) < 1.25 && s.t < 1)) anim = true;
+    if (state.dirty || (anim && now - lastDraw >= 1 / pace.fps - 0.004)) {
       state.dirty = false;
+      lastDraw = now;
       draw(now);
+      pace.drew();
     }
-    requestAnimationFrame(frame);
   }
 
   // ---------------------------------------------------------------------------

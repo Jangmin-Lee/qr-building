@@ -114,30 +114,36 @@
   // ---------------------------------------------------------------------------
   // 3D models: animate the visible ones (<= 30 fps); "still" ones render once
   // ---------------------------------------------------------------------------
+  const pace = Heritage3D.pace; // shared DPR cap / fps / adaptive quality (heritage3d.js)
   const models = [];
   const io = new IntersectionObserver((es) => es.forEach((e) => { const m = models.find((q) => q.cv === e.target); if (m) m.vis = e.isIntersecting; }));
+  // w / h: CSS size from the ResizeObserver, so the frame loop never reads layout; a new size redraws a still model
+  const ro = new ResizeObserver((es) => es.forEach((e) => { const m = models.find((q) => q.cv === e.target); if (m) { m.w = e.contentRect.width; m.h = e.contentRect.height; m.done = false; } }));
+  addEventListener('resize', () => models.forEach((m) => { m.done = false; })); // also fired when pace lowers the DPR
   function addModel(cv, key, still = false) {
-    const m = { cv, key, still, vis: false, r3d: null, t: 0, done: false, w: 0 };
+    const m = { cv, key, still, vis: false, r3d: null, t: 0, done: false, w: 0, h: 0 };
     models.push(m);
-    io.observe(cv);
+    io.observe(cv); ro.observe(cv);
   }
   function tick(ms) {
+    requestAnimationFrame(tick);
+    if (!pace.tick(ms)) return;
     const now = ms / 1000;
     for (const m of models) {
-      if (!m.vis || !m.cv.isConnected || (m.still && m.done && m.w === m.cv.clientWidth) || now - m.t < 1 / 30) continue;
-      const dpr = Math.min(devicePixelRatio || 1, 2), w = m.cv.clientWidth, h = m.cv.clientHeight;
+      if (!m.vis || !m.cv.isConnected || (m.still && m.done) || now - m.t < 1 / pace.fps) continue;
+      const dpr = pace.dpr(), w = m.w, h = m.h;
       if (!w || !h) continue;
       const bw = Math.round(w * dpr), bh = Math.round(h * dpr);
       m.r3d = m.r3d || Heritage3D.create(m.key);
-      const cell = (w < 260 ? 2.6 : innerWidth < 700 ? 3.2 : 4) * dpr;
+      const cell = (w < 260 ? 2.6 : innerWidth < 700 ? 3.2 : 4) * dpr * pace.cell;
       const out = m.r3d.frame(bw, bh, cell, 0.7 + (reducedMotion || m.still ? 0 : now * 0.3));
       if (m.cv.width !== bw || m.cv.height !== bh) { m.cv.width = bw; m.cv.height = bh; }
       const g = m.cv.getContext('2d');
       g.clearRect(0, 0, bw, bh);
       g.drawImage(out.canvas, 0, 0);
-      m.t = now; m.done = true; m.w = w;
+      m.t = now; m.done = true;
+      pace.drew();
     }
-    requestAnimationFrame(tick);
   }
 
   // ---------------------------------------------------------------------------
@@ -353,7 +359,7 @@
         ${on ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.nameEn)} ↗</a>` : ''}
       </li>`;
     }).join('');
-    for (let i = models.length - 1; i >= 0; i--) if (!models[i].cv.isConnected) { io.unobserve(models[i].cv); models.splice(i, 1); }
+    for (let i = models.length - 1; i >= 0; i--) if (!models[i].cv.isConnected) { io.unobserve(models[i].cv); ro.unobserve(models[i].cv); models.splice(i, 1); }
     grid.querySelectorAll('canvas[data-k]').forEach((cv) => addModel(cv, cv.dataset.k, true));
   }
 
