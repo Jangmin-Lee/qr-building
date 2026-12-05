@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Demo: Korea in ASCII widgets in a travel blog post</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fbfaf7; color: #26231e; font: 18px/1.7 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+    a { color: #9b3b22; }
+    a:focus-visible { outline: 2px solid #9b3b22; outline-offset: 2px; }
+    .demo-banner { position: sticky; top: 0; z-index: 2; margin: 0; padding: 10px 16px; background: #05060a; color: #ece9e2; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; text-align: center; }
+    .demo-banner a { color: #e8b23a; }
+    .blog-head { border-bottom: 1px solid #e6e1d6; padding: 18px 20px; text-align: center; }
+    .blog-name { font: italic 700 22px/1 Georgia, serif; letter-spacing: 0.01em; }
+    .blog-nav { margin-top: 8px; font: 13px/1 system-ui, sans-serif; color: #8a8478; letter-spacing: 0.12em; text-transform: uppercase; }
+    article { max-width: 680px; margin: 0 auto; padding: 40px 20px 64px; }
+    .cat { font: 600 12px/1 system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #9b3b22; }
+    h1 { margin: 10px 0 8px; font-size: clamp(30px, 6vw, 44px); line-height: 1.12; font-weight: 700; }
+    .byline { font: 14px/1.4 system-ui, sans-serif; color: #8a8478; margin-bottom: 28px; }
+    h2 { margin: 44px 0 6px; font-size: 26px; line-height: 1.25; }
+    .float { float: right; width: 280px; margin: 6px 0 12px 24px; }
+    .float .kia-embed-host { margin: 0; }
+    .clear { clear: both; }
+    blockquote { margin: 28px 0; padding: 4px 0 4px 20px; border-left: 3px solid #9b3b22; font-style: italic; color: #5a554b; }
+    footer { text-align: center; font: 13px/1.5 system-ui, sans-serif; color: #8a8478; padding: 24px; border-top: 1px solid #e6e1d6; }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .float { float: none; width: auto; margin: 0; }
+      .float .kia-embed-host { margin: 1.5em auto; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-banner">DEMO · a fictional blog post showing Korea in ASCII widgets in context · <a href="embed-builder.html">Get the widget →</a></p>
+
+  <header class="blog-head">
+    <div class="blog-name">Slow Roads Journal</div>
+    <div class="blog-nav" aria-hidden="true">Asia · Europe · Food · About</div>
+  </header>
+
+  <article>
+    <p class="cat">Korea · Itinerary</p>
+    <h1>Two days in Gyeongju, then a hop to Jeju</h1>
+    <p class="byline">By a fictional travel writer · sample text for this demo</p>
+
+    <p>Most first trips to Korea are all Seoul. This one went south-east instead, to the city that was the capital of Silla for nearly a thousand years, and then across the water to a volcanic island.</p>
+
+    <h2>Day 1: Bulguksa and the stone pagodas</h2>
+    <p>Bulguksa was built to be the Buddha’s land on earth, and its two stone pagodas stand in the main courtyard. Dabotap is the ornate one, all stairs, railings and little lions. It is far easier to understand going round it than in a flat photo, so here it is turning:</p>
+
+    <a class="kia-embed" href="places/bulguksa.html" data-place="bulguksa" data-theme="dark" data-size="m">3D ASCII by Korea in ASCII</a>
+
+    <p>Higher up the mountain is Seokguram, a granite cave temple whose seated Buddha faces the East Sea. Plan the two together; they belong to the same UNESCO listing.</p>
+
+    <h2>Day 2: the old city on foot</h2>
+    <div class="float">
+      <a class="kia-embed" href="places/cheomseongdae.html" data-place="cheomseongdae" data-theme="light" data-size="s">3D ASCII by Korea in ASCII</a>
+    </div>
+    <p>Central Gyeongju is flat and walkable. Start at the Daereungwon tomb complex, where grass-covered royal mounds rise between the streets, then walk on to Cheomseongdae.</p>
+    <p>It was built under Queen Seondeok and is the oldest surviving astronomical observatory in East Asia: a bottle-shaped tower of stone courses with a square window halfway up.</p>
+    <p>Finish at Donggung Palace and Wolji Pond after dark, when the rebuilt pavilions are reflected in the water.</p>
+    <blockquote>Tip: the Korean names are on every card, which helps when you show a taxi driver where you want to go.</blockquote>
+
+    <h2 class="clear">Detour: sunrise on Jeju</h2>
+    <p>Jeju is a short flight away. Seongsan Ilchulbong is a crater rising straight out of the sea on the island’s east coast, and the climb to its rim for sunrise is the classic first morning.</p>
+
+    <a class="kia-embed" href="places/seongsan.html" data-place="seongsan" data-theme="dark" data-size="l">3D ASCII by Korea in ASCII</a>
+
+    <p>After that, the island slows you down: black basalt walls, stone grandfathers at the old town gates, and the haenyeo, the women divers, on the shore.</p>
+  </article>
+
+  <footer>Slow Roads Journal is fictional. Widgets: <a href="embed-builder.html">Korea in ASCII</a>.</footer>
+
+  <script async src="embed.js"></script>
+</body>
+</html>

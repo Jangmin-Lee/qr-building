@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Korea in ASCII · widget</title>
+  <style>html, body { margin: 0; background: transparent; overflow: hidden; }</style>
+</head>
+<body>
+  <!-- iframe target: embed.html?place=bulguksa&theme=light -->
+  <a id="w" class="kia-embed" data-size="fill">3D ASCII by Korea in ASCII</a>
+  <script>
+    (() => {
+      const q = new URLSearchParams(location.search), w = document.getElementById('w');
+      w.dataset.place = q.get('place') || 'bulguksa';
+      w.dataset.theme = q.get('theme') === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <script src="embed.js" async></script>
+</body>
+</html>

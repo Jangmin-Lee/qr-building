@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free 3D ASCII Korea widget for your blog · Korea in ASCII</title>
+  <meta name="description" content="Paste one line and put a rotating 3D ASCII Korean landmark on your travel blog, hotel or K-culture site. 40 places across Seoul, Gyeongju, Busan and Jeju. Free with attribution.">
+  <link rel="stylesheet" href="embed-builder.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="heritage.html"><span aria-hidden="true">▚</span> Korea in ASCII</a>
+    <nav aria-label="Site">
+      <a href="heritage.html">3D map</a>
+      <a href="embed-demo.html">Demo post</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="kicker">Widgets · 위젯</p>
+      <h1>Put a rotating 3D Korean landmark on your page.</h1>
+      <p class="lede">One snippet. 40 heritage sites from Seoul, Gyeongju, Busan and Jeju, drawn live in coloured ASCII. Free for blogs, hotels and K-culture sites as long as the credit link stays.</p>
+    </section>
+
+    <section class="builder" aria-labelledby="b-h">
+      <h2 id="b-h" class="sr-only">Build your widget</h2>
+      <form id="form" class="controls" onsubmit="return false">
+        <label class="field">
+          <span class="label">1 · Place</span>
+          <select id="place"></select>
+        </label>
+
+        <fieldset class="field">
+          <legend class="label">2 · Theme</legend>
+          <div class="seg">
+            <label><input type="radio" name="theme" value="dark" checked><span>Dark</span></label>
+            <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="label">3 · Size</legend>
+          <div class="seg">
+            <label><input type="radio" name="size" value="s"><span>S · 280</span></label>
+            <label><input type="radio" name="size" value="m" checked><span>M · 360</span></label>
+            <label><input type="radio" name="size" value="l"><span>L · 480</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="label">4 · Code</legend>
+          <div class="seg">
+            <label><input type="radio" name="fmt" value="script" checked><span>Script (recommended)</span></label>
+            <label><input type="radio" name="fmt" value="iframe"><span>iframe</span></label>
+          </div>
+          <p id="fmt-note" class="note"></p>
+        </fieldset>
+
+        <div class="field">
+          <label class="label" for="code">5 · Copy &amp; paste into your page</label>
+          <textarea id="code" rows="6" readonly spellcheck="false"></textarea>
+          <div class="row">
+            <button id="copy" type="button" class="btn primary">Copy snippet</button>
+            <span id="copied" class="status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </form>
+
+      <div class="preview">
+        <div class="preview-bar"><span>Live preview</span><span id="dims"></span></div>
+        <div id="stage" class="stage">
+          <iframe id="frame" title="Widget preview" loading="eager"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" aria-labelledby="why-h">
+      <h2 id="why-h">Why sites embed it</h2>
+      <ul class="cards">
+        <li><b>Stops the scroll.</b> A live, turning model in a block of text is the thing readers screenshot.</li>
+        <li><b>Light.</b> About 4 KB gzipped up front. The model loads only when the widget scrolls into view, pauses off-screen and in background tabs, and stays still for readers who ask for reduced motion.</li>
+        <li><b>Safe.</b> Shadow DOM keeps our styles out of yours. No cookies, no tracking.</li>
+        <li><b>Useful.</b> Each card names the place in English and Korean and links to a visitor guide.</li>
+      </ul>
+    </section>
+
+    <section id="pricing" class="pricing" aria-labelledby="p-h">
+      <h2 id="p-h">Plans</h2>
+      <p class="todo-note">Placeholder: paid plans are not on sale yet. Prices and contact are TODO.</p>
+      <div class="tiers">
+        <article class="tier">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <ul>
+            <li>All 40 places, dark &amp; light</li>
+            <li>Script or iframe</li>
+            <li>Keep the “Korea in ASCII” credit link visible and unmodified</li>
+          </ul>
+        </article>
+        <article class="tier">
+          <h3>White-label</h3>
+          <p class="price">PRICE_TODO <small>/ month</small></p>
+          <ul>
+            <li>Your colours and logo on the card</li>
+            <li>Your own call to action (booking, tour page)</li>
+            <li>Small credit instead of the full link</li>
+          </ul>
+          <a class="btn" href="#contact-todo" aria-disabled="true">Contact · PARTNER_EMAIL_TODO</a>
+        </article>
+        <article class="tier">
+          <h3>Custom model</h3>
+          <p class="price">PRICE_TODO <small>one-off</small></p>
+          <ul>
+            <li>We model your hotel, hanok stay or tour stop in 3D ASCII</li>
+            <li>For hotels and tour operators</li>
+            <li>Includes the white-label plan</li>
+          </ul>
+          <a class="btn" href="#contact-todo" aria-disabled="true">Contact · PARTNER_EMAIL_TODO</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Visitor information links point to VisitKorea. Models are hand-built low-poly interpretations, not survey data.</p>
+  </footer>
+
+  <script src="data/heritage.js"></script>
+  <script src="embed-builder.js"></script>
+</body>
+</html>
