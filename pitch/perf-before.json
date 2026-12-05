@@ -1,0 +1,199 @@
+{
+ "method": "scripts/perf-check.js: CPU 4x, mobile 390x844@3 / desktop 1440x900@1, median of 3",
+ "url": "http://localhost:8922",
+ "date": "2026-12-05",
+ "pages": {
+  "korea.html": {
+   "mobile": {
+    "lcpEl": "a.brand",
+    "lcp": 172,
+    "cls": 0,
+    "longMs": 4872,
+    "tbt": 4422,
+    "frameMs": 561.6,
+    "busy": 100,
+    "heapMB": 1.9,
+    "kb": 252
+   },
+   "desktop": {
+    "lcpEl": "a.brand",
+    "lcp": 240,
+    "cls": 0.0387,
+    "longMs": 5074,
+    "tbt": 4624,
+    "frameMs": 573,
+    "busy": 100,
+    "heapMB": 1.9,
+    "kb": 252
+   }
+  },
+  "places/gyeongbokgung.html": {
+   "mobile": {
+    "lcpEl": "h1",
+    "lcp": 304,
+    "cls": 0,
+    "longMs": 1933,
+    "tbt": 543,
+    "frameMs": 48.5,
+    "busy": 100,
+    "heapMB": 1.5,
+    "kb": 195
+   },
+   "desktop": {
+    "lcpEl": "h1",
+    "lcp": 300,
+    "cls": 0,
+    "longMs": 3569,
+    "tbt": 1030,
+    "frameMs": 61.3,
+    "busy": 100,
+    "heapMB": 1.4,
+    "kb": 195
+   }
+  },
+  "regions/busan.html": {
+   "mobile": {
+    "lcpEl": "h1",
+    "lcp": 304,
+    "cls": 0,
+    "longMs": 531,
+    "tbt": 431,
+    "frameMs": 16.8,
+    "busy": 78,
+    "heapMB": 1.5,
+    "kb": 191
+   },
+   "desktop": {
+    "lcpEl": "h1",
+    "lcp": 336,
+    "cls": 0,
+    "longMs": 613,
+    "tbt": 463,
+    "frameMs": 16.9,
+    "busy": 77,
+    "heapMB": 1.4,
+    "kb": 191
+   }
+  },
+  "food/busan.html": {
+   "mobile": {
+    "lcpEl": "h1",
+    "lcp": 232,
+    "cls": 0,
+    "longMs": 375,
+    "tbt": 275,
+    "frameMs": 16.6,
+    "busy": 78,
+    "heapMB": 1.5,
+    "kb": 188
+   },
+   "desktop": {
+    "lcpEl": "p.lede",
+    "lcp": 308,
+    "cls": 0,
+    "longMs": 4748,
+    "tbt": 943,
+    "frameMs": 55.4,
+    "busy": 100,
+    "heapMB": 1.5,
+    "kb": 188
+   }
+  },
+  "food/index.html": {
+   "mobile": {
+    "lcpEl": "p.lede",
+    "lcp": 208,
+    "cls": 0,
+    "longMs": 357,
+    "tbt": 207,
+    "frameMs": 16.6,
+    "busy": 2,
+    "heapMB": 1.5,
+    "kb": 186
+   },
+   "desktop": {
+    "lcpEl": "h1",
+    "lcp": 248,
+    "cls": 0,
+    "longMs": 581,
+    "tbt": 281,
+    "frameMs": 16.6,
+    "busy": 2,
+    "heapMB": 1.6,
+    "kb": 186
+   }
+  },
+  "seasons/winter.html": {
+   "mobile": {
+    "lcpEl": "h1",
+    "lcp": 200,
+    "cls": 0,
+    "longMs": 533,
+    "tbt": 333,
+    "frameMs": 41.2,
+    "busy": 99,
+    "heapMB": 1.5,
+    "kb": 189
+   },
+   "desktop": {
+    "lcpEl": "h1",
+    "lcp": 224,
+    "cls": 0,
+    "longMs": 785,
+    "tbt": 542,
+    "frameMs": 39.3,
+    "busy": 99,
+    "heapMB": 1.5,
+    "kb": 189
+   }
+  },
+  "heritage.html": {
+   "mobile": {
+    "lcpEl": "h1",
+    "lcp": 92,
+    "cls": 0,
+    "longMs": 283,
+    "tbt": 183,
+    "frameMs": 16.6,
+    "busy": 6,
+    "heapMB": 1.4,
+    "kb": 261
+   },
+   "desktop": {
+    "lcpEl": "h1",
+    "lcp": 104,
+    "cls": 0,
+    "longMs": 294,
+    "tbt": 194,
+    "frameMs": 16.6,
+    "busy": 6,
+    "heapMB": 1.4,
+    "kb": 261
+   }
+  },
+  "hangul.html": {
+   "mobile": {
+    "lcpEl": "p.lede",
+    "lcp": 216,
+    "cls": 0,
+    "longMs": 361,
+    "tbt": 228,
+    "frameMs": 16.6,
+    "busy": 2,
+    "heapMB": 1.4,
+    "kb": 238
+   },
+   "desktop": {
+    "lcpEl": "p.lede",
+    "lcp": 252,
+    "cls": 0,
+    "longMs": 785,
+    "tbt": 488,
+    "frameMs": 30.8,
+    "busy": 91,
+    "heapMB": 1.5,
+    "kb": 238
+   }
+  }
+ }
+}

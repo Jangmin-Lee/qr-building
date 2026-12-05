@@ -5,21 +5,22 @@
 (() => {
   'use strict';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pace = Heritage3D.pace; // shared DPR cap / fps / adaptive quality (heritage3d.js)
   const SPIN = 0.22; // rad/s, same as heritage.html
   const views = [];
   // ad slots and partner-ID placeholders stay hidden until sold; ?sponsor=1 shows them for sales demos (hangul.js has the same rule)
   if (new URLSearchParams(location.search).get('sponsor') === '1') document.querySelectorAll('[data-ad-slot], [data-sponsor-only]').forEach((el) => { el.hidden = false; });
 
   function view(cv) {
-    const v = { cv, ctx: cv.getContext('2d'), r: null, on: false, hover: false, spin: cv.hasAttribute('data-spin'), t: 0, yaw0: 0.7, drawn: false };
+    // w / h: CSS size from the ResizeObserver below, so the frame loop never reads layout
+    const v = { cv, ctx: cv.getContext('2d'), r: null, on: false, hover: false, spin: cv.hasAttribute('data-spin'), t: 0, yaw0: 0.7, drawn: false, w: 0, h: 0 };
     v.draw = (now) => {
-      const bw = Math.round(cv.clientWidth * dpr), bh = Math.round(cv.clientHeight * dpr);
+      const dpr = pace.dpr(), bw = Math.round(v.w * dpr), bh = Math.round(v.h * dpr);
       if (!bw || !bh) return;
       if (!v.r) v.r = Heritage3D.create(cv.dataset.model);
       if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
-      const small = cv.clientWidth < 500;
-      const cell = (small ? 3.4 : window.innerWidth < 900 ? 3.2 : 4.5) * dpr;
+      const small = v.w < 500;
+      const cell = (small ? 3.4 : window.innerWidth < 900 ? 3.2 : 4.5) * dpr * pace.cell;
       let yaw = v.yaw0 + v.t * SPIN, zoom = null;
       const g = cv.dataset.focus && v.r.regions && v.r.regions[cv.dataset.focus];
       if (g) {
@@ -64,15 +65,24 @@
     const v = views.find((x) => x.cv === e.target);
     v.on = e.isIntersecting;
   }), { rootMargin: '200px' });
-  views.forEach((v) => io.observe(v.cv));
+  const ro = new ResizeObserver((es) => es.forEach((e) => {
+    const v = views.find((x) => x.cv === e.target);
+    v.w = e.contentRect.width; v.h = e.contentRect.height; v.drawn = false;
+  }));
+  views.forEach((v) => { io.observe(v.cv); ro.observe(v.cv); });
   window.addEventListener('resize', () => views.forEach((v) => { v.drawn = false; }));
+  // thumbnails (no data-spin) wait until the page has loaded and gone idle: the hero and the text come first
+  let thumbs = false;
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  window.addEventListener('load', () => idle(() => { thumbs = true; }, { timeout: 1500 }));
 
-  // one loop for all canvases, at most ~30 fps; first frames are spread out so the page stays responsive
+  // one loop for all canvases, at most pace.fps (30 unless the device is slow); one first frame per tick so the page stays responsive
   let last = 0;
   function loop(ms) {
     requestAnimationFrame(loop);
+    if (!pace.tick(ms)) return;
     const now = ms / 1000, dt = Math.min(0.1, now - last);
-    if (dt < 1 / 31) return;
+    if (dt < 1 / (pace.fps + 1)) return;
     last = now;
     let fresh = 0;
     for (const v of views) {
@@ -80,7 +90,8 @@
       const moving = !reduced && (v.spin || v.hover);
       if (moving) v.t += dt;
       if (moving || !v.drawn) {
-        if (!v.drawn && ++fresh > 2) continue;
+        if (!v.drawn && (++fresh > 1 || (!v.spin && !thumbs))) continue;
+        if (v.drawn) pace.drew(); // one-off first frames (mesh build) are not judged by pace
         v.draw(now);
       }
     }

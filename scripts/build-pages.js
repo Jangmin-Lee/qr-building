@@ -326,9 +326,9 @@ function footer() {
     <p>Facts marked <i>Checked</i> were compared with the linked sources on that date; details marked <span class="verify">to verify</span> are not yet confirmed. Hours, fees and closures change at short notice: always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
     <p lang="ko">방문 정보는 표시된 날짜에 출처와 대조했지만 바뀔 수 있습니다. 방문 전 VisitKorea 공식 페이지를 확인하거나 1330 관광안내전화에 문의하세요.</p>
   </footer>
-  <script src="../heritage3d.js"></script>
-  <script src="../site.js"></script>
-  <script src="../menu.js"></script>
+  <script src="../heritage3d.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="../menu.js" defer></script>
 </body>
 </html>
 `;
@@ -1121,6 +1121,30 @@ assert.strictEqual(KIOSK.guideUrl(SITE + '/', 'jongmyo'), `${SITE}/places/jongmy
 const kHtml = fs.readFileSync(path.join(ROOT, 'kiosk.html'), 'utf8'), kJs = fs.readFileSync(path.join(ROOT, 'kiosk.js'), 'utf8');
 assert(!/(src|href)="(https?:)?\/\//.test(kHtml) && !/fetch\(|XMLHttpRequest|import\(/.test(kJs), 'kiosk: must not load anything from the network');
 assert(['site-config.js', 'data/heritage.js', 'data/i18n.js', 'vendor/qrcode.js', 'heritage3d.js', 'kiosk.js'].every((f) => kHtml.includes(`src="${f}"`)), 'kiosk.html: script missing');
+// Heritage3D.pace (adaptive quality): full quality on a fast device, one step down per slow 1 s window, rest after a slow frame,
+// Save-Data starts lower, hidden tabs draw nothing
+const paceWith = ({ saveData = false, dpr = 3, hidden = false } = {}) => {
+  const w = { devicePixelRatio: dpr, matchMedia: () => ({ matches: false }), resized: 0 };
+  w.dispatchEvent = () => { w.resized++; };
+  vm.runInNewContext(models, { window: w, document: { hidden, addEventListener() {} }, navigator: { connection: { saveData } }, Event: class {}, Math, Float32Array, Uint32Array, Uint8Array, Array, Object, Infinity });
+  return [w.Heritage3D.pace, w];
+};
+// a page that draws on every frame it may, each drawing frame taking `cost` ms (rAF at 60 Hz otherwise); returns frames drawn
+const runPace = (p, cost, from, to) => { let drawn = 0; for (let t = from; t < to;) { if (p.tick(t)) { p.drew(); drawn++; t += Math.max(cost, 16.7); } else t += 16.7; } return drawn; };
+{
+  const [fast] = paceWith();
+  assert.strictEqual(runPace(fast, 16.7, 0, 5000), 300, 'pace: a 60 Hz device draws every frame it asks for');
+  assert.deepStrictEqual([fast.level, fast.dpr(), fast.fps, fast.cell], [0, 2, 30, 1], 'pace: a 60 Hz device stays at full quality (DPR 2, 30 fps)');
+  const [slow, sw] = paceWith();
+  runPace(slow, 120, 0, 2600);
+  assert.deepStrictEqual([slow.level, slow.dpr(), slow.fps, sw.resized], [1, 1.5, 20, 1], 'pace: one slow window = one step down + a resize');
+  const drawn = runPace(slow, 120, 2600, 22600);
+  assert.deepStrictEqual([slow.level, slow.dpr(), slow.fps, slow.cell], [2, 1, 12, 1.2], 'pace: never below the last level');
+  assert(drawn * 120 < 20000 * 0.55, `pace: slow frames must leave the main thread free about half the time (drew ${drawn})`);
+  assert.strictEqual(paceWith({ saveData: true })[0].level, 1, 'pace: Save-Data starts one step down');
+  assert.strictEqual(paceWith({ dpr: 1 })[0].dpr(), 1, 'pace: never above the device DPR');
+  assert.strictEqual(paceWith({ hidden: true })[0].tick(100), false, 'pace: hidden tab draws nothing');
+}
 assert(partnersPage().includes('href="../kiosk.html"') && /Pricing on request<span data-sponsor-only hidden>/.test(partnersPage()) && footer().includes('../partners/kiosk.html'), 'partners/kiosk.html: demo link / hidden price / footer link');
 assert(['class="plan', 'The guide', 'Best season to visit'].every((t) => placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes(t)), 'place page: facts / guide / best-season block missing');
 
@@ -1200,8 +1224,23 @@ Sitemap: ${SITE}/sitemap.xml
 `);
 // stamp the domain into the hand-written pages
 const STAMP = /(<(?:link rel="(?:canonical|alternate)"|meta property="og:(?:url|image)")[^>]*?(?:href|content)=")https?:\/\/[^/"]+/g;
+// korea.html: what korea.js writes into the hero on load (language buttons, the season pill, the first live model name)
+// is already in the HTML in English, so filling it in does not move the hero (layout shift / CLS). The pill is for the
+// build month; korea.js re-picks it by today's date and the visitor's language.
+const KOREA_JS = fs.readFileSync(path.join(ROOT, 'korea.js'), 'utf8');
+const heroFirst = ITEMS.find((x) => x.key === KOREA_JS.match(/const HERO_KEYS = \['(\w+)'/)[1]);
+const koreaHero = (html) => {
+  const s = seasonOfMonth(new Date().getMonth() + 1), [name, line] = s.banner.en;
+  const out = html
+    .replace(/(<div class="lang" role="group" aria-label="Language">)[\s\S]*?(<\/div>)/, (m, a, b) => a + i18n.I18N.langs.map(([c, label]) => `<button type="button" data-lang="${c}" lang="${c === 'zh' ? 'zh-Hans' : c}"${c === 'en' ? ' aria-pressed="true"' : ''}>${label}</button>`).join('') + b)
+    .replace(/<a class="season-now"[^>]*>[\s\S]*?<\/a>/, () => `<a class="season-now" id="season-now" href="seasons/${s.key}.html" data-track="season_banner" style="--sc: ${s.color};"><i aria-hidden="true">${esc(s.icon)}</i> <b>${esc(name)}</b> <span>${esc(line)}</span> <u>${esc(i18n.I18N.ui.en.season_cta)} →</u></a>`)
+    .replace(/<span id="live-name">[^<]*<\/span>/, () => `<span id="live-name">${esc(heroFirst.nameEn)} · ${heroFirst.nameKo}</span>`);
+  assert(/data-lang="ko"/.test(out) && /class="season-now"[^>]*--sc/.test(out) && out.includes(`<span id="live-name">${esc(heroFirst.nameEn)}`), 'korea.html: hero placeholders for CLS not stamped');
+  return out;
+};
 for (const f of STATIC) {
-  const html = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(STAMP, `$1${SITE}`);
+  let html = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(STAMP, `$1${SITE}`);
+  if (f === 'korea.html') html = koreaHero(html);
   if (NOINDEX.includes(f)) assert(html.includes('<meta name="robots" content="noindex">') && html.includes(`<meta property="og:url" content="${SITE}/${f}">`) && !locs.includes(f), `${f}: internal page must be noindex with og:url and stay out of the sitemap`);
   else assert(html.includes(`<link rel="canonical" href="${SITE}/${f}">`), `${f}: no canonical link to stamp`);
   assert(html.includes('<link rel="icon" href="favicon.svg"'), `${f}: no favicon`);

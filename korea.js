@@ -69,6 +69,7 @@
     buildGridLabels();
     buildSeason();
     hero.name = '';
+    geo = null;
   }
 
   // "Now in Korea" banner: the season guide for today's month (northern-hemisphere seasons)
@@ -86,13 +87,15 @@
   // ---------------------------------------------------------------------------
   const renderers = {};
   const R3 = (key) => (renderers[key] ||= Heritage3D.create(key));
-  const DPR = () => Math.min(window.devicePixelRatio || 1, 2);
+  const pace = Heritage3D.pace; // shared DPR cap / fps / adaptive quality (heritage3d.js)
+  const DPR = pace.dpr;
   const mobile = () => innerWidth < 900;
 
-  function sizeCanvas(cv) {
-    const r = cv.getBoundingClientRect(), d = DPR(), w = Math.round(r.width * d), h = Math.round(r.height * d);
+  // W, H: CSS size, measured outside the frame loop (layout cache `geo` below, or the tile's ResizeObserver size)
+  function sizeCanvas(cv, W, H) {
+    const d = DPR(), w = Math.round(W * d), h = Math.round(H * d);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    return { W: r.width, H: r.height, d };
+    return { W, H, d };
   }
   // draw `b` over `a`, revealed top-down to t (0..1), with a glowing scan line at the seam
   // a / b: [canvas, x, y] in device px; the seam runs over the whole canvas width
@@ -107,14 +110,24 @@
       g.fillStyle = '#e8b23a'; g.fillRect(0, yy - d, W, 1.5 * d);
     }
   }
-  // cheap bloom: shrink the frame, let bilinear upscaling blur it, add it back on top (CRT glow)
+  // cheap bloom: shrink the frame, let upscaling blur it, add it back on top (CRT glow)
+  // The 8x high-quality upscale was the costliest call of a hero frame: now high quality to half size, then
+  // bilinear (measured: half the time, at most 2/255 off per channel). Slow devices (pace.level > 0) skip the first step.
   const glowCv = document.createElement('canvas'), glowG = glowCv.getContext('2d');
+  const midCv = document.createElement('canvas'), midG = midCv.getContext('2d');
   function bloom(g) {
     const w = Math.max(1, Math.round(g.canvas.width / 8)), h = Math.max(1, Math.round(g.canvas.height / 8));
     if (glowCv.width !== w || glowCv.height !== h) { glowCv.width = w; glowCv.height = h; } else glowG.clearRect(0, 0, w, h);
     glowG.drawImage(g.canvas, 0, 0, w, h);
-    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.55; g.imageSmoothingQuality = 'high';
-    g.drawImage(glowCv, 0, 0, g.canvas.width, g.canvas.height); g.restore();
+    let src = glowCv;
+    if (!pace.level) {
+      if (midCv.width !== w * 4 || midCv.height !== h * 4) { midCv.width = w * 4; midCv.height = h * 4; } else midG.clearRect(0, 0, w * 4, h * 4);
+      midG.imageSmoothingQuality = 'high';
+      midG.drawImage(glowCv, 0, 0, w * 4, h * 4);
+      src = midCv;
+    }
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.55; g.imageSmoothingQuality = 'low';
+    g.drawImage(src, 0, 0, g.canvas.width, g.canvas.height); g.restore();
   }
   const countGlyphs = (out) => { let n = 0; for (let i = 0; i < out.rgb.length; i += 3) if (out.rgb[i] | out.rgb[i + 1] | out.rgb[i + 2]) n++; return n; };
 
@@ -128,15 +141,15 @@
   // desktop: the model box starts right of the text column, so pill / headline / lead never sit on the glyphs
   const heroBox = (W, H) => {
     // mobile: the model ends above the season pill (the copy block's top), so its base never runs behind it
-    if (mobile()) return { x: 0, y: H * 0.09, w: W, h: Math.max(H * 0.2, heroCopy.offsetTop - 12 - H * 0.09) };
-    const x = Math.max(W * 0.34, heroCopy.getBoundingClientRect().right + 16);
+    if (mobile()) return { x: 0, y: H * 0.09, w: W, h: Math.max(H * 0.2, geo.copyTop - 12 - H * 0.09) };
+    const x = Math.max(W * 0.34, geo.copyRight + 16);
     return { x, y: H * 0.08, w: W * 0.98 - x, h: H * 0.86 };
   };
   heroCv.closest('section').addEventListener('pointermove', (e) => { hero.yawTarget = (e.clientX / innerWidth - 0.5) * 0.9; });
 
   function drawHero(now, dt) {
-    const { W, H, d } = sizeCanvas(heroCv), box = heroBox(W, H);
-    const bw = Math.round(box.w * d), bh = Math.round(box.h * d), cell = (mobile() ? 3.6 : 5) * d;
+    const g0 = geo || measure(), { W, H, d } = sizeCanvas(heroCv, g0.hero[0], g0.hero[1]), box = heroBox(W, H);
+    const bw = Math.round(box.w * d), bh = Math.round(box.h * d), cell = (mobile() ? 3.6 : 5) * d * pace.cell;
     if (!reduced && now - hero.since > 7) { hero.prev = HERO_KEYS[hero.i]; hero.i = (hero.i + 1) % HERO_KEYS.length; hero.t = 0; hero.since = now; }
     hero.yawOff += (hero.yawTarget - hero.yawOff) * Math.min(1, dt * 3);
     const yaw = 0.6 + (reduced ? 0 : now * SPIN) + hero.yawOff;
@@ -230,6 +243,7 @@
     const keyOf = (st) => (st && st.type === 'item' ? st.key : 'korea');
     if (prev && keyOf(prev) !== keyOf(s)) { story.prevKey = keyOf(prev); story.t = reduced ? 1 : 0; if (keyOf(s) === 'korea') story.e = 0.3; }
     story.cur = cur;
+    geo = null; // the docked card (mobile) is a different height
     for (let i = 0; i < els.length; i++) els[i].classList.toggle('on', i === cur);
     const reg = s.region || (s.type === 'region' ? s.key : null);
     if (reg) story.focus = reg;
@@ -239,18 +253,18 @@
   }
 
   function drawStory(now, dt) {
-    const { W, H, d } = sizeCanvas(storyCv), m = mobile();
+    const g0 = geo || measure(), { W, H, d } = sizeCanvas(storyCv, g0.story[0], g0.story[1]), m = mobile();
     const s = STEPS[Math.max(0, story.cur)];
     // items sit in a box beside the card; the map gets a bigger box that runs off screen when zoomed
     // on mobile the chapter rail is a row under the header: items start below it
-    const top = m ? railEl.parentElement.offsetTop + railEl.parentElement.offsetHeight + 12 : 0;
+    const top = m ? g0.railBottom + 12 : 0;
     // desktop: the item box ends left of the chapter rail, so wide models never run under it
     // mobile: the item fills the space between the rail and the top of the docked card
-    const dock = m ? H - stepsEl.children[Math.max(0, story.cur)].firstElementChild.offsetHeight - H * 0.05 - 12 : 0;
-    const ibox = m ? { x: 0, y: top, w: W, h: Math.max(H * 0.25, dock - top) } : { x: W * 0.32, y: H * 0.06, w: Math.min(W * 0.58, railEl.getBoundingClientRect().left - 16 - W * 0.32), h: H * 0.9 };
+    const dock = m ? H - g0.card - H * 0.05 - 12 : 0;
+    const ibox = m ? { x: 0, y: top, w: W, h: Math.max(H * 0.25, dock - top) } : { x: W * 0.32, y: H * 0.06, w: Math.min(W * 0.58, g0.railLeft - 16 - W * 0.32), h: H * 0.9 };
     // the map starts below the rail too (overview labels sit above each region, so leave them room)
     const mbox = m ? { x: -8, y: top + 18, w: W + 16, h: H * 0.62 - top - 18 } : { x: W * 0.14, y: H * 0.07, w: W * 0.86, h: H * 0.92 };
-    const px = (b) => [Math.round(b.w * d), Math.round(b.h * d)], cell = (m ? 3.4 : 4.6) * d;
+    const px = (b) => [Math.round(b.w * d), Math.round(b.h * d)], cell = (m ? 3.4 : 4.6) * d * pace.cell;
     const [ibw, ibh] = px(ibox), [mbw, mbh] = px(mbox), box = mbox;
     const isMap = s.type !== 'item';
     const eTarget = s.type === 'region' ? 1 : 0;
@@ -305,8 +319,9 @@
     }
   }
   function drawTile(t) {
-    const { d } = sizeCanvas(t.cv), g = t.cv.getContext('2d');
-    const out = R3(t.key).frame(t.cv.width, t.cv.height, 3.2 * d, t.yaw);
+    if (!t.W) { const r = t.cv.getBoundingClientRect(); t.W = r.width; t.H = r.height; } // before its first ResizeObserver callback
+    const { d } = sizeCanvas(t.cv, t.W, t.H), g = t.cv.getContext('2d');
+    const out = R3(t.key).frame(t.cv.width, t.cv.height, 3.2 * d * pace.cell, t.yaw);
     g.clearRect(0, 0, t.cv.width, t.cv.height);
     g.drawImage(out.canvas, 0, 0);
     t.drawn = true;
@@ -362,9 +377,9 @@
   const bar = document.querySelector('.bar');
   const heroSec = heroCv.closest('section');
   function onScroll() {
+    if (story.visible) updateStory(); // reads layout first, then the writes below
     bar.classList.toggle('solid', scrollY > 40);
     heroSec.style.setProperty('--hp', String(clamp(scrollY / innerHeight, 0, 1)));
-    if (story.visible) updateStory();
   }
   addEventListener('scroll', onScroll, { passive: true });
   new IntersectionObserver((ents) => { for (const e of ents) (e.target === heroSec ? hero : story).visible = e.isIntersecting; })
@@ -373,21 +388,43 @@
     .observe(stepsEl.parentNode);
 
   // ---------------------------------------------------------------------------
-  // Loop: each live canvas redraws at most 30 times a second, and only while on screen
+  // Layout cache: everything the frame loop needs from layout, read once and dropped on resize / language /
+  // step change, or when a ResizeObserver sees a box change (web fonts, the docked card)
+  // ---------------------------------------------------------------------------
+  let geo = null;
+  function measure() {
+    const hr = heroCv.getBoundingClientRect(), sr = storyCv.getBoundingClientRect(), rp = railEl.parentElement;
+    return (geo = {
+      hero: [hr.width, hr.height], story: [sr.width, sr.height],
+      copyTop: heroCopy.offsetTop, copyRight: heroCopy.getBoundingClientRect().right,
+      railBottom: rp.offsetTop + rp.offsetHeight, railLeft: railEl.getBoundingClientRect().left,
+      card: stepsEl.children[Math.max(0, story.cur)].firstElementChild.offsetHeight,
+    });
+  }
+  const tileOf = new Map(tiles.map((t) => [t.cv, t]));
+  const ro = new ResizeObserver((ents) => {
+    geo = null;
+    for (const e of ents) { const t = tileOf.get(e.target); if (t) { t.W = e.contentRect.width; t.H = e.contentRect.height; } }
+  });
+  for (const el of [heroCv, storyCv, heroCopy, railEl, stepsEl, ...tileOf.keys()]) ro.observe(el);
+
+  // ---------------------------------------------------------------------------
+  // Loop: each live canvas redraws at most pace.fps times a second (30 unless the device is slow), only while on screen
   // ---------------------------------------------------------------------------
   let lastT = performance.now() / 1000;
   function frame(ms) {
-    const now = ms / 1000, dt = Math.min(0.1, now - lastT);
-    lastT = now;
-    if (hero.visible && (now - hero.last > 1 / 30)) { drawHero(now, now - hero.last > 1 ? 0 : now - hero.last); hero.last = now; }
-    if (story.visible && story.cur >= 0 && now - story.last > 1 / 30) { drawStory(now, now - story.last > 1 ? 0 : now - story.last); story.last = now; }
-    for (const t of tiles) if (t.spin) { t.yaw += dt * 0.9; drawTile(t); }
-    for (let k = 0; k < 2 && queue.length; k++) drawTile(queue.shift());
     requestAnimationFrame(frame);
+    if (!pace.tick(ms)) return;
+    const now = ms / 1000, dt = Math.min(0.1, now - lastT), step = 1 / pace.fps;
+    lastT = now;
+    if (hero.visible && (now - hero.last > step)) { drawHero(now, now - hero.last > 1 ? 0 : now - hero.last); hero.last = now; pace.drew(); }
+    if (story.visible && story.cur >= 0 && now - story.last > step) { drawStory(now, now - story.last > 1 ? 0 : now - story.last); story.last = now; pace.drew(); }
+    for (const t of tiles) if (t.spin) { t.yaw += dt * 0.9; drawTile(t); pace.drew(); }
+    for (let k = 0; k < 2 && queue.length; k++) drawTile(queue.shift()); // one-off first frames (mesh build) are not judged by pace
   }
 
   applyLang();
   onScroll();
-  addEventListener('resize', () => { for (const t of tiles) t.drawn = false; for (const t of tiles) if (t.el.getBoundingClientRect().top < innerHeight + 300) queue.push(t); hero.last = story.last = 0; });
+  addEventListener('resize', () => { geo = null; for (const t of tiles) t.drawn = false; for (const t of tiles) if (t.el.getBoundingClientRect().top < innerHeight + 300) queue.push(t); hero.last = story.last = 0; });
   requestAnimationFrame(frame);
 })();

@@ -2110,5 +2110,45 @@
     };
   }
 
-  window.Heritage3D = { create, fx, FX_KINDS: Object.keys(FX) };
+  // ---------------------------------------------------------------------------
+  // Shared pacing for every page that animates these canvases (site.js, korea.js, heritage.js, hangul.js).
+  // Pages call tick(ms) at the top of each rAF callback and drew() when they drew something. The time from
+  // a drawing frame to the next rAF is what that frame cost (script + canvas + commit).
+  // - Full quality (DPR <= 2, 30 fps) unless drawing frames average over 45 ms in a 1 s window: then one step
+  //   down to DPR 1.5 at 20 fps, then DPR 1 at 12 fps with 20% larger cells. A step fires 'resize', so pages
+  //   resize their canvases on the path they already have.
+  // - After a drawing frame, the next one waits about as long as that frame took, so slow devices still
+  //   spend at least half the main thread on input and scrolling (no effect at 60 Hz: frames cost < 1 vsync).
+  // - Save-Data starts one step down; reduced motion redraws at 10 fps (nothing spins); hidden tabs draw nothing.
+  // ---------------------------------------------------------------------------
+  const LEVELS = [{ dpr: 2, fps: 30, cell: 1 }, { dpr: 1.5, fps: 20, cell: 1 }, { dpr: 1, fps: 12, cell: 1.2 }];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let since = 0, prev = 0, drew = false, sum = 0, n = 0, rest = 0;
+  const pace = {
+    level: navigator.connection && navigator.connection.saveData ? 1 : 0,
+    get fps() { return still ? 10 : LEVELS[pace.level].fps; },
+    get cell() { return LEVELS[pace.level].cell; },
+    dpr: () => Math.min(window.devicePixelRatio || 1, LEVELS[pace.level].dpr),
+    // false = draw nothing this frame (hidden tab, or resting after a slow frame)
+    tick(ms) {
+      if (document.hidden) { prev = 0; drew = false; return false; }
+      if (!prev) { since = ms + 1000; rest = sum = n = 0; } // the first second after load / tab return is not judged
+      const gap = ms - prev;
+      prev = ms;
+      if (drew) {
+        drew = false;
+        rest = ms + gap - 20; // ms is already one frame cost after that frame began; a frame within a 60 Hz vsync (+ jitter) needs no rest
+        if (ms > since) { sum += gap; n++; }
+        if (n > 1 && ms - since > 1000) {
+          if (sum / n > 45 && pace.level < LEVELS.length - 1) { pace.level++; window.dispatchEvent(new Event('resize')); }
+          since = ms; sum = n = 0;
+        }
+      }
+      return ms >= rest;
+    },
+    drew() { drew = true; },
+  };
+  document.addEventListener('visibilitychange', () => { prev = 0; });
+
+  window.Heritage3D = { create, fx, pace, FX_KINDS: Object.keys(FX) };
 })();
