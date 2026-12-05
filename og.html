@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex">
   <title>OG card</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- Social card template, 1200x630. og.html?key=<item>, ?region=<region> or ?season=<key|index>; scripts/build-og.mjs screenshots it into og/*.jpg -->
+  <!-- Social card template, 1200x630. og.html?key=<item>, ?region=<region>, ?season=<key|index>, ?food=<region|index> or ?page=<key>; scripts/build-og.mjs screenshots it into og/*.jpg -->
   <style>
     html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #05060a; color: #ece9e2; font-family: ui-sans-serif, system-ui, "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; }
     canvas { position: absolute; left: 0; top: 0; width: 640px; height: 630px; }
@@ -26,14 +26,34 @@
   <script src="data/heritage.js"></script>
   <script src="data/seasons.js"></script>
   <script src="data/food.js"></script>
+  <script src="data/hangul.js"></script>
   <script src="heritage3d.js"></script>
   <script>
     const q = new URLSearchParams(location.search);
     const COLOR = { seoul: '#e04b3c', suwon: '#a074e0', jeonju: '#e0709a', andong: '#4fc3d9', gyeongju: '#e8b23a', busan: '#3f8fd8', jeju: '#46b37a' };
     // og.html?season=<key|index>: the model with its seasonal glyphs (og/season-*.jpg)
-    const sk = q.get('season'), fk = q.get('food');
+    const sk = q.get('season'), fk = q.get('food'), pk = q.get('page');
+    // og.html?page=<key>: one card per hand-written / hub page (og/page-<key>.jpg): kicker, title, Korean line, model, yaw
+    const n = HERITAGE.length, regs = REGIONS.map((r) => r.nameKo).join(' · ');
+    const PAGES = {
+      home: ['Korea in ASCII', `${n} treasures in 3D text`, regs, 'korea', 0, '#e8b23a'],
+      map: ['3D ASCII map', `Fly over ${REGIONS.length} regions`, regs, 'korea', 0.5, '#3b7cc4'],
+      places: ['Korea travel guide', `${n} places to see in Korea`, regs, 'gyeongbokgung', 0.7, '#e8b23a'],
+      postcard: ['Free postcard maker', 'Your name in Korean', '이름을 한글로', 'bulguksa', 0.7, '#d9473a'],
+      hangul: [`Learn Hangul · ${HANGUL.LESSONS.length} lessons`, 'Read Korea\'s landmarks', '한글 배우기', 'hunminjeongeum', 0.7, '#3fa36a'],
+      kiosk: ['For hotels & venues', 'Korea in ASCII Live', '로비와 행사장 화면', 'hwaseong', 0.7, '#a074e0'],
+      press: ['Press & creator kit', 'Korea in ASCII', '보도 자료 · 크리에이터 키트', 'seokguram', 0.7, '#f2efe6'],
+      gallery: ['Gallery', 'ASCII Masterpieces', '아스키 명작', 'celadon', 0.7, '#e8b23a'],
+    };
     // og.html?food=<region|index>: the first steaming dish (as on food/<region>.html) with steam glyphs (og/food-*.jpg)
-    if (fk) {
+    if (pk) {
+      const [k, t, ko, model, yaw, c] = PAGES[pk];
+      document.body.style.setProperty('--c', c);
+      document.getElementById('k').textContent = k;
+      document.getElementById('t').textContent = t;
+      document.getElementById('ko').textContent = ko;
+      document.getElementById('c').getContext('2d').drawImage(Heritage3D.create(model).frame(640, 630, 4, yaw).canvas, 0, 0);
+    } else if (fk) {
       const reg = REGIONS.find((r) => r.key === fk), list = FOOD.filter((d) => !reg || d.region === reg.key), d = list.find((x) => x.hot) || list[0];
       document.body.style.setProperty('--c', reg ? COLOR[reg.key] : '#e8b23a');
       document.getElementById('k').textContent = `Food guide · ${list.length} dishes`;

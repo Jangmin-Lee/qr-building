@@ -334,3 +334,18 @@ html:not([lang="en"]) h2 { letter-spacing: -0.02em; }
 .season-now u { text-decoration: none; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .season-now:hover, .season-now:focus-visible { background: color-mix(in srgb, var(--sc) 22%, rgba(5, 6, 10, 0.7)); }
 @media (max-width: 899px) { .season-now { border-radius: 14px; font-size: 12px; } .season-now span { display: none; } }
+
+/* Email sign-up in the footer (newsletter.js); same block as site.css .news */
+.foot .news { max-width: 640px; margin: 32px var(--pad) 0; padding: 22px; border: 1px solid var(--line); border-radius: 14px; font: 15px/1.5 var(--sans); color: var(--muted); }
+.foot .news h2 { margin: 0 0 8px; font: 700 clamp(20px, 2.4vw, 24px)/1.2 var(--sans); color: var(--ink); }
+.foot .news p { margin: 0 0 14px; }
+.foot .news label[for] { display: block; margin-bottom: 6px; font: 700 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.foot .nl-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.foot .nl-row input { flex: 1 1 220px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(242, 239, 230, 0.3); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; }
+.foot .nl-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 13.5px; }
+.foot .nl-consent input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--yellow); }
+.foot .news .nl-status { min-height: 1.4em; margin: 10px 0 0; font: 600 13px/1.4 var(--mono); color: var(--ink); }
+.foot .newsletter[data-state="soon"] .nl-status { color: var(--yellow); }
+.foot .newsletter[data-state="sent"] .nl-status { color: var(--green); }
+.foot .newsletter[data-state="error"] .nl-status, .foot .newsletter[data-state="invalid"] .nl-status { color: #ff8a7a; }
+.foot .news .disclose { margin: 12px 0 0; font: 500 12px/1.5 var(--mono); color: var(--dim); }

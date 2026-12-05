@@ -372,7 +372,9 @@
   }
   // public domain from site-config.js; without it, wherever this page runs
   const PAGE_URL = (window.SITE_URL || location.origin + location.pathname.replace(/[^/]*$/, '').replace(/\/$/, '')) + '/hangul.html';
-  const challengeUrl = (k) => `${PAGE_URL}?read=${k}`;
+  // share.js adds utm_source=share&utm_medium=<native|copy> so shared challenges can be counted
+  const challengeUrl = (k, channel = 'copy') => shareLink(`${PAGE_URL}?read=${k}`, channel);
+  const track = (event, p) => (window.dataLayer = window.dataLayer || []).push({ event, ...p });
   function drawCard() {
     const k = $('card-word').value, it = ITEMS[k], cv = $('card-canvas'), g = cv.getContext('2d');
     const W = cv.width, Hh = cv.height;
@@ -404,6 +406,7 @@
     };
     const copy = async () => {
       try { await navigator.clipboard.writeText(challengeUrl($('card-word').value)); st.textContent = 'Link copied.'; } catch { st.textContent = challengeUrl($('card-word').value); }
+      track('hangul_link_copy', { key: $('card-word').value });
     };
     $('card-copy').onclick = copy;
     $('card-share').onclick = () => {
@@ -411,9 +414,10 @@
       $('card-canvas').toBlob(async (blob) => {
         const file = new File([blob], `i-can-read-${k}.png`, { type: 'image/png' });
         try {
-          if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text, url: challengeUrl(k) });
-          else if (navigator.share) await navigator.share({ text, url: challengeUrl(k) });
-          else await copy();
+          if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text, url: challengeUrl(k, 'native') });
+          else if (navigator.share) await navigator.share({ text, url: challengeUrl(k, 'native') });
+          else return await copy();
+          track('hangul_card_share', { key: k });
         } catch (e) { if (e.name !== 'AbortError') copy(); }
       });
     };

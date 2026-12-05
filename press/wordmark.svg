@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" role="img" aria-label="Korea in ASCII">
+  <!-- Korea in ASCII wordmark: the site logo letters and colours (topbar in scripts/build-pages.js) on the site background.
+       Live text, so it needs a monospace font; convert to outlines before print use. -->
+  <rect width="640" height="120" rx="12" fill="#05060a"/>
+  <text x="40" y="76" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="56" font-weight="800" letter-spacing="7"><tspan fill="#d9473a">K</tspan><tspan fill="#3fa36a">O</tspan><tspan fill="#3b7cc4">R</tspan><tspan fill="#e8b23a">E</tspan><tspan fill="#f2efe6">A</tspan></text>
+  <text x="300" y="76" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="26" font-weight="600" letter-spacing="4" fill="#a3a092">IN ASCII</text>
+  <rect x="40" y="96" width="112" height="6" fill="#d9473a"/><rect x="152" y="96" width="112" height="6" fill="#3fa36a"/><rect x="264" y="96" width="112" height="6" fill="#3b7cc4"/><rect x="376" y="96" width="112" height="6" fill="#e8b23a"/><rect x="488" y="96" width="112" height="6" fill="#f2efe6"/>
+</svg>
