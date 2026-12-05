@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://korea-in-ascii.example/places/jongmyo.html">
   <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jongmyo.html">
   <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jongmyo.html">
-  <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
+  <!-- hreflang: ja, zh-Hant, th pages are built but stay noindex, with no hreflang, until LOCALES_INDEXABLE (scripts/build-pages.js); ko, zh-Hans not translated yet -->
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
@@ -26,7 +26,6 @@
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/jongmyo.jpg">
   <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
   <link rel="stylesheet" href="../site.css">
-  
 </head>
 <body style="--c: #e04b3c">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,6 +48,12 @@
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
+    <nav class="langs" aria-label="Language">
+      <a href="../places/jongmyo.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="../ja/places/jongmyo.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../zh-hant/places/jongmyo.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      <a href="../th/places/jongmyo.html" hreflang="th" lang="th">ไทย</a>
+    </nav>
   </header>
   <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Korea</a><span aria-hidden="true">›</span><a href="../regions/seoul.html">Seoul</a><span aria-hidden="true">›</span><span aria-current="page">Jongmyo Shrine</span></nav>
@@ -68,7 +73,7 @@
         <p class="lede ko" lang="ko">조선 왕과 왕비의 신주를 모신 사당으로, 지금도 종묘제례가 이어집니다. 유네스코 세계유산.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets & tours →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94412" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
         </div>
         <p class="sharebar"><button type="button" class="btn" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
@@ -124,7 +129,7 @@
         <p class="sub" lang="ko">종묘로 가 주세요 <span lang="en">· “Please take me to Jongmyo Shrine”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="종묘">Copy Korean name</button>
+        <button type="button" class="btn" data-copy="종묘" data-copied="Copied ✓">Copy Korean name</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%A2%85%EB%AC%98" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%A2%85%EB%AC%98" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jongmyo%20Shrine%20Seoul" target="_blank" rel="noopener">Google Maps ↗</a>

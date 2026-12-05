@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://korea-in-ascii.example/regions/busan.html">
   <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/busan.html">
   <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/busan.html">
-  <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
+  <!-- hreflang: ja, zh-Hant, th pages are built but stay noindex, with no hreflang, until LOCALES_INDEXABLE (scripts/build-pages.js); ko, zh-Hans not translated yet -->
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -26,7 +26,6 @@
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/region-busan.jpg">
   <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
   <link rel="stylesheet" href="../site.css">
-  
 </head>
 <body style="--c: #3f8fd8">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,6 +48,12 @@
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
+    <nav class="langs" aria-label="Language">
+      <a href="../regions/busan.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="../ja/regions/busan.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../zh-hant/regions/busan.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      <a href="../th/regions/busan.html" hreflang="th" lang="th">ไทย</a>
+    </nav>
   </header>
   <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Korea</a><span aria-hidden="true">›</span><span aria-current="page">Busan</span></nav>
@@ -66,7 +71,7 @@
         <p class="lede">Korea's great port city. Temples on sea rocks, hillside villages built by war refugees, and bridges across the bay.</p>
         <p class="lede ko" lang="ko">한국을 대표하는 항구 도시. 바닷가 바위 위의 사찰, 피란민이 일군 산비탈 마을, 바다를 가로지르는 다리가 있습니다.</p>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:busan">Busan tours & passes →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:busan">Busan tours &amp; passes →</a>
           <a class="btn" href="#list">See the 10 places ↓</a>
         </div>
       </div>

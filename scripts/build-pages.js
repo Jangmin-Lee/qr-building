@@ -6,6 +6,7 @@
 //   seasons/<key>.html  one page per season (data/seasons.js), seasons/index.html
 //   partners/kiosk.html sales page for the kiosk / signage mode (kiosk.html, kiosk.js)
 //   food/<region>.html  what to eat per region (data/food.js), food/index.html
+//   <locale>/places/..., <locale>/regions/...   the place / region / hub pages in ja, zh-hant, th (LOCALES)
 //   index.html          site root: sends visitors to korea.html (old tree QR links to tree.html)
 //   sitemap.xml, robots.txt
 // and stamps the domain into the canonical / hreflang / OG tags of the hand-written pages (STATIC).
@@ -31,8 +32,14 @@ const STATIC = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', '
 // internal tools: og tags stamped, but noindex, no canonical and not in sitemap.xml
 const NOINDEX = ['studio.html', 'kiosk.html'];
 const BRAND = 'Korea in ASCII';
-// hreflang skeleton: add a locale here once its translated pages exist under /<locale>/
-const LOCALES = [{ code: 'en', prefix: '' }];
+// Place / region / hub pages per locale: en at the root, the others under /<code>/ (seasons/ stays English-only).
+// UI copy, place / region text and translated checked facts: data/locales/<code>.json; en.json defines the ui keys.
+const LOCALES = ['en', 'ja', 'zh-hant', 'th'].map((c) => ({ ...JSON.parse(fs.readFileSync(path.join(ROOT, `data/locales/${c}.json`), 'utf8')), dir: c === 'en' ? '' : `${c}/` }));
+const EN = LOCALES[0];
+// false until a native reviewer signs off the translations: ja / zh-hant / th pages are noindex, out of
+// sitemap.xml, and no page has hreflang to them. true: reciprocal hreflang + sitemap alternates for every locale.
+const LOCALES_INDEXABLE = false;
+let INDEXABLE = LOCALES_INDEXABLE; // the self-check renders the site in both modes
 
 const win = {};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/heritage.js'), 'utf8'), { window: win });
@@ -63,7 +70,7 @@ const kindOf = (key) => Object.keys(KIND).find((k) => KIND[k].includes(key)) || 
 // "Checked <date> · sources" with only its own sources, unless a note doubts it or it has no own source.
 const CONTENT = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/place-content.json'), 'utf8')).map((c) => [c.key, c]));
 const FIELDS = ['hours', 'closed', 'admission', 'getting_there', 'time_needed', 'best_time', 'tips'];
-const LABEL = { hours: 'Opening hours', closed: 'Closed', admission: 'Admission', getting_there: 'Getting there', time_needed: 'Time needed', best_time: 'Best time to go', tips: 'Tips' };
+const LABEL = Object.fromEntries(FIELDS.map((f) => [f, EN.ui[`f_${f}`]])); // English labels (the self-check matches on them)
 // which fields a free-text 'unverified' note casts doubt on (only the part before its " (reason)" is read)
 const DOUBT = {
   hours: /\bhours\b|last entry|pedestrian/, closed: /^closed\b/, admission: /admission|fares/,
@@ -115,20 +122,12 @@ const ACCESS = {
   haenyeo: 'Jeju Haenyeo Museum, Gujwa (east coast): bus from Jeju City',
 };
 
-// Commercial slots per region. All placeholders: no partner IDs, no prices.
+// Commercial slots (copy in data/locales/<code>.json as book_<slot>_title / _text). All placeholders: no partner IDs, no prices.
 const BOOK = {
-  tours: { partner: 'klook', icon: '[>>]', title: (it) => `Tickets & guided tours`, text: (it, r) => `Skip-the-line entry, guided walks and day tours that include ${it.nameEn}.` },
-  hotels: { partner: 'agoda', icon: '[==]', title: (it, r) => `Hotels near ${TAXI[it.key] ? TAXI[it.key][1] : short(it)}`, text: (it, r) => `Places to stay in ${r.nameEn} within reach of this sight.` },
-  hanbok: { partner: 'kkday', icon: '[/\\]', title: () => 'Hanbok rental', text: () => 'Rent traditional dress for the day and take your photos in the palace courtyards.' },
-  rail: { partner: 'klook', icon: '[==>', title: () => 'KTX train tickets', text: (it, r) => `High-speed rail between Seoul and ${r.nameEn}, booked ahead in English.` },
-  car: { partner: 'klook', icon: '[o-o]', title: () => 'Car rental on Jeju', text: () => 'Most of the island\'s sights sit far apart; a car makes a loop of them possible.' },
-  blossom: { partner: 'klook', icon: '[**]', title: () => 'Cherry blossom day tours', text: () => 'Day trips to blossom spots with transport from Seoul or Busan.' },
-  foliage: { partner: 'klook', icon: '[&&]', title: () => 'Autumn foliage day tours', text: () => 'Day trips to mountain and temple foliage with transport included.' },
-  night: { partner: 'klook', icon: '[~~]', title: () => 'Night tours & harbour cruises', text: () => 'Evening city tours and cruises, when the summer heat drops.' },
-  ski: { partner: 'klook', icon: '[/\\/]', title: () => 'Ski & snow day trips', text: () => 'Day trips to ski resorts with transport, gear and lift passes in one booking.' },
-  foodtour: { partner: 'klook', icon: '[~o~]', title: (it, r) => `${r.nameEn} food tours`, text: (it, r) => `Market and street-food walks in ${r.nameEn} with a local guide who orders for you.` },
-  cooking: { partner: 'kkday', icon: '[_U_]', title: () => 'Korean cooking classes', text: (it, r) => `Learn to cook Korean dishes in ${r.nameEn} and eat what you make.` },
-  esim: { partner: 'airalo', icon: '[((]', title: () => 'Korea eSIM / data', text: () => 'Mobile data for maps, translation and ride apps from the moment you land.' },
+  tours: { partner: 'klook', icon: '[>>]' }, hotels: { partner: 'agoda', icon: '[==]' }, hanbok: { partner: 'kkday', icon: '[/\\]' },
+  rail: { partner: 'klook', icon: '[==>' }, car: { partner: 'klook', icon: '[o-o]' }, blossom: { partner: 'klook', icon: '[**]' },
+  foliage: { partner: 'klook', icon: '[&&]' }, night: { partner: 'klook', icon: '[~~]' }, ski: { partner: 'klook', icon: '[/\\/]' },
+  foodtour: { partner: 'klook', icon: '[~o~]' }, cooking: { partner: 'kkday', icon: '[_U_]' }, esim: { partner: 'airalo', icon: '[((]' },
 };
 // Region intros, written only from facts in data/place-content.json that are not on an 'unverified' list
 const REGION_INTRO = {
@@ -179,17 +178,47 @@ const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replac
 const regionOf = (it) => REGIONS.find((r) => r.key === it.region);
 const itemsIn = (rk) => ITEMS.filter((it) => it.region === rk);
 const cityOf = (it) => it.place.split(',').pop().trim().replace(/ (National Museum|Stone Park|Haenyeo Museum)$/, '') || regionOf(it).nameEn;
-const placeUrl = (it) => `${SITE}/places/${it.key}.html`;
-const regionUrl = (r) => `${SITE}/regions/${r.key}.html`;
-const clip = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,.;:—-]+$/, '') + '…');
+const abs = (L, rel) => `${SITE}/${L.dir}${rel}`; // rel: 'places/', 'places/<key>.html', 'regions/<key>.html'
+const root = (L) => (L.dir ? '../../' : '../'); // from a generated page up to the site root (shared assets, korea.html)
+const homeUrl = (L) => `${root(L)}korea.html${L === EN ? '' : `?lang=${L.koreaLang}`}`;
+const placeUrl = (it, L = EN) => abs(L, `places/${it.key}.html`);
+const regionUrl = (r, L = EN) => abs(L, `regions/${r.key}.html`);
+// display width the way search results truncate, roughly: CJK / Hangul / fullwidth count 2, Thai combining marks 0
+const width = (s) => [...s].reduce((w, ch) => w + (/[ัิ-ฺ็-๎]/.test(ch) ? 0 : /[ᄀ-ᅟ⺀-꓏가-힣豈-﫿︰-﹏＀-｠￠-￦]/.test(ch) ? 2 : 1), 0);
+// cut to n columns (ellipsis included), at a space or CJK comma / full stop when one sits in the second half
+const clip = (s, n) => {
+  if (width(s) <= n) return s;
+  let cut = '';
+  for (const ch of s) { if (width(cut + ch) > n) break; cut += ch; }
+  const b = Math.max(...[' ', '、', '，', '。'].map((c) => cut.lastIndexOf(c)));
+  if (b > cut.length / 2) cut = cut.slice(0, b);
+  else while (width(cut) + 1 > n) cut = [...cut].slice(0, -1).join('');
+  return cut.replace(/[,.;:—\-、，。]+$/, '') + '…';
+};
 
-function titleFor(it) {
-  const r = regionOf(it), n = short(it);
-  const tail = { site: 'Hours, Tickets & How to Get There', nature: 'Visitor Guide & How to Get There', city: 'Visitor Guide & How to Get There', object: `Where to See It in ${r.nameEn}`, culture: 'Where to See Them & How to Visit' }[kindOf(it.key)];
-  const where = kindOf(it.key) === 'object' || kindOf(it.key) === 'culture' || n.includes(r.nameEn) ? '' : `, ${r.nameEn}`;
+// Locale accessors: English item / region text comes from data/heritage.js, every other locale from its JSON
+const t = (L, key, vars = {}) => L.ui[key].replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+const P = (L, it) => (L === EN
+  ? { name: it.nameEn, short: short(it), intro: it.en, era: it.era, place: it.place, access: ACCESS[it.key], note: it.note }
+  : { short: L.places[it.key].name, ...L.places[it.key] });
+const R = (L, r) => (L === EN ? { name: r.nameEn, intro: r.en } : L.regions[r.key]);
+const taxiName = (L, it) => (TAXI[it.key] ? (L === EN ? TAXI[it.key][1] : L.taxi[TAXI[it.key][1]]) : P(L, it).short);
+// a researched fact in L: checked facts are translated (data/locales/<code>.json "facts"); unchecked ones stay
+// in English, tagged "to verify", so nothing unconfirmed is restated in a new language. -> [text, lang or '']
+const factIn = (L, it, f) => {
+  const c = CONTENT[it.key];
+  return L === EN || doubted(c, f) ? [c[f], L === EN ? '' : 'en'] : [L.facts[it.key][f], ''];
+};
+const langAttr = (lang) => (lang ? ` lang="${lang}"` : '');
+
+function titleFor(it, L = EN) {
+  const kind = kindOf(it.key), n = P(L, it).short, rn = R(L, regionOf(it)).name;
+  const tail = t(L, `tail_${kind}`, { region: rn });
+  const where = kind === 'object' || kind === 'culture' || n.includes(rn) ? '' : t(L, 'title_where', { region: rn });
+  const f = (w, tl) => t(L, 'title_place', { name: n, where: w, tail: tl });
   // longest first: with brand, then without, then a shorter tail for long names
-  const tries = [`${n}${where}: ${tail} | ${BRAND}`, `${n}${where}: ${tail}`, `${n}: ${tail}`, `${n}: ${tail.replace('How to Get There', 'Getting There')}`];
-  return tries.find((t) => t.length <= 70) || tries[tries.length - 1];
+  const tries = [`${f(where, tail)} | ${BRAND}`, f(where, tail), f('', tail), f('', kind === 'object' ? tail : t(L, 'tail_short'))];
+  return tries.find((x) => width(x) <= 70) || tries[tries.length - 1];
 }
 // short verified facts for the meta description: "Adults 3,000 won, closed Tuesdays. "
 function quickFacts(it) {
@@ -204,30 +233,30 @@ function quickFacts(it) {
   }
   return out.length ? out.join(', ').replace(/^./, (ch) => ch.toUpperCase()) + '. ' : '';
 }
-function descFor(it) {
-  const r = regionOf(it);
-  const tail = kindOf(it.key) === 'object' ? ` Where to see it, how to get there and what else to see in ${r.nameEn}.` : ` Opening hours, tickets, how to get there and nearby sights in ${r.nameEn}.`;
-  return clip(quickFacts(it) + it.en.replace(/ A UNESCO World Heritage Site\.$/, it.unesco ? ' UNESCO World Heritage.' : '') + tail, 158);
+function descFor(it, L = EN) {
+  const intro = L === EN ? quickFacts(it) + it.en.replace(/ A UNESCO World Heritage Site\.$/, it.unesco ? ' UNESCO World Heritage.' : '') : P(L, it).intro;
+  return clip(t(L, kindOf(it.key) === 'object' ? 'desc_object' : 'desc_site', { intro, region: R(L, regionOf(it)).name }), 158);
 }
 
 // ---------------------------------------------------------------------------
 // Shared page parts
 // ---------------------------------------------------------------------------
-function head({ title, desc, url, image, type = 'website', color, extra = '' }) {
-  const alt = LOCALES.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${url.replace(SITE, SITE + l.prefix)}">`).join('\n  ');
+// hreflang targets of a page that exists in the locales `has`: all of them once indexable, else English only
+const hreflangs = (L, has) => (INDEXABLE ? has : L === EN ? [EN] : []);
+
+function head(L, { rel, title, desc, image, type = 'website', color, has = LOCALES }) {
+  const url = abs(L, rel), alts = hreflangs(L, has);
   return `<!doctype html>
-<html lang="en">
+<html lang="${L.hreflang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(desc)}">
-  <link rel="canonical" href="${url}">
-  ${alt}
-  <link rel="alternate" hreflang="x-default" href="${url}">
-  <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
+  <meta name="description" content="${esc(desc)}">${L !== EN && !INDEXABLE ? '\n  <meta name="robots" content="noindex">' : ''}
+  <link rel="canonical" href="${url}">${alts.map((l) => `\n  <link rel="alternate" hreflang="${l.hreflang}" href="${abs(l, rel)}">`).join('')}${alts.length ? `\n  <link rel="alternate" hreflang="x-default" href="${abs(EN, rel)}">` : ''}
+  <!-- hreflang: ja, zh-Hant, th pages are built but stay noindex, with no hreflang, until LOCALES_INDEXABLE (scripts/build-pages.js); ko, zh-Hans not translated yet -->
   <meta name="theme-color" content="#05060a">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${root(L)}favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="${type}">
   <meta property="og:site_name" content="${BRAND}">
   <meta property="og:title" content="${esc(title)}">
@@ -236,68 +265,69 @@ function head({ title, desc, url, image, type = 'website', color, extra = '' }) 
   <meta property="og:image" content="${image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="${L.ogLocale}">${alts.filter((l) => l !== L).map((l) => `\n  <meta property="og:locale:alternate" content="${l.ogLocale}">`).join('')}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${image}">
   <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
-  <link rel="stylesheet" href="../site.css">
-  ${extra}
+  <link rel="stylesheet" href="${root(L)}site.css">
 </head>
 <body style="--c: ${color || '#e8b23a'}">
-  <a class="skip" href="#main">Skip to content</a>`;
+  <a class="skip" href="#main">${esc(t(L, 'skip'))}</a>`;
 }
 
-function topbar(active) {
+// rel: this page's path, for the language switcher; null on English-only pages (seasons)
+function topbar(L, active, rel) {
   const logo = 'KOREA'.split('').map((ch, i) => `<span style="color:${['#d9473a', '#3fa36a', '#3b7cc4', '#e8b23a', '#f2efe6'][i]}">${ch}</span>`).join('');
   return `
   <header class="top">
-    <a class="logo" href="../korea.html" aria-label="${BRAND}: home">${logo}<small> in ASCII</small></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">≡</span></button>
-    <nav class="regnav" id="site-menu" aria-label="Site">
-      ${REGIONS.map((r) => `<a href="../regions/${r.key}.html" style="--c:${COLOR[r.key]}"${active === r.key ? ' aria-current="page"' : ''}>${r.nameEn}</a>`).join('\n      ')}
-      <a href="../places/"${active === 'all' ? ' aria-current="page"' : ''}>All places</a>
-      <a href="../seasons/"${active === 'seasons' ? ' aria-current="page"' : ''}>Seasons</a>
-      <a href="../food/"${active === 'food' ? ' aria-current="page"' : ''}>Food</a>
-      <a href="../heritage.html">3D map</a>
-      <a href="../hangul.html">Learn Hangul</a>
-      <a class="pc" href="../postcard.html">Postcard ✉</a>
-    </nav>
+    <a class="logo" href="${homeUrl(L)}" aria-label="${BRAND}: ${esc(t(L, 'home'))}">${logo}<small> in ASCII</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden>${esc(t(L, 'menu'))} <span aria-hidden="true">≡</span></button>
+    <nav class="regnav" id="site-menu" aria-label="${esc(t(L, 'nav_site'))}">
+      ${REGIONS.map((r) => `<a href="../regions/${r.key}.html" style="--c:${COLOR[r.key]}"${active === r.key ? ' aria-current="page"' : ''}>${esc(R(L, r).name)}</a>`).join('\n      ')}
+      <a href="../places/"${active === 'all' ? ' aria-current="page"' : ''}>${esc(t(L, 'all_places'))}</a>
+      <a href="${root(L)}seasons/"${active === 'seasons' ? ' aria-current="page"' : ''}>${esc(t(L, 'seasons'))}</a>
+      <a href="${root(L)}food/"${active === 'food' ? ' aria-current="page"' : ''}>${esc(t(L, 'food'))}</a>
+      <a href="${root(L)}heritage.html">${esc(t(L, 'map3d'))}</a>
+      <a href="${root(L)}hangul.html">${esc(t(L, 'learn_hangul'))}</a>
+      <a class="pc" href="${root(L)}postcard.html">${esc(t(L, 'postcard'))}</a>
+    </nav>${rel ? `
+    <nav class="langs" aria-label="${esc(t(L, 'language'))}">
+      ${LOCALES.map((l) => `<a href="${root(L)}${l.dir}${rel}" hreflang="${l.hreflang}" lang="${l.hreflang}"${l === L ? ' aria-current="true"' : ''}>${esc(l.label)}</a>`).join('\n      ')}
+    </nav>` : ''}
   </header>`;
 }
 
-function crumbs(list) {
+function crumbs(L, list) {
   const html = list.map(([name, href], i) => (i === list.length - 1 ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${href}">${esc(name)}</a><span aria-hidden="true">›</span>`)).join('');
-  const json = ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map(([name, , abs], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs })) });
-  return `<nav class="crumbs" aria-label="Breadcrumb">${html}</nav>\n  ${json}`;
+  const json = ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map(([name, , url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
+  return `<nav class="crumbs" aria-label="${esc(t(L, 'breadcrumb'))}">${html}</nav>\n  ${json}`;
 }
 
-function bookBlock(it, r, keys, where) {
+// vars: name (what the tours include), near (hotels near), region
+function bookBlock(L, vars, keys, where) {
   return `
     <section class="book" aria-labelledby="book-h">
-      <p class="kicker">Book ahead</p>
-      <h2 id="book-h">Plan the trip</h2>
+      <p class="kicker">${esc(t(L, 'book_kicker'))}</p>
+      <h2 id="book-h">${esc(t(L, 'book_title'))}</h2>
       <div class="cards">
-        ${keys.map((k) => {
-          const b = BOOK[k];
-          return `<a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="${b.partner}" data-partner-id="PARTNER_ID_TODO" data-slot="${where}:${k}">
-          <span class="bicon" aria-hidden="true">${esc(b.icon)}</span>
-          <b>${esc(b.title(it, r))}</b>
-          <span>${esc(b.text(it, r))}</span>
-          <em>See options →</em>
-        </a>`;
-        }).join('\n        ')}
+        ${keys.map((k) => `<a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="${BOOK[k].partner}" data-partner-id="PARTNER_ID_TODO" data-slot="${where}:${k}">
+          <span class="bicon" aria-hidden="true">${esc(BOOK[k].icon)}</span>
+          <b>${esc(t(L, `book_${k}_title`, vars))}</b>
+          <span>${esc(t(L, `book_${k}_text`, vars))}</span>
+          <em>${esc(t(L, 'book_more'))}</em>
+        </a>`).join('\n        ')}
       </div>
-      <p class="disclose">Partner offers coming soon<span data-sponsor-only hidden> (placeholder, <code>PARTNER_ID_TODO</code>)</span>. When live, we may earn a commission at no extra cost to you.</p>
+      <p class="disclose">${esc(t(L, 'book_disclose')).replace('{code}', '<span data-sponsor-only hidden> (placeholder, <code>PARTNER_ID_TODO</code>)</span>')}</p>
     </section>`;
 }
 
-const adSlot = (id) => `
-    <aside class="ad" data-ad-slot="${id}" aria-label="Advertisement placeholder" hidden><span>Advertisement</span><code>AD_SLOT_TODO · ${id}</code></aside>`;
+const adSlot = (L, id) => `
+    <aside class="ad" data-ad-slot="${id}" aria-label="${esc(t(L, 'ad_aria'))}" hidden><span>${esc(t(L, 'ad'))}</span><code>AD_SLOT_TODO · ${id}</code></aside>`;
 
 // share.js: Web Share on touch devices, copy-link elsewhere; the link carries utm_source=share&utm_medium=<native|copy>
-const shareBar = (what) => `<p class="sharebar"><button type="button" class="btn" data-share>Share this ${what} ↗</button> <span class="share-status" role="status"></span></p>`;
+const shareBar = (label) => `<p class="sharebar"><button type="button" class="btn" data-share>${esc(label)}</button> <span class="share-status" role="status"></span></p>`;
 
 // Email sign-up (newsletter.js). No action and no name attributes, so even without JS a submit sends nothing;
 // newsletter.js posts only when window.NEWSLETTER_ENDPOINT is set.
@@ -319,41 +349,42 @@ function newsletterBlock(prefix = '../') {
     </section>`;
 }
 
-function card(it, i, withDesc, extra = '', href = `../places/${it.key}.html`) {
+function card(L, it, i, withDesc, extra = '', href = `../places/${it.key}.html`) {
+  const p = P(L, it);
   return `<li class="card">
           <a href="${href}">
             <canvas class="thumb" data-model="${it.key}" width="320" height="240" aria-hidden="true"></canvas>
-            <span class="num">${String(i + 1).padStart(2, '0')}${it.unesco ? ' · UNESCO' : ''}</span>
-            <b>${esc(it.nameEn)}</b>
+            <span class="num">${String(i + 1).padStart(2, '0')}${it.unesco ? ` · ${esc(t(L, 'unesco'))}` : ''}</span>
+            <b>${esc(p.name)}</b>
             <span class="ko" lang="ko">${esc(it.nameKo)}</span>
-            ${extra}${withDesc ? `<span class="cdesc">${esc(withDesc === true ? it.en : withDesc)}</span>` : ''}
+            ${extra}${withDesc ? `<span class="cdesc">${esc(withDesc === true ? p.intro : withDesc)}</span>` : ''}
           </a>
         </li>`;
 }
 
-function footer() {
+function footer(L) {
   return `
   <footer class="foot">
     <p class="ascii" aria-hidden="true">· · · ─── ✦ ─── · · ·</p>
-    <nav aria-label="Guides">
-      ${REGIONS.map((r) => `<a href="../regions/${r.key}.html">Things to do in ${r.nameEn}</a>`).join('\n      ')}
-      <a href="../places/">All ${ITEMS.length} places</a>
-      <a href="../seasons/">Best time to visit: Korea by season</a>
-      <a href="../food/">What to eat in Korea</a>
-      <a href="../heritage.html">3D ASCII map</a>
-      <a href="../postcard.html">Your name in Korean: postcard</a>
-      <a href="../hangul.html">Learn to read Hangul in 4 lessons</a>
-      <a href="../korea.html">Home</a>
-      <a href="../partners/kiosk.html">For hotels &amp; venues: Korea in ASCII Live</a>
-      <a href="../press.html">Press &amp; creator kit</a>
+    <nav aria-label="${esc(t(L, 'guides'))}">
+      ${REGIONS.map((r) => `<a href="../regions/${r.key}.html">${esc(t(L, 'things_in', { region: R(L, r).name }))}</a>`).join('\n      ')}
+      <a href="../places/">${esc(t(L, 'all_n_places', { n: ITEMS.length }))}</a>
+      <a href="${root(L)}seasons/">${esc(t(L, 'seasons_long'))}</a>
+      <a href="${root(L)}food/">${esc(t(L, 'food_long'))}</a>
+      <a href="${root(L)}heritage.html">${esc(t(L, 'map3d_long'))}</a>
+      <a href="${root(L)}postcard.html">${esc(t(L, 'postcard_long'))}</a>
+      <a href="${root(L)}hangul.html">${esc(t(L, 'hangul_long'))}</a>
+      <a href="${homeUrl(L)}">${esc(t(L, 'home_link'))}</a>
+      <a href="${root(L)}partners/kiosk.html">${esc(t(L, 'partners_long'))}</a>
+      <a href="${root(L)}press.html">${esc(t(L, 'press_long'))}</a>
     </nav>
-    <p>Facts marked <i>Checked</i> were compared with the linked sources on that date; details marked <span class="verify">to verify</span> are not yet confirmed. Hours, fees and closures change at short notice: always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
+    <p>${esc(t(L, 'foot_verify')).replace('{checked}', `<i>${esc(t(L, 'checked'))}</i>`).replace('{verify}', `<span class="verify">${esc(t(L, 'verify'))}</span>`)}</p>
     <p lang="ko">방문 정보는 표시된 날짜에 출처와 대조했지만 바뀔 수 있습니다. 방문 전 VisitKorea 공식 페이지를 확인하거나 1330 관광안내전화에 문의하세요.</p>
   </footer>
-  <script src="../heritage3d.js" defer></script>
-  <script src="../site.js" defer></script>
-  <script src="../share.js" defer></script>
-  <script src="../menu.js" defer></script>
+  <script src="${root(L)}heritage3d.js" defer></script>
+  <script src="${root(L)}site.js" defer></script>
+  <script src="${root(L)}share.js" defer></script>
+  <script src="${root(L)}menu.js" defer></script>
 </body>
 </html>
 `;
@@ -362,15 +393,15 @@ function footer() {
 // ---------------------------------------------------------------------------
 // Pages
 // ---------------------------------------------------------------------------
-function placePage(it) {
-  const r = regionOf(it), list = itemsIn(r.key), idx = list.indexOf(it), kind = kindOf(it.key);
-  const url = placeUrl(it), title = titleFor(it), desc = descFor(it);
+function placePage(it, L = EN) {
+  const r = regionOf(it), rn = R(L, r).name, p = P(L, it), list = itemsIn(r.key), idx = list.indexOf(it), kind = kindOf(it.key);
+  const rel = `places/${it.key}.html`, url = placeUrl(it, L), title = titleFor(it, L), desc = descFor(it, L);
   const image = `${SITE}/og/${it.key}.jpg`;
   const museum = /Museum/.test(it.place);
   const entity = {
     '@context': 'https://schema.org',
     '@type': kind === 'object' ? 'VisualArtwork' : 'TouristAttraction',
-    name: it.nameEn, alternateName: it.nameKo, description: it.en, url, image, sameAs: [it.url],
+    name: p.name, alternateName: L === EN ? it.nameKo : [it.nameEn, it.nameKo], description: p.intro, ...(L === EN ? {} : { inLanguage: L.hreflang }), url, image, sameAs: [it.url],
     ...(kind === 'object'
       ? { temporalCoverage: it.era, contentLocation: { '@type': 'Museum', name: it.place.replace(/, Seoul$/, ''), address: { '@type': 'PostalAddress', addressLocality: cityOf(it), addressCountry: 'KR' } } }
       : { address: { '@type': 'PostalAddress', addressLocality: cityOf(it), addressRegion: r.nameEn, addressCountry: 'KR' }, touristType: ['Cultural tourism', 'Heritage tourism'] }),
@@ -378,220 +409,227 @@ function placePage(it) {
   const c = CONTENT[it.key];
   const ok = (f) => c[f] != null && !doubted(c, f);
   // numbered as in the guide's source list below, so "sources 2 4" points at the same links there
-  const checked = (f) => `<small class="checked">Checked ${c.checked} · source${ownSources(c, f).length > 1 ? 's' : ''} ${ownSources(c, f).map((u) => {
+  const checked = (f) => `<small class="checked">${esc(t(L, ownSources(c, f).length > 1 ? 'stamp_many' : 'stamp_one', { date: c.checked }))} ${ownSources(c, f).map((u) => {
     const n = c.sources.indexOf(u) + 1;
-    return `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(host(u))}" aria-label="Source ${n}: ${esc(host(u))}">${n}</a>`;
+    return `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(host(u))}" aria-label="${esc(t(L, 'source_aria', { n, host: host(u) }))}">${n}</a>`;
   }).join(' ')}</small>`;
-  const tag = (good) => (good ? '' : ' <span class="verify">to verify</span>');
-  // [label, value, verified, field whose "Checked" stamp to show]
+  const tag = (good) => (good ? '' : ` <span class="verify">${esc(t(L, 'verify'))}</span>`);
+  const fv = (f) => factIn(L, it, f);
+  // [label, value, lang of the value, verified, field whose "Checked" stamp to show]
   const facts = [
-    ...['hours', 'closed', 'admission'].filter((f) => c[f] != null).map((f) => [LABEL[f], c[f], ok(f), f]),
-    c.getting_there != null ? [LABEL.getting_there, c.getting_there, ok('getting_there'), 'getting_there'] : [LABEL.getting_there, ACCESS[it.key] || 'See official page', false, null],
-    [museum ? 'Where' : 'Location', it.place, true, null],
-    ['Period', it.era, !c.unverified.some((n) => /site data/.test(n)), null],
+    ...['hours', 'closed', 'admission'].filter((f) => c[f] != null).map((f) => [t(L, `f_${f}`), ...fv(f), ok(f), f]),
+    c.getting_there != null ? [t(L, 'f_getting_there'), ...fv('getting_there'), ok('getting_there'), 'getting_there'] : [t(L, 'f_getting_there'), p.access, '', false, null],
+    [t(L, museum ? 'f_where' : 'f_location'), p.place, '', true, null],
+    [t(L, 'f_period'), p.era, '', !c.unverified.some((n) => /site data/.test(n)), null],
   ];
-  const tips = c.tips.filter((t) => !/^Note for site data/.test(t));
+  const tips = c.tips.filter((tip) => !/^Note for site data/.test(tip));
   const plan = ['time_needed', 'best_time'].filter((f) => c[f] != null);
   const notes = notesFor(c);
   const paras = c.copy_en.split(/\n\n+/);
-  const [taxiKo, taxiEn] = TAXI[it.key] || [it.nameKo, short(it)];
+  const taxiKo = TAXI[it.key] ? TAXI[it.key][0] : it.nameKo, taxiN = taxiName(L, it);
   const ko = encodeURIComponent(taxiKo);
   const others = list.filter((x) => x !== it);
   if (kind !== 'object' && ok('admission') && /^free\b/i.test(c.admission)) entity.isAccessibleForFree = true;
-  // FAQ answers use the researched values; doubted ones say so
-  const val = (f) => c[f] + (ok(f) ? '' : ' (Still being checked.)');
+  // FAQ answers use the researched values; English says when one is still being checked, other locales only use checked ones
+  const has = (f) => c[f] != null && (L === EN || ok(f));
+  const val = (f) => fv(f)[0] + (ok(f) ? '' : t(L, 'faq_unchecked'));
+  const unescoLine = it.en.match(/UNESCO[^.]*\./);
   const faq = [
-    [`What is ${short(it)} called in Korean?`, `${it.nameKo}. ${TAXI[it.key] ? `To get there, show a taxi driver ${taxiKo} (${taxiEn}) or type it` : 'Show the Korean name to a taxi driver or type it'} into Naver Map or Kakao Map, which give better directions in Korea than Google Maps.`],
-    [`Where is ${short(it)} and how do I get there?`, `${it.place}, in the ${r.nameEn} area of South Korea. ${c.getting_there != null ? val('getting_there') : ACCESS[it.key] ? `Draft directions: ${ACCESS[it.key]} (to verify).` : ''}`],
-    c.hours != null && [`What are the opening hours of ${short(it)}?`, `${val('hours')}${c.closed != null ? ` ${/^open/i.test(c.closed) ? '' : 'Closed: '}${val('closed')}` : ''}`],
-    c.admission != null && [`How much does it cost to visit ${short(it)}?`, val('admission')],
-    c.time_needed != null && [`How much time do I need at ${short(it)}?`, val('time_needed')],
-    [`Is ${short(it)} a UNESCO World Heritage Site?`, it.unesco ? `Yes. ${it.en.match(/UNESCO[^.]*\./) ? it.en.match(/UNESCO[^.]*\./)[0] : ''}` : 'It is not listed as a UNESCO World Heritage Site on its own, but it is a highlight of Korean heritage.'],
-    ['Where can I check current opening hours and ticket prices?', `These details were last checked on ${c.checked} and can change at short notice. Check the official VisitKorea page linked above, or call the Korea Travel Hotline 1330 (English, Japanese and Chinese).`],
+    [t(L, 'faq_ko_q', { name: p.short }), t(L, TAXI[it.key] ? 'faq_ko_a_taxi' : 'faq_ko_a', { ko: it.nameKo, taxi: taxiKo, taxiName: taxiN })],
+    [t(L, 'faq_where_q', { name: p.short }), `${t(L, 'faq_where_a', { place: p.place, region: rn })} ${has('getting_there') ? val('getting_there') : p.access ? t(L, 'faq_draft', { access: p.access }) : ''}`],
+    has('hours') && [t(L, 'faq_hours_q', { name: p.short }), `${val('hours')}${has('closed') ? ` ${/^open/i.test(c.closed) ? '' : t(L, 'faq_closed')}${val('closed')}` : ''}`],
+    has('admission') && [t(L, 'faq_cost_q', { name: p.short }), val('admission')],
+    has('time_needed') && [t(L, 'faq_time_q', { name: p.short }), val('time_needed')],
+    [t(L, 'faq_unesco_q', { name: p.short }), it.unesco ? (L === EN ? `Yes. ${unescoLine ? unescoLine[0] : ''}` : t(L, 'faq_unesco_yes')) : t(L, 'faq_unesco_no')],
+    [t(L, 'faq_check_q'), t(L, 'faq_check_a', { date: c.checked })],
   ].filter(Boolean);
-  return `${head({ title, desc, url, image, type: 'article', color: COLOR[r.key] })}
-  ${topbar(r.key)}
+  const guide = L === EN ? `
+      ${paras.map((para) => `<p>${esc(para)}</p>`).join('\n      ')}` : `
+      <p>${esc(t(L, 'guide_short', { name: p.short }))}</p>
+      <p><a class="more" href="${root(L)}${rel}#guide-h" hreflang="en">${esc(t(L, 'guide_full_en'))}</a></p>`;
+  return `${head(L, { rel, title, desc, image, type: 'article', color: COLOR[r.key] })}
+  ${topbar(L, r.key, rel)}
   <main id="main">
-  ${crumbs([['Korea', '../places/', `${SITE}/places/`], [r.nameEn, `../regions/${r.key}.html`, regionUrl(r)], [it.nameEn, '', url]])}
+  ${crumbs(L, [[t(L, 'korea'), '../places/', abs(L, 'places/')], [rn, `../regions/${r.key}.html`, regionUrl(r, L)], [p.name, '', url]])}
   ${ld(entity)}
     <section class="hero">
       <div class="art">
-        <canvas class="model" data-model="${it.key}" data-spin role="img" aria-label="Rotating 3D ASCII model of ${esc(it.nameEn)}"></canvas>
-        <p class="artcap" aria-hidden="true">live 3D · ${String(idx + 1).padStart(2, '0')}/${String(list.length).padStart(2, '0')} ${r.nameEn.toLowerCase()}</p>
+        <canvas class="model" data-model="${it.key}" data-spin role="img" aria-label="${esc(t(L, 'model_aria', { name: p.name }))}"></canvas>
+        <p class="artcap" aria-hidden="true">${esc(t(L, 'live3d'))} · ${String(idx + 1).padStart(2, '0')}/${String(list.length).padStart(2, '0')} ${esc(rn.toLowerCase())}</p>
       </div>
       <div class="intro">
-        <p class="kicker">${esc(r.nameEn)} · ${kind === 'object' ? 'Treasure' : kind === 'nature' ? 'Nature' : kind === 'city' ? 'City sight' : kind === 'culture' ? 'Living culture' : 'Heritage site'}${it.unesco ? ' <span class="unesco">UNESCO</span>' : ''}</p>
-        <h1>${esc(it.nameEn)}</h1>
+        <p class="kicker">${esc(rn)} · ${esc(t(L, `kind_${kind}`))}${it.unesco ? ` <span class="unesco">${esc(t(L, 'unesco'))}</span>` : ''}</p>
+        <h1>${esc(p.name)}</h1>
         <p class="nameko" lang="ko">${esc(it.nameKo)}</p>
-        <p class="meta">${esc(it.era)} · ${esc(it.place)} · <a href="#visit-h">visitor facts checked ${c.checked}</a></p>
-        <p class="lede">${esc(it.en)}</p>
+        <p class="meta">${esc(p.era)} · ${esc(p.place)} · <a href="#visit-h">${esc(t(L, 'meta_checked', { date: c.checked }))}</a></p>
+        <p class="lede">${esc(p.intro)}</p>
         <p class="lede ko" lang="ko">${esc(it.ko)}</p>
-        ${it.note ? `<p class="note">${esc(it.note)} <span lang="ko">${esc(it.noteKo || '')}</span></p>` : ''}
+        ${p.note ? `<p class="note">${esc(p.note)} <span lang="ko">${esc(it.noteKo || '')}</span></p>` : ''}
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">${kind === 'object' ? 'Museum tours' : 'Tickets & tours'} →</a>
-          <a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">${esc(t(L, kind === 'object' ? 'cta_museum_tours' : 'cta_tours'))} →</a>
+          <a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(t(L, 'official'))} ↗</a>
         </div>
-        ${shareBar('guide')}
+        ${shareBar(t(L, 'share_guide'))}
       </div>
     </section>
 
     <section class="visit" aria-labelledby="visit-h">
-      <p class="kicker">Before you go</p>
-      <h2 id="visit-h">Plan your visit</h2>
+      <p class="kicker">${esc(t(L, 'visit_kicker'))}</p>
+      <h2 id="visit-h">${esc(t(L, 'visit_title'))}</h2>
       <dl class="facts">
-        ${facts.map(([k, v, good, stamp]) => `<div><dt>${k}${tag(good)}</dt><dd>${esc(v)}${good && stamp ? checked(stamp) : ''}</dd></div>`).join('\n        ')}
+        ${facts.map(([k, v, lang, good, stamp]) => `<div><dt>${esc(k)}${tag(good)}</dt><dd${langAttr(lang)}>${esc(v)}${good && stamp ? checked(stamp) : ''}</dd></div>`).join('\n        ')}
       </dl>
       <div class="plan">
-        ${plan.map((f) => `<div><h3>${LABEL[f]}${tag(ok(f))}</h3><p>${esc(c[f])}</p>${ok(f) ? checked(f) : ''}</div>`).join('\n        ')}
-        ${tips.length ? `<div class="tips"><h3>Tips${tag(ok('tips'))}</h3><ul>${tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${ok('tips') ? checked('tips') : ''}</div>` : ''}
+        ${plan.map((f) => `<div><h3>${esc(t(L, `f_${f}`))}${tag(ok(f))}</h3><p${langAttr(fv(f)[1])}>${esc(fv(f)[0])}</p>${ok(f) ? checked(f) : ''}</div>`).join('\n        ')}
+        ${tips.length ? `<div class="tips"><h3>${esc(t(L, 'f_tips'))}${tag(ok('tips'))}${L === EN ? '' : ` <small>${esc(t(L, 'in_english'))}</small>`}</h3><ul${langAttr(L === EN ? '' : 'en')}>${tips.map((tip) => `<li>${esc(tip)}</li>`).join('')}</ul>${ok('tips') ? checked('tips') : ''}</div>` : ''}
       </div>
     </section>
-${seasonBlock(it, r)}
+${seasonBlock(it, r, L)}
 
     <article class="guide" aria-labelledby="guide-h">
-      <p class="kicker">The guide</p>
-      <h2 id="guide-h">${esc(kind === 'object' ? `Seeing ${short(it)}` : `Visiting ${short(it)}`)}</h2>
-      ${paras.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
-      <p class="gsrc">Sources, checked ${c.checked}: ${c.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}. ${esc(host(u))}</a>`).join(' · ')}</p>
-      ${notes.length ? `<details class="gnotes"><summary>Still being checked (${notes.length})</summary><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}
+      <p class="kicker">${esc(t(L, 'guide_kicker'))}</p>
+      <h2 id="guide-h">${esc(t(L, kind === 'object' ? 'guide_seeing' : 'guide_visiting', { name: p.short }))}</h2>${guide}
+      <p class="gsrc">${esc(t(L, 'sources_checked', { date: c.checked }))}: ${c.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}. ${esc(host(u))}</a>`).join(' · ')}</p>
+      ${L === EN && notes.length ? `<details class="gnotes"><summary>Still being checked (${notes.length})</summary><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}
     </article>
 
     <section class="taxi" aria-labelledby="taxi-h">
       <div>
-        <p class="kicker">Show this to your driver</p>
-        <h2 id="taxi-h" class="sr">Korean name for taxis and maps</h2>
+        <p class="kicker">${esc(t(L, 'taxi_kicker'))}</p>
+        <h2 id="taxi-h" class="sr">${esc(t(L, 'taxi_title'))}</h2>
         <p class="big" lang="ko" style="--n:${[...taxiKo].length}">${esc(taxiKo)}</p>
-        <p class="sub" lang="ko">${esc(ro(taxiKo))} 가 주세요 <span lang="en">· “Please take me to ${esc(taxiEn)}”</span></p>
+        <p class="sub" lang="ko">${esc(ro(taxiKo))} 가 주세요 <span lang="${L.hreflang}">· ${esc(t(L, 'taxi_please', { name: taxiN }))}</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="${esc(taxiKo)}">Copy Korean name</button>
-        <a class="btn" href="https://map.naver.com/p/search/${ko}" target="_blank" rel="noopener">Naver Map ↗</a>
-        <a class="btn" href="https://map.kakao.com/?q=${ko}" target="_blank" rel="noopener">Kakao Map ↗</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(taxiEn + ' ' + r.nameEn)}" target="_blank" rel="noopener">Google Maps ↗</a>
+        <button type="button" class="btn" data-copy="${esc(taxiKo)}" data-copied="${esc(t(L, 'copied'))}">${esc(t(L, 'copy_ko'))}</button>
+        <a class="btn" href="https://map.naver.com/p/search/${ko}" target="_blank" rel="noopener">${esc(t(L, 'naver'))} ↗</a>
+        <a class="btn" href="https://map.kakao.com/?q=${ko}" target="_blank" rel="noopener">${esc(t(L, 'kakao'))} ↗</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(taxiName(EN, it) + ' ' + r.nameEn)}" target="_blank" rel="noopener">${esc(t(L, 'google'))} ↗</a>
       </div>
     </section>
 ${LESSON[it.key] ? `
-    <p class="learn"><a href="../hangul.html#lesson-${LESSON[it.key]}" data-track="hangul_lesson_click">Learn to read <span lang="ko">${esc(it.nameKo)}</span>: free Hangul lesson ${LESSON[it.key]} of ${HANGUL.LESSONS.length} →</a></p>
+    <p class="learn"><a href="${root(L)}hangul.html#lesson-${LESSON[it.key]}" data-track="hangul_lesson_click">${esc(t(L, 'learn_lesson', { n: LESSON[it.key], total: HANGUL.LESSONS.length })).replace('{ko}', `<span lang="ko">${esc(it.nameKo)}</span>`)}</a></p>
 ` : ''}
     <section class="pcta" aria-labelledby="pc-h">
       <div>
-        <p class="kicker">Free · no sign-up</p>
-        <h2 id="pc-h">Make your name postcard with this landmark</h2>
-        <p>Type your name: we write it in Hangul, build it out of ASCII letters and set it over this rotating ${esc(short(it))}. Download it for your Story.</p>
+        <p class="kicker">${esc(t(L, 'pc_kicker'))}</p>
+        <h2 id="pc-h">${esc(t(L, 'pc_title'))}</h2>
+        <p>${esc(t(L, 'pc_body', { name: p.short }))}</p>
       </div>
-      <a class="btn primary" href="../postcard.html?m=${it.key}#make" data-track="postcard_cta_click">Make my postcard ✉</a>
+      <a class="btn primary" href="${root(L)}postcard.html?m=${it.key}#make" data-track="postcard_cta_click">${esc(t(L, 'pc_btn'))}</a>
     </section>
-${bookBlock(it, r, BOOK_BY_REGION[r.key], `place:${it.key}`)}
-${adSlot(`place-mid-${it.key}`)}
-${eatNearby(it, r)}
+${bookBlock(L, { name: p.name, near: taxiN, region: rn }, BOOK_BY_REGION[r.key], `place:${it.key}`)}
+${adSlot(L, `place-mid-${it.key}`)}
+${eatNearby(it, r, L)}
     <section class="nearby" aria-labelledby="near-h">
-      <p class="kicker">Same trip</p>
-      <h2 id="near-h">More to see in ${esc(r.nameEn)}</h2>
+      <p class="kicker">${esc(t(L, 'same_trip'))}</p>
+      <h2 id="near-h">${esc(t(L, 'more_in', { region: rn }))}</h2>
       <ol class="grid">
-        ${others.map((x) => card(x, list.indexOf(x), false)).join('\n        ')}
+        ${others.map((x) => card(L, x, list.indexOf(x), false)).join('\n        ')}
       </ol>
-      <p><a class="more" href="../regions/${r.key}.html">All ${list.length} things to do in ${esc(r.nameEn)} →</a></p>
+      <p><a class="more" href="../regions/${r.key}.html">${esc(t(L, 'all_in', { n: list.length, region: rn }))}</a></p>
     </section>
 
     <section class="faq" aria-labelledby="faq-h">
-      <p class="kicker">FAQ</p>
-      <h2 id="faq-h">Questions visitors ask</h2>
+      <p class="kicker">${esc(t(L, 'faq_kicker'))}</p>
+      <h2 id="faq-h">${esc(t(L, 'faq_title'))}</h2>
       ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
     </section>
 
     <section class="to3d">
-      <a href="../heritage.html"><span aria-hidden="true">▸</span> Fly over Korea in 3D ASCII: ${REGIONS.length} regions, ${ITEMS.length} rotating models</a>
+      <a href="${root(L)}heritage.html"><span aria-hidden="true">▸</span> ${esc(t(L, 'to3d', { r: REGIONS.length, n: ITEMS.length }))}</a>
     </section>
   </main>
-${footer()}`;
+${footer(L)}`;
 }
 
-function regionPage(r) {
-  const list = itemsIn(r.key), url = regionUrl(r);
-  const title = `Things to Do in ${r.nameEn}: ${list.length} Heritage Sights & Visitor Guide`;
-  const desc = clip(`${r.en} ${list.length} must-see places with directions, hours and tips: ${list.slice(0, 4).map(short).join(', ')} and more.`, 158);
+function regionPage(r, L = EN) {
+  const list = itemsIn(r.key), rel = `regions/${r.key}.html`, url = regionUrl(r, L), rr = R(L, r);
+  const title = t(L, 'region_title', { region: rr.name, n: list.length });
+  const desc = clip(t(L, 'region_desc', { intro: rr.intro, n: list.length, list: list.slice(0, 4).map((it) => P(L, it).short).join(t(L, 'list_sep')) }), 158);
   const json = ld({
-    '@context': 'https://schema.org', '@type': 'TouristDestination', name: r.nameEn, alternateName: r.nameKo, description: r.en, url,
-    includesAttraction: list.map((it, i) => ({ '@type': 'TouristAttraction', name: it.nameEn, url: placeUrl(it) })),
+    '@context': 'https://schema.org', '@type': 'TouristDestination', name: rr.name, alternateName: L === EN ? r.nameKo : [r.nameEn, r.nameKo], description: rr.intro, ...(L === EN ? {} : { inLanguage: L.hreflang }), url,
+    includesAttraction: list.map((it) => ({ '@type': 'TouristAttraction', name: P(L, it).name, url: placeUrl(it, L) })),
   });
-  const itemList = ld({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: placeUrl(it), name: it.nameEn })) });
-  return `${head({ title, desc, url, image: `${SITE}/og/region-${r.key}.jpg`, color: COLOR[r.key] })}
-  ${topbar(r.key)}
+  const itemList = ld({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: placeUrl(it, L), name: P(L, it).name })) });
+  const intro = L === EN ? REGION_INTRO[r.key].map((para) => `<p>${esc(para)}</p>`).join('\n      ')
+    : `<p>${esc(t(L, 'region_intro_short', { region: rr.name }))}</p>
+      <p><a class="more" href="${root(L)}${rel}#intro-h" hreflang="en">${esc(t(L, 'guide_full_en'))}</a></p>`;
+  return `${head(L, { rel, title, desc, image: `${SITE}/og/region-${r.key}.jpg`, color: COLOR[r.key] })}
+  ${topbar(L, r.key, rel)}
   <main id="main">
-  ${crumbs([['Korea', '../places/', `${SITE}/places/`], [r.nameEn, '', url]])}
+  ${crumbs(L, [[t(L, 'korea'), '../places/', abs(L, 'places/')], [rr.name, '', url]])}
   ${json}
   ${itemList}
     <section class="hero region">
       <div class="art">
-        <canvas class="model" data-model="korea" data-focus="${r.key}" data-label="${esc(r.nameEn)}"${r.label ? ' data-label-pos="below"' : ''} data-spin role="img" aria-label="3D ASCII map of South Korea with ${esc(r.nameEn)} raised"></canvas>
+        <canvas class="model" data-model="korea" data-focus="${r.key}" data-label="${esc(r.nameEn)}"${r.label ? ' data-label-pos="below"' : ''} data-spin role="img" aria-label="${esc(t(L, 'region_map_aria', { region: rr.name }))}"></canvas>
       </div>
       <div class="intro">
-        <p class="kicker">Region guide · ${list.length} places</p>
-        <h1>Things to do in ${esc(r.nameEn)}</h1>
+        <p class="kicker">${esc(t(L, 'region_kicker', { n: list.length }))}</p>
+        <h1>${esc(t(L, 'region_h1', { region: rr.name }))}</h1>
         <p class="nameko" lang="ko">${esc(r.nameKo)}</p>
-        <p class="lede">${esc(r.en)}</p>
+        <p class="lede">${esc(rr.intro)}</p>
         <p class="lede ko" lang="ko">${esc(r.ko)}</p>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:${r.key}">${esc(r.nameEn)} tours & passes →</a>
-          <a class="btn" href="#list">See the ${list.length} places ↓</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:${r.key}">${esc(t(L, 'region_cta', { region: rr.name }))} →</a>
+          <a class="btn" href="#list">${esc(t(L, 'region_see', { n: list.length }))} ↓</a>
         </div>
       </div>
     </section>
 
     <section class="guide rintro" aria-labelledby="intro-h">
-      <p class="kicker">Planning ${esc(r.nameEn)}</p>
-      <h2 id="intro-h">How the ${esc(r.nameEn)} sights fit together</h2>
-      ${REGION_INTRO[r.key].map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
+      <p class="kicker">${esc(t(L, 'region_plan_kicker', { region: rr.name }))}</p>
+      <h2 id="intro-h">${esc(t(L, 'region_plan_title', { region: rr.name }))}</h2>
+      ${intro}
     </section>
 
     <section class="nearby" id="list" aria-labelledby="list-h">
-      <p class="kicker">Top ${list.length}</p>
-      <h2 id="list-h">${list.length} heritage sights in ${esc(r.nameEn)}</h2>
+      <p class="kicker">${esc(t(L, 'top_n', { n: list.length }))}</p>
+      <h2 id="list-h">${esc(t(L, 'region_list', { n: list.length, region: rr.name }))}</h2>
       <ol class="grid wide">
-        ${list.map((x, i) => card(x, i, true)).join('\n        ')}
+        ${list.map((x, i) => card(L, x, i, true)).join('\n        ')}
       </ol>
     </section>
-${adSlot(`region-mid-${r.key}`)}
-${bookBlock({ key: r.key, nameEn: r.nameEn }, r, BOOK_BY_REGION[r.key].concat('esim').filter((k, i, a) => a.indexOf(k) === i).slice(0, 3), `region:${r.key}`)}
-${eatBlock(r)}
-${seasonBlock(null, r)}
+${adSlot(L, `region-mid-${r.key}`)}
+${bookBlock(L, { name: rr.name, near: rr.name, region: rr.name }, BOOK_BY_REGION[r.key].concat('esim').filter((k, i, a) => a.indexOf(k) === i).slice(0, 3), `region:${r.key}`)}
+${eatBlock(r, L)}
+${seasonBlock(null, r, L)}
 
     <section class="nearby" aria-labelledby="other-h">
-      <p class="kicker">Keep going</p>
-      <h2 id="other-h">Other regions</h2>
+      <p class="kicker">${esc(t(L, 'keep_going'))}</p>
+      <h2 id="other-h">${esc(t(L, 'other_regions'))}</h2>
       <ul class="regions">
-        ${REGIONS.filter((x) => x !== r).map((x) => `<li><a href="${x.key}.html" style="--c:${COLOR[x.key]}"><b>${x.nameEn}</b> <span lang="ko">${x.nameKo}</span><small>${itemsIn(x.key).length} places →</small></a></li>`).join('\n        ')}
+        ${REGIONS.filter((x) => x !== r).map((x) => `<li><a href="${x.key}.html" style="--c:${COLOR[x.key]}"><b>${esc(R(L, x).name)}</b> <span lang="ko">${x.nameKo}</span><small>${esc(t(L, 'n_places', { n: itemsIn(x.key).length }))} →</small></a></li>`).join('\n        ')}
       </ul>
     </section>
   </main>
-${footer()}`;
+${footer(L)}`;
 }
 
-function hubPage() {
-  const url = `${SITE}/places/`;
-  const title = `Korea Heritage Travel Guide: ${ITEMS.length} Places from Seoul to Jeju`;
-  const desc = clip(`Palaces, temples, volcanoes and national treasures across South Korea, each with a rotating 3D ASCII model, directions in Korean for taxis and maps, and visitor tips.`, 158);
-  return `${head({ title, desc, url, image: `${SITE}/og/page-places.jpg` })}
-  ${topbar('all')}
+function hubPage(L = EN) {
+  const rel = 'places/', url = abs(L, rel);
+  return `${head(L, { rel, title: t(L, 'hub_title', { n: ITEMS.length }), desc: clip(t(L, 'hub_desc'), 158), image: `${SITE}/og/page-places.jpg` })}
+  ${topbar(L, 'all', rel)}
   <main id="main">
-  ${crumbs([['Korea', '', url]])}
+  ${crumbs(L, [[t(L, 'korea'), '', url]])}
     <section class="hubhead">
-      <p class="kicker">Heritage travel guide</p>
-      <h1>${ITEMS.length} places to see in Korea</h1>
-      <p class="lede">Every palace, temple and treasure here is a live 3D model drawn in ASCII. Hover or tap one to visit.</p>
-      <p><a class="more" href="../hangul.html">New to Korean signs? Learn to read Hangul in 4 short lessons →</a></p>
+      <p class="kicker">${esc(t(L, 'hub_kicker'))}</p>
+      <h1>${esc(t(L, 'hub_h1', { n: ITEMS.length }))}</h1>
+      <p class="lede">${esc(t(L, 'hub_lede'))}</p>
+      <p><a class="more" href="${root(L)}hangul.html">${esc(t(L, 'hub_hangul'))}</a></p>
     </section>
     ${REGIONS.map((r) => `
     <section class="nearby" style="--c:${COLOR[r.key]}" aria-labelledby="h-${r.key}">
       <p class="kicker">${r.nameKo}</p>
-      <h2 id="h-${r.key}"><a href="../regions/${r.key}.html">${r.nameEn} →</a></h2>
+      <h2 id="h-${r.key}"><a href="../regions/${r.key}.html">${esc(R(L, r).name)} →</a></h2>
       <ol class="grid hub">
-        ${itemsIn(r.key).map((x, i) => card(x, i, false)).join('\n        ')}
+        ${itemsIn(r.key).map((x, i) => card(L, x, i, false)).join('\n        ')}
       </ol>
     </section>`).join('')}
-${adSlot('hub-bottom')}
+${adSlot(L, 'hub-bottom')}
   </main>
-${footer()}`;
+${footer(L)}`;
 }
 
 // Site root: the landing is korea.html, so / redirects there (canonical too, so it stays out of the sitemap).
@@ -628,24 +666,28 @@ const fitTitle = (t) => [`${t} | ${BRAND}`, t].find((x) => x.length <= 70) || t;
 const FX_NAME = { petals: 'cherry petals', rain: 'rain and fireflies', leaves: 'maple leaves', snow: 'snow' };
 
 // "Best season to visit": four season cards; the ones where this place (or region) is a pick light up
-function seasonBlock(it, r) {
-  const where = it ? short(it) : r.nameEn;
+// season pages are English-only; other locales link to them and translate the card text (data/locales "when")
+function seasonBlock(it, r, L = EN) {
+  const where = it ? P(L, it).short : R(L, r).name;
+  const tr = (s) => (L === EN ? s : L.when[s]);
   return `
     <section class="bseason" aria-labelledby="bs-h">
-      <p class="kicker">When to go</p>
-      <h2 id="bs-h">Best season to visit ${esc(where)}</h2>
+      <p class="kicker">${esc(t(L, 'when_to_go'))}</p>
+      <h2 id="bs-h">${esc(t(L, 'best_season', { name: where }))}</h2>
       <ul class="slist">
         ${SEASONS.map((s) => {
           const ps = it ? picksOf(s).filter((p) => p.it === it) : picksOf(s, r.key);
           // no pick here this season: a neutral line, not the national banner copy ("Snow on Hallasan" on a Jeonju page)
-          const body = !ps.length ? `<span>No ${s.name.toLowerCase()} highlight listed for ${esc(where)}; see where Korea shines this season.</span>`
-            : it ? `<span class="when">${esc(ps[0].when)}</span><span>${esc(ps[0].why)}</span>`
-            : `<span>${ps.map((p) => esc(short(p.it))).join(' · ')}</span>`;
-          const tag = !ps.length ? 'Season guide' : it ? 'A good time to go' : `${ps.length} highlight${ps.length > 1 ? 's' : ''} here`;
-          return `<li${ps.length ? ' class="lit"' : ''} style="--sc:${s.color}"><a href="../seasons/${s.key}.html"><b><i aria-hidden="true">${esc(s.icon)}</i> ${s.name} <small>${monthSpan(s)}</small></b>${body}<em>${tag} →</em></a></li>`;
+          const sname = L === EN ? s.name : t(L, `season_${s.key.split('-')[0]}`);
+          // a lit place card: English gives the reason; other locales only the translated timing (the reasons are not translated)
+          const body = !ps.length ? `<span>${esc(t(L, 'season_none', { season: L === EN ? s.name.toLowerCase() : sname, name: where }))}</span>`
+            : it ? `<span class="when">${esc(tr(ps[0].when))}</span>${L === EN ? `<span>${esc(ps[0].why)}</span>` : ''}`
+            : `<span>${ps.map((p) => esc(P(L, p.it).short)).join(' · ')}</span>`;
+          const tag = !ps.length ? t(L, 'season_guide') : it ? t(L, 'good_time') : t(L, ps.length > 1 ? 'highlights_many' : 'highlights_one', { n: ps.length });
+          return `<li${ps.length ? ' class="lit"' : ''} style="--sc:${s.color}"><a href="${root(L)}seasons/${s.key}.html"><b><i aria-hidden="true">${esc(s.icon)}</i> ${esc(sname)} <small>${esc(tr(monthSpan(s)))}</small></b>${body}<em>${esc(tag)} →</em></a></li>`;
         }).join('\n        ')}
       </ul>
-      <p class="disclose">Seasonal timing is typical and varies by year. <a href="../seasons/">Korea season by season →</a></p>
+      <p class="disclose">${esc(t(L, 'season_typical'))} <a href="${root(L)}seasons/">${esc(t(L, 'season_all'))}</a></p>
     </section>`;
 }
 
@@ -672,10 +714,10 @@ function seasonPage(s) {
     dateModified: today, about: { '@type': 'Country', name: 'South Korea' }, author: org, publisher: org,
   });
   const list = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: `${s.name} in Korea: heritage highlights`, itemListElement: picks.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: placeUrl(p.it), name: p.it.nameEn })) });
-  return `${head({ title: fitTitle(s.title), desc: s.desc, url, image, type: 'article', color: s.color })}
-  ${topbar('seasons')}
+  return `${head(EN, { rel: `seasons/${s.key}.html`, title: fitTitle(s.title), desc: s.desc, image, type: 'article', color: s.color, has: [EN] })}
+  ${topbar(EN, 'seasons', null)}
   <main id="main" class="season">
-  ${crumbs([['Korea', '../places/', `${SITE}/places/`], ['Seasons', './', `${SITE}/seasons/`], [s.name, '', url]])}
+  ${crumbs(EN, [['Korea', '../places/', `${SITE}/places/`], ['Seasons', './', `${SITE}/seasons/`], [s.name, '', url]])}
   ${article}
   ${list}
     <section class="hero">
@@ -694,10 +736,10 @@ function seasonPage(s) {
           </dl>
         </div>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="${hero.partner}" data-partner-id="PARTNER_ID_TODO" data-slot="season-hero:${s.key}">${esc(hero.title())} →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="${hero.partner}" data-partner-id="PARTNER_ID_TODO" data-slot="season-hero:${s.key}">${esc(t(EN, `book_${s.book[0]}_title`))} →</a>
           <a class="btn" href="#picks">See the ${picks.length} picks ↓</a>
         </div>
-        ${shareBar('season guide')}
+        ${shareBar('Share this season guide ↗')}
       </div>
     </section>
 
@@ -705,12 +747,12 @@ function seasonPage(s) {
       <p class="kicker">${picks.length} places · ${TYP}</p>
       <h2 id="picks-h">Where ${s.name.toLowerCase()} shines</h2>
       <ol class="grid wide">
-        ${picks.map((p, i) => card(p.it, i, p.why, `<span class="when">${esc(p.when)} · ${esc(regionOf(p.it).nameEn)}</span>`)).join('\n        ')}
+        ${picks.map((p, i) => card(EN, p.it, i, p.why, `<span class="when">${esc(p.when)} · ${esc(regionOf(p.it).nameEn)}</span>`)).join('\n        ')}
       </ol>
     </section>
 ${calendar(s)}
-${bookBlock({ key: s.key, nameEn: 'Korea' }, { nameEn: 'Korea' }, s.book, `season:${s.key}`)}
-${adSlot(`season-mid-${s.key}`)}
+${bookBlock(EN, { name: 'Korea', near: 'Korea', region: 'Korea' }, s.book, `season:${s.key}`)}
+${adSlot(EN, `season-mid-${s.key}`)}
 
     <section class="faq" aria-labelledby="faq-h">
       <p class="kicker">FAQ</p>
@@ -727,7 +769,7 @@ ${adSlot(`season-mid-${s.key}`)}
     </section>
     ${newsletterBlock()}
   </main>
-${footer()}`;
+${footer(EN)}`;
 }
 
 function seasonsHub() {
@@ -735,16 +777,16 @@ function seasonsHub() {
   const title = 'Best Time to Visit Korea: A Season-by-Season Travel Guide';
   const desc = 'Cherry blossoms, summer sea, autumn leaves and winter snow: when to visit Korea (typical timing) and which heritage sights shine in each season.';
   const json = ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, hasPart: SEASONS.map((s) => ({ '@type': 'Article', headline: s.title, url: seasonUrl(s) })) });
-  return `${head({ title: fitTitle(title), desc, url, image: `${SITE}/og/season-index.jpg` })}
-  ${topbar('seasons')}
+  return `${head(EN, { rel: 'seasons/', title: fitTitle(title), desc, image: `${SITE}/og/season-index.jpg`, has: [EN] })}
+  ${topbar(EN, 'seasons', null)}
   <main id="main" class="season">
-  ${crumbs([['Korea', '../places/', `${SITE}/places/`], ['Seasons', '', url]])}
+  ${crumbs(EN, [['Korea', '../places/', `${SITE}/places/`], ['Seasons', '', url]])}
   ${json}
     <section class="hubhead">
       <p class="kicker">Best time to visit</p>
       <h1>Korea, season by season</h1>
       <p class="lede">The same palaces, temples and coasts change with every season. Pick yours: each guide lists the places that shine, with typical timing that varies by year.</p>
-      ${shareBar('season guide')}
+      ${shareBar('Share this season guide ↗')}
     </section>
     <ul class="stiles">
       ${SEASONS.map((s) => `<li style="--c:${s.color}"><a href="${s.key}.html">
@@ -757,9 +799,9 @@ function seasonsHub() {
     </ul>
 ${calendar(null)}
     ${newsletterBlock()}
-${adSlot('seasons-hub')}
+${adSlot(EN, 'seasons-hub')}
   </main>
-${footer()}`;
+${footer(EN)}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -794,8 +836,8 @@ function partnersPage() {
     ['Let it load once.', 'After the first load the loop makes no further network requests, so a weak lobby connection does not stall it. A browser restart needs the network again.'],
     ['Leave it running.', 'The layout drifts a few pixels over minutes against burn-in, and a touched card closes itself after 60 seconds without input.'],
   ];
-  return `${head({ title, desc, url, image: `${SITE}/og/page-kiosk.jpg` })}
-  ${topbar('')}
+  return `${head(EN, { rel: 'partners/kiosk.html', title, desc, image: `${SITE}/og/page-kiosk.jpg`, has: [EN] })}
+  ${topbar(EN, '', null)}
   <main id="main" class="partners">
     <section class="hero">
       <div class="art">
@@ -864,11 +906,11 @@ function partnersPage() {
       <h2 id="faq-h">Questions</h2>
       <details><summary>Does the screen collect any data?</summary><p>No. There is no camera, microphone, sign-in or form. The QR links carry <code>utm_source=kiosk</code>, so scans can be counted on the guide site once its analytics are connected.</p></details>
       <details><summary>Are the facts on the guide pages checked?</summary><p>Each guide page marks which visitor facts were compared with official sources and on what date, and which are still to verify. Hours and fees change, so the pages also point to VisitKorea and the 1330 Korea Travel Hotline.</p></details>
-      <details><summary>Which languages are there?</summary><p>Headlines and the scan prompt rotate through English, Japanese, Chinese (Simplified) and Thai. Japanese and Chinese place names exist for the ${KIOSK_LOOP.length} highlights in the default loop; other places show their English name. Translations are awaiting native review.</p></details>
+      <details><summary>Which languages are there?</summary><p>Headlines and the scan prompt rotate through English, Japanese, Chinese (Simplified) and Thai. Japanese, Chinese and Thai place names exist for the ${KIOSK_LOOP.length} highlights in the default loop; other places show their English name. Translations are awaiting native review.</p></details>
       <details><summary>What hardware has it been tested on?</summary><p>So far only a desktop Chromium browser, at 1920×1080, 1080×1920, 1440×900 and a 390×844 phone size. Tests on signage players, smart TVs and kiosk tablets are still to do.</p></details>
     </section>
   </main>
-${footer()}`;
+${footer(EN)}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -885,30 +927,32 @@ const VEG = { yes: 'Usually vegetarian', ask: 'Vegetarian? Ask', no: 'Not vegeta
 const orderOf = (d) => [d.order || d.nameKo, d.orderEn || d.nameEn];
 const nearTag = (d) => (d.where.nearOk ? '' : ' <span class="verify">to verify</span>');
 
-// place page: dishes whose where-to-try is next to this place
-function eatNearby(it, r) {
+// place page: dishes whose where-to-try is next to this place; food pages are English-only, so other locales get one link
+function eatNearby(it, r, L = EN) {
   const list = FOOD.filter((d) => d.where.near.includes(it.key));
   if (!list.length) return '';
+  if (L !== EN) return `
+    <p class="learn"><a href="${root(L)}food/${r.key}.html#${list[0].key}" hreflang="en" data-track="food_guide_click">${esc(t(L, 'eat_nearby_en', { name: P(L, it).short, n: list.length }))}</a></p>`;
   return `
     <section class="nearby eat" aria-labelledby="eat-h">
       <p class="kicker">Eat nearby</p>
       <h2 id="eat-h">What to eat near ${esc(short(it))}</h2>
       <ol class="grid">
-        ${list.map((d, i) => card(d, i, d.gloss, `<span class="when">${esc(d.where.area)}${nearTag(d)}</span>`, `../food/${r.key}.html#${d.key}`)).join('\n        ')}
+        ${list.map((d, i) => card(EN, d, i, d.gloss, `<span class="when">${esc(d.where.area)}${nearTag(d)}</span>`, `../food/${r.key}.html#${d.key}`)).join('\n        ')}
       </ol>
       <p><a class="more" href="../food/${r.key}.html" data-track="food_guide_click">What to eat in ${esc(r.nameEn)}: ${dishesIn(r.key).length} local dishes →</a></p>
     </section>`;
 }
-// region page: the region's dishes
-function eatBlock(r) {
-  if (!FOOD_REGIONS[r.key]) return '';
+// region page: the region's dishes (English only; localized footers link the English food guide)
+function eatBlock(r, L = EN) {
+  if (!FOOD_REGIONS[r.key] || L !== EN) return '';
   const list = dishesIn(r.key);
   return `
     <section class="nearby eat" aria-labelledby="eat-h">
       <p class="kicker">Food guide</p>
       <h2 id="eat-h">What to eat in ${esc(r.nameEn)}</h2>
       <ol class="grid hub">
-        ${list.map((d, i) => card(d, i, d.gloss, '', `../food/${r.key}.html#${d.key}`)).join('\n        ')}
+        ${list.map((d, i) => card(EN, d, i, d.gloss, '', `../food/${r.key}.html#${d.key}`)).join('\n        ')}
       </ol>
       <p><a class="more" href="../food/${r.key}.html" data-track="food_guide_click">${list.length} local dishes and where to try them →</a></p>
     </section>`;
@@ -956,10 +1000,10 @@ function foodPage(r) {
     dateModified: today, about: { '@type': 'Place', name: `${r.nameEn}, South Korea` }, author: org, publisher: org,
   });
   const itemList = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: `What to eat in ${r.nameEn}`, itemListElement: list.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.nameEn, url: `${url}#${d.key}` })) });
-  return `${head({ title: fitTitle(title), desc, url, image, type: 'article', color: COLOR[r.key] })}
-  ${topbar('food')}
+  return `${head(EN, { rel: `food/${r.key}.html`, title: fitTitle(title), desc, image, type: 'article', color: COLOR[r.key], has: [EN] })}
+  ${topbar(EN, 'food', null)}
   <main id="main" class="food">
-  ${crumbs([['Korea', '../places/', `${SITE}/places/`], ['Food', './', `${SITE}/food/`], [r.nameEn, '', url]])}
+  ${crumbs(EN, [['Korea', '../places/', `${SITE}/places/`], ['Food', './', `${SITE}/food/`], [r.nameEn, '', url]])}
   ${article}
   ${itemList}
     <section class="hero">
@@ -977,7 +1021,7 @@ function foodPage(r) {
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food-hero:${r.key}">${esc(r.nameEn)} food tours →</a>
           <a class="btn" href="../regions/${r.key}.html">Things to do in ${esc(r.nameEn)}</a>
         </div>
-        ${shareBar('food guide')}
+        ${shareBar('Share this food guide ↗')}
       </div>
     </section>
 
@@ -985,8 +1029,8 @@ function foodPage(r) {
 ${list.map(dishBlock).join('\n')}
       <p class="disclose">Dietary notes are general: recipes vary from kitchen to kitchen, so ask about stock and sauces if it matters. The order cards say “… 주세요” (“…, please”).</p>
     </section>
-${bookBlock({ key: r.key, nameEn: r.nameEn }, r, ['foodtour', 'cooking'], `food:${r.key}`)}
-${adSlot(`food-mid-${r.key}`)}
+${bookBlock(EN, { region: r.nameEn }, ['foodtour', 'cooking'], `food:${r.key}`)}
+${adSlot(EN, `food-mid-${r.key}`)}
 
     <section class="nearby" aria-labelledby="other-h">
       <p class="kicker">Keep going</p>
@@ -996,7 +1040,7 @@ ${adSlot(`food-mid-${r.key}`)}
       </ul>
     </section>
   </main>
-${footer()}`;
+${footer(EN)}`;
 }
 
 function foodHub() {
@@ -1005,31 +1049,31 @@ function foodHub() {
   const desc = clip(`Local dishes worth the trip, from Gwangjang Market pancakes to Busan pork soup and Jeju black pork: where to try each one near the sights, with a card in Korean for ordering.`, 158);
   const json = ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, hasPart: FOOD_RS.map((r) => ({ '@type': 'Article', headline: `What to eat in ${r.nameEn}`, url: foodUrl(r) })) });
   const itemList = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'What to eat in Korea', itemListElement: FOOD_RS.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: `What to eat in ${r.nameEn}`, url: foodUrl(r) })) });
-  return `${head({ title: fitTitle(title), desc, url, image: `${SITE}/og/food-index.jpg` })}
-  ${topbar('food')}
+  return `${head(EN, { rel: 'food/', title: fitTitle(title), desc, image: `${SITE}/og/food-index.jpg`, has: [EN] })}
+  ${topbar(EN, 'food', null)}
   <main id="main" class="food">
-  ${crumbs([['Korea', '../places/', `${SITE}/places/`], ['Food', '', url]])}
+  ${crumbs(EN, [['Korea', '../places/', `${SITE}/places/`], ['Food', '', url]])}
   ${json}
   ${itemList}
     <section class="hubhead">
       <p class="kicker">Food guide</p>
       <h1>What to eat in Korea</h1>
       <p class="lede">${FOOD.length} regional dishes, each drawn as a live 3D ASCII model, with where to try it near the sights and a card in Korean to show when you order.</p>
-      ${shareBar('food guide')}
+      ${shareBar('Share this food guide ↗')}
     </section>
     ${FOOD_RS.map((r) => `
     <section class="nearby" style="--c:${COLOR[r.key]}" aria-labelledby="h-${r.key}">
       <p class="kicker">${r.nameKo}</p>
       <h2 id="h-${r.key}"><a href="${r.key}.html">What to eat in ${r.nameEn} →</a></h2>
       <ol class="grid hub">
-        ${dishesIn(r.key).map((d, i) => card(d, i, d.gloss, '', `${r.key}.html#${d.key}`)).join('\n        ')}
+        ${dishesIn(r.key).map((d, i) => card(EN, d, i, d.gloss, '', `${r.key}.html#${d.key}`)).join('\n        ')}
       </ol>
     </section>`).join('')}
-${bookBlock({ key: 'korea', nameEn: 'Korea' }, { nameEn: 'Korea' }, ['foodtour', 'cooking'], 'food:hub')}
+${bookBlock(EN, { region: 'Korea' }, ['foodtour', 'cooking'], 'food:hub')}
     ${newsletterBlock()}
-${adSlot('food-hub')}
+${adSlot(EN, 'food-hub')}
   </main>
-${footer()}`;
+${footer(EN)}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -1058,16 +1102,16 @@ function pressPage() {
   const json = ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, about: { '@type': 'WebSite', name: BRAND, url: `${SITE}/korea.html` } });
   const boiler = `${BRAND} is a free travel guide to South Korea in which every palace, temple, volcano and national treasure is drawn as a rotating 3D model made of text characters. It covers ${ITEMS.length} places in ${REGIONS.length} regions, from Seoul to Jeju, with visitor facts checked against official sources, the Korean name to show a taxi driver, regional food guides, season guides, a name-in-Hangul postcard maker and ${HANGUL.LESSONS.length} short lessons in reading Hangul. It runs in any browser: no app, no sign-in.`;
   const name = (k) => (ITEMS.find((x) => x.key === k) || {}).nameEn || k;
-  return `${head({ title, desc, url, image: `${SITE}/og/page-press.jpg` })}
-  ${topbar('')}
+  return `${head(EN, { rel: 'press.html', title, desc, image: `${SITE}/og/page-press.jpg`, has: [EN] })}
+  ${topbar(EN, '', null)}
   <main id="main" class="press">
-  ${crumbs([['Korea', '../places/', `${SITE}/places/`], ['Press', '', url]])}
+  ${crumbs(EN, [['Korea', '../places/', `${SITE}/places/`], ['Press', '', url]])}
   ${json}
     <section class="hubhead">
       <p class="kicker">Press &amp; creator kit</p>
       <h1>${BRAND}</h1>
       <p class="nameko" lang="ko">텍스트로 그린 한국</p>
-      ${shareBar('kit')}
+      ${shareBar('Share this kit ↗')}
     </section>
 
     <section aria-labelledby="about-h">
@@ -1132,7 +1176,7 @@ function pressPage() {
       <p class="disclose">Press contact: coming soon<span data-sponsor-only hidden> (<code>PRESS_CONTACT_TODO</code>, <code>PRESS_TERMS_TODO</code>: confirm licence wording)</span>.</p>
     </section>
   </main>
-${footer()}`;
+${footer(EN)}`;
 }
 // press.html lives at the root, the shared parts link one level up
 const atRoot = (html) => html.replace(/(href|src)="\.\.\//g, '$1="');
@@ -1205,7 +1249,7 @@ assert.strictEqual(clip('one two three', 8), 'one two…');
 assert(placePage(ITEMS[0]).includes(`href="../postcard.html?m=${ITEMS[0].key}#make"`), 'place page: postcard CTA missing');
 for (const l of HANGUL.LESSONS) assert(placePage(ITEMS.find((it) => it.key === l.key)).includes(`href="../hangul.html#lesson-${l.n}"`), `${l.key}: no Hangul lesson link`);
 assert(!placePage(ITEMS.find((it) => !LESSON[it.key])).includes('hangul.html#lesson-'), 'lesson link on a page with no lesson');
-assert(/aria-controls="site-menu"[\s\S]*id="site-menu"/.test(topbar('all')) && topbar('all').includes('href="../hangul.html"'), 'top nav: menu button / Hangul link missing');
+assert(/aria-controls="site-menu"[\s\S]*id="site-menu"/.test(topbar(EN, 'all', 'places/')) && topbar(EN, 'all', 'places/').includes('href="../hangul.html"'), 'top nav: menu button / Hangul link missing');
 assert(/rel="canonical" href="[^"]+\/korea\.html"[\s\S]*<h1>/.test(rootPage()) && fs.readFileSync(path.join(ROOT, 'tree.html'), 'utf8').includes('content="noindex"'), 'root: must point at korea.html; tree.html must stay noindex');
 assert(hubPage().includes('href="../hangul.html"') && hubPage().includes('href="../favicon.svg"'), 'hub: Hangul link / favicon missing');
 // seasons: every month in exactly one season, picks are real items, titles fit, OG cards exist
@@ -1221,7 +1265,7 @@ for (const s of SEASONS) {
   for (const [k] of s.picks) assert(ITEMS.some((x) => x.key === k), `${s.key}: unknown pick ${k}`);
   assert(fitTitle(s.title).length <= 70 && s.desc.length <= 160, `${s.key}: title / description too long`);
   for (const b of s.book) assert(BOOK[b], `${s.key}: unknown booking slot ${b}`);
-  for (const l of ['en', 'ja', 'zh', 'ko']) assert(s.banner[l] && s.banner[l].length === 2, `${s.key}: banner.${l}`);
+  for (const l of ['en', 'ja', 'zh', 'zh-hant', 'th', 'ko']) assert(s.banner[l] && s.banner[l].length === 2, `${s.key}: banner.${l}`);
   assert(fs.existsSync(path.join(ROOT, `og/season-${s.key}.jpg`)), `og/season-${s.key}.jpg missing (screenshot og.html?season=${s.key})`);
   assert(seasonPage(s).includes('typical, varies by year'), `${s.key}: timing not labelled typical`);
   assert(/favicon\.svg[\s\S]*aria-controls="site-menu"[\s\S]*menu\.js/.test(seasonPage(s)), `${s.key}: favicon / Menu missing`);
@@ -1250,7 +1294,7 @@ assert(REGIONS.every((r) => KIOSK_LOOP.some((it) => it.region === r.key)), 'kios
 assert.strictEqual(KIOSK.playlist(kc('?region=suwon'), ITEMS, kwin.I18N).map((it) => it.key).join(), 'hwaseong,haenggung,paldalmun,banghwa', 'kiosk: ?region=suwon loops its 4 places');
 for (const l of ['ja', 'zh']) assert(/^[^\s]+\u200b[^\s]+/.test(KIOSK.UI[l].scan), `kiosk: UI.${l}.scan needs zero-width break points (no mid-word wrap)`);
 assert(/temple tradition/.test(ITEMS.find((x) => x.key === 'yonggungsa').era) && /寺伝/.test(kwin.I18N.items.yonggungsa.ja.era) && /传说/.test(kwin.I18N.items.yonggungsa.zh.era) && /전승/.test(kwin.I18N.koEra.yonggungsa), 'yonggungsa: 1376 is the temple tradition, not a fact');
-for (const it of KIOSK_LOOP) for (const l of ['ja', 'zh']) assert.strictEqual(KIOSK.text(it, l, REGIONS, kwin.I18N).nameLang, l, `kiosk: ${it.key} has no ${l} name`);
+for (const it of KIOSK_LOOP) for (const l of ['ja', 'zh', 'th']) assert.strictEqual(KIOSK.text(it, l, REGIONS, kwin.I18N).nameLang, l, `kiosk: ${it.key} has no ${l} name`);
 const kGb = ITEMS.find((x) => x.key === 'gyeongbokgung'), kPen = ITEMS.find((x) => x.key === 'pensive');
 assert.strictEqual(KIOSK.text(kGb, 'ja', REGIONS, kwin.I18N).name, '景福宮');
 assert.deepStrictEqual([KIOSK.text(kPen, 'th', REGIONS, kwin.I18N).name, KIOSK.text(kPen, 'th', REGIONS, kwin.I18N).nameLang], [kPen.nameEn, 'en'], 'kiosk: fallback must be English and say so');
@@ -1283,7 +1327,7 @@ const runPace = (p, cost, from, to) => { let drawn = 0; for (let t = from; t < t
   assert.strictEqual(paceWith({ dpr: 1 })[0].dpr(), 1, 'pace: never above the device DPR');
   assert.strictEqual(paceWith({ hidden: true })[0].tick(100), false, 'pace: hidden tab draws nothing');
 }
-assert(partnersPage().includes('href="../kiosk.html"') && /Pricing on request<span data-sponsor-only hidden>/.test(partnersPage()) && footer().includes('../partners/kiosk.html'), 'partners/kiosk.html: demo link / hidden price / footer link');
+assert(partnersPage().includes('href="../kiosk.html"') && /Pricing on request<span data-sponsor-only hidden>/.test(partnersPage()) && footer(EN).includes('../partners/kiosk.html'), 'partners/kiosk.html: demo link / hidden price / footer link');
 assert(['class="plan', 'The guide', 'Best season to visit'].every((t) => placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes(t)), 'place page: facts / guide / best-season block missing');
 
 // food: 5-8 known dishes per region, each with its own model, real heritage links, honest sourcing, order card
@@ -1328,32 +1372,155 @@ assert(!placePage(ITEMS.find((x) => x.key === 'hallasan')).includes('Eat nearby'
   assert.deepStrictEqual(types, ['BreadcrumbList', 'Article', 'ItemList'], 'food page: JSON-LD');
   assert(/og:image" content="[^"]+\/og\/food-busan\.jpg"/.test(html) && html.includes('data-slot="food:busan:cooking"') && html.includes('href="../places/jagalchi.html"'), 'food page: OG card / cooking-class slot / heritage link');
   assert(fitTitle(`What to Eat in Gyeongju: 5 Local Dishes & Where to Try Them`).length <= 70 && foodHub().includes('href="seoul.html#samgyetang"'), 'food hub / title');
-  assert(topbar('all').includes('href="../food/"') && footer().includes('href="../food/"'), 'nav: Food link');
+  assert(topbar(EN, 'all', 'places/').includes('href="../food/"') && footer(EN).includes('href="../food/"'), 'nav: Food link');
 }
 
-const out = [];
-const write = (rel, html) => {
-  fs.mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, rel), html);
-  out.push(rel);
-};
-for (const it of ITEMS) write(`places/${it.key}.html`, placePage(it));
-for (const r of REGIONS) write(`regions/${r.key}.html`, regionPage(r));
-write('places/index.html', hubPage());
-for (const s of SEASONS) write(`seasons/${s.key}.html`, seasonPage(s));
-write('seasons/index.html', seasonsHub());
-write('partners/kiosk.html', partnersPage());
-for (const r of FOOD_RS) write(`food/${r.key}.html`, foodPage(r));
-write('food/index.html', foodHub());
-write('index.html', rootPage());
-write('press.html', atRoot(pressPage()));
+// Locales: every locale has every ui key with the same {placeholders}, text for every region / place / taxi stop,
+// a translation of every checked fact (and only those) that keeps all its numbers, and every season timing
+const holes = (s) => (s.match(/\{\w+\}/g) || []).sort().join();
+const nums = (s) => s.match(/\d+(?:[,.:]\d+)*/g) || [];
+const whens = [...new Set([...SEASONS.map(monthSpan), ...SEASONS.flatMap((s) => s.picks.map((p) => p[1]))])];
+for (const L of LOCALES) {
+  assert(L.code && L.hreflang && L.ogLocale && L.label && L.koreaLang, `${L.code}: locale meta missing`);
+  assert.deepStrictEqual(Object.keys(L.ui).sort(), Object.keys(EN.ui).sort(), `${L.code}: ui keys differ from en.json`);
+  for (const k in EN.ui) assert.strictEqual(holes(L.ui[k]), holes(EN.ui[k]), `${L.code}.ui.${k}: placeholders differ from en.json`);
+  for (const s of SEASONS) assert(s.banner[L.code] && s.banner[L.code].length === 2, `${s.key}: banner.${L.code} (data/seasons.js)`);
+  if (L === EN) continue;
+  assert(/machine-assisted, needs native review/.test(L._comment), `${L.code}: review flag missing in _comment`);
+  assert.deepStrictEqual(Object.keys(L.regions).sort(), Array.from(REGIONS, (r) => r.key).sort(), `${L.code}: regions differ`);
+  for (const r of REGIONS) assert(L.regions[r.key].name && L.regions[r.key].intro, `${L.code}.regions.${r.key}: name / intro missing`);
+  assert.deepStrictEqual(Object.keys(L.places).sort(), Array.from(ITEMS, (it) => it.key).sort(), `${L.code}: places differ`);
+  for (const it of ITEMS) {
+    const p = L.places[it.key], need = ['name', 'intro', 'era', 'place', ...(ACCESS[it.key] ? ['access'] : []), ...(it.note ? ['note'] : []), ...(SHORT[it.key] ? ['short'] : [])];
+    assert.deepStrictEqual(Object.keys(p).sort(), need.sort(), `${L.code}.places.${it.key}: keys`);
+    for (const k of need) assert(p[k].trim(), `${L.code}.places.${it.key}.${k} empty`);
+    // facts: exactly the checked fields (tips stay English), re-translated whenever the English is re-checked
+    const c = CONTENT[it.key], f = L.facts[it.key] || {}, want = FIELDS.filter((k) => k !== 'tips' && c[k] != null && !doubted(c, k));
+    assert.strictEqual(f._checked, c.checked, `${L.code}.facts.${it.key}: translated from the ${f._checked} facts, English is ${c.checked}: update the translation`);
+    assert.deepStrictEqual(Object.keys(f).filter((k) => k !== '_checked').sort(), want.sort(), `${L.code}.facts.${it.key}: must translate exactly the checked fields`);
+    for (const k of want) for (const n of nums(c[k])) assert(nums(f[k]).includes(n), `${L.code}.facts.${it.key}.${k}: number ${n} missing from "${f[k]}"`);
+  }
+  assert.deepStrictEqual(Object.keys(L.taxi).sort(), [...new Set(Object.values(TAXI).map((x) => x[1]))].sort(), `${L.code}: taxi names differ`);
+  for (const w of whens) assert(L.when[w], `${L.code}.when: no translation for "${w}"`);
+}
+assert.deepStrictEqual(nums('09:00-17:00 3,000 won, exit 5'), ['09:00', '17:00', '3,000', '5']);
+assert.strictEqual(width('景福宮 Seoul'), 12); assert.strictEqual(width('พระราชวัง'), 8);
+assert.strictEqual(clip('あいうえおかきくけこ、さしすせそ', 24), 'あいうえおかきくけこ…'); assert.strictEqual(clip('あいうえおかきくけこ', 9), 'あいうえ…');
 
-const locs = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'places/', 'seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`), 'food/', ...FOOD_RS.map((r) => `food/${r.key}.html`), ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`), 'partners/kiosk.html', 'press.html'];
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${locs.map((l) => `  <url><loc>${SITE}/${l}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+// The whole site in one indexing mode: generated pages + sitemap.xml
+const STATIC_LOCS = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html'];
+const RELS = ['places/', ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
+const SEASON_RELS = ['seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`)];
+// English-only pages after the seasons: food guides (regions with food data) and the kiosk sales page
+const EN_ONLY_RELS = ['food/', ...FOOD_RS.map((r) => `food/${r.key}.html`)];
+function build(indexable) {
+  INDEXABLE = indexable;
+  const out = []; // [locale, rel, html]
+  for (const L of LOCALES) {
+    for (const it of ITEMS) out.push([L, `places/${it.key}.html`, placePage(it, L)]);
+    for (const r of REGIONS) out.push([L, `regions/${r.key}.html`, regionPage(r, L)]);
+    out.push([L, 'places/', hubPage(L)]);
+  }
+  for (const s of SEASONS) out.push([EN, `seasons/${s.key}.html`, seasonPage(s)]);
+  out.push([EN, 'seasons/', seasonsHub()]);
+  for (const r of FOOD_RS) out.push([EN, `food/${r.key}.html`, foodPage(r)]);
+  out.push([EN, 'food/', foodHub()]);
+  out.push([EN, 'partners/kiosk.html', partnersPage()]);
+  out.push([EN, 'press.html', atRoot(pressPage())]);
+  const xlinks = (rel) => [...LOCALES.map((l) => [l.hreflang, abs(l, rel)]), ['x-default', abs(EN, rel)]].map(([h, u]) => `\n    <xhtml:link rel="alternate" hreflang="${h}" href="${u}"/>`).join('');
+  const url = (loc, alts = '') => `  <url><loc>${loc}</loc><lastmod>${today}</lastmod>${alts}${alts ? '\n  ' : ''}</url>`;
+  const urls = [
+    ...[...STATIC_LOCS, 'places/', ...SEASON_RELS, ...EN_ONLY_RELS].map((l) => url(`${SITE}/${l}`, indexable && l === 'places/' ? xlinks(l) : '')),
+    ...RELS.filter((l) => l !== 'places/').map((l) => url(`${SITE}/${l}`, indexable ? xlinks(l) : '')),
+    url(`${SITE}/partners/kiosk.html`),
+    url(`${SITE}/press.html`),
+    ...(indexable ? RELS.flatMap((l) => LOCALES.slice(1).map((L) => url(abs(L, l), xlinks(l)))) : []),
+  ];
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${indexable ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''}>
+${urls.join('\n')}
 </urlset>
-`);
+`;
+  return { out, sitemap, count: urls.length };
+}
+
+// Both modes: titles fit, lang / canonical right, every hreflang target exists and links back, switcher complete;
+// not indexable: other locales are noindex, out of the sitemap and nobody's hreflang target
+const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const alts = (html) => Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]));
+const LOCALE_URL = new RegExp(`${SITE.replace(/[.]/g, '\\.')}/(${LOCALES.slice(1).map((l) => l.code).join('|')})/`);
+for (const indexable of [true, false]) {
+  const { out, sitemap } = build(indexable), mode = `[LOCALES_INDEXABLE=${indexable}]`;
+  const pages = new Map(out.map(([L, rel, html]) => [abs(L, rel), html]));
+  const sitemapLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  for (const [L, rel, html] of out) {
+    const url = abs(L, rel), a = alts(html), shared = RELS.includes(rel);
+    const title = unesc(html.match(/<title>([^<]*)<\/title>/)[1]), desc = unesc(html.match(/<meta name="description" content="([^"]*)">/)[1]);
+    // food / partners pages keep their RC4 titles (the food hub's is 73 wide; fitTitle drops the brand at best)
+    assert(width(title) <= 70 || EN_ONLY_RELS.includes(rel) || rel.startsWith('partners/'), `${url}: title too wide (${width(title)}): ${title}`);
+    assert(width(desc) <= 160, `${url}: description too wide (${width(desc)}): ${desc}`);
+    assert(html.includes(`<html lang="${L.hreflang}">`) && html.includes(`<link rel="canonical" href="${url}">`), `${url}: lang / canonical`);
+    assert(!/\{\w+\}/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), `${url}: unfilled placeholder`);
+    for (const u of Object.values(a)) {
+      assert(pages.has(u), `${mode} ${url}: hreflang to missing page ${u}`);
+      if (u !== url) assert.strictEqual(alts(pages.get(u))[L.hreflang], url, `${mode} ${u} does not link back to ${url}`);
+    }
+    if (shared) for (const l of LOCALES) assert(html.includes(`href="${root(L)}${l.dir}${rel}" hreflang="${l.hreflang}"`), `${url}: language switcher misses ${l.code}`);
+    else assert(!html.includes('class="langs"'), `${url}: English-only page must not offer a language switcher`);
+    const noindex = html.includes('<meta name="robots" content="noindex">');
+    if (indexable) {
+      assert(!noindex && sitemapLocs.includes(url), `${mode} ${url}: must be indexable and in sitemap.xml`);
+      assert.deepStrictEqual(Object.keys(a).sort(), shared ? [...LOCALES.map((l) => l.hreflang), 'x-default'].sort() : ['en', 'x-default'], `${mode} ${url}: hreflang set`);
+      if (shared) assert(sitemap.includes(`<loc>${url}</loc><lastmod>${today}</lastmod>${[...LOCALES.map((l) => `\n    <xhtml:link rel="alternate" hreflang="${l.hreflang}" href="${abs(l, rel)}"/>`)].join('')}`), `${mode} ${url}: sitemap alternates`);
+    } else if (L === EN) {
+      assert(!noindex && sitemapLocs.includes(url), `${mode} ${url}: English page must be indexable and in sitemap.xml`);
+      assert.deepStrictEqual(Object.keys(a).sort(), ['en', 'x-default'], `${mode} ${url}: English pages must not hreflang other locales yet`);
+    } else {
+      assert(noindex && !sitemapLocs.includes(url) && !Object.keys(a).length, `${mode} ${url}: must be noindex, out of sitemap.xml, no hreflang`);
+    }
+  }
+  if (!indexable) assert(!LOCALE_URL.test(sitemap) && !sitemap.includes('xhtml:link'), `${mode} sitemap.xml lists a locale page`);
+  assert.strictEqual(sitemapLocs.length, new Set(sitemapLocs).size, `${mode} sitemap.xml has duplicates`);
+}
+
+// translated pages carry the RC content: checked facts translated with the same source stamps, to-verify tags,
+// best season, Hangul lesson link, and a link to the English guide instead of a translation of it
+const gb = ITEMS.find((x) => x.key === 'gyeongbokgung'), stamps = (html) => [...html.matchAll(/<small class="checked">[\s\S]*?<\/small>/g)].map((m) => [...m[0].matchAll(/href="([^"]+)"/g)].map((x) => x[1]));
+for (const L of LOCALES.slice(1)) {
+  for (const it of ITEMS) assert.deepStrictEqual(stamps(placePage(it, L)), stamps(placePage(it)), `${L.code}/${it.key}: Checked stamps must link the same sources as English`);
+  const html = placePage(gb, L);
+  assert(html.includes(`<dd>${esc(L.facts.gyeongbokgung.hours)}<small class="checked">`) && html.includes('class="bseason"') && html.includes('hangul.html#lesson-'), `${L.code}: facts / best season / Hangul link missing`);
+  assert(html.includes(`href="../../places/gyeongbokgung.html#guide-h" hreflang="en"`) && !html.includes(esc(CONTENT.gyeongbokgung.copy_en.split(/\n\n/)[0])), `${L.code}: English guide must be linked, not inlined`);
+  assert(placePage(ITEMS.find((x) => x.key === 'taejongdae'), L).includes(`<span class="verify">${esc(t(L, 'verify'))}</span></dt><dd lang="en">`), `${L.code}: unchecked fact must stay English with a to-verify tag`);
+  // RC3/RC4 content: food stays English (one hreflang="en" link from places with dishes nearby, none from region pages),
+  // regions with no pick in a season get the neutral line, 1376 is the temple's tradition, korea.html / kiosk text matches
+  const jag = placePage(ITEMS.find((x) => x.key === 'jagalchi'), L), busan = regionPage(REGIONS.find((r) => r.key === 'busan'), L);
+  assert(/href="\.\.\/\.\.\/food\/busan\.html#\w+" hreflang="en"/.test(jag) && !placePage(ITEMS.find((x) => x.key === 'hahoe'), L).includes('food/andong'), `${L.code}: "Eat nearby (English)" link`);
+  assert(!busan.includes('food/busan.html') && !busan.includes('class="nearby eat"'), `${L.code}: region pages must not show the English food block`);
+  const jeonju = regionPage(REGIONS.find((r) => r.key === 'jeonju'), L), winter = SEASONS.find((s) => s.key === 'winter');
+  assert(jeonju.includes(esc(t(L, 'season_none', { season: t(L, 'season_winter'), name: L.regions.jeonju.name }))) && !jeonju.includes(esc(winter.banner[L.code][1])), `${L.code}: jeonju season cards must be neutral`);
+  assert.strictEqual(L.places.yonggungsa.era, i18n.I18N.items.yonggungsa[L.code].era, `${L.code}: yonggungsa era differs between data/locales and data/i18n.js`);
+  if (L.code === 'ja') continue; // korea.html's ja story lines are shorter, older copy; zh-hant / th were written to match the guide pages
+  for (const k of Object.values(i18n.I18N.featured).flat()) {
+    const a = i18n.I18N.items[k][L.code], b = L.places[k];
+    assert(a && a.name === b.name && a.era === b.era && a.line === b.intro, `data/i18n.js items.${k}.${L.code} must match data/locales/${L.code}.json`);
+  }
+  for (const r of REGIONS) assert(i18n.I18N.regions[r.key][L.code].name === L.regions[r.key].name && i18n.I18N.regions[r.key][L.code].line === L.regions[r.key].intro, `data/i18n.js regions.${r.key}.${L.code} must match data/locales/${L.code}.json`);
+}
+assert(!build(false).out.some(([L, rel]) => L !== EN && !RELS.includes(rel)), 'only place / region / hub pages are translated (food, seasons, partners stay English)');
+assert(/傳說/.test(i18n.I18N.items.yonggungsa['zh-hant'].era) && /ตำนาน/.test(i18n.I18N.items.yonggungsa.th.era) && /寺伝/.test(LOCALES[1].places.yonggungsa.era), 'yonggungsa: tradition wording in zh-hant / th / ja guide pages');
+for (const [l, u] of Object.entries(i18n.I18N.ui)) assert(u.hero_eyebrow.includes(String(REGIONS.length)) && u.hero_eyebrow.includes(String(ITEMS.length)) && u.title.includes(String(ITEMS.length)), `data/i18n.js ui.${l}: region / treasure count out of date`);
+
+const { out, sitemap, count } = build(LOCALES_INDEXABLE);
+const fileOf = (L, rel) => L.dir + (rel.endsWith('/') ? `${rel}index.html` : rel);
+for (const [L, rel, html] of out) {
+  const f = path.join(ROOT, fileOf(L, rel));
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, html);
+}
+fs.writeFileSync(path.join(ROOT, 'index.html'), rootPage());
+const locs = [...STATIC_LOCS, 'places/', ...SEASON_RELS, ...EN_ONLY_RELS, ...RELS, 'partners/kiosk.html', 'press.html'];
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *
 Allow: /
 Disallow: /pitch/
@@ -1388,13 +1555,14 @@ for (const f of STATIC) {
 // visitors never see placeholder tokens: only attributes, comments and hidden (?sponsor=1) elements may carry *_TODO
 const visibleText = (html) => html.replace(/<!--[\s\S]*?-->|<script[\s\S]*?<\/script>/g, '').replace(/<(\w+)[^>]*\shidden[\s>][\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, '');
 assert(!/_TODO/.test(visibleText('<p>a<span data-sponsor-only hidden> <code>X_TODO</code></span>.<!-- Y_TODO --></p><a data-partner-id="Z_TODO">')) && /_TODO/.test(visibleText('<p>X_TODO</p>')), 'visibleText self-check');
-for (const f of [...out, ...STATIC.filter((x) => !NOINDEX.includes(x)), 'kiosk.html']) {
+for (const f of [...out.map(([L, rel]) => fileOf(L, rel)), 'index.html', ...STATIC.filter((x) => !NOINDEX.includes(x)), 'kiosk.html']) {
   const leak = visibleText(fs.readFileSync(path.join(ROOT, f), 'utf8')).match(/\w*_TODO\w*/);
   assert(!leak, `${f}: placeholder token visible to visitors: ${leak && leak[0]}`);
 }
+const outFiles = out.map(([L, rel]) => fileOf(L, rel));
 // growth kit: every indexable page has its own social card, share links carry UTM, sign-up never posts without an endpoint
 const ogSeen = new Map();
-for (const l of locs) {
+for (const l of new Set(locs)) {
   const f = l.endsWith('/') ? `${l}index.html` : l, html = fs.readFileSync(path.join(ROOT, f), 'utf8');
   const img = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || '';
   assert(img.startsWith(`${SITE}/og/`) && fs.existsSync(path.join(ROOT, img.slice(SITE.length + 1))), `${f}: og:image missing or no such file (${img}); node scripts/build-og.mjs`);
@@ -1411,12 +1579,12 @@ for (const f of ['postcard.js', 'hangul.js', 'korea.js']) {
   assert(/shareLink\([^;]*'native'\)|challengeUrl\(k, 'native'\)/.test(js) && /shareLink\([^;]*'copy'\)|channel = 'copy'/.test(js), `${f}: share links must go through shareLink (native + copy)`);
 }
 for (const f of ['postcard.html', 'hangul.html', 'korea.html']) assert(/<script src="share\.js"( defer)?><\/script>[\s\S]*<script src="(postcard|hangul|korea)\.js"/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), `${f}: share.js must load before the page script`);
-for (const f of out.filter((x) => /^(places\/(?!index)|food\/|seasons\/)/.test(x))) {
+for (const f of outFiles.filter((x) => /^((ja|zh-hant|th)\/)?(places\/(?!index)|food\/|seasons\/)/.test(x))) {
   const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
-  assert(html.includes('data-share') && html.includes('src="../share.js"') && !/<script[^>]+src="https?:/.test(html), `${f}: share button / share.js missing, or a third-party script`);
+  assert(html.includes('data-share') && /src="(\.\.\/)+share\.js"/.test(html) && !/<script[^>]+src="https?:/.test(html), `${f}: share button / share.js missing, or a third-party script`);
 }
 const NL_PAGES = ['korea.html', 'food/index.html', 'seasons/index.html', ...SEASONS.map((s) => `seasons/${s.key}.html`)];
-for (const f of [...out, ...STATIC]) {
+for (const f of [...outFiles, ...STATIC]) {
   const html = fs.readFileSync(path.join(ROOT, f), 'utf8'), form = (html.match(/<form class="newsletter"[\s\S]*?<\/form>/) || [''])[0];
   assert.strictEqual(!!form, NL_PAGES.includes(f), `${f}: newsletter form expected only on ${NL_PAGES.join(', ')}`);
   if (form) assert(!/\b(action|name)=/.test(form) && /type="email"[^>]*required/.test(form) && /type="checkbox"[^>]*required>[^<]*I agree/.test(form) && /<label for="nl-email">/.test(form) && html.includes('newsletter.js"></script>'), `${f}: newsletter form must have no action/name (nothing sent without JS), a labelled email, a consent box and newsletter.js`);
@@ -1427,7 +1595,7 @@ for (const f of [...out, ...STATIC]) {
 }
 // analytics: every event name in the code is in docs/analytics-events.md and vice versa, all snake_case object_action
 const DOC_EVENTS = new Set([...fs.readFileSync(path.join(ROOT, 'docs/analytics-events.md'), 'utf8').matchAll(/^\| `([a-z_]+)` \|/gm)].map((m) => m[1]));
-const EVENT_FILES = [...new Set([...out, ...STATIC, ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.js'))])];
+const EVENT_FILES = [...new Set([...outFiles, ...STATIC, ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.js'))])];
 const USED_EVENTS = new Map();
 for (const f of EVENT_FILES) for (const m of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/data-track="([^"$]+)"|\btrack\('([^']+)'|\bevent: '([^']+)'/g)) USED_EVENTS.set(m[1] || m[2] || m[3], f);
 assert(USED_EVENTS.size >= 20, `analytics: only ${USED_EVENTS.size} events found, scanner broken?`);
@@ -1449,4 +1617,4 @@ assert.deepStrictEqual([...DOC_EVENTS].filter((e) => !USED_EVENTS.has(e)), [], '
 }
 const filled = ITEMS.flatMap((it) => FIELDS.filter((f) => CONTENT[it.key][f] != null).map((f) => doubted(CONTENT[it.key], f)));
 console.log(`facts: ${filled.filter((d) => !d).length} checked, ${filled.filter(Boolean).length} to verify, ${ITEMS.length * FIELDS.length - filled.length} with no data (of ${ITEMS.length * FIELDS.length} fields)`);
-console.log(`wrote ${out.length} pages + sitemap.xml (${locs.length} urls) + robots.txt for ${SITE}`);
+console.log(`wrote ${out.length + 1} pages (${LOCALES.map((l) => l.code).join(', ')}; other locales ${LOCALES_INDEXABLE ? 'indexable' : 'noindex'}) + sitemap.xml (${count} urls) + robots.txt for ${SITE}`);
