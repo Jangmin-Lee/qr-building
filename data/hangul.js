@@ -30,6 +30,8 @@ window.HANGUL = (() => {
     beomeosa: 'Beomeosa Iljumun', jagalchi: 'Jagalchi Sijang', seongsan: 'Seongsan Ilchulbong',
     jeongbang: 'Jeongbang Pokpo', bulguksa: 'Bulguksa Dabotap', seongeup: 'Seongeup Minsok Maeul',
     yangdong: 'Gyeongju Yangdong Maeul', pensive: 'Geumdong Bangasayusang',
+    paldalmun: 'Paldalmun', jeonjuhanok: 'Jeonju Hanok Maeul', gyeonggijeon: 'Gyeonggijeon', jeondong: 'Jeondong Seongdang',
+    pungnammun: 'Pungnammun', bongjeongsa: 'Bongjeongsa',
   };
 
   const L = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';

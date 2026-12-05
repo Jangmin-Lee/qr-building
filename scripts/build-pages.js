@@ -42,7 +42,7 @@ const LESSON = Object.fromEntries(HANGUL.LESSONS.map((l) => [l.key, l.n]));
 const models = fs.readFileSync(path.join(ROOT, 'heritage3d.js'), 'utf8');
 
 // Region accent colours: same as the plateaus of the 'korea' model in heritage3d.js
-const COLOR = { seoul: '#e04b3c', gyeongju: '#e8b23a', busan: '#3f8fd8', jeju: '#46b37a' };
+const COLOR = { seoul: '#e04b3c', suwon: '#a074e0', jeonju: '#e0709a', andong: '#4fc3d9', gyeongju: '#e8b23a', busan: '#3f8fd8', jeju: '#46b37a' };
 
 // What a visitor searches for depends on what the item is
 const KIND = {
@@ -139,12 +139,24 @@ const REGION_INTRO = {
     "Busan's sights fall into a few clusters. In the old downtown, Jagalchi fish market, Yeongdo Bridge and Busan Tower on Yongdusan are within walking distance of each other, and the bridge's span lifts on Saturdays at 14:00. Across the bridge, the cliffs of Taejongdae end the island of Yeongdo. Gamcheon Culture Village climbs a hillside in western Busan, a village-bus ride from Toseong Station on Metro Line 1.",
     'In eastern Busan, Gwangalli Beach faces Gwangan Bridge, lit after dark, and Haedong Yonggungsa stands on the sea rocks at Gijang, open from 04:30. Beomeosa, founded in 678 on Geumjeongsan, the walls of Dongnae fortress and the UN Memorial Cemetery, the only cemetery in the world managed by the United Nations, cover the longer history of the city.',
   ],
+  suwon: [
+    "Suwon's sights are all parts of one place: Hwaseong Fortress, the 5.7 km wall King Jeongjo built from 1794 to 1796, a UNESCO World Heritage Site since 1997. Walking the wall is free, and so are Paldalmun, the great south gate that now stands alone in the traffic, and Banghwasuryujeong, the many-sided pavilion beside the north watergate. Free guided walks in English, Japanese and Chinese leave the fortress information centres several times a day.",
+    'Inside the walls, Hwaseong Haenggung was the temporary palace where Jeongjo stayed on his visits to his father\'s tomb. Adults pay 2,000 won, and anyone wearing hanbok enters free. From Suwon Station on Line 1, buses 11, 13 and 13-4 run to the Hwaseong Haenggung stop; from Gangnam in Seoul, red bus 3000 goes to Paldalmun. From July to September the fortress stays open until 21:00, except on Mondays.',
+  ],
+  jeonju: [
+    "Jeonju Hanok Village is free and always open: more than 700 tile-roofed houses in the middle of the city, Korea's largest urban hanok village. KTX trains from Yongsan in Seoul reach Jeonju Station in about 1 hour 40 minutes, and city buses from the station stop in front of Jeondong Catholic Cathedral in about 25 minutes.",
+    'The landmarks are within the village or at its edge. Gyeonggijeon Shrine, built in 1410 for the portrait of King Taejo, charges adults 3,000 won and is free on the last Wednesday of each month. Jeondong Catholic Cathedral, completed in 1914, is free to visit outside Mass times. Pungnammun, the old south gate, is the only one of the four gates of Jeonju\'s walled town still standing.',
+  ],
+  andong: [
+    'Andong\'s sights are spread out, so plan around the buses or stay a night. KTX-Eum trains from Seoul reach Andong Station in about 1 hour 50 minutes. Hahoe Village, the Ryu clan village in a bend of the Nakdonggang River and a UNESCO site, is served by buses Express 2, 210 and Pungcheon 2; adults pay 5,000 won, and the Hahoe mask dance drama is performed there Tuesday to Sunday at 14:00.',
+    'Bus 210 also serves Byeongsan Seowon, the riverside Confucian academy with its long Mandaeru pavilion. VisitKorea suggests an overnight stay if you also want to see Dosan Seowon, the academy of the scholar Toegye Yi Hwang (adults 2,000 won; buses Express 3 and 512), and Bongjeongsa, home of Korea\'s oldest wooden hall (buses Express 2 and 310).',
+  ],
   jeju: [
     "Jeju is a volcanic island. Hallasan, Seongsan Ilchulbong and the Geomunoreum lava tube system, which includes Manjanggul, together make up the UNESCO World Natural Heritage site 'Jeju Volcanic Island and Lava Tubes', listed in 2007. Hallasan's two summit trails, Seongpanak and Gwaneumsa, need an advance online booking and a full day.",
     'The sights are far apart, so group them. The east side has Seongsan Ilchulbong, Manjanggul, the Haenyeo Museum in Gujwa and Seongeup Folk Village. Around Seogwipo on the south coast are Jeongbang Waterfall and the Jusangjeolli basalt columns near Jungmun. Jeju City, close to the airport, has Yongduam rock and the Mokgwana government office, where original dol hareubang still stand beside Gwandeokjeong.',
   ],
 };
-const BOOK_BY_REGION = { seoul: ['tours', 'hanbok', 'hotels'], gyeongju: ['tours', 'rail', 'hotels'], busan: ['tours', 'hotels', 'esim'], jeju: ['tours', 'car', 'hotels'] };
+const BOOK_BY_REGION = { seoul: ['tours', 'hanbok', 'hotels'], suwon: ['tours', 'hanbok', 'hotels'], jeonju: ['hanbok', 'rail', 'hotels'], andong: ['tours', 'rail', 'hotels'], gyeongju: ['tours', 'rail', 'hotels'], busan: ['tours', 'hotels', 'esim'], jeju: ['tours', 'car', 'hotels'] };
 
 // Where a taxi should go: museum objects and scattered statues go to the place that holds them
 const TAXI = {
@@ -477,7 +489,7 @@ function regionPage(r) {
   ${itemList}
     <section class="hero region">
       <div class="art">
-        <canvas class="model" data-model="korea" data-focus="${r.key}" data-label="${esc(r.nameEn)}"${r.label === 'below' ? ' data-label-pos="below"' : ''} data-spin role="img" aria-label="3D ASCII map of South Korea with ${esc(r.nameEn)} raised"></canvas>
+        <canvas class="model" data-model="korea" data-focus="${r.key}" data-label="${esc(r.nameEn)}"${r.label ? ' data-label-pos="below"' : ''} data-spin role="img" aria-label="3D ASCII map of South Korea with ${esc(r.nameEn)} raised"></canvas>
       </div>
       <div class="intro">
         <p class="kicker">Region guide · ${list.length} places</p>
@@ -522,7 +534,7 @@ ${footer()}`;
 
 function hubPage() {
   const url = `${SITE}/places/`;
-  const title = `Korea Heritage Travel Guide: ${ITEMS.length} Places in Seoul, Gyeongju, Busan & Jeju`;
+  const title = `Korea Heritage Travel Guide: ${ITEMS.length} Places from Seoul to Jeju`;
   const desc = clip(`Palaces, temples, volcanoes and national treasures across South Korea, each with a rotating 3D ASCII model, directions in Korean for taxis and maps, and visitor tips.`, 158);
   return `${head({ title, desc, url, image: `${SITE}/og/region-seoul.jpg` })}
   ${topbar('all')}
@@ -723,6 +735,20 @@ for (const it of ITEMS) {
   assert(descFor(it).length <= 160, `${it.key}: description too long`);
 }
 for (const r of REGIONS) assert(COLOR[r.key] && BOOK_BY_REGION[r.key] && REGION_INTRO[r.key], `${r.key}: no colour / booking slots / intro`);
+// every region: a plateau in the 'korea' map model in the same colour, 4+ items, a story chapter on korea.html (ROUTE, i18n, 3 featured items of its own), OG cards
+const i18n = {};
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/i18n.js'), 'utf8'), { window: i18n });
+const ROUTE = JSON.parse(fs.readFileSync(path.join(ROOT, 'korea.js'), 'utf8').match(/const ROUTE = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
+assert.deepStrictEqual([...ROUTE].sort(), [...REGIONS.map((r) => r.key)].sort(), 'korea.js ROUTE must list every region once');
+// hand-written counts on the front door follow the data
+for (const t of [i18n.I18N.ui.en.hero_eyebrow, fs.readFileSync(path.join(ROOT, 'korea.html'), 'utf8')]) assert(t.includes(`${REGIONS.length} regions · ${ITEMS.length} treasures`), 'korea.html / i18n: region or treasure count out of date');
+for (const r of REGIONS) {
+  assert(new RegExp(`\\b${r.key}: \\{ c: \\[[\\d.]+, [\\d.]+\\][^}]*css: '${COLOR[r.key]}'`).test(models), `${r.key}: no plateau in the korea model with colour ${COLOR[r.key]}`);
+  assert(itemsIn(r.key).length >= 4, `${r.key}: fewer than 4 places`);
+  assert(i18n.I18N.regions[r.key] && i18n.I18N.regions[r.key].en.tag, `${r.key}: no story chapter text in data/i18n.js`);
+  assert(i18n.I18N.featured[r.key].length === 3 && i18n.I18N.featured[r.key].every((k) => ITEMS.some((it) => it.key === k && it.region === r.key)), `${r.key}: featured items must be 3 of its own`);
+  for (const f of [`og/region-${r.key}.jpg`, ...itemsIn(r.key).map((it) => `og/${it.key}.jpg`)]) assert(fs.existsSync(path.join(ROOT, f)), `${f} missing (node scripts/build-og.mjs)`);
+}
 // researched content: every place has it, the guide text is substantial, every fact shown has a source
 for (const it of ITEMS) {
   const c = CONTENT[it.key];

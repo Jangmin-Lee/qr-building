@@ -210,7 +210,8 @@
       ctx.globalAlpha = alpha * mt;
       ctx.drawImage(mapR.canvas, x, y, w, h);
       s.anchors = REGIONS.map((r) => {
-        const g = mapR.regions[r.key], [px, py] = mapR.project(g.at), [lx, ly] = mapR.project(r.label === 'below' ? g.foot : g.at);
+        // label anchor: above the top (default), under the foot ('below') or beside the west edge ('left')
+        const g = mapR.regions[r.key], [px, py] = mapR.project(g.at), [lx, ly] = mapR.project(r.label === 'below' ? g.foot : r.label === 'left' ? [g.at[0] - g.r * 1.2, g.foot[1], g.at[2]] : g.at);
         return { key: r.key, x: x + px * k, y: y + py * k, lx: x + lx * k, ly: y + ly * k };
       });
     }
@@ -219,7 +220,7 @@
     regionEls.forEach((el, i) => {
       const a = s.anchors[i];
       if (!a) return;
-      el.style.transform = `translate(${a.lx}px, ${a.ly}px) translate(-50%, ${REGIONS[i].label === 'below' ? '0' : '-100%'})`;
+      el.style.transform = `translate(${a.lx}px, ${a.ly}px) ${{ below: 'translate(-50%, 0)', left: 'translate(-100%, -50%)' }[REGIONS[i].label] || 'translate(-50%, -100%)'}`;
       el.style.opacity = String(la);
       el.style.pointerEvents = la > 0.6 ? 'auto' : 'none';
       el.tabIndex = la > 0.6 ? 0 : -1;

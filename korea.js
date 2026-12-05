@@ -1,12 +1,12 @@
 // Landing page: a cinematic front door to the heritage atlas.
 // Hero: one big rotating ASCII model that cycles through icons with a scan-line wipe.
 // Story: a sticky canvas; scrolling through the steps zooms the Korea map into each region,
-// then turns through three featured treasures per region. Collection: all 40 models as tiles.
+// then turns through three featured treasures per region. Collection: every model as a tile.
 (() => {
   'use strict';
 
   const ITEMS = window.HERITAGE, REGIONS = window.REGIONS, T = window.I18N;
-  const ROUTE = ['seoul', 'gyeongju', 'busan', 'jeju']; // north to south
+  const ROUTE = ['seoul', 'suwon', 'andong', 'gyeongju', 'busan', 'jeonju', 'jeju']; // a loop: down the east side, back up the west, then the island
   const HERO_KEYS = ['gyeongbokgung', 'bulguksa', 'dolhareubang', 'gwangan', 'moonjar'];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SPIN = 0.24; // rad/s
@@ -187,7 +187,7 @@
           <p class="eyebrow">${esc(ui('chapter').replace('{n}', n2(s.n + 1)))}</p>
           <h2>${esc(r.name)} <span class="alt" lang="${lang === 'ko' ? 'en' : 'ko'}">${esc(r.alt)}</span></h2>
           <p class="tag">${esc(r.tag)}</p><p>${esc(r.line)}</p>
-          <a class="link" href="regions/${s.key}.html" data-track="region_guide" data-key="${s.key}">${esc(ui('region_guide'))} →</a>
+          <a class="link" href="regions/${s.key}.html" data-track="region_guide" data-key="${s.key}">${esc(ui('region_guide').replace('{n}', ITEMS.filter((it) => it.region === s.key).length))} →</a>
           <a class="link" href="heritage.html#${s.key}" data-track="atlas_region">${esc(ui('nav_atlas'))} →</a></div></article>`;
       }
       const it = byKey[s.key], t = itemText(it), r = regionText(s.region);
@@ -273,10 +273,13 @@
     if (la > 0) {
       if (!labelsEl.children.length) labelsEl.innerHTML = ROUTE.map(() => '<span></span>').join('');
       ROUTE.forEach((k, n) => {
-        const [px, py] = mapR.project(mapR.regions[k].at), el = labelsEl.children[n];
+        // label: 'below' (data/heritage.js) hangs it under the plateau, as on heritage.html; 'left' (Suwon) also goes
+        // below here, because the stage clips labels left of the map and this map is drawn larger
+        const below = !!REGIONS.find((r) => r.key === k).label, g = mapR.regions[k];
+        const [px, py] = mapR.project(below ? g.foot : g.at), el = labelsEl.children[n];
         el.textContent = `${String(n + 1).padStart(2, '0')} ${regionText(k).name}`;
         el.style.setProperty('--c', regionColor(k));
-        el.style.transform = `translate(${box.x + px / d}px, ${box.y + py / d}px) translate(-50%, -140%)`;
+        el.style.transform = `translate(${box.x + px / d}px, ${box.y + py / d}px) translate(-50%, ${below ? '30%' : '-140%'})`;
       });
     }
   }

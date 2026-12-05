@@ -28,7 +28,7 @@
   <script src="heritage3d.js"></script>
   <script>
     const q = new URLSearchParams(location.search);
-    const COLOR = { seoul: '#e04b3c', gyeongju: '#e8b23a', busan: '#3f8fd8', jeju: '#46b37a' };
+    const COLOR = { seoul: '#e04b3c', suwon: '#a074e0', jeonju: '#e0709a', andong: '#4fc3d9', gyeongju: '#e8b23a', busan: '#3f8fd8', jeju: '#46b37a' };
     // og.html?season=<key|index>: the model with its seasonal glyphs (og/season-*.jpg)
     const sk = q.get('season');
     if (sk) {
@@ -48,8 +48,11 @@
       const reg = REGIONS.find((r) => r.key === (it ? it.region : q.get('region')));
       document.body.style.setProperty('--c', reg ? COLOR[reg.key] : '#e8b23a');
       document.getElementById('k').textContent = it ? `${reg.nameEn}${it.unesco ? ' · UNESCO' : ''}` : reg ? 'Things to do in' : 'Korea travel guide';
-      document.getElementById('t').textContent = it ? it.nameEn : reg ? reg.nameEn : '40 places to see in Korea';
-      document.getElementById('ko').textContent = it ? it.nameKo : reg ? reg.nameKo : '서울 · 경주 · 부산 · 제주';
+      document.getElementById('t').textContent = it ? it.nameEn : reg ? reg.nameEn : `${HERITAGE.length} places to see in Korea`;
+      // long single words (Banghwasuryujeong) would run past the card edge at 60px (17 letters need 44px)
+      const t = document.getElementById('t');
+      if (Math.max(...t.textContent.split(' ').map((w) => w.length)) > 15) t.style.fontSize = '44px';
+      document.getElementById('ko').textContent = it ? it.nameKo : reg ? reg.nameKo : REGIONS.map((x) => x.nameKo).join(' · ');
       const r = Heritage3D.create(it ? it.key : 'korea');
       const g = !it && reg && r.regions[reg.key];
       const out = r.frame(640, 630, 4, it ? 0.7 : 0, g ? { at: g.at, r: g.r, e: 0.03, fit: 190, sx: 320, sy: 315, dim: 18 } : null);

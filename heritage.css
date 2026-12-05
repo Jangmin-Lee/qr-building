@@ -94,6 +94,8 @@ a { color: inherit; }
 .region span { font-size: 12px; color: var(--muted); }
 .region::after { content: ""; width: 1px; height: 14px; margin-top: 2px; background: var(--c); }
 .region.below { flex-direction: column-reverse; padding: 10px 10px 6px; }
+.region.left { align-items: flex-end; padding: 6px 4px 6px 10px; }
+.region.left::after { display: none; }
 .region:hover b, .region:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
 .region:focus-visible { outline: none; }
 

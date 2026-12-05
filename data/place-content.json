@@ -1978,5 +1978,564 @@
    "best_time"
   ],
   "checked": "2026-12-05"
+ },
+ {
+  "key": "hwaseong",
+  "hours": "The walls and gates are an open site: VisitKorea lists them as open 24 hours. The Suwon Cultural Foundation gives fortress viewing hours of 09:00–18:00, extended to 09:00–21:00 from July to September (except Mondays).",
+  "closed": "Open all year.",
+  "admission": "Free. The Temporary Palace inside the walls has its own ticket.",
+  "getting_there": "From Suwon Station (Line 1), take city bus 11, 13 or 13-4 from the stop near Exit 4 (North Square) to the Hwaseong Haenggung stop. From Seoul, red express bus 3000 runs from Gangnam Station Exit 5 to the Paldalmun stop, and bus 1007 from Jamsil Station Exit 6 to the Hwaseong Haenggung stop.",
+  "time_needed": "Half a day to walk the whole wall; longer with the palace.",
+  "best_time": "Summer evenings from July to September, when the fortress stays open until 21:00 (except Mondays), and autumn, when the Suwon Hwaseong Cultural Festival is held.",
+  "tips": [
+   "Free guided walks in English, Japanese and Chinese leave from the fortress information centres at 10:00, 11:00, 13:30, 14:30 and 15:30 (no 13:30 or 14:30 walks in July and August). Individuals need at least 4 people; book through the Suwon Cultural Foundation.",
+   "If you do not want to walk the whole wall, the Hwaseong tourist trolley costs 6,000 won for adults.",
+   "The wall runs over two hills, so wear comfortable shoes."
+  ],
+  "copy_en": "Hwaseong is the fortress that King Jeongjo of the Joseon dynasty built around a new city at Suwon between 1794 and 1796. Jeongjo had moved the tomb of his father, Crown Prince Sado, to a mountain near Suwon, and the walled town was both an act of filial devotion and a political project: a strong, prosperous city of the king's own, away from the factions of the court. UNESCO listed the fortress as a World Heritage Site in December 1997.\n\nThe wall runs for about 5.7 kilometres around the old centre of Suwon, over two hills and across the Suwoncheon stream, which still flows through the Hwahongmun watergate on the north side. Along it stand four main gates, command posts, watchtowers and a beacon tower with five chimneys for smoke and fire signals. The design is credited to the scholar Jeong Yak-yong, who combined Korean and Chinese fortress building with new methods: brick was used alongside stone, cranes and pulleys lifted the blocks, and the workers were paid wages instead of being called up for unpaid labour.\n\nMuch of the fortress was damaged in the twentieth century and during the Korean War. It could be rebuilt faithfully because the court published a detailed report of the construction, the Hwaseong Seongyeok Uigwe, in 1801, with drawings of each structure and records of the materials and wages. That record is a large part of why a restored fortress was accepted by UNESCO.\n\nWalking the wall is the best way in. Start at Paldalmun, the south gate, or Janganmun, the north gate, or join one of the free guided walks from the information centres, and end inside the walls at the Temporary Palace and the cafés of Haenggung-dong.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94415",
+   "https://www.swcf.or.kr/english/?p=10",
+   "https://www.swcf.or.kr/english/?p=11",
+   "https://www.swcf.or.kr/english/?p=29",
+   "https://www.swcf.or.kr/english/?p=31",
+   "https://en.wikipedia.org/wiki/Hwaseong_Fortress",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248032"
+  ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94415",
+    "https://www.swcf.or.kr/english/?p=10"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94415"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94415",
+    "https://www.swcf.or.kr/english/?p=10"
+   ],
+   "getting_there": [
+    "https://www.swcf.or.kr/english/?p=29"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.swcf.or.kr/english/?p=10",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94415"
+   ],
+   "tips": [
+    "https://www.swcf.or.kr/english/?p=11",
+    "https://www.swcf.or.kr/english/?p=10",
+    "https://en.wikipedia.org/wiki/Hwaseong_Fortress"
+   ]
+  },
+  "unverified": [
+   "time_needed",
+   "when guided walks resume in winter (the timetable gives no seasonal exceptions besides July and August)"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "haenggung",
+  "hours": "09:00–18:00, last admission 17:30. Night openings have run on some weekends from spring to autumn; check the current season.",
+  "closed": "Open all year.",
+  "admission": "Adults 2,000 won, youth 1,500 won, children 1,000 won. Free for visitors 65 and over, anyone wearing hanbok, and everyone on Culture Day (the last Wednesday of each month). An integrated ticket (adults 4,000 won) also covers the Suwon Museum and the Suwon Hwaseong Museum.",
+  "getting_there": "From Suwon Station (Line 1), city bus 11, 13 or 13-4 from the stop near Exit 4 to the Hwaseong Haenggung stop. From Seoul, bus 1007 from Jamsil Station Exit 6 stops at Hwaseong Haenggung.",
+  "time_needed": "1 hour.",
+  "best_time": "Autumn, during the Suwon Hwaseong Cultural Festival, which re-enacts King Jeongjo's royal procession around the fortress.",
+  "tips": [
+   "Come in hanbok and you enter free.",
+   "Free guided tours in English, Japanese and Chinese start from the palace information centre (see the Hwaseong Fortress guide for times).",
+   "The museums on the integrated ticket close on the first Monday of each month, when the integrated ticket is not sold."
+  ],
+  "copy_en": "A haenggung is a palace outside the capital where a Joseon king stayed when he travelled, when he visited royal tombs, or when war forced him out of Seoul. Hwaseong Haenggung, at the foot of Paldalsan in the middle of Suwon's walled town, was the largest and finest of them. King Jeongjo stayed here on each of his visits to the tomb of his father, Crown Prince Sado, thirteen times between 1790 and 1800, and when he was not in residence it served as the office of the governor of Suwon.\n\nThe palace grew with the fortress, and by 1796 it had 576 kan, the bays between columns by which Korean buildings were measured. You enter through Sinpungnu, the main gate, whose name calls Suwon the king's new birthplace, and walk along a straight axis through Jwaikmun and Jungyangmun to Bongsudang, the main hall. In 1795 Jeongjo held a feast here for the sixtieth birthday of his mother, Lady Hyegyeong, followed by a banquet for the elderly of Suwon, an archery session, special state examinations and the distribution of rice to the poor at Sinpungnu. The court recorded the whole event in words and paintings.\n\nToday the palace is a venue for traditional performances and cultural programmes, and the Suwon Cultural Foundation stages shows such as the 24 martial arts demonstration and the Jangyongyeong royal guard ceremony. Plan an hour for the halls and corridors, then walk out to the fortress wall, which is free to visit. If you wear hanbok, admission to the palace is free as well, and from spring to autumn the palace has opened on some evenings for night visits.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=109307",
+   "https://www.swcf.or.kr/english/?p=10",
+   "https://www.swcf.or.kr/english/?p=9",
+   "https://www.swcf.or.kr/english/?p=12",
+   "https://www.swcf.or.kr/english/?p=29",
+   "https://www.swcf.or.kr/english/?p=11",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248032"
+  ],
+  "field_sources": {
+   "hours": [
+    "https://www.swcf.or.kr/english/?p=10"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=109307"
+   ],
+   "admission": [
+    "https://www.swcf.or.kr/english/?p=10",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=109307"
+   ],
+   "getting_there": [
+    "https://www.swcf.or.kr/english/?p=29"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248032"
+   ],
+   "tips": [
+    "https://www.swcf.or.kr/english/?p=10",
+    "https://www.swcf.or.kr/english/?p=11"
+   ]
+  },
+  "unverified": [
+   "hours (VisitKorea lists 09:00–17:00 from November to February; the operator page gives 09:00–18:00 all year; night opening dates change every year)",
+   "time_needed",
+   "where the martial arts and guard ceremony are staged (the foundation page does not say)"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "paldalmun",
+  "hours": null,
+  "closed": "Open all year.",
+  "admission": "Free (the gate is viewed from outside; walking the fortress wall is free).",
+  "getting_there": "From Seoul, red express bus 3000 from Gangnam Station Exit 5 stops at Paldalmun. From Suwon Station, city buses toward Hwaseong Haenggung pass nearby.",
+  "time_needed": "20–30 minutes for the gate; add the markets around it.",
+  "best_time": null,
+  "tips": [
+   "Paldalmun stands on its own in a traffic circle, so view it from the pavements and the start of the wall rather than trying to cross to it.",
+   "Suwon Chicken Street, an alley of fried chicken restaurants, and the Nammun markets are a short walk away.",
+   "Free guided walks of the wall start from the Paldalmun information centre."
+  ],
+  "copy_en": "Paldalmun is the south gate of Hwaseong Fortress, and its name means a gate opening onto a road that leads in all directions. Of the fortress's four gates, the northern and southern ones are the largest and grandest. Paldalmun and Janganmun, the north gate, are both topped by two-storey wooden pavilions and resemble Seoul's Sungnyemun in their roofs, stonework and woodwork, while the west and east gates carry pavilions of a single storey. Paldalmun's entrance is wide enough for the king's palanquin to pass through, with a watchtower above it.\n\nLook at the wall in front of the gate. Each main gate of Hwaseong is encircled by an ongseong, a crescent-shaped outer wall that was manned by guards, and among the ongseong walls found across Korea, Paldalmun's stands out for its size and form. The hip roof and decoration of the gate tower resemble those of fortress watchtowers and are seen as typical of late Joseon gate architecture.\n\nThe roads of modern Suwon were built while the walls were down, and when the fortress was reconstructed the busy south entrance could not be closed again. Several structures beside the gate were never rebuilt, so Paldalmun now stands alone, an island in the traffic. Take it in from the pavements and from the start of the wall walk, where a fortress information centre is the starting point for free guided walks. Around the gate are the Nammun markets, the largest market complex in Gyeonggi-do, and Suwon Chicken Street, an alley of fried chicken restaurants that grew up in the 1970s.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108767",
+   "https://www.swcf.or.kr/english/?p=10",
+   "https://www.swcf.or.kr/english/?p=11",
+   "https://www.swcf.or.kr/english/?p=29",
+   "https://en.wikipedia.org/wiki/Hwaseong_Fortress",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94415",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248032"
+  ],
+  "field_sources": {
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108767"
+   ],
+   "admission": [
+    "https://www.swcf.or.kr/english/?p=10",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94415"
+   ],
+   "getting_there": [
+    "https://www.swcf.or.kr/english/?p=29"
+   ],
+   "time_needed": [],
+   "tips": [
+    "https://en.wikipedia.org/wiki/Hwaseong_Fortress",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108767",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248032",
+    "https://www.swcf.or.kr/english/?p=11"
+   ]
+  },
+  "unverified": [
+   "time_needed",
+   "VisitKorea's Paldalmun page still lists older fortress fees (adults 1,000 won) that the operator and VisitKorea's main fortress page no longer show"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "banghwa",
+  "hours": "Open 24 hours.",
+  "closed": "Open all year.",
+  "admission": "Free.",
+  "getting_there": "On the north-east section of the fortress wall, just east of the Hwahongmun watergate. Walk along the wall from Janganmun, or take a bus from Suwon Station toward the fortress and walk north along the Suwoncheon stream.",
+  "time_needed": "30 minutes.",
+  "best_time": "Late afternoon into dusk, when the pavilion and the pond are lit.",
+  "tips": [
+   "Hwahongmun, the fortress's north watergate, is just to the west.",
+   "During the Suwon Hwaseong Cultural Festival there are night-time military drills and water performances here.",
+   "From the pavilion you can see Yeonmudae to the east and Janganmun to the west, with Paldalsan behind."
+  ],
+  "copy_en": "Banghwasuryujeong is the fortress's north-east corner pavilion, officially called Dongbukgangnu, built in 1794 while Hwaseong was going up. It sits on a hill just east of Hwahongmun, the north watergate through which the Suwoncheon stream flows into the walled town, and it was placed for the view as much as for defence. Its popular name means a pavilion where one can find flowers and stroll among willow trees, and King Jeongjo is said to have stopped here to rest on his way to the fortress.\n\nWhat makes it remarkable is its shape. Its composition and roof design give it a different look from every angle, and VisitKorea calls it one of the most original buildings in Hwaseong. The pavilion was damaged by flooding and rebuilt in 1848, and it has been looked after and restored ever since; in 2011 it was designated Treasure No. 1709.\n\nFrom the pavilion you get a bird's-eye view of Yeonmudae Post to the east and Janganmun, the north gate, to the west, with Paldalsan mountain behind. The scene of wall, rock, water and many-sided roof is one of the classic images of Suwon.\n\nEntry is free and the site never closes, so it fits easily into a walk along the wall between Janganmun and the eastern section. During the Suwon Hwaseong Cultural Festival in autumn the area becomes a stage, with night-time military drills and water performances at the pavilion. At other times, come towards the end of the day and continue along the wall or down to the cafés of Haenggung-dong.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=62377",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248032",
+   "https://www.swcf.or.kr/english/?p=31",
+   "https://en.wikipedia.org/wiki/Hwaseong_Fortress"
+  ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=62377"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=62377"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=62377"
+   ],
+   "getting_there": [],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=62377",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248032"
+   ]
+  },
+  "unverified": [
+   "getting_there",
+   "time_needed",
+   "best_time",
+   "the evening lighting of the pavilion (not in the sources)"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "jeonjuhanok",
+  "hours": null,
+  "closed": "Open all year.",
+  "admission": "Free. Museums, shrines and experience halls inside the village charge separately.",
+  "getting_there": "KTX from Yongsan Station (Seoul) to Jeonju Station takes about 1 hour 40 minutes; express buses from Seoul take about 2 hours 40 minutes. From Jeonju Station, buses 79, 101, 112, 119, 508, 536, 542, 545, 546 or 999 go to the stop in front of Jeondong Catholic Church (about 25 minutes). From the Express Bus Terminal, buses 79, 999 or 1994 take about 15 minutes.",
+  "time_needed": "A full day; many visitors stay a night in a hanok guesthouse.",
+  "best_time": "Weekday mornings, before the lanes fill up.",
+  "tips": [
+   "Stay the night in a hanok: the village has around 200 places to stay.",
+   "The Gyeonggijeon Tourist Information Center can send you a village tour map; ask them in advance.",
+   "Jeonju is known for bibimbap and kongnamulgukbap (bean sprout soup); try them here."
+  ],
+  "copy_en": "Jeonju Hanok Village is the largest traditional hanok neighbourhood in Korea and the only one in the middle of a city. More than 700 tile-roofed houses fill the Pungnam-dong and Gyo-dong districts of Wansan-gu, protected as a hanok preservation district where new buildings must stay below two storeys. The village began to take shape in the early 1900s around older landmarks, Gyeonggijeon Shrine, the Omokdae hill and the Jeonju Hyanggyo Confucian school, and the city counts it as an important chapter in the story of modern Korean housing.\n\nToday it is one of the busiest destinations in Korea: the city reports more than ten million visits a year for three years running up to 2019. It mixes heritage with everyday commerce, with about 575 businesses, among them some 200 places to stay and nearly as many places to eat and drink, plus shops and hanbok rentals. There are about twenty cultural facilities as well, and the Hanok Life Experience Hall shows how people live in a hanok. The best way to see it is on foot: walk the main street past Jeondong Catholic Cathedral and Gyeonggijeon, then turn into the narrower alleys where the roofs line up in rows.\n\nJeonju is also one of Korea's food cities. Bibimbap and kongnamulgukbap, a bean sprout soup known as a hangover cure, are the local classics, and the city holds a bibimbap festival. In spring the Jeonju International Film Festival fills the streets.\n\nAdmission to the village is free and it never closes, but the shrines and museums inside keep their own hours and fees. Consider staying a night in one of its many hanok guesthouses and walking the lanes after the day visitors have gone.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110848",
+   "https://hanok.jeonju.go.kr/contents/en_info",
+   "https://hanok.jeonju.go.kr/contents/en_map",
+   "https://hanok.jeonju.go.kr/contents/en_place",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=229053"
+  ],
+  "field_sources": {
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110848"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110848"
+   ],
+   "getting_there": [
+    "https://hanok.jeonju.go.kr/contents/en_map",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=229053"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://hanok.jeonju.go.kr/contents/en_info",
+    "https://hanok.jeonju.go.kr/contents/en_map",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=229053"
+   ]
+  },
+  "unverified": [
+   "time_needed",
+   "best_time",
+   "that the lanes are quiet at night (an impression, not in the sources)"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "gyeonggijeon",
+  "hours": "VisitKorea: Mar–May and Sep–Oct 09:00–19:00, Jun–Aug 09:00–20:00, Nov–Feb 09:00–18:00; last admission 1 hour before closing. The city hanok site gives 10:00–18:00 all year.",
+  "closed": "Open all year.",
+  "admission": "Adults 3,000 won, youth 2,000 won, children 1,000 won (Jeonju residents pay less). Free on the last Wednesday of each month, for children 6 and under and for seniors 65 and over.",
+  "getting_there": "In Jeonju Hanok Village, near Jeondong Catholic Cathedral. From Jeonju Station, buses 79, 101, 112, 119, 508, 536, 542, 545, 546 or 999 to the Jeondong Catholic Church stop (about 25 minutes).",
+  "time_needed": "1 hour.",
+  "best_time": "Early morning, when the grounds are quiet.",
+  "tips": [
+   "The bamboo grove behind the hall is a favourite photo spot for visitors in hanbok.",
+   "VisitKorea recommends visiting it together with Jeondong Cathedral."
+  ],
+  "copy_en": "Gyeonggijeon is the shrine of King Taejo, Yi Seong-gye, the founder of the Joseon dynasty. It was built in 1410, in the reign of his son King Taejong, to enshrine Taejo's royal portrait, and it went by several names, among them Eoyongjeon, until King Sejong named it Gyeonggijeon in 1442. It was lost during the Japanese invasions at the end of the sixteenth century and rebuilt in 1614. Today it is a Historic Site of Korea.\n\nGates and walls lead to the main hall, where the king's portrait was kept and honoured. But what most visitors remember is the setting. Inside the walls the grounds feel more like a park than a palace: tall old trees, a grove of bamboo and quiet paths in the middle of a busy city. VisitKorea describes the main hall, stone walls and bamboo forest as the perfect atmosphere for historical dramas, and the shrine has been a popular filming location for dramas and films.\n\nGyeonggijeon is also part of the reason Jeonju Hanok Village is where it is. The neighbourhood of tile-roofed houses grew up in the early 1900s around the shrine, the Omokdae hill and the Jeonju Hyanggyo Confucian school.\n\nThe shrine sits at the entrance of the village, a few steps from Jeondong Catholic Cathedral, and VisitKorea recommends seeing the two together. Allow about an hour, come early for the quietest paths, and note that admission is free on the last Wednesday of each month. Hanbok rental shops are all around, and the bamboo and stone walls make a classic backdrop for photos.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108728",
+   "https://hanok.jeonju.go.kr/contents/en_place",
+   "https://hanok.jeonju.go.kr/contents/en_map"
+  ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108728",
+    "https://hanok.jeonju.go.kr/contents/en_place"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108728"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108728",
+    "https://hanok.jeonju.go.kr/contents/en_place"
+   ],
+   "getting_there": [
+    "https://hanok.jeonju.go.kr/contents/en_map"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108728"
+   ]
+  },
+  "unverified": [
+   "hours (VisitKorea and the city hanok site disagree)",
+   "time_needed",
+   "best_time",
+   "a few steps from Jeondong Cathedral (from the addresses 44 and 51 Taejo-ro, not walked)"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "jeondong",
+  "hours": "09:00–17:00 for visitors, except during Mass. Mass: Sundays 06:00, 09:00, 10:30 and 17:00; weekdays 06:00 (Mon–Sat) and 11:00 (Tue–Thu); Saturdays 16:00 and 18:00.",
+  "closed": null,
+  "admission": "Free.",
+  "getting_there": "From Jeonju Station, buses 79, 101, 112, 119, 508, 536, 542, 545, 546 or 999 stop in front of the church (about 25 minutes). From the Express Bus Terminal, buses 79, 999 or 1994 (about 15 minutes).",
+  "time_needed": "30 minutes.",
+  "best_time": "Outside Mass times; the façade is also lit in the evening.",
+  "tips": [
+   "It is a working parish: keep quiet inside and do not visit during Mass.",
+   "Some of the bricks and the cornerstone are said to come from Jeonju's demolished city wall."
+  ],
+  "copy_en": "Jeondong Catholic Cathedral stands at the entrance of Jeonju Hanok Village, a red-brick church among tiled roofs. It was built to honour the Catholic martyrs of the Joseon dynasty, who were executed outside Pungnammun, the south gate of Jeonju's walled town. A French priest, Father Baudenet, bought the land in 1891, building began in the first decade of the twentieth century, and the church was completed in 1914, when Korea was under Japanese rule. It is a Historic Site of Korea.\n\nThe design is by Father Poinel, the French priest who also designed Myeongdong Cathedral in Seoul, and the two churches look alike. Jeondong was the first Romanesque building in the Honam region, and it mixes Romanesque and Byzantine styles. The rectangular church is built of grey and red brick and topped with three Byzantine bell towers, on the left, in the centre and on the right. Inside, arched ceilings meet in the shape of a cross.\n\nThere is a local story in the walls. The Japanese authorities tore down most of Jeonju's walled town in the early 1900s, and some of the bricks for the church are said to have been made with material from it. The cornerstone is said to come from the wall near Pungnammun, the very place of the martyrdoms. If the story is right, the church that honours the martyrs was built from the wall beside which they died.\n\nJeondong is often called one of the most beautiful Catholic churches in Korea, and some go further and call it one of the most beautiful buildings in the country. It is a working parish, free to visit outside Mass times, and it stands at the start of most walks through the village, a few steps from Gyeonggijeon Shrine.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108717",
+   "https://hanok.jeonju.go.kr/contents/en_place",
+   "https://hanok.jeonju.go.kr/contents/en_map"
+  ],
+  "field_sources": {
+   "hours": [
+    "https://hanok.jeonju.go.kr/contents/en_place",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108717"
+   ],
+   "admission": [
+    "https://hanok.jeonju.go.kr/contents/en_place"
+   ],
+   "getting_there": [
+    "https://hanok.jeonju.go.kr/contents/en_map"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108717"
+   ]
+  },
+  "unverified": [
+   "time_needed",
+   "best_time",
+   "construction start (VisitKorea: 1908; city site: 1907)",
+   "evening lighting of the façade (not in the sources)"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "pungnammun",
+  "hours": null,
+  "closed": "Open all year.",
+  "admission": null,
+  "getting_there": "1 Pungnammun 3-gil, at the edge of Jeonju Hanok Village. Buses from Jeonju Station to the Jeondong Catholic Church stop, then a short walk.",
+  "time_needed": "20 minutes.",
+  "best_time": "Evening, when the gate is lit.",
+  "tips": [
+   "There is no parking at the gate.",
+   "Combine it with Jeondong Cathedral, built for the martyrs who died near this gate."
+  ],
+  "copy_en": "Pungnammun was the south gate of Jeonju's walled town, and it is the only one of the four gates still standing. The governor of Jeolla province, Choi Yu-gyeong, built it together with the city walls in 1389, the first year of King Gongyang, at the end of the Goryeo dynasty. It burned down in 1767 and was rebuilt the next year by the governor Hong Nak-in, who gave it its present name. The new gate was not built to its earlier three storeys but in the more compact form you see today. In 1905 the Japanese Residency-General ordered Jeonju's walls taken down, and three of the four gates were removed; only Pungnammun was spared. It is designated a Treasure of Korea.\n\nThe gate stands on a stone base pierced by an arch, with a wooden gate tower above. Pungnammun was also a place of execution: Catholics were martyred outside this gate, and Jeondong Cathedral was first built just outside it in their memory before moving to its present site to grow. Its cornerstone is said to come from the demolished wall near the gate.\n\nToday Pungnammun stands in the traffic at the edge of Jeonju Hanok Village, so take it in from the pavements around it. VisitKorea's walking routes through the village pass Gyeonggijeon Shrine and Jeondong Cathedral, and the gate makes a natural end point for such a walk. There is no parking at the gate itself, so come on foot or by bus, and come back after dark if you can.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108999",
+   "https://hanok.jeonju.go.kr/contents/en_place",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108717"
+  ],
+  "field_sources": {
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108999"
+   ],
+   "getting_there": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108999"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108999",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108717"
+   ]
+  },
+  "unverified": [
+   "time_needed",
+   "best_time",
+   "getting_there (short walk from the bus stop not sourced)",
+   "construction history (VisitKorea gives 1734; the city hanok site gives 1389 for the gate with the walls and 1768 for the rebuilding, used here)",
+   "VisitKorea walking routes that include the gate (seen only in search results)",
+   "evening lighting of the gate (not in the sources)"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "hahoe",
+  "hours": "Apr–Sep 09:00–18:00 (last admission 17:30); Oct–Mar 09:00–17:00 (last admission 16:30).",
+  "closed": "Open all year.",
+  "admission": "Adults 5,000 won, teenagers 2,500 won, children 1,500 won (groups of 30+ pay less).",
+  "getting_there": "KTX-Eum from Seoul Station, Cheongnyangni or Sangbong to Andong Station takes about 1 hour 50 minutes. From Andong, city buses Express 2, 210 or Pungcheon 2, or the Hahoe Shuttle Bus, go to the village; check times on the Andong Bus Information System (Korean only).",
+  "time_needed": "Half a day; stay overnight for the evening and Byeongsan Seowon.",
+  "best_time": "For the Seonyu Julbul Nori fireworks, select Saturdays in May and from August to October (2026: 2 and 23 May, 29 August, 12 and 26 September, 3, 10, 17, 24 and 31 October). Book online about a month ahead; 300 same-day tickets go on sale at 13:00 at the village ticket office.",
+  "tips": [
+   "The Hahoe Byeolsingut Tallori mask dance drama is performed at the Hahoe Village Mask Dance Theater, Tuesday to Sunday at 14:00 (no show on Mondays).",
+   "Free guided commentary in English, Japanese and Chinese is available; book a cultural tourism interpreter in advance.",
+   "Cross the river to Buyongdae Cliff for the view over the whole village.",
+   "People live here: do not enter houses or yards unless they are open to visitors."
+  ],
+  "copy_en": "Hahoe is a clan village of the Ryu family of Pungsan, set on a peninsula in a wide bend of the Nakdonggang River in Andong. Its name says as much: ha means river, and hoe to turn around. Descendants of the Ryu clan still make up about seventy per cent of the villagers, and the village has been lived in continuously since the Joseon dynasty. It was designated a national folklore heritage in 1984, and in 2010 UNESCO listed it, together with Yangdong Village in Gyeongju, as one of the Historic Villages of Korea.\n\nThe houses show the old social order. Large tile-roofed homes of the yangban gentry, among them the Yangjindang and Chunghyodang manors, stand among the smaller thatched houses that once belonged to servants. One branch of the clan descends from Ryu Seong-ryong, a prime minister under King Seonjo, whose Jingbirok, his account of the Japanese invasion of 1592, is kept in the village and is a National Treasure. Near the centre stands an old zelkova, the village's sacred tree, where visitors leave written wishes.\n\nHahoe is also the home of the Hahoe Byeolsingut Tallori, a satirical mask dance drama performed in carved wooden masks; the original masks are a National Treasure. Today you can see it at the village's mask dance theatre, and on a few Saturdays a year the Seonyu Julbul Nori fireworks rain sparks from Buyongdae Cliff across the river. Queen Elizabeth II of the United Kingdom visited in April 1999.\n\nGive it half a day, and climb Buyongdae for the view of the river curling round the roofs.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111087",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438",
+   "https://en.wikipedia.org/wiki/Hahoe_Folk_Village",
+   "https://en.wikivoyage.org/wiki/Andong"
+  ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111087"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111087"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111087"
+   ],
+   "getting_there": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111087"
+   ]
+  },
+  "unverified": [
+   "time_needed",
+   "the zelkova wish tree (from Wikipedia and Wikivoyage, not an official source)",
+   "Yangjindang, Chunghyodang and the Jingbirok (from Wikipedia)"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "byeongsan",
+  "hours": null,
+  "closed": null,
+  "admission": null,
+  "getting_there": "From Andong, city bus 210, which also serves Hahoe Village.",
+  "time_needed": "1 hour.",
+  "best_time": "Late afternoon, on the same day as Hahoe Village.",
+  "tips": [
+   "The Hyangsarye memorial rite is held in March and September.",
+   "Do not climb onto Mandaeru; admire it from the courtyard and the gate."
+  ],
+  "copy_en": "Byeongsan Seowon is a Confucian academy on the Nakdonggang River in Pungcheon-myeon, the same corner of Andong as Hahoe Village. Its roots go back to Pungak Seodang, a school used since the Goryeo dynasty in Pungsan. In 1572 the scholar Ryu Seong-ryong, pen name Seoae, a prime minister under King Seonjo, moved the school to this site at Byeongsan. After his death local scholars built a shrine to honour him in 1613, and in 1614 it was renamed Byeongsan Seowon. In 1863 the king recognised it as a private academy entitled to royal support, and it came through the regent Heungseon Daewongun's order of 1868 to remove it. In 2019 it was added to the UNESCO World Heritage List together with other Joseon academies, among them Dosan Seowon.\n\nThe setting is the point. The academy has Hwasan mountain behind it and the river in front, the arrangement Korean geomancy called baesanimsu and considered ideal. Between the courtyard and the water stands Mandaeru, a long, open wooden pavilion that frames the view. The lecture hall and the shrine stand behind it; the lecture hall was rebuilt in 1921 and the shrine in 1937.\n\nThe academy holds a collection of about a thousand documents and three thousand books, including works by Ryu Seong-ryong, and the Hyangsarye memorial rite is still held each March and September. It is quieter than Hahoe, and its plain wooden buildings and their setting are the attraction. Pair the two: bus 210 serves both, and VisitKorea suggests Hahoe, Byeongsan and Woryeonggyo Bridge as a day trip from Andong.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=107434",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438",
+   "https://en.wikipedia.org/wiki/Byeongsan_Seowon"
+  ],
+  "field_sources": {
+   "getting_there": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=107434"
+   ]
+  },
+  "unverified": [
+   "time_needed",
+   "best_time",
+   "opening times and fees (not listed by VisitKorea)",
+   "tips: the request not to climb onto Mandaeru (on-site rule not confirmed)"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "dosan",
+  "hours": "Summer 09:00–18:00; winter 09:00–17:00.",
+  "closed": "Open all year.",
+  "admission": "Adults 2,000 won; teenagers and children 1,000 won. Parking is free.",
+  "getting_there": "From Andong, city bus Express 3 or 512. Andong Station is about 1 hour 50 minutes from Seoul by KTX-Eum.",
+  "time_needed": "1–2 hours with the walking trails.",
+  "best_time": "Stay overnight in Andong: VisitKorea suggests an overnight trip if you want to add Dosanseowon and Bongjeongsa to Hahoe.",
+  "tips": [
+   "Free guided commentary in English, Japanese and Chinese is available; book a cultural tourism interpreter in advance.",
+   "Follow the trails around the academy to a huge willow tree and the Sisadan stele.",
+   "The academy appeared on the back of the 1,000 won note from 1975 to 2007."
+  ],
+  "copy_en": "Dosan Seowon is the academy of Yi Hwang, known by his pen name Toegye, one of the most eminent Confucian scholars of the Joseon dynasty. After he retired to the countryside he built a small lecture hall here, Dosan Seodang, in 1561. He designed it himself so that he could continue his studies while teaching the next generation of scholars, and a dormitory for his students went up beside it. It is the oldest building on the site.\n\nAfter Toegye's death in 1570 his followers built the academy proper to carry on his teaching and to honour him. His ancestral tablet was enshrined in Sangdeoksa Shrine in 1572, the Jeongyodang lecture hall followed two years later, and in 1575 the academy received a royal charter and a name plaque written by the calligrapher Han Seok-bong. Completed in 1576, it became the leading Confucian academy of the Yeongnam region, the south-east of Korea, and the home of the Toegye school of thought for centuries. Memorial rites are still held here twice a year. Today it is a UNESCO World Heritage Site, listed with Byeongsan Seowon and other Joseon academies.\n\nThe complex is in two parts: the small Dosan Seodang compound of Toegye's own day, with its living quarters and lecture hall, and the larger Dosan Seowon compound built after his death. VisitKorea describes the design as simple and understated, reflecting the restraint and humility valued by Joseon scholars. From 1975 to 2007 the academy appeared on the back of the 1,000 won note.\n\nAllow time for the walking trails around the academy, which pass a huge willow tree and the Sisadan stele. Dosan lies further from central Andong than Hahoe, so VisitKorea suggests an overnight stay if you want to add it and Bongjeongsa to your trip.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111174",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438",
+   "https://en.wikipedia.org/wiki/Dosan_Seowon"
+  ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111174"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111174"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111174"
+   ],
+   "getting_there": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111174",
+    "https://en.wikipedia.org/wiki/Dosan_Seowon"
+   ]
+  },
+  "unverified": [
+   "time_needed",
+   "which months count as summer and winter for the two schedules (not defined by VisitKorea)",
+   "Dosan being further from central Andong than Hahoe (inferred from VisitKorea's overnight advice)"
+  ],
+  "checked": "2026-12-05"
+ },
+ {
+  "key": "bongjeongsa",
+  "hours": null,
+  "closed": null,
+  "admission": "VisitKorea lists adults 2,000 won, teenagers 1,300 won, children 600 won.",
+  "getting_there": "From Andong, city bus Express 2 or 310.",
+  "time_needed": "1–1.5 hours.",
+  "best_time": "Pair it with Dosan Seowon on an overnight trip to Andong, as VisitKorea suggests.",
+  "tips": [
+   "Look for the mural behind the main altar of Daeungjeon and the wooden seated Avalokitesvara.",
+   "The temple runs a templestay programme."
+  ],
+  "copy_en": "Bongjeongsa is a Buddhist temple on the slopes of Cheondeungsan mountain in Andong, and it holds what is considered the oldest wooden building in Korea. Tradition says the temple was founded in 672 by the great monk Uisang, though other records name his disciple Neungin Daedeok as the founder. Many of its documents were destroyed during the Korean War, so much of its history has been lost.\n\nThe key discovery came in 1972. During reconstruction work on Geungnakjeon Hall, records were found stating that the hall had been repaired in 1363. A building that already needed repairs in the fourteenth century had to be older still, and that is why Geungnakjeon is considered the oldest wooden building in the country. It is a small hall under a simple gabled roof, with its door in the middle bay and little decoration, and it is a National Treasure.\n\nBeside it stands Daeungjeon, the main hall, an early Joseon building and also a National Treasure, with a mural behind the main altar. Other treasures include a wooden seated statue of Avalokitesvara, the bodhisattva of compassion. Bongjeongsa's beauty lies less in decoration than in age and quiet.\n\nIn 2018 UNESCO listed it as one of seven Sansa, Buddhist mountain monasteries in Korea. It is also known as one of the places Queen Elizabeth II visited during her trip to Andong in 1999. Bus Express 2 or 310 runs from Andong, and the temple offers templestays for those who want to stay the night.",
+  "sources": [
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111148",
+   "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438",
+   "https://en.wikipedia.org/wiki/Bongjeongsa",
+   "https://en.wikivoyage.org/wiki/Andong"
+  ],
+  "field_sources": {
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111148"
+   ],
+   "getting_there": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590438",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111148"
+   ]
+  },
+  "unverified": [
+   "admission (VisitKorea's fee is not confirmed by the temple; check before you go)",
+   "time_needed",
+   "National Treasure status of the two halls and Queen Elizabeth's visit (from Wikipedia)",
+   "tips: templestay programme (VisitKorea lists templestay.com; current programmes not checked)"
+  ],
+  "checked": "2026-12-05"
  }
 ]

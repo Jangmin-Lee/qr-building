@@ -5,7 +5,7 @@ description: Turn a photo of a cultural-heritage site or museum object into a ro
 
 # Heritage photo → 3D ASCII model
 
-heritage.html opens on a KOREA title; a click turns it into a 3D ASCII map of South Korea with Seoul, Gyeongju and Busan raised as coloured plateaus, and picking one zooms in on it with its description and an Explore button that scrolls through its items. It shows each item as a procedural low-poly model (`heritage3d.js`), rendered live as small rotating ASCII glyphs seen obliquely from above. Next to it is a QR code on desktop, or a direct link on mobile, to the item's VisitKorea page. The photo is only a modeling reference; it is never shipped.
+heritage.html opens on a KOREA title; a click turns it into a 3D ASCII map of South Korea with its regions (Seoul, Suwon, Jeonju, Andong, Gyeongju, Busan, Jeju) raised as coloured plateaus, and picking one zooms in on it with its description and an Explore button that scrolls through its items. It shows each item as a procedural low-poly model (`heritage3d.js`), rendered live as small rotating ASCII glyphs seen obliquely from above. Next to it is a QR code on desktop, or a direct link on mobile, to the item's VisitKorea page. The photo is only a modeling reference; it is never shipped.
 
 ## 1. Study the photo
 
@@ -15,7 +15,7 @@ heritage.html opens on a KOREA title; a click turns it into a 3D ASCII map of So
 
 ## 2. Add the text entry
 
-Add an object to `window.HERITAGE` in `data/heritage.js`, inside its region's block. The list order is the scroll order. Each region has 10 items; if the user wants more or a swap, ask which item to replace.
+Add an object to `window.HERITAGE` in `data/heritage.js`, inside its region's block. The list order is the scroll order. The four original regions have 10 items each, the newer ones 4; if the user wants more or a swap, ask which item to replace.
 
 ```js
 {
@@ -28,7 +28,7 @@ Add an object to `window.HERITAGE` in `data/heritage.js`, inside its region's bl
 
 - `url` is always a VisitKorea English page; museum objects link to the museum's page. Reuse a URL already in the file when it fits; otherwise find the `vcontsId` on english.visitkorea.or.kr.
 - The page builds the slides, dots and panel from this list. The only other edit is the model.
-- A new region needs an entry in `window.REGIONS` (`en`/`ko` description for its zoomed view, `label: 'below'` if its label would cover a neighbour) and a plateau in the `korea` model in `heritage3d.js` (`REG`: lon/lat centre, radius, colour).
+- A new region needs an entry in `window.REGIONS` (`en`/`ko` description for its zoomed view, `label: 'below'` or `'left'` if its label would cover a neighbour; check heritage.html and the korea.html story map at 1440 and 390 px) and a plateau in the `korea` model in `heritage3d.js` (`REG`: lon/lat centre, radius, colour). The build (`node scripts/build-pages.js`) then also needs: the same colour in `COLOR`, `BOOK_BY_REGION` and a sourced `REGION_INTRO` in `scripts/build-pages.js`, the key in `ROUTE` in `korea.js`, a chapter and 3 featured items in `data/i18n.js`, researched facts in `data/place-content.json`, and OG cards (`og.html` colour + `scripts/build-og.mjs`).
 
 ## 3. Build the model
 

@@ -347,7 +347,7 @@
 
 
   const MODELS = {
-    // South Korea seen from above, the three city regions raised as coloured plateaus.
+    // South Korea seen from above, each region raised as a coloured plateau.
     // Not a slide: heritage.js uses it as the region picker (regions[key].at = label anchor).
     korea() {
       const m = mesh();
@@ -369,7 +369,11 @@
       slab(m, LAND, 0.45, 0, land, (x, z, y) => mix(LOW, HIGH, Math.min(1, (y - 0.5) / 4)), CLIFF);
 
       const REG = {
-        seoul: { c: [126.99, 37.56], r: [0.3, 0.19], col: C(0xe04b3c), css: '#e04b3c', ph: 0.4 },
+        seoul: { c: [126.99, 37.56], r: [0.28, 0.16], col: C(0xe04b3c), css: '#e04b3c', ph: 0.4 },
+        // Suwon is nudged ~7 km south (real 37.28) so its stamp does not merge with Seoul's
+        suwon: { c: [127.02, 37.21], r: [0.2, 0.11], col: C(0xa074e0), css: '#a074e0', ph: 3.1 },
+        andong: { c: [128.73, 36.57], r: [0.24, 0.16], col: C(0x4fc3d9), css: '#4fc3d9', ph: 5.2 },
+        jeonju: { c: [127.15, 35.82], r: [0.22, 0.15], col: C(0xe0709a), css: '#e0709a', ph: 0.9 },
         gyeongju: { c: [129.2, 35.86], r: [0.3, 0.24], col: C(0xe8b23a), css: '#e8b23a', ph: 2.1 },
         busan: { c: [129.0, 35.2], r: [0.3, 0.2], col: C(0x3f8fd8), css: '#3f8fd8', ph: 4.2 },
         jeju: { c: [126.55, 33.38], r: [0.36, 0.17], col: C(0x46b37a), css: '#46b37a', ph: 1.3 }, // the whole island
@@ -1210,6 +1214,235 @@
         move(m, f0, { x: 9.5 * Math.cos(1.8), z: 9.5 * Math.sin(1.8), yaw: -1.8 });
       }
       return { m, spec: 0.08, amb: 0.36 };
+    },
+
+    // --- Suwon ---------------------------------------------------------------
+    // Hwaseong Fortress: brick-parapet wall winding over a hill to a hollow watchtower (gongsimdon), banners
+    hwaseong() {
+      const m = mesh(), rand = rng(211), BRICK = C(0x8d8a82);
+      const hill = (x, z) => 2.2 * Math.exp(-((x + 4) ** 2) / 120 - ((z + 2) ** 2) / 60);
+      field(m, -20, -14, 20, 14, 1, hill, (x, z, y) => mix(C(0x3f6a2e), C(0x5f8a40), Math.min(1, y / 2.2)));
+      const pts = [];
+      for (let k = 0; k <= 10; k++) { const x = -18 + k * 3.4; pts.push([x, 4 * Math.sin(x * 0.18) - 1]); }
+      { const f0 = mark(m); wallPath(m, pts, 3.2, 2.6, rand, 1); move(m, f0, { y: 0.6 }); }
+      // gongsimdon: tapered brick tower with a small lookout pavilion
+      { const f0 = mark(m); lathe(m, [[3.4, 0], [3.2, 6], [2.7, 9.5], [2.9, 9.7], [0, 9.7]], 16, (a, y) => (hash2(Math.floor(a * 4), Math.floor(y * 1.5)) < 0.15 ? INK : BRICK), () => 1); move(m, f0, { x: 3, z: 4.5 }); }
+      { const f0 = mark(m); pavilion(m, { w: 3.6, d: 3.6, y0: 9.7, h: 1.8, bays: 1, roof: [2.8, 2.8, 2.2, 0.8] }); move(m, f0, { x: 3, z: 4.5 }); }
+      // banners along the parapet (the walls are hung with coloured flags)
+      [RED, YELLOW, BLUE, CREAM, GREEN].forEach((col, k) => {
+        const [x, z] = pts[2 * k + 1];
+        cyl(m, x, z + 1, 0.12, 0.6, 7.8, WOOD, 6);
+        box(m, x + 0.9, 6.2, z + 1, 1.8, 1.5, 0.08, col);
+      });
+      for (const [x, z, s] of [[-14, 8, 1], [14, -9, 1.1], [-8, -10, 0.9], [15, 8, 0.9]]) pine(m, x, hill(x, z), z, s);
+      return { m, spec: 0.1 };
+    },
+
+    // Temporary Palace (Hwaseong Haenggung): Sinpungnu gate tower, a courtyard and the main hall behind it
+    haenggung() {
+      const m = mesh(), rand = rng(223), SAND = C(0xcdbf9c);
+      boxA(m, -17, -0.4, -13, 17, 0, 13, SAND);
+      stoneMass(m, -8, 8, 0, 1.2, -11, -5, [], rand, 0.4, 1.8);
+      { const f0 = mark(m); pavilion(m, { w: 14, d: 5.2, y0: 1.2, h: 3, bays: 5, roof: [10, 4.2, 2.8, 1.4], ridge: true }); move(m, f0, { z: -8 }); }
+      // Sinpungnu: gate below, open pavilion above
+      boxA(m, -6, 0, 6.5, 6, 3.6, 9.5, CREAM);
+      for (const x of [-3.6, 0, 3.6]) boxA(m, x - 1, 0, 6.4, x + 1, 2.8, 9.6, WOOD);
+      for (let x = -6; x <= 6.01; x += 2) for (const z of [6.5, 9.5]) cyl(m, x, z, 0.25, 3.6, 6.2, RED, 8);
+      boxA(m, -6.3, 3.6, 6.2, 6.3, 3.9, 9.8, WOOD);
+      boxA(m, -6.5, 6.1, 6, 6.5, 6.7, 10, GREEN);
+      { const f0 = mark(m); roof(m, 8.4, 3.2, 6.6, 2.4, 1.3, true); move(m, f0, { z: 8 }); }
+      // side halls (barracks) framing the courtyard
+      for (const sx of [-1, 1]) { const f0 = mark(m); pavilion(m, { w: 9, d: 3.4, y0: 0, h: 2.4, bays: 4, roof: [6, 2.8, 1.8, 0.6], ridge: true }); move(m, f0, { x: sx * 12.5, z: 2, yaw: Math.PI / 2 }); }
+      for (const [x, z] of [[-14, -10], [14, -10], [-14.5, 10], [14.5, 10]]) pine(m, x, 0, z, 0.9);
+      return { m, spec: 0.1 };
+    },
+
+    // Paldalmun: south gate with its two-storey tower, ringed by a crescent outer wall (ongseong) open at the centre
+    paldalmun() {
+      const m = mesh(), rand = rng(227), BRICK = C(0x8d8a82);
+      boxA(m, -18, -0.4, -14, 18, 0, 14, C(0x5b5e60));
+      stoneMass(m, -9, 9, 0, 6, -5, 5, [{ cx: 0, hw: 2, spring: 3.2 }], rand, 0.5, 1.7);
+      for (let x = -8.6; x < 8.6; x += 1.5) for (const z of [-4.8, 4.8]) boxA(m, x, 6, z - 0.25, x + 1, 6.8, z + 0.25, BRICK);
+      pavilion(m, { w: 12, d: 6, y0: 6, h: 2.6, bays: 5, roof: [9, 5.2, 2.6, 1.6] });
+      pavilion(m, { w: 9.4, d: 4, y0: 11.8, h: 2.4, bays: 5, roof: [7.4, 4.2, 4, 1.5], ridge: true });
+      // ongseong: semicircle in front of the gate with its own gateway in the middle (left open)
+      const arc = (a0, a1) => { const p = []; for (let k = 0; k <= 5; k++) { const a = a0 + ((a1 - a0) * k) / 5; p.push([10 * Math.cos(a), 5 + 7 * Math.sin(a)]); } return p; };
+      wallPath(m, arc(0, Math.PI / 2 - 0.22), 3.6, 2, rand, -1);
+      wallPath(m, arc(Math.PI / 2 + 0.22, Math.PI), 3.6, 2, rand, -1);
+      for (const sx of [-1, 1]) { const p = []; for (let k = 0; k <= 3; k++) p.push([sx * (9 + k * 2.4), -0.3 * k * k]); wallPath(m, p, 4, 2.6, rand, sx); }
+      return { m, spec: 0.1 };
+    },
+
+    // Banghwasuryujeong: the many-gabled corner pavilion on a rock above Yongyeon pond and its round island
+    banghwa() {
+      const m = mesh(), rand = rng(229), GRASS = C(0x426e32);
+      const pond = (x, z) => Math.hypot((x + 5) / 6.5, (z - 4.5) / 4.2) < 1;
+      field(m, -13, -10, 13, 10, 0.5, (x, z) => (pond(x, z) ? -1 : 0), (x, z, y) => (y < -0.5 ? mix(WATER, C(0x5f9cc0), 0.5 + 0.5 * Math.sin(x * 0.8 + z * 0.5)) : GRASS));
+      { const f0 = mark(m); lathe(m, [[0, -1], [1.8, -1], [1.8, 0.1], [0, 0.3]], 16, () => STONE[1], () => 1); move(m, f0, { x: -5, z: 4.5 }); }
+      tube(m, [-5, 0.3, 4.5], [-5.2, 2.2, 4.6], 0.2, BARK); ball(m, -5.2, 2.9, 4.6, 1.5, LEAF, { sy: 0.6 });
+      // stone rampart under the pavilion, the wall running off it
+      stoneMass(m, -1, 8, 0, 2.4, -4.5, 2.5, [], rand, 0.6, 1.6);
+      wallPath(m, [[-13, -7], [-6, -7], [-1, -4]], 2.4, 2, rand, -1);
+      // the pavilion: a cross of two halls whose roofs meet, so it looks different from every side
+      { const f0 = mark(m); pavilion(m, { w: 7.6, d: 3.8, y0: 2.4, h: 2.4, bays: 3, roof: [5.6, 2.8, 2.4, 1.3], ridge: true }); move(m, f0, { x: 3.5, z: -1 }); }
+      { const f0 = mark(m); pavilion(m, { w: 6.6, d: 3.4, y0: 2.4, h: 2.4, bays: 2, roof: [4.8, 2.6, 2.9, 1.4], ridge: true }); move(m, f0, { x: 3.5, z: -1, yaw: Math.PI / 2 }); }
+      for (const [x, z] of [[-11, 8], [11, 7]]) { tube(m, [x, 0, z], [x + 0.3, 2.4, z], 0.22, BARK); ball(m, x + 0.3, 3.4, z, 1.8, C(0x6f9a4a), { sy: 0.9, seg: 10 }); }
+      return { m, spec: 0.1, amb: 0.34 };
+    },
+
+    // --- Jeonju ---------------------------------------------------------------
+    // Jeonju Hanok Village: lanes of tile-roofed houses, Omokdae hill behind
+    jeonjuhanok() {
+      const m = mesh(), LANE = C(0xa69a84);
+      const hill = (x, z) => 4 * Math.exp(-((x - 10) ** 2) / 40 - ((z + 11) ** 2) / 18);
+      field(m, -20, -15, 20, 14, 0.8, hill, (x, z, y) => (y > 0.3 ? mix(C(0x3d6630), C(0x5b8040), y / 4) : Math.abs(x) < 1.1 || Math.abs(z - 1) < 1.1 ? LANE : C(0x8f8572)));
+      for (const [x, z, yaw] of [[-12, -6, 0], [-5, -6.5, 0.05], [3, -6, -0.05], [-12, 7, 0], [-5, 7.5, 0], [5, 7, 0.05], [12, 7.5, -0.05], [-16, 0.5, Math.PI / 2], [5.5, -0.5, 0], [13, 0, 0.05]])
+        hanok(m, x, 0, z, yaw, 5, 3.4, false);
+      { const f0 = mark(m); pavilion(m, { w: 4, d: 3, y0: hill(10, -11), h: 1.8, bays: 2, roof: [3, 2.4, 1.6, 0.8] }); move(m, f0, { x: 10, z: -11 }); }
+      for (const [x, z] of [[14, -12], [6, -12.5], [-17, -12]]) pine(m, x, hill(x, z), z, 0.9);
+      return { m, spec: 0.08, amb: 0.34 };
+    },
+
+    // Gyeonggijeon: red spiked gate (hongsalmun), walled courtyard, the portrait hall and tall trees
+    gyeonggijeon() {
+      const m = mesh(), rand = rng(233), GRASS = C(0x3f6a2e), WALL = C(0xb9ab8c);
+      boxA(m, -18, -0.4, -14, 18, 0, 14, GRASS);
+      boxA(m, -1.2, 0, -10, 1.2, 0.08, 13, STONE[2]); // spirit path
+      // hongsalmun: two red posts, a crossbar and a row of red spikes
+      for (const x of [-4, 4]) cyl(m, x, 11, 0.3, 0, 7, RED, 8);
+      boxA(m, -4.4, 5.6, 10.8, 4.4, 6, 11.2, RED);
+      for (let x = -3.6; x <= 3.61; x += 0.6) boxA(m, x - 0.07, 6, 10.93, x + 0.07, 7.6, 11.07, RED);
+      ball(m, 0, 6.8, 11, 0.45, YELLOW);
+      // compound wall with a gate, the hall inside on a stone platform
+      for (const [ax, az, bx, bz] of [[-11, 6, -2, 6], [2, 6, 11, 6], [11, 6, 11, -12], [11, -12, -11, -12], [-11, -12, -11, 6]]) {
+        const len = Math.hypot(bx - ax, bz - az), yaw = Math.atan2(-(bz - az), bx - ax);
+        box(m, (ax + bx) / 2, 0, (az + bz) / 2, len + 0.5, 2.2, 0.6, WALL, yaw);
+        box(m, (ax + bx) / 2, 2.2, (az + bz) / 2, len + 0.9, 0.35, 1.1, TILE, yaw);
+      }
+      { const f0 = mark(m); pavilion(m, { w: 3.6, d: 2, y0: 0, h: 2.6, bays: 1, roof: [2.6, 1.8, 1.4, 0.6], ridge: true }); move(m, f0, { z: 6 }); }
+      stoneMass(m, -6, 6, 0, 1, -9, -3.5, [], rand, 0.5, 1.6);
+      { const f0 = mark(m); pavilion(m, { w: 10, d: 4.4, y0: 1, h: 2.8, bays: 3, roof: [7.2, 3.6, 2.6, 1.2], ridge: true }); move(m, f0, { z: -6.2 }); }
+      for (const [x, z, s] of [[-15, -9, 1.3], [15, -8, 1.2], [-15, 4, 1.1], [15, 5, 1.2], [-8, 11, 0.9], [9, 12, 1]]) {
+        tube(m, [x, 0, z], [x, 4 * s, z], 0.35 * s, BARK);
+        ball(m, x, 5.6 * s, z, 2.6 * s, LEAF, { sy: 0.85, seg: 10 }); ball(m, x + 1, 4.8 * s, z + 0.6, 1.8 * s, PINE, { sy: 0.8 });
+      }
+      return { m, spec: 0.1, amb: 0.34 };
+    },
+
+    // Jeondong Cathedral: red-and-grey brick Romanesque front, three towers with Byzantine domes, arched windows
+    jeondong() {
+      const m = mesh(), BRICK = C(0xa04a35), BAND = C(0xb9b4aa), DOME = C(0x4a6f7a);
+      boxA(m, -16, -0.4, -16, 16, 0, 14, C(0x8f8572));
+      boxA(m, -5.5, 0, -14, 5.5, 8, 3, BRICK); // nave
+      { const f0 = mark(m); roof(m, 6.4, 9, 8, 3, 0, false, C(0x4e5560), 0.05); move(m, f0, { z: -5.5, yaw: 0 }); }
+      boxA(m, -8, 0, -11, 8, 6, -8, BRICK); // transept
+      for (let y = 1.6; y < 8; y += 2.2) boxA(m, -5.6, y, -14.1, 5.6, y + 0.35, 3.1, BAND);
+      for (let z = -12; z <= 1; z += 3) for (const sx of [-1, 1]) { boxA(m, sx * 5.5 - 0.12, 3, z - 0.6, sx * 5.5 + 0.12, 6, z + 0.6, INK); ball(m, sx * 5.5, 6, z, 0.6, INK, { sx: 0.3 }); }
+      // west front: central tower and two side towers, each with a dome and cross
+      const tower = (x, w, h, r) => {
+        boxA(m, x - w / 2, 0, 2.5, x + w / 2, h, 2.5 + w, BRICK);
+        for (let y = 1.6; y < h; y += 2.2) boxA(m, x - w / 2 - 0.1, y, 2.4, x + w / 2 + 0.1, y + 0.35, 2.6 + w, BAND);
+        boxA(m, x - 0.5, h - 3.2, 2.5 + w, x + 0.5, h - 1.2, 2.62 + w, INK);
+        const f0 = mark(m); lathe(m, [[r, 0], [r, 0.4], [r * 0.95, 1.2], [r * 0.6, 2.3], [r * 0.15, 3], [0.1, 3.4]], 14, () => DOME, () => 1); move(m, f0, { x, y: h, z: 2.5 + w / 2 });
+        boxA(m, x - 0.08, h + 3.4, 2.42 + w / 2, x + 0.08, h + 5, 2.58 + w / 2, GOLD);
+        boxA(m, x - 0.6, h + 4.2, 2.42 + w / 2, x + 0.6, h + 4.4, 2.58 + w / 2, GOLD);
+      };
+      tower(0, 4.4, 12, 2.2); tower(-6.4, 3, 8.5, 1.5); tower(6.4, 3, 8.5, 1.5);
+      boxA(m, -1.1, 0, 6.86, 1.1, 3.6, 7, WOOD); ball(m, 0, 3.6, 6.93, 1.1, WOOD, { sz: 0.1 });
+      for (const [x, z] of [[-12, 8], [12, 9], [-12, -6], [12, -7]]) { tube(m, [x, 0, z], [x, 3.5, z], 0.3, BARK); ball(m, x, 5, z, 2.4, LEAF, { sy: 0.9 }); }
+      return { m, spec: 0.12, amb: 0.34 };
+    },
+
+    // Pungnammun: the one gate left of Jeonju's walls, standing alone on a round island in the traffic
+    pungnammun() {
+      const m = mesh(), rand = rng(239), ROAD = C(0x4a4c4e);
+      boxA(m, -18, -0.4, -18, 18, 0, 18, ROAD);
+      { const f0 = mark(m); lathe(m, [[0, 0], [13.5, 0], [13.5, 0.3], [13, 0.4], [0, 0.4]], 32, () => C(0x4f7a38), () => 1); move(m, f0, {}); }
+      for (let k = 0; k < 24; k++) { const a = (k / 24) * TAU; box(m, 15.6 * Math.cos(a), 0, 15.6 * Math.sin(a), 0.9, 0.04, 0.25, WHITE, -a); }
+      stoneMass(m, -8, 8, 0.4, 6, -4.5, 4.5, [{ cx: 0, hw: 1.9, spring: 3.4 }], rand, 0.5, 1.6);
+      for (let x = -7.6; x < 7.6; x += 1.5) for (const z of [-4.3, 4.3]) boxA(m, x, 6, z - 0.25, x + 1, 6.7, z + 0.25, STONE[2]);
+      pavilion(m, { w: 11, d: 5.6, y0: 6, h: 2.6, bays: 3, roof: [8.4, 4.8, 2.6, 1.6] });
+      pavilion(m, { w: 8, d: 3.6, y0: 11.8, h: 2.2, bays: 3, roof: [6.4, 3.8, 3.8, 1.5], ridge: true });
+      for (const sx of [-1, 1]) wallPath(m, [[sx * 8, 0], [sx * 11.5, 0]], 4.4, 3, rand, sx);
+      return { m, spec: 0.1 };
+    },
+
+    // --- Andong ---------------------------------------------------------------
+    // Hahoe: the village on a peninsula in the bend of the Nakdong, tile and thatch, Buyongdae cliff across the water
+    hahoe() {
+      const m = mesh();
+      const river = (x, z) => Math.abs(Math.hypot(x - 1, z - 1) - 13) < 3.2 && z > -9;
+      field(m, -20, -16, 20, 16, 0.7, (x, z) => (river(x, z) ? -1 : 0.2 * Math.sin(x * 0.4) * Math.cos(z * 0.3)),
+        (x, z, y) => (y < -0.5 ? mix(WATER, C(0x5f9cc0), 0.5 + 0.5 * Math.sin(x * 0.6 + z * 0.4)) : Math.hypot(x - 1, z - 1) > 10 && Math.hypot(x - 1, z - 1) < 10.8 ? C(0xd8cfae) : C(0x4a7a35)));
+      // Buyongdae: layered cliff on the outer bank
+      for (let k = 0; k < 7; k++) { const a = Math.PI * 0.2 + (k / 6) * Math.PI * 0.6; const r = 17.2; boxA(m, r * Math.cos(a) - 2.4, 0, r * Math.sin(a) + 1 - 1.4, r * Math.cos(a) + 2.4, 6 + 1.5 * Math.sin(k * 1.7), r * Math.sin(a) + 1 + 1.4, [C(0x8a7c68), C(0x9a8b72), C(0x7a6e5c)][k % 3]); }
+      for (const [x, z, yaw] of [[-2, -2, 0.2], [4, -4, -0.3], [2, 3, 0.1], [-6, 3, 0.5]]) hanok(m, x, 0, z, yaw, 4.6, 3.2, false);
+      for (const [x, z, yaw] of [[-5, -6, 0.6], [8, 1, -0.6], [6, 6, -0.2], [-2, 8, 0.2], [-8, -1, 0.8], [9, -5, -0.4]]) hanok(m, x, 0, z, yaw, 3.6, 2.8, true);
+      tube(m, [0.5, 0, 0], [0.5, 3.4, 0], 0.55, BARK); ball(m, 0.5, 5, 0, 2.6, LEAF, { sy: 0.8 }); // Samsindang zelkova
+      for (const [x, z] of [[-9, 8], [-7, 10], [-10, 5.5]]) pine(m, x, 0, z, 0.7); // Mansongjeong pine grove
+      return { m, spec: 0.08, amb: 0.35 };
+    },
+
+    // Byeongsan Seowon: Mandaeru, a long open pavilion on posts, the lecture hall behind, the river and cliff in front
+    byeongsan() {
+      const m = mesh(), rand = rng(241);
+      const slope = (x, z) => Math.max(0, -z * 0.18);
+      field(m, -20, -15, 20, 6, 0.8, slope, (x, z, y) => mix(C(0x4a7a35), C(0x6b8a45), Math.min(1, y / 2.5)));
+      field(m, -20, 6, 20, 10, 1, () => 0, () => C(0xd8cfae));
+      sea(m, -20, 10, 20, 15, -0.6);
+      // the wooded slope across the river
+      field(m, -20, 15, 20, 19, 0.8, (x, z) => -0.6 + (z - 15) * (1 + 0.25 * Math.sin(x * 0.45)), (x, z, y) => mix(PINE, LEAF, 0.5 + 0.5 * Math.sin(x * 0.7 + y)));
+      // Mandaeru: raised floor on stone-based posts, open sides, one long roof
+      for (let x = -9; x <= 9.01; x += 3) for (const z of [-1.8, 1.8]) { boxA(m, x - 0.45, 0, z - 0.45, x + 0.45, 0.5, z + 0.45, STONE[0]); cyl(m, x, z, 0.32, 0.5, 6.2, WOOD, 8); }
+      boxA(m, -9.6, 2.6, -2.2, 9.6, 3, 2.2, WOOD);
+      for (const z of [-2.1, 2.1]) boxA(m, -9.6, 3, z - 0.06, 9.6, 3.8, z + 0.06, C(0x6b4a2e));
+      boxA(m, -9.8, 6, -2.4, 9.8, 6.5, 2.4, C(0x6b4a2e));
+      roof(m, 11.5, 3.8, 6.4, 2.4, 0.9, true);
+      { const f0 = mark(m); stoneMass(m, -7, 7, 0, 1, -2.6, 2.6, [], rand, 0.5, 1.6); pavilion(m, { w: 11, d: 4, y0: 1, h: 2.4, bays: 5, roof: [7.6, 3.4, 2.2, 0.8], ridge: true }); move(m, f0, { y: slope(0, -9), z: -9 }); }
+      for (const [x, z] of [[-15, -10], [15, -10], [-14, -3], [14, -2]]) pine(m, x, slope(x, z), z, 0.9);
+      return { m, spec: 0.08, amb: 0.34 };
+    },
+
+    // Dosan Seowon: small buildings stepped up the hillside on stone terraces, the lake and the Sisadan islet in front
+    dosan() {
+      const m = mesh(), rand = rng(251);
+      field(m, -20, -15, 20, 4, 1, () => 0, () => C(0x4a7a35));
+      sea(m, -20, 4, 20, 15, -0.6);
+      for (let k = 0; k < 4; k++) stoneMass(m, -12 + k, 12 - k, k * 1.4, k * 1.4 + 1.4, -14, -1 - k * 3.2, [], rand, 0.7, 2);
+      for (const [x, z, w, k] of [[-6, -2.5, 5, 0], [5, -2.5, 6, 0], [-4, -6, 6, 1], [4.5, -6, 4.4, 1], [0, -9, 7, 2], [0, -12.5, 5, 3]]) {
+        const f0 = mark(m); pavilion(m, { w, d: 2.8, y0: (k + 1) * 1.4, h: 2, bays: Math.max(1, Math.round(w / 2.4)), roof: [w / 2 + 1, 2.4, 1.6, 0.6], ridge: true }); move(m, f0, { x, z });
+      }
+      // Sisadan: a small roofed stele pavilion on a mound across the water
+      { const f0 = mark(m); lathe(m, [[3.4, -0.6], [3.2, 0.4], [2, 1.6], [0, 1.9]], 18, () => C(0x55853a), () => 1); move(m, f0, { x: 8, z: 11 }); }
+      { const f0 = mark(m); pavilion(m, { w: 2, d: 2, y0: 1.6, h: 1.6, bays: 1, roof: [1.7, 1.7, 1.4, 0.6] }); move(m, f0, { x: 8, z: 11 }); }
+      for (const [x, z] of [[-16, -12], [16, -11], [-16, -3], [16, -2], [6.5, 9.5]]) pine(m, x, 0, z, 0.85);
+      return { m, spec: 0.08, amb: 0.34 };
+    },
+
+    // Bongjeongsa: Geungnakjeon, the oldest wooden hall in Korea (simple gabled roof), a stone pagoda in front
+    bongjeongsa() {
+      const m = mesh(), rand = rng(257), GRASS = C(0x3f6a2e);
+      boxA(m, -16, -0.4, -14, 16, 0, 14, C(0xbfae8c));
+      stoneMass(m, -7, 7, 0, 1.2, -6, 3, [], rand, 0.4, 1.6);
+      // Geungnakjeon: three bays, plain posts, earthen walls, gabled (matbae) roof with deep eaves
+      boxA(m, -4.6, 1.2, -3.6, 4.6, 4.6, 1.2, C(0xd9cfb4));
+      for (const x of [-4.6, -1.5, 1.5, 4.6]) for (const z of [-3.6, 1.2]) cyl(m, x, z, 0.3, 1.2, 4.8, WOOD, 8);
+      boxA(m, -1.2, 1.2, 1.22, 1.2, 4, 1.32, WOOD);
+      for (const sx of [-1, 1]) boxA(m, sx * 3 - 0.6, 2.4, 1.22, sx * 3 + 0.6, 3.6, 1.3, INK);
+      boxA(m, -5, 4.6, -4, 5, 5.2, 1.6, GREEN);
+      const zc = -1.2, eave = 4.6, ridge = 8.4, half = 4.4, L = 6.2, rows = 8;
+      for (const sz of [-1, 1]) for (let k = 0; k < rows; k++) {
+        const t0 = k / rows, t1 = (k + 1) / rows, y0 = ridge - (ridge - eave) * t0, y1 = ridge - (ridge - eave) * t1, z0 = zc + sz * half * t0, z1 = zc + sz * half * t1;
+        face(m, sz > 0 ? [[-L, y0, z0], [-L, y1, z1], [L, y1, z1], [L, y0, z0]] : [[L, y0, z0], [L, y1, z1], [-L, y1, z1], [-L, y0, z0]], k % 2 ? TILE : C(0x6b7282));
+      }
+      for (const sx of [-1, 1]) face(m, sx > 0 ? [[sx * 5.2, eave, zc - half * 0.85], [sx * 5.2, ridge - 0.2, zc], [sx * 5.2, eave, zc + half * 0.85]] : [[sx * 5.2, eave, zc + half * 0.85], [sx * 5.2, ridge - 0.2, zc], [sx * 5.2, eave, zc - half * 0.85]], WOOD);
+      boxA(m, -L - 0.2, ridge - 0.1, zc - 0.35, L + 0.2, ridge + 0.5, zc + 0.35, RIDGE);
+      // three-storey stone pagoda in the courtyard
+      { const f0 = mark(m); boxA(m, -1.4, 0, -1.4, 1.4, 1.2, 1.4, GRANITE); for (let k = 0; k < 3; k++) { const s = 1 - k * 0.18, y = 1.2 + k * 1.5; boxA(m, -0.8 * s, y, -0.8 * s, 0.8 * s, y + 1, 0.8 * s, GRANITE); boxA(m, -1.3 * s, y + 1, -1.3 * s, 1.3 * s, y + 1.35, 1.3 * s, STONE[1]); } cyl(m, 0, 0, 0.18, 5.7, 7, STONE[1], 6); move(m, f0, { z: 8 }); }
+      { const f0 = mark(m); pavilion(m, { w: 7, d: 3, y0: 0, h: 2.2, bays: 3, roof: [5, 2.6, 1.8, 0.8], ridge: true }); move(m, f0, { x: -11, z: 3, yaw: Math.PI / 2 }); }
+      boxA(m, -16, 0, -14, 16, 0.02, -9, GRASS);
+      for (const [x, z, s] of [[-12, -11, 1.1], [-5, -12, 1.2], [4, -12.5, 1.1], [12, -11, 1.2], [13, 6, 1]]) pine(m, x, 0, z, s);
+      return { m, spec: 0.1 };
     },
   };
 
