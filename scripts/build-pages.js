@@ -4,6 +4,7 @@
 //   regions/<key>.html  one page per region ("things to do in ...")
 //   places/index.html   hub listing every place
 //   seasons/<key>.html  one page per season (data/seasons.js), seasons/index.html
+//   partners/kiosk.html sales page for the kiosk / signage mode (kiosk.html, kiosk.js)
 //   index.html          site root: sends visitors to korea.html (old tree QR links to tree.html)
 //   sitemap.xml, robots.txt
 // and stamps the domain into the canonical / hreflang / OG tags of the hand-written pages (STATIC).
@@ -25,9 +26,9 @@ const SITE = (process.env.SITE_URL || cfg.SITE_URL).replace(/\/$/, '');
 if (!/^https?:\/\/[^/\s"]+$/.test(SITE)) throw new Error(`SITE_URL must look like https://domain, got ${SITE}`);
 if (SITE !== cfg.SITE_URL) fs.writeFileSync(CONFIG, fs.readFileSync(CONFIG, 'utf8').replace(/window\.SITE_URL = '[^']*'/, `window.SITE_URL = '${SITE}'`));
 // hand-written pages whose canonical / hreflang / og:url / og:image get the domain stamped in
-const STATIC = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'studio.html'];
+const STATIC = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'studio.html', 'kiosk.html'];
 // internal tools: og tags stamped, but noindex, no canonical and not in sitemap.xml
-const NOINDEX = ['studio.html'];
+const NOINDEX = ['studio.html', 'kiosk.html'];
 const BRAND = 'Korea in ASCII';
 // hreflang skeleton: add a locale here once its translated pages exist under /<locale>/
 const LOCALES = [{ code: 'en', prefix: '' }];
@@ -314,6 +315,7 @@ function footer() {
       <a href="../postcard.html">Your name in Korean: postcard</a>
       <a href="../hangul.html">Learn to read Hangul in 4 lessons</a>
       <a href="../korea.html">Home</a>
+      <a href="../partners/kiosk.html">For hotels &amp; venues: Korea in ASCII Live</a>
     </nav>
     <p>Facts marked <i>Checked</i> were compared with the linked sources on that date; details marked <span class="verify">to verify</span> are not yet confirmed. Hours, fees and closures change at short notice: always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
     <p lang="ko">방문 정보는 표시된 날짜에 출처와 대조했지만 바뀔 수 있습니다. 방문 전 VisitKorea 공식 페이지를 확인하거나 1330 관광안내전화에 문의하세요.</p>
@@ -723,6 +725,115 @@ ${footer()}`;
 }
 
 // ---------------------------------------------------------------------------
+// B2B: Korea in ASCII Live (kiosk.html) sales one-pager. Prices and contact are hidden placeholders (?sponsor=1).
+// ---------------------------------------------------------------------------
+const kwin = { REGIONS, HERITAGE: ITEMS };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/i18n.js'), 'utf8'), { window: kwin });
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'kiosk.js'), 'utf8'), { window: kwin, URLSearchParams });
+const KIOSK = kwin.Kiosk;
+const KIOSK_LOOP = KIOSK.playlist(KIOSK.config('', []), ITEMS, kwin.I18N);
+const KIOSK_PARAMS = [
+  ['region', REGIONS.map((r) => r.key).join(' | '), `Loop one region's ${itemsIn(REGIONS[0].key).length} places. Default: ${KIOSK_LOOP.length} highlights from all ${REGIONS.length} regions.`],
+  ['lang', KIOSK.LANGS.join(' | '), 'Fix the headline language. Default: rotate EN → 日本語 → 中文 → ไทย, one per place.'],
+  ['orientation', 'portrait | landscape', 'Force a layout. Default: follow the screen (1080×1920 or 1920×1080).'],
+  ['interval', '6–120', 'Seconds per place. Default: 12.'],
+  ['brand', 'text, up to 40 characters', 'Your venue name in the top corner, e.g. brand=Hotel%20Name.'],
+];
+function partnersPage() {
+  const url = `${SITE}/partners/kiosk.html`;
+  const title = `Korea in ASCII Live: Lobby & Event Screen Loop | ${BRAND}`;
+  const desc = 'A looping 3D ASCII display of Korean heritage for hotel lobbies, arrival halls, tourist information centres and Korea events, with a QR code to each guide.';
+  const price = '<p class="disclose">Pricing on request<span data-sponsor-only hidden> · <code>KIOSK_PRICE_TODO</code></span></p>';
+  const pkgs = [
+    ['[==]', 'Lobby loop', 'A screen in a hotel lobby, lounge or tourist information centre.', ['The attract loop on any screen with a browser', 'Your venue name on screen', 'Region, language, layout and timing set in the link']],
+    ['[>>]', 'Touch point', 'A touch screen where guests stop and plan.', ['Everything in Lobby loop', 'Tap to open a place card with a large QR code', 'Guests switch between EN, 日本語, 中文 and ไทย on the card']],
+    ['[**]', 'Event edition', 'Korea weeks, K-culture festivals and trade fairs abroad.', ['A playlist chosen for the event', 'Headline language for the host country', 'A new 3D ASCII model of a place you choose (quoted separately)']],
+  ];
+  const steps = [
+    ['Pick a screen.', 'Any display driven by a recent desktop browser (Chrome or Edge) runs the loop; a touch screen adds the place card. Signage players with a web-page app should work too, but each model is still to be tested.'],
+    ['Build your link.', `Start from <code>${SITE}/kiosk.html</code> and add the settings below, e.g. <code>kiosk.html?region=busan&amp;lang=ja&amp;orientation=portrait&amp;brand=Hotel%20Name</code>.`],
+    ['Open it full screen.', 'In Chrome, start the browser with <code>--kiosk</code> and the link, or use your player\'s full-screen web app. Turn off the screen saver and sleep.'],
+    ['Let it load once.', 'After the first load the loop makes no further network requests, so a weak lobby connection does not stall it. A browser restart needs the network again.'],
+    ['Leave it running.', 'The layout drifts a few pixels over minutes against burn-in, and a touched card closes itself after 60 seconds without input.'],
+  ];
+  return `${head({ title, desc, url, image: `${SITE}/og/gyeongbokgung.jpg` })}
+  ${topbar('')}
+  <main id="main" class="partners">
+    <section class="hero">
+      <div class="art">
+        <canvas class="model" data-model="gyeongbokgung" data-spin role="img" aria-label="Rotating 3D ASCII model of Gyeongbokgung Palace, as shown on the kiosk"></canvas>
+        <p class="artcap" aria-hidden="true">live 3D · kiosk preview</p>
+      </div>
+      <div class="intro">
+        <p class="kicker">For hotels, airports &amp; events</p>
+        <h1>Korea in ASCII Live</h1>
+        <p class="nameko">Korean heritage, turning on your screen</p>
+        <p class="lede">A full-screen loop of Korean palaces, temples, volcanoes and national treasures (${ITEMS.length} to choose from), each a rotating 3D model drawn in text. Every place comes with a big bilingual title and a QR code that opens its visitor guide on the guest's own phone: hours, how to get there, and the Korean name to show a taxi driver.</p>
+        <p class="lede">Made for hotel lobbies, airport arrival halls, tourist information centres and Korea events abroad. It runs in a browser: nothing to install, no camera, no sign-in.</p>
+        <div class="cta">
+          <a class="btn primary" href="../kiosk.html" target="_blank" rel="noopener">Open the live demo ↗</a>
+          <a class="btn" href="../kiosk.html?orientation=portrait&amp;region=busan&amp;lang=ja" target="_blank" rel="noopener">Portrait · Busan · 日本語 ↗</a>
+        </div>
+        <p class="disclose">To arrange a pilot: contact details coming soon<span data-sponsor-only hidden> (<code>PARTNER_CONTACT_TODO</code>)</span>.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="what-h">
+      <p class="kicker">On the screen</p>
+      <h2 id="what-h">What guests see</h2>
+      <dl class="facts">
+        <div><dt>Attract loop</dt><dd>One place every 12 seconds (you choose 6–120), with a progress line and a cross-fade.</dd></div>
+        <div><dt>Bilingual titles</dt><dd>The name in English, 日本語, 中文 or ไทย above the Korean name in Hangul. Places without a translation yet show English.</dd></div>
+        <div><dt>QR to the guide</dt><dd>A dark-on-white code for each place, linking to its guide page on this site.</dd></div>
+        <div><dt>Touch mode</dt><dd>A tap opens a place card: a larger QR code, "scan to read on your phone", language buttons and the other places.</dd></div>
+        <div><dt>Portrait or landscape</dt><dd>Laid out for 1080×1920 totems and 1920×1080 wall screens; it follows the screen unless you fix it.</dd></div>
+        <div><dt>Built for always-on</dt><dd>Slow drift against burn-in, no network after load, no data collected on the screen.</dd></div>
+      </dl>
+    </section>
+
+    <section class="book" aria-labelledby="pkg-h">
+      <p class="kicker">Packages</p>
+      <h2 id="pkg-h">Three ways to run it</h2>
+      <div class="cards">
+        ${pkgs.map(([icon, name, who, list]) => `<div class="bcard" data-package="${esc(name.toLowerCase().replace(/ /g, '-'))}">
+          <span class="bicon" aria-hidden="true">${esc(icon)}</span>
+          <b>${esc(name)}</b>
+          <span>${esc(who)}</span>
+          <ul class="pkg">${list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+          ${price}
+        </div>`).join('\n        ')}
+      </div>
+    </section>
+
+    <section aria-labelledby="setup-h">
+      <p class="kicker">Setup</p>
+      <h2 id="setup-h">Running in five steps</h2>
+      <ol class="steps">
+        ${steps.map(([h, p]) => `<li><b>${esc(h)}</b> ${p}</li>`).join('\n        ')}
+      </ol>
+      <div class="tablewrap">
+      <table class="params">
+        <caption>Link settings for kiosk.html</caption>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Values</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          ${KIOSK_PARAMS.map(([k, v, d]) => `<tr><th scope="row"><code>${k}</code></th><td>${esc(v)}</td><td>${esc(d)}</td></tr>`).join('\n          ')}
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <details><summary>Does the screen collect any data?</summary><p>No. There is no camera, microphone, sign-in or form. The QR links carry <code>utm_source=kiosk</code>, so scans can be counted on the guide site once its analytics are connected.</p></details>
+      <details><summary>Are the facts on the guide pages checked?</summary><p>Each guide page marks which visitor facts were compared with official sources and on what date, and which are still to verify. Hours and fees change, so the pages also point to VisitKorea and the 1330 Korea Travel Hotline.</p></details>
+      <details><summary>Which languages are there?</summary><p>Headlines and the scan prompt rotate through English, Japanese, Chinese (Simplified) and Thai. Japanese and Chinese place names exist for the ${KIOSK_LOOP.length} highlights in the default loop; other places show their English name. Translations are awaiting native review.</p></details>
+      <details><summary>What hardware has it been tested on?</summary><p>So far only a desktop Chromium browser, at 1920×1080, 1080×1920, 1440×900 and a 390×844 phone size. Tests on signage players, smart TVs and kiosk tablets are still to do.</p></details>
+    </section>
+  </main>
+${footer()}`;
+}
+
+// ---------------------------------------------------------------------------
 // Self-check, then write
 // ---------------------------------------------------------------------------
 const assert = require('assert');
@@ -821,6 +932,24 @@ assert(regionPage(REGIONS[0]).includes('../seasons/winter.html'), 'region page: 
 const winterHtml = seasonPage(SEASONS.find((s) => s.key === 'winter')), hallaHtml = placePage(ITEMS.find((x) => x.key === 'hallasan'));
 assert(/Seongpanak[^.<]*Gwaneumsa[^.<]*require/.test(winterHtml) && /Seongpanak[^.<]*Gwaneumsa[^.<]*require/.test(hallaHtml) && !/may need (an advance )?reservation/.test(winterHtml + hallaHtml + JSON.stringify(ACCESS)), 'hallasan: reservation wording differs between pages');
 assert(/favicon\.svg[\s\S]*aria-controls="site-menu"[\s\S]*menu\.js/.test(seasonsHub()), 'seasons hub: favicon / Menu missing');
+// kiosk (kiosk.js, loaded above for the partners page): settings, playlist, languages, QR target, offline
+const kc = (q) => ({ ...KIOSK.config(q, REGIONS.map((r) => r.key)) }); // spread: vm objects have another realm's prototype
+assert.deepStrictEqual(kc(''), { region: null, lang: null, orientation: 'auto', interval: 12, brand: '' });
+assert.deepStrictEqual(kc('?region=busan&lang=ja&orientation=portrait&interval=12&brand=HOTEL_NAME_TODO'), { region: 'busan', lang: 'ja', orientation: 'portrait', interval: 12, brand: '' }, 'kiosk: placeholder brand must stay off screen');
+assert.deepStrictEqual(kc('?region=mars&lang=xx&orientation=up&interval=1&brand=' + 'x'.repeat(60)), { region: null, lang: null, orientation: 'auto', interval: 6, brand: 'x'.repeat(40) });
+assert.strictEqual(kc('?interval=999').interval, 120); assert.strictEqual(kc('?interval=abc').interval, 12);
+assert.deepStrictEqual(KIOSK.playlist(kc('?region=jeju'), ITEMS, kwin.I18N).map((it) => it.key).join(), itemsIn('jeju').map((it) => it.key).join());
+assert(KIOSK_LOOP.length >= 8 && KIOSK_LOOP.every(Boolean), 'kiosk: default playlist has unknown keys');
+for (const it of KIOSK_LOOP) for (const l of ['ja', 'zh']) assert.strictEqual(KIOSK.text(it, l, REGIONS, kwin.I18N).nameLang, l, `kiosk: ${it.key} has no ${l} name`);
+const kGb = ITEMS.find((x) => x.key === 'gyeongbokgung'), kPen = ITEMS.find((x) => x.key === 'pensive');
+assert.strictEqual(KIOSK.text(kGb, 'ja', REGIONS, kwin.I18N).name, '景福宮');
+assert.deepStrictEqual([KIOSK.text(kPen, 'th', REGIONS, kwin.I18N).name, KIOSK.text(kPen, 'th', REGIONS, kwin.I18N).nameLang], [kPen.nameEn, 'en'], 'kiosk: fallback must be English and say so');
+for (const l of KIOSK.LANGS) assert(['scan', 'hint', 'prev', 'next', 'close'].every((k) => KIOSK.UI[l][k]), `kiosk: UI.${l} incomplete`);
+assert.strictEqual(KIOSK.guideUrl(SITE + '/', 'jongmyo'), `${SITE}/places/jongmyo.html?utm_source=kiosk&utm_medium=qr`);
+const kHtml = fs.readFileSync(path.join(ROOT, 'kiosk.html'), 'utf8'), kJs = fs.readFileSync(path.join(ROOT, 'kiosk.js'), 'utf8');
+assert(!/(src|href)="(https?:)?\/\//.test(kHtml) && !/fetch\(|XMLHttpRequest|import\(/.test(kJs), 'kiosk: must not load anything from the network');
+assert(['site-config.js', 'data/heritage.js', 'data/i18n.js', 'vendor/qrcode.js', 'heritage3d.js', 'kiosk.js'].every((f) => kHtml.includes(`src="${f}"`)), 'kiosk.html: script missing');
+assert(partnersPage().includes('href="../kiosk.html"') && /Pricing on request<span data-sponsor-only hidden>/.test(partnersPage()) && footer().includes('../partners/kiosk.html'), 'partners/kiosk.html: demo link / hidden price / footer link');
 assert(['class="plan', 'The guide', 'Best season to visit'].every((t) => placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes(t)), 'place page: facts / guide / best-season block missing');
 
 const out = [];
@@ -834,9 +963,10 @@ for (const r of REGIONS) write(`regions/${r.key}.html`, regionPage(r));
 write('places/index.html', hubPage());
 for (const s of SEASONS) write(`seasons/${s.key}.html`, seasonPage(s));
 write('seasons/index.html', seasonsHub());
+write('partners/kiosk.html', partnersPage());
 write('index.html', rootPage());
 
-const locs = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'places/', 'seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`), ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
+const locs = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'places/', 'seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`), ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`), 'partners/kiosk.html'];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locs.map((l) => `  <url><loc>${SITE}/${l}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
@@ -861,7 +991,7 @@ for (const f of STATIC) {
 // visitors never see placeholder tokens: only attributes, comments and hidden (?sponsor=1) elements may carry *_TODO
 const visibleText = (html) => html.replace(/<!--[\s\S]*?-->|<script[\s\S]*?<\/script>/g, '').replace(/<(\w+)[^>]*\shidden[\s>][\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, '');
 assert(!/_TODO/.test(visibleText('<p>a<span data-sponsor-only hidden> <code>X_TODO</code></span>.<!-- Y_TODO --></p><a data-partner-id="Z_TODO">')) && /_TODO/.test(visibleText('<p>X_TODO</p>')), 'visibleText self-check');
-for (const f of [...out, ...STATIC.filter((x) => !NOINDEX.includes(x))]) {
+for (const f of [...out, ...STATIC.filter((x) => !NOINDEX.includes(x)), 'kiosk.html']) {
   const leak = visibleText(fs.readFileSync(path.join(ROOT, f), 'utf8')).match(/\w*_TODO\w*/);
   assert(!leak, `${f}: placeholder token visible to visitors: ${leak && leak[0]}`);
 }
