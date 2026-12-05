@@ -54,8 +54,9 @@ const KIND = {
 const SHORT = { bulguksa: 'Bulguksa Temple', beomeosa: 'Beomeosa Temple', bunhwangsa: 'Bunhwangsa Temple', mokgwana: 'Jeju Mokgwana', ssireum: "Kim Hong-do's Ssireum" };
 const kindOf = (key) => Object.keys(KIND).find((k) => KIND[k].includes(key)) || 'site';
 
-// Researched visitor facts + original guide text (copy_en), one entry per place. Each place lists its
-// sources and an 'unverified' list; a fact field shows "Checked <date> · sources" unless a note doubts it.
+// Researched visitor facts + original guide text (copy_en), one entry per place. Each place lists all its
+// sources, the subset backing each fact field (field_sources) and an 'unverified' list. A fact field shows
+// "Checked <date> · sources" with only its own sources, unless a note doubts it or it has no own source.
 const CONTENT = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/place-content.json'), 'utf8')).map((c) => [c.key, c]));
 const FIELDS = ['hours', 'closed', 'admission', 'getting_there', 'time_needed', 'best_time', 'tips'];
 const LABEL = { hours: 'Opening hours', closed: 'Closed', admission: 'Admission', getting_there: 'Getting there', time_needed: 'Time needed', best_time: 'Best time to go', tips: 'Tips' };
@@ -65,7 +66,8 @@ const DOUBT = {
   getting_there: /getting_there|walking time from|bus (travel time|route)/, time_needed: /time_needed/,
   best_time: /best_time|seasons|festival|lighting/, tips: /\btips\b|cancellation|loop/,
 };
-const doubted = (c, f) => c.unverified.some((n) => DOUBT[f].test(n.split(' (')[0]));
+const ownSources = (c, f) => (c.field_sources || {})[f] || [];
+const doubted = (c, f) => !ownSources(c, f).length || c.unverified.some((n) => DOUBT[f].test(n.split(' (')[0]));
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 // notes worth showing readers (a bare field name is already shown as a "to verify" tag), in plain words
 const notesFor = (c) => c.unverified.filter((n) => !FIELDS.includes(n)).map((n) => n.replace(/_/g, ' ')
@@ -97,7 +99,7 @@ const ACCESS = {
   unmemorial: 'Daeyeon Station (Line 2)',
   taejongdae: 'City bus from Nampo or Busan Station to Taejongdae',
   gwangan: 'Gwangan or Geumnyeonsan Station (Line 2), walk to Gwangalli Beach',
-  hallasan: 'Bus from Jeju City to the trailheads (e.g. Seongpanak); summit trails may need an advance reservation',
+  hallasan: 'Bus from Jeju City to the trailheads (e.g. Seongpanak); summit trails (Seongpanak, Gwaneumsa) require an advance reservation',
   seongsan: 'Bus from Jeju City to Seongsan (east coast)',
   manjanggul: 'Bus from Jeju City along the north-east coast',
   jusangjeolli: 'Bus from Seogwipo or the Jungmun resort area',
@@ -329,15 +331,18 @@ function placePage(it) {
   };
   const c = CONTENT[it.key];
   const ok = (f) => c[f] != null && !doubted(c, f);
-  const srcs = c.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(host(u))}" aria-label="Source ${i + 1}: ${esc(host(u))}">${i + 1}</a>`).join(' ');
-  const checked = `<small class="checked">Checked ${c.checked} · sources ${srcs}</small>`;
+  // numbered as in the guide's source list below, so "sources 2 4" points at the same links there
+  const checked = (f) => `<small class="checked">Checked ${c.checked} · source${ownSources(c, f).length > 1 ? 's' : ''} ${ownSources(c, f).map((u) => {
+    const n = c.sources.indexOf(u) + 1;
+    return `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(host(u))}" aria-label="Source ${n}: ${esc(host(u))}">${n}</a>`;
+  }).join(' ')}</small>`;
   const tag = (good) => (good ? '' : ' <span class="verify">to verify</span>');
-  // [label, value, verified, show "Checked" stamp]
+  // [label, value, verified, field whose "Checked" stamp to show]
   const facts = [
-    ...['hours', 'closed', 'admission'].filter((f) => c[f] != null).map((f) => [LABEL[f], c[f], ok(f), true]),
-    c.getting_there != null ? [LABEL.getting_there, c.getting_there, ok('getting_there'), true] : [LABEL.getting_there, ACCESS[it.key] || 'See official page', false, false],
-    [museum ? 'Where' : 'Location', it.place, true, false],
-    ['Period', it.era, !c.unverified.some((n) => /site data/.test(n)), false],
+    ...['hours', 'closed', 'admission'].filter((f) => c[f] != null).map((f) => [LABEL[f], c[f], ok(f), f]),
+    c.getting_there != null ? [LABEL.getting_there, c.getting_there, ok('getting_there'), 'getting_there'] : [LABEL.getting_there, ACCESS[it.key] || 'See official page', false, null],
+    [museum ? 'Where' : 'Location', it.place, true, null],
+    ['Period', it.era, !c.unverified.some((n) => /site data/.test(n)), null],
   ];
   const tips = c.tips.filter((t) => !/^Note for site data/.test(t));
   const plan = ['time_needed', 'best_time'].filter((f) => c[f] != null);
@@ -387,11 +392,11 @@ function placePage(it) {
       <p class="kicker">Before you go</p>
       <h2 id="visit-h">Plan your visit</h2>
       <dl class="facts">
-        ${facts.map(([k, v, good, stamp]) => `<div><dt>${k}${tag(good)}</dt><dd>${esc(v)}${good && stamp ? checked : ''}</dd></div>`).join('\n        ')}
+        ${facts.map(([k, v, good, stamp]) => `<div><dt>${k}${tag(good)}</dt><dd>${esc(v)}${good && stamp ? checked(stamp) : ''}</dd></div>`).join('\n        ')}
       </dl>
       <div class="plan">
-        ${plan.map((f) => `<div><h3>${LABEL[f]}${tag(ok(f))}</h3><p>${esc(c[f])}</p>${ok(f) ? checked : ''}</div>`).join('\n        ')}
-        ${tips.length ? `<div class="tips"><h3>Tips${tag(ok('tips'))}</h3><ul>${tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${ok('tips') ? checked : ''}</div>` : ''}
+        ${plan.map((f) => `<div><h3>${LABEL[f]}${tag(ok(f))}</h3><p>${esc(c[f])}</p>${ok(f) ? checked(f) : ''}</div>`).join('\n        ')}
+        ${tips.length ? `<div class="tips"><h3>Tips${tag(ok('tips'))}</h3><ul>${tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${ok('tips') ? checked('tips') : ''}</div>` : ''}
       </div>
     </section>
 ${seasonBlock(it, r)}
@@ -703,14 +708,29 @@ for (const it of ITEMS) {
   const words = c.copy_en.split(/\s+/).length;
   assert(words >= 200, `${it.key}: copy_en has only ${words} words (need 200+)`);
   assert(/^\d{4}-\d\d-\d\d$/.test(c.checked) && Array.isArray(c.unverified), `${it.key}: needs 'checked' date and 'unverified' list`);
-  for (const f of FIELDS) if (c[f] != null) assert(c.sources.filter((u) => /^https?:\/\/[^\s/]+\.[^\s]+$/.test(u)).length >= 1, `${it.key}.${f}: fact without a source URL`);
+  // per-field sources: only the place's own URLs, only for fields that have a value; a checked field needs 1+
+  assert(c.sources.every((u) => /^https?:\/\/[^\s/]+\.[^\s]+$/.test(u)), `${it.key}: bad source URL`);
+  assert(c.field_sources && Object.keys(c.field_sources).every((f) => FIELDS.includes(f) && c[f] != null), `${it.key}: field_sources must only name filled fact fields`);
   const html = placePage(it);
+  for (const f of FIELDS) {
+    if (c[f] == null) continue;
+    assert(Array.isArray(c.field_sources[f]), `${it.key}.${f}: no field_sources entry (use [] if nothing backs it)`);
+    assert(c.field_sources[f].every((u) => c.sources.includes(u)), `${it.key}.${f}: field source not in the place's sources`);
+    if (!doubted(c, f)) {
+      assert(ownSources(c, f).length >= 1, `${it.key}.${f}: checked without its own source`);
+      const stamp = html.match(new RegExp(`(?:<dt>${LABEL[f]}</dt>|<h3>${LABEL[f]}</h3>)[\\s\\S]*?<small class="checked">([\\s\\S]*?)</small>`));
+      if (stamp) assert.deepStrictEqual([...stamp[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')), ownSources(c, f), `${it.key}.${f}: stamp must link exactly the field's own sources`);
+    }
+  }
   assert(html.includes('1330') && html.includes('VisitKorea'), `${it.key}: hedge (VisitKorea / 1330) missing`);
   assert(html.includes(esc(c.copy_en.split(/\n\n/)[0])), `${it.key}: guide text not rendered`);
   assert(!/Note for site data/.test(html), `${it.key}: internal note leaked into the page`);
 }
 assert.deepStrictEqual(Object.keys(CONTENT).filter((k) => !keys.has(k)), [], 'place-content.json has keys with no heritage item');
 assert(!doubted(CONTENT.gyeongbokgung, 'hours') && doubted(CONTENT.gyeongbokgung, 'tips'), 'doubt: field-name notes');
+// known source mix-ups stay fixed: a KTX-rename article is not a fee source; the bridges page's "once a day" is outdated
+assert(!['hours', 'admission'].some((f) => ownSources(CONTENT.bulguksa, f).some((u) => u.includes('segye.com'))), 'bulguksa: Segye article cited for hours/fees');
+assert(!ownSources(CONTENT.yeongdo, 'hours').some((u) => u.includes('uc_seq=515')) && /Saturday[\s\S]*check before you go/.test(CONTENT.yeongdo.hours), 'yeongdo: lift schedule must be the Saturday one, with a check-before-you-go');
 assert(doubted(CONTENT.busantower, 'hours') && doubted(CONTENT.busantower, 'admission') && !doubted(CONTENT.busantower, 'tips'), 'doubt: "hours and admission"');
 assert(doubted(CONTENT.taejongdae, 'admission') && doubted(CONTENT.taejongdae, 'getting_there') && doubted(CONTENT.jagalchi, 'tips'), 'doubt: free-text notes');
 assert(placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes('<dd>Tuesdays.'), 'place page: closed day not rendered');
@@ -744,6 +764,9 @@ for (const s of SEASONS) {
 }
 assert(placePage(ITEMS.find((x) => x.key === 'bulguksa')).includes('class="lit"'), 'place page: best-season block not lit for a pick');
 assert(regionPage(REGIONS[0]).includes('../seasons/winter.html'), 'region page: no season links');
+// Hallasan: seasonal copy and the place page say the same thing as the sourced data (summit trails need a reservation)
+const winterHtml = seasonPage(SEASONS.find((s) => s.key === 'winter')), hallaHtml = placePage(ITEMS.find((x) => x.key === 'hallasan'));
+assert(/Seongpanak[^.<]*Gwaneumsa[^.<]*require/.test(winterHtml) && /Seongpanak[^.<]*Gwaneumsa[^.<]*require/.test(hallaHtml) && !/may need (an advance )?reservation/.test(winterHtml + hallaHtml + JSON.stringify(ACCESS)), 'hallasan: reservation wording differs between pages');
 assert(/favicon\.svg[\s\S]*aria-controls="site-menu"[\s\S]*menu\.js/.test(seasonsHub()), 'seasons hub: favicon / Menu missing');
 assert(['class="plan', 'The guide', 'Best season to visit'].every((t) => placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes(t)), 'place page: facts / guide / best-season block missing');
 

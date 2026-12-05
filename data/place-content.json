@@ -21,6 +21,30 @@
    "https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=gbg",
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740"
   ],
+  "field_sources": {
+   "hours": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740"
+   ],
+   "closed": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740"
+   ],
+   "admission": [
+    "https://royal.khs.go.kr/ROYAL/contents/R703000000.do",
+    "https://royal.khs.go.kr/ROYAL/contents/R705000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740"
+   ],
+   "getting_there": [
+    "https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=gbg"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://royal.khs.go.kr/ROYAL/contents/R705000000.do"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time",
@@ -48,6 +72,30 @@
    "https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=cdg",
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94399"
   ],
+  "field_sources": {
+   "hours": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94399"
+   ],
+   "closed": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94399"
+   ],
+   "admission": [
+    "https://royal.khs.go.kr/ROYAL/contents/R703000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94399"
+   ],
+   "getting_there": [
+    "https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=cdg"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+   ],
+   "tips": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time"
@@ -75,6 +123,33 @@
    "https://royal.khs.go.kr/ROYAL/contents/menuInfo-jms.do?grpCode=jms",
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94412"
   ],
+  "field_sources": {
+   "hours": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94412"
+   ],
+   "closed": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94412"
+   ],
+   "admission": [
+    "https://royal.khs.go.kr/ROYAL/contents/R703000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94412"
+   ],
+   "getting_there": [
+    "https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=jms"
+   ],
+   "time_needed": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+   ],
+   "best_time": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+   ],
+   "tips": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://royal.khs.go.kr/ROYAL/contents/menuInfo-jms.do?grpCode=jms"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time",
@@ -101,6 +176,30 @@
    "https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=sym",
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111038"
   ],
+  "field_sources": {
+   "hours": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111038"
+   ],
+   "closed": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111038"
+   ],
+   "admission": [
+    "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+   ],
+   "getting_there": [
+    "https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=sym"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+   ],
+   "tips": [
+    "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111038"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time",
@@ -129,6 +228,32 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891",
    "https://www.newsis.com/view/NISX20260714_0003709244"
   ],
+  "field_sources": {
+   "hours": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+   ],
+   "closed": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+   ],
+   "admission": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+   ],
+   "getting_there": [
+    "https://www.museum.go.kr/ENG/contents/E0105010000.do"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+   ],
+   "tips": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891",
+    "https://www.newsis.com/view/NISX20260714_0003709244"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time",
@@ -156,6 +281,30 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891",
    "https://www.korea.net/NewsFocus/Culture/view?articleId=245708"
   ],
+  "field_sources": {
+   "hours": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+   ],
+   "closed": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+   ],
+   "admission": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+   ],
+   "getting_there": [
+    "https://www.museum.go.kr/ENG/contents/E0105010000.do"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+   ],
+   "tips": [
+    "https://www.korea.net/NewsFocus/Culture/view?articleId=245708"
+   ]
+  },
   "unverified": [
    "current gallery location (source is from January 2024)",
    "time_needed",
@@ -182,6 +331,30 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891",
    "https://www.korea.net/NewsFocus/Culture/view?articleId=245708"
   ],
+  "field_sources": {
+   "hours": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+   ],
+   "closed": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+   ],
+   "admission": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+   ],
+   "getting_there": [
+    "https://www.museum.go.kr/ENG/contents/E0105010000.do"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+   ],
+   "tips": [
+    "https://www.korea.net/NewsFocus/Culture/view?articleId=245708"
+   ]
+  },
   "unverified": [
    "which specific moon jar is displayed and its current location (source from January 2024)",
    "time_needed",
@@ -208,6 +381,26 @@
    "https://english.visitseoul.net/attractions/kansong/ENPxa3w2o",
    "https://view.asiae.co.kr/article/2026071012295329988"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=97542",
+    "https://english.visitseoul.net/attractions/kansong/ENPxa3w2o"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=97542",
+    "https://english.visitseoul.net/attractions/kansong/ENPxa3w2o"
+   ],
+   "admission": [
+    "https://english.visitseoul.net/attractions/kansong/ENPxa3w2o"
+   ],
+   "getting_there": [
+    "https://english.visitseoul.net/attractions/kansong/ENPxa3w2o"
+   ],
+   "best_time": [
+    "https://english.visitseoul.net/attractions/kansong/ENPxa3w2o"
+   ],
+   "tips": []
+  },
   "unverified": [
    "whether the Haerye is currently or soon on display",
    "current hours and dates (no official Kansong page could be opened; kansong.org failed TLS)",
@@ -238,6 +431,32 @@
    "https://www.museum.go.kr/ENG/contents/E0101010000.do",
    "https://www.museum.go.kr/ENG/contents/E0105010000.do"
   ],
+  "field_sources": {
+   "hours": [
+    "http://www.heraldk.com/2026/03/03/%ec%9d%b4%ea%b1%b4%ed%9d%ac%ec%bb%ac%eb%a0%89%ec%85%98-%ea%b5%ad%ec%99%b8%ec%88%9c%ed%9a%8c%ec%a0%84-%e2%80%98%ed%95%9c%ea%b5%ad%ec%9d%98-%ea%b5%ad%eb%b3%b4%e2%80%99-%e7%be%8e%ec%8b%9c%ec%b9%b4",
+    "https://www.thestar.com.my/lifestyle/culture/2026/10/01/british-museum039s-039korea039-exhibition-presents-country039s-heritage-beyond-pop-culture",
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+   ],
+   "closed": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+   ],
+   "admission": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+   ],
+   "getting_there": [
+    "https://www.museum.go.kr/ENG/contents/E0105010000.do"
+   ],
+   "best_time": [
+    "http://www.heraldk.com/2026/03/03/%ec%9d%b4%ea%b1%b4%ed%9d%ac%ec%bb%ac%eb%a0%89%ec%85%98-%ea%b5%ad%ec%99%b8%ec%88%9c%ed%9a%8c%ec%a0%84-%e2%80%98%ed%95%9c%ea%b5%ad%ec%9d%98-%ea%b5%ad%eb%b3%b4%e2%80%99-%e7%be%8e%ec%8b%9c%ec%b9%b4",
+    "https://www.thestar.com.my/lifestyle/culture/2026/10/01/british-museum039s-039korea039-exhibition-presents-country039s-heritage-beyond-pop-culture",
+    "https://www.newsis.com/view/NISX20260225_0003525866"
+   ],
+   "tips": [
+    "http://www.heraldk.com/2026/03/03/%ec%9d%b4%ea%b1%b4%ed%9d%ac%ec%bb%ac%eb%a0%89%ec%85%98-%ea%b5%ad%ec%99%b8%ec%88%9c%ed%9a%8c%ec%a0%84-%e2%80%98%ed%95%9c%ea%b5%ad%ec%9d%98-%ea%b5%ad%eb%b3%b4%e2%80%99-%e7%be%8e%ec%8b%9c%ec%b9%b4",
+    "https://www.thestar.com.my/lifestyle/culture/2026/10/01/british-museum039s-039korea039-exhibition-presents-country039s-heritage-beyond-pop-culture",
+    "https://en.wikipedia.org/wiki/Inwang_jesaekdo"
+   ]
+  },
   "unverified": [
    "return date to Seoul and next display at the National Museum of Korea",
    "British Museum admission and hours (official page returned 403)",
@@ -267,6 +486,28 @@
    "https://www.museum.go.kr/ENG/contents/E0105010000.do",
    "https://ich.unesco.org/en/RL/traditional-korean-wrestling-ssireum-ssirum-01533"
   ],
+  "field_sources": {
+   "hours": [
+    "https://www.heraldk.com/article/2026050321504357762",
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+   ],
+   "closed": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+   ],
+   "admission": [
+    "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+   ],
+   "getting_there": [
+    "https://www.museum.go.kr/ENG/contents/E0105010000.do"
+   ],
+   "best_time": [
+    "https://www.newsis.com/view/NISX20260225_0003525866"
+   ],
+   "tips": [
+    "https://www.newsis.com/view/NISX20260225_0003525866",
+    "https://ich.unesco.org/en/RL/traditional-korean-wrestling-ssireum-ssirum-01533"
+   ]
+  },
   "unverified": [
    "whether Ssireum is on view in December 2026",
    "time_needed",
@@ -298,6 +539,35 @@
    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car",
    "https://www.segye.com/newsView/20230125515907"
   ],
+  "field_sources": {
+   "hours": [
+    "https://www.bulguksa.or.kr/bbs/content.php?co_id=application",
+    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94395",
+    "https://www.bulguksa.or.kr/bbs/content.php?co_id=application"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94395",
+    "https://www.bulguksa.or.kr/bbs/content.php?co_id=application",
+    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car"
+   ],
+   "getting_there": [
+    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&",
+    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car",
+    "https://www.segye.com/newsView/20230125515907"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.bulguksa.or.kr/bbs/content.php?co_id=application"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94395",
+    "https://www.bulguksa.or.kr/bbs/content.php?co_id=application",
+    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time"
@@ -325,6 +595,30 @@
    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car",
    "https://www.bulguksa.or.kr/bbs/content.php?co_id=location"
   ],
+  "field_sources": {
+   "hours": [
+    "https://seokguram.org/bbs/content.php?co_id=price",
+    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94436",
+    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94436",
+    "https://seokguram.org/bbs/content.php?co_id=price",
+    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car"
+   ],
+   "getting_there": [
+    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://seokguram.org/bbs/content.php?co_id=price",
+    "https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time"
@@ -349,6 +643,25 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94442",
    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94442"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94442"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94442"
+   ],
+   "getting_there": [
+    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94442"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time"
@@ -374,6 +687,25 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=33871",
    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=33871"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=33871"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=33871"
+   ],
+   "getting_there": [
+    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=33871"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time"
@@ -400,6 +732,30 @@
    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&",
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94404"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94404"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94404"
+   ],
+   "getting_there": [
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0103.html",
+    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94404",
+    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94404",
+    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
+   ]
+  },
   "unverified": [
    "time_needed"
   ],
@@ -423,6 +779,28 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87449",
    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87449"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87449"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87449"
+   ],
+   "getting_there": [
+    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87449"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87449",
+    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
+   ]
+  },
   "unverified": [
    "best_time"
   ],
@@ -450,6 +828,33 @@
    "http://gyeongju.museum.go.kr/eng/html/sub01/0101.html?mode=V&no=5430&site_dvs_cd=eng&menu_dvs_cd=0101",
    "https://www.newsis.com/view/NISX20260211_0003511306"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324",
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0102.html"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324",
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0102.html"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324",
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0102.html"
+   ],
+   "getting_there": [
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0103.html"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324",
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0102.html"
+   ],
+   "tips": [
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0102.html",
+    "http://gyeongju.museum.go.kr/eng/html/sub01/0101.html?mode=V&no=5430&site_dvs_cd=eng&menu_dvs_cd=0101",
+    "https://www.newsis.com/view/NISX20260211_0003511306"
+   ]
+  },
   "unverified": [
    "hours",
    "closed",
@@ -479,6 +884,31 @@
    "https://gyeongju.museum.go.kr/eng/html/sub01/0103.html",
    "https://view.asiae.co.kr/en/article/2026011212253887881"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324",
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0102.html"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324",
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0102.html"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324",
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0102.html"
+   ],
+   "getting_there": [
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0103.html"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324",
+    "https://gyeongju.museum.go.kr/eng/html/sub01/0102.html"
+   ],
+   "tips": [
+    "https://view.asiae.co.kr/en/article/2026011212253887881"
+   ]
+  },
   "unverified": [
    "hours",
    "closed",
@@ -505,6 +935,25 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=57372",
    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=57372"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=57372"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=57372"
+   ],
+   "getting_there": [
+    "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726&"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=57372"
+   ]
+  },
   "unverified": [
    "getting_there",
    "time_needed",
@@ -532,6 +981,26 @@
    "https://koreaexperience.com/ko/blog/yangdong-village-from-gyeongju-by-bus",
    "https://info.koreacharts.com/citybus/route/KUB352000193/contents.html"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94431"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94431"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94431"
+   ],
+   "getting_there": [
+    "https://koreaexperience.com/ko/blog/yangdong-village-from-gyeongju-by-bus",
+    "https://info.koreacharts.com/citybus/route/KUB352000193/contents.html"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94431"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time",
@@ -560,6 +1029,29 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108618",
    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=261&lang_cd=en"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108618",
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=261&lang_cd=en"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108618"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108618",
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=261&lang_cd=en"
+   ],
+   "getting_there": [
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=261&lang_cd=en"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=261&lang_cd=en"
+   ],
+   "tips": [
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=261&lang_cd=en"
+   ]
+  },
   "unverified": [],
   "checked": "2026-12-05"
  },
@@ -582,6 +1074,30 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111223",
    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=402&lang_cd=en"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111223",
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=402&lang_cd=en"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111223",
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=402&lang_cd=en"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111223",
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=402&lang_cd=en"
+   ],
+   "getting_there": [
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=402&lang_cd=en"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=402&lang_cd=en"
+   ],
+   "tips": [
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=402&lang_cd=en"
+   ]
+  },
   "unverified": [
    "Iljumun construction date (1614, from the site data, not re-checked against KHS)",
    "Geumjeongsan fortress trail from the temple (general knowledge, not from an opened source)"
@@ -608,6 +1124,30 @@
    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=409&lang_cd=en",
    "https://info.koreacharts.com/tour/en/2657503/contents.html"
   ],
+  "field_sources": {
+   "hours": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=409&lang_cd=en",
+    "https://info.koreacharts.com/tour/en/2657503/contents.html"
+   ],
+   "closed": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=409&lang_cd=en",
+    "https://info.koreacharts.com/tour/en/2657503/contents.html"
+   ],
+   "admission": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=409&lang_cd=en",
+    "https://info.koreacharts.com/tour/en/2657503/contents.html"
+   ],
+   "getting_there": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=409&lang_cd=en"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://info.koreacharts.com/tour/en/2657503/contents.html"
+   ],
+   "tips": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=409&lang_cd=en"
+   ]
+  },
   "unverified": [
    "hours (whether the open-air walls themselves close at 18:00 or on Mondays)",
    "Dongnae hot springs / pajeon mention in copy is general knowledge",
@@ -635,6 +1175,28 @@
    "https://info.koreacharts.com/tour/en/1475231/contents.html",
    "https://visitbusan.net/archive/eng/dataSearchEng/view.nm?dataSid=METADATA019198"
   ],
+  "field_sources": {
+   "hours": [
+    "https://info.koreacharts.com/tour/en/1475231/contents.html"
+   ],
+   "closed": [
+    "https://info.koreacharts.com/tour/en/1475231/contents.html"
+   ],
+   "admission": [
+    "https://info.koreacharts.com/tour/en/1475231/contents.html"
+   ],
+   "getting_there": [
+    "https://visitbusan.net/archive/eng/dataSearchEng/view.nm?dataSid=METADATA019198"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://info.koreacharts.com/tour/en/1475231/contents.html"
+   ],
+   "tips": [
+    "https://info.koreacharts.com/tour/en/1475231/contents.html",
+    "https://visitbusan.net/archive/eng/dataSearchEng/view.nm?dataSid=METADATA019198"
+   ]
+  },
   "unverified": [
    "hours and admission (only a KTO-database mirror; official busantower site did not load)",
    "getting_there walking time from Nampo/Jungang Station",
@@ -661,6 +1223,27 @@
   "sources": [
    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301003001000&uc_seq=412&lang_cd=en"
   ],
+  "field_sources": {
+   "hours": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301003001000&uc_seq=412&lang_cd=en"
+   ],
+   "closed": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301003001000&uc_seq=412&lang_cd=en"
+   ],
+   "admission": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301003001000&uc_seq=412&lang_cd=en"
+   ],
+   "getting_there": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301003001000&uc_seq=412&lang_cd=en"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301003001000&uc_seq=412&lang_cd=en"
+   ],
+   "tips": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301003001000&uc_seq=412&lang_cd=en"
+   ]
+  },
   "unverified": [
    "closed (VisitBusan says 1st/3rd/5th Tuesdays; not confirmed against the market's own notice)",
    "table/preparation charge mentioned in tips is general practice, not from an opened source",
@@ -670,7 +1253,7 @@
  },
  {
   "key": "yeongdo",
-  "hours": "Bridge open to traffic and pedestrians at all times. Lifting ceremony: Saturdays 14:00-14:15.",
+  "hours": "Bridge open to traffic and pedestrians at all times. Lifting ceremony: every Saturday, 14:00-14:15 (VisitBusan). Schedules have changed before; check before you go.",
   "closed": null,
   "admission": "Free",
   "getting_there": "Busan Metro Line 1 Nampo Station, Exit 6 or 8, then about a 4-minute walk. Buses 6, 7, 8, 9, 17, 30, 71, 82, 85, 88, 113, 186, 190 or 508 to the Yeongdo Bridge stop.",
@@ -687,6 +1270,24 @@
    "https://www.visitbusan.net/v/8vjB",
    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&uc_seq=515&lang_cd=en"
   ],
+  "field_sources": {
+   "hours": [
+    "https://www.visitbusan.net/v/8vjB"
+   ],
+   "admission": [
+    "https://www.visitbusan.net/v/8vjB"
+   ],
+   "getting_there": [
+    "https://www.visitbusan.net/v/8vjB"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.visitbusan.net/v/8vjB"
+   ],
+   "tips": [
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&uc_seq=515&lang_cd=en"
+   ]
+  },
   "unverified": [
    "closed",
    "weather cancellation policy (seen only in a search summary of a busan.go.kr notice that did not load)",
@@ -714,6 +1315,27 @@
   "sources": [
    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=365&lang_cd=en"
   ],
+  "field_sources": {
+   "hours": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=365&lang_cd=en"
+   ],
+   "closed": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=365&lang_cd=en"
+   ],
+   "admission": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=365&lang_cd=en"
+   ],
+   "getting_there": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=365&lang_cd=en"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=365&lang_cd=en"
+   ],
+   "tips": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=365&lang_cd=en"
+   ]
+  },
   "unverified": [
    "whether 2026-27 winter lighting runs (lighting hours from a VisitBusan search summary)"
   ],
@@ -738,6 +1360,29 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108608",
    "https://visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000301001001000&uc_seq=1016"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108608",
+    "https://visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000301001001000&uc_seq=1016"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108608",
+    "https://visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000301001001000&uc_seq=1016"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108608",
+    "https://visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000301001001000&uc_seq=1016"
+   ],
+   "getting_there": [
+    "https://visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000301001001000&uc_seq=1016"
+   ],
+   "time_needed": [],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108608",
+    "https://visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000301001001000&uc_seq=1016"
+   ]
+  },
   "unverified": [
    "Busan Museum proximity (general knowledge)",
    "nationalities named beyond US/UK/Turkey (Canada, Australia - general knowledge)",
@@ -765,6 +1410,31 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110962",
    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=258&lang_cd=en"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110962"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110962",
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=258&lang_cd=en"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110962",
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=258&lang_cd=en"
+   ],
+   "getting_there": [
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=258&lang_cd=en"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110962",
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=258&lang_cd=en"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110962",
+    "https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&uc_seq=258&lang_cd=en"
+   ]
+  },
   "unverified": [
    "Danubi train fares (VisitKorea lists 4,000 won round trip; a VisitBusan search summary said 3,000 won)",
    "Danubi train operating hours for March and September",
@@ -794,6 +1464,25 @@
    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302008001000&uc_seq=1769&lang_cd=en",
    "https://visitbusan.net/archive/eng/dataSearchEng/view.nm?dataSid=METADATA000910"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91002",
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&uc_seq=515&lang_cd=en"
+   ],
+   "admission": [],
+   "getting_there": [
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302008001000&uc_seq=1769&lang_cd=en"
+   ],
+   "time_needed": [],
+   "best_time": [
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302008001000&uc_seq=1769&lang_cd=en",
+    "https://visitbusan.net/archive/eng/dataSearchEng/view.nm?dataSid=METADATA000910"
+   ],
+   "tips": [
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&uc_seq=515&lang_cd=en",
+    "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302008001000&uc_seq=1769&lang_cd=en"
+   ]
+  },
   "unverified": [
    "closed",
    "2003 opening year in site data",
@@ -806,7 +1495,7 @@
   "key": "hallasan",
   "hours": "Trails open at 05:00. Winter season (1 Oct 2026 to 31 Mar 2027) trailhead entry cut-offs: Seongpanak and Gwaneumsa 11:30, Yeongsil and Eorimok 12:00, Donnaeko 10:00. On the summit, descent from the Baengnokdam east rim must start by 13:30. Cut-offs change by season, so check before you go.",
   "closed": "Open all year, but trails are closed or restricted during heavy snow, typhoon or heavy-rain warnings and sometimes in dense fog or strong wind.",
-  "admission": "Free. The two summit trails (Seongpanak and Gwaneumsa) need an advance online booking at visithalla.jeju.go.kr. Parking for a compact car is 1,000 won for the first hour, then 500 won per extra 20 minutes.",
+  "admission": "Free. The two summit trails (Seongpanak and Gwaneumsa) require an advance online reservation at visithalla.jeju.go.kr. Parking for a compact car is 1,000 won for the first hour, then 500 won per extra 20 minutes.",
   "getting_there": "Seongpanak and Gwaneumsa trailheads are on the Jeju City side, Yeongsil is reached from the Seogwipo side. Buses run from Jeju Bus Terminal to Seongpanak, but sources give different route numbers (181, 281), so check bus.jeju.go.kr. A taxi is the simplest way to get to Gwaneumsa or back from it.",
   "time_needed": "Summit day: Seongpanak (9.6 km) takes about 5 hours up and Gwaneumsa (8.7 km) about 5 hours up, plus the descent, so plan for a full day. Yeongsil to Witse-oreum takes about 1.5 hours one way. Eoseungsaengak (1.3 km) takes about 30 minutes one way.",
   "best_time": "Start as close to 05:00 as you can so you pass the entry cut-off and the 13:30 summit turnaround comfortably. Pick a clear-weather day.",
@@ -826,6 +1515,30 @@
    "https://view.asiae.co.kr/en/article/2026091816475667880",
    "https://overseas.mofa.go.kr/unesco-en/brd/m_8666/view.do?seq=760967"
   ],
+  "field_sources": {
+   "hours": [
+    "https://www.fnnews.com/news/202609281104039884"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110937"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110937",
+    "https://www.jeju.go.kr/hallasan/info/info/info.htm"
+   ],
+   "getting_there": [],
+   "time_needed": [
+    "https://www.jeju.go.kr/hallasan/info/info/info.htm"
+   ],
+   "best_time": [
+    "https://www.fnnews.com/news/202609281104039884"
+   ],
+   "tips": [
+    "https://www.jeju.go.kr/hallasan/index.htm",
+    "https://www.jeju.go.kr/hallasan/info/info/info.htm",
+    "https://view.asiae.co.kr/en/article/2026091816475667880"
+   ]
+  },
   "unverified": [
    "getting_there (bus route numbers only from aggregators)",
    "hours for summer and spring/autumn seasons",
@@ -854,6 +1567,24 @@
    "https://www.jeju.go.kr/files/link/3633cf77-eb7b-4f7f-b4e6-443de660962f.jpg",
    "https://overseas.mofa.go.kr/unesco-en/brd/m_8666/view.do?seq=760967"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110731",
+    "https://www.jeju.go.kr/files/link/3633cf77-eb7b-4f7f-b4e6-443de660962f.jpg"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110731"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110731"
+   ],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110731"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110731"
+   ]
+  },
   "unverified": [
    "getting_there",
    "time_needed"
@@ -886,6 +1617,25 @@
    "https://www.fnnews.com/news/202605271538357062",
    "https://overseas.mofa.go.kr/unesco-en/brd/m_8666/view.do?seq=760967"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111165",
+    "https://www.jeju.go.kr/files/editor/54e31442-bdee-4cea-a815-a0a7eda184db.png"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111165",
+    "https://www.jeju.go.kr/wnhcenter/news/notice.htm?act=view&seq=2019357",
+    "https://www.jeju.go.kr/wnhcenter/news/notice.htm?act=view&seq=2043123"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111165"
+   ],
+   "time_needed": [],
+   "tips": [
+    "https://twig24.com/news/2026/05/27/20260527500059",
+    "https://www.fnnews.com/news/202605271538357062"
+   ]
+  },
   "unverified": [
    "admission (post-reopening fees)",
    "closed (regular closing day after reopening)",
@@ -913,6 +1663,26 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110904",
    "https://www.ktriptips.com/kor/tourspot/127053"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110904",
+    "https://www.ktriptips.com/kor/tourspot/127053"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110904"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110904",
+    "https://www.ktriptips.com/kor/tourspot/127053"
+   ],
+   "best_time": [
+    "https://www.ktriptips.com/kor/tourspot/127053"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110904",
+    "https://www.ktriptips.com/kor/tourspot/127053"
+   ]
+  },
   "unverified": [
    "hours (sources disagree on closing time)",
    "getting_there",
@@ -938,6 +1708,27 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110885",
    "https://www.ktriptips.com/kor/tourspot/126437"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110885",
+    "https://www.ktriptips.com/kor/tourspot/126437"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110885"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110885",
+    "https://www.ktriptips.com/kor/tourspot/126437"
+   ],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110885",
+    "https://www.ktriptips.com/kor/tourspot/126437"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110885",
+    "https://www.ktriptips.com/kor/tourspot/126437"
+   ]
+  },
   "unverified": [
    "hours (sources disagree on closing time)",
    "getting_there",
@@ -963,6 +1754,20 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110853",
    "https://ktriptips.com/eng/tourspot/264184"
   ],
+  "field_sources": {
+   "hours": [],
+   "admission": [
+    "https://ktriptips.com/eng/tourspot/264184"
+   ],
+   "getting_there": [
+    "https://ktriptips.com/eng/tourspot/264184"
+   ],
+   "best_time": [],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110853",
+    "https://ktriptips.com/eng/tourspot/264184"
+   ]
+  },
   "unverified": [
    "hours",
    "closed",
@@ -994,6 +1799,31 @@
    "https://www.jeju.go.kr/jejustonepark/guide/show/display.htm",
    "https://m.seoul.co.kr/news/2025/06/20/20250620020001"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=76736",
+    "https://www.jeju.go.kr/jejustonepark/index.htm",
+    "https://www.jeju.go.kr/jejustonepark/intro/guide.htm"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=76736",
+    "https://www.jeju.go.kr/jejustonepark/index.htm",
+    "https://www.jeju.go.kr/jejustonepark/intro/guide.htm"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=76736",
+    "https://www.jeju.go.kr/jejustonepark/intro/guide.htm"
+   ],
+   "getting_there": [],
+   "time_needed": [
+    "https://www.jeju.go.kr/jejustonepark/intro/guide.htm",
+    "https://www.jeju.go.kr/jejustonepark/guide/show/display.htm"
+   ],
+   "tips": [
+    "https://www.jeju.go.kr/jejustonepark/index.htm",
+    "https://m.seoul.co.kr/news/2025/06/20/20250620020001"
+   ]
+  },
   "unverified": [
    "which dol hareubang Jeju Stone Park displays (one original per a 2025 news report; a reported set of 48 replicas not confirmed)",
    "getting_there (bus routes)",
@@ -1021,6 +1851,27 @@
    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110748",
    "https://m.seoul.co.kr/news/2025/06/20/20250620020001"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110748"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110748"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110748"
+   ],
+   "time_needed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110748"
+   ],
+   "best_time": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110748"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110748",
+    "https://m.seoul.co.kr/news/2025/06/20/20250620020001"
+   ]
+  },
   "unverified": [
    "getting_there",
    "exact founding year (1423 seen only on aggregator sites; site data says 15th century)",
@@ -1048,6 +1899,30 @@
    "https://encykorea.aks.ac.kr/Article/E0004770",
    "https://m.seoul.co.kr/news/2025/06/20/20250620020001"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91122",
+    "https://www.ktriptips.com/kor/tourspot/128641"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91122"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91122",
+    "https://www.ktriptips.com/kor/tourspot/128641"
+   ],
+   "getting_there": [],
+   "time_needed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91122"
+   ],
+   "best_time": [
+    "https://www.ktriptips.com/kor/tourspot/128641"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91122",
+    "https://www.ktriptips.com/kor/tourspot/128641"
+   ]
+  },
   "unverified": [
    "getting_there (bus routes)",
    "2027 night-opening dates"
@@ -1075,6 +1950,29 @@
    "https://www.jeju.go.kr/haenyeo/museum/map.htm",
    "https://ich.unesco.org/en/RL/culture-of-jeju-haenyeo-women-divers-01068"
   ],
+  "field_sources": {
+   "hours": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=103315",
+    "https://www.jeju.go.kr/haenyeo/index.htm",
+    "https://www.jeju.go.kr/haenyeo/exhibit/guide.htm"
+   ],
+   "closed": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=103315",
+    "https://www.jeju.go.kr/haenyeo/index.htm",
+    "https://www.jeju.go.kr/haenyeo/exhibit/guide.htm"
+   ],
+   "admission": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=103315",
+    "https://www.jeju.go.kr/haenyeo/exhibit/guide.htm"
+   ],
+   "getting_there": [
+    "https://www.jeju.go.kr/haenyeo/museum/map.htm"
+   ],
+   "tips": [
+    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=103315",
+    "https://www.jeju.go.kr/haenyeo/exhibit/guide.htm"
+   ]
+  },
   "unverified": [
    "time_needed",
    "best_time"

@@ -245,6 +245,69 @@
 - [ ] **제휴**: 벚꽃·단풍 투어, 스키 데이트립 상품을 실제 파트너 상품에 연결(`PARTNER_ID_TODO`).
 - [ ] 계절 배너는 방문자 기기 날짜 기준(북반구 계절 3·6·9·12월 경계)입니다. 3월 초·11월 말처럼 경계 시기의 문구가 맞는지 판단이 필요합니다.
 
+## 릴리스 후보 (direction/launch-rc)
+
+`direction/launch-plus` 위에 `direction/launch-content`, `direction/seasonal-guides`를 병합한 출시 후보입니다. `direction/i18n-seo`는 넣지 않았습니다.
+
+### 들어간 것
+- **launch-plus**: 모바일 "Menu" 패널, 한글 배우기(hangul.html)와 사이트 곳곳의 링크, favicon, 스튜디오(noindex), `SITE_URL` 한 곳 관리.
+- **launch-content**: 40개 장소의 운영시간·휴무·요금·교통·소요시간·추천 시간대·팁, 영문 원문 가이드, 지역 소개.
+- **seasonal-guides**: `seasons/` 5페이지(봄·여름·가을·겨울·허브), 정문의 현재 계절 배너, 장소·지역 페이지의 "Best season to visit" 섹션, 계절 OG 카드 5장.
+- 페이지 수: 장소 40 + 지역 4 + 장소 허브 + 계절 5 = 50페이지 생성, 사이트맵 54개 URL.
+
+### 병합 메모
+- launch-content: 충돌은 `pitch/PITCH.md`, `site.css` 두 곳뿐이었고 둘 다 양쪽을 모두 살렸습니다(메뉴 CSS + 사실 표 CSS).
+- seasonal-guides: 충돌 46개 파일.
+  - `places/*.html` 40개는 생성물이라 우리 쪽을 받고 `node scripts/build-pages.js`로 다시 생성했습니다.
+  - `data/i18n.js`: 4개 언어 모두 `nav_hangul`, `nav_menu`(launch-plus)와 `nav_seasons`, `season_cta`(seasonal)를 함께 둡니다.
+  - `korea.html`: launch-plus의 Menu 패널 구조를 유지하고 그 안에 Seasons 링크를 넣었습니다(모바일 메뉴에도 보임). 계절 배너와 `data/seasons.js`는 seasonal 쪽 그대로. 푸터에 Seasons와 Learn Hangul 둘 다.
+  - `og.html`: favicon(launch-plus) + 계절 OG 주석(seasonal).
+  - `scripts/build-pages.js`: `data/hangul.js`와 `data/seasons.js`를 둘 다 읽고, 사이트맵에 hangul.html과 계절 페이지를 함께 넣고, 두 쪽 자체 검사를 모두 유지했습니다. 장소 템플릿에 사실 표·소요시간·팁·원문 가이드(launch-content), "Best season to visit"(seasonal), 한글 레슨 링크(launch-plus)가 함께 들어가는지 assert를 추가했습니다. 계절 페이지도 다른 SEO 페이지와 같은 `head()`/`topbar()`를 써서 favicon과 Menu 버튼이 있고, 이것도 assert로 확인합니다.
+  - `site.css`, `pitch/PITCH.md`: 양쪽 모두 유지.
+
+### 출처를 칸별로 (data/place-content.json)
+- 전에는 출처가 장소 단위라 모든 "Checked" 표시가 그 장소의 출처 전부(최대 8개)를 링크했습니다. 예: 불국사 요금 옆에 KTX 역명 변경 기사가 붙어 있었습니다.
+- 이제 장소마다 `field_sources`가 있어 각 사실 칸이 자기를 실제로 뒷받침하는 URL만 가집니다. 기존 URL만 재사용했고, 141개 출처 페이지를 모두 다시 열어(curl 텍스트 + 이미지 공지 2장은 직접 확인) 칸마다 내용이 맞는 것만 배정했습니다. "Checked" 링크 수는 607개 → 272개로 줄었고 번호는 가이드 아래 출처 목록 번호와 같습니다.
+- 알려진 문제 수정:
+  - 불국사: 세계일보 기사(20230125515907)는 KTX 신경주역→경주역 개명 기사라 운영시간·요금에서 빼고, "formerly Singyeongju"를 뒷받침하는 교통 칸에만 남겼습니다. 운영시간은 불국사 공식 + Korea Experience(VisitKorea의 09:00–18:00은 공식과 달라 제외).
+  - 영도대교: 영문 VisitBusan 다리 페이지는 "하루 한 번 14:00", visitbusan.net/v/8vjB는 "매주 토요일 14:00부터 15분". 토요일 쪽을 그 출처와 함께 남기고 "Schedules have changed before; check before you go."를 넣었습니다. 영문 다리 페이지는 전망 포인트 팁에만 남깁니다.
+- 자기 출처가 0개인 칸은 자동으로 **to verify**가 됩니다(`doubted()`에 반영되어 메타 설명 요약·FAQ·집계가 모두 따라감).
+- 빌드 assert: 모든 칸에 `field_sources` 항목(없으면 `[]`), 그 URL은 반드시 그 장소 `sources` 안에 있을 것, Checked 칸은 자기 출처 1개 이상, 렌더된 Checked 표시가 정확히 그 칸의 출처만 링크하는지, 불국사 세계일보·영도 "하루 한 번" 재발 방지.
+
+| | Checked | to verify | 데이터 없음 |
+|---|---|---|---|
+| 변경 전 (장소 단위 출처) | 188 | 73 | 19 |
+| 변경 후 (칸별 출처) | **174** | **87** | 19 |
+
+늘어난 to verify 14칸은 대부분 소요시간(11칸)입니다. "1–1.5시간" 같은 값이 출처 페이지에 없고 편집 추정이었습니다. 나머지: 훈민정음 팁, 용두암 추천 시간대, 광안대교 요금("Free to view"를 적은 출처 없음). 칸별 현황: 운영시간 27/13, 휴무 33/4, 요금 33/7, 교통 27/8, 소요시간 4/28, 추천 시간대 17/20, 팁 33/7 (Checked/to verify).
+
+### 일관성
+- 한라산 예약: 데이터·장소 페이지·겨울 계절 페이지·기본 교통 문구가 모두 "성판악·관음사 두 정상 탐방로는 사전 예약 필수(visithalla.jeju.go.kr)"로 같습니다. 계절 데이터의 "may need a reservation"을 고쳤고, 다른 문구가 다시 들어오면 빌드가 실패합니다(한라산 공식 탐방로 페이지: "탐방예약 필수").
+- 계절 데이터를 장소 데이터와 대조해 고친 것: 경주박물관 금관(전시 여부 미확정 → "어떤 금관이 나와 있는지 확인", 설날 휴관), 국립중앙박물관(설날 휴관), 창덕궁 후원(시간제 입장, 예약 필요).
+
+### 검증
+- `node scripts/build-pages.js`, `node scripts/check-hangul.js`, `node scripts/romanize.test.js` 통과.
+- 헤드리스 Chromium: korea.html(데스크톱, 모바일 Menu 열림), places/gyeongbokgung·bulguksa·yeongdo·hallasan, regions/jeju, seasons/winter(데스크톱, 모바일 Menu 열림), hangul.html, postcard.html?m=bulguksa 모두 콘솔 에러 0건, 서버 404 0건.
+
+| 정문 데스크톱 | 정문 모바일 Menu |
+|---|---|
+| ![](screens/rc-01-korea-desktop-season-banner.png) | ![](screens/rc-02-korea-mobile-menu-seasons.png) |
+
+![](screens/rc-03-bulguksa-per-field-sources.png)
+![](screens/rc-04-yeongdo-saturday-lift.png)
+![](screens/rc-05-hallasan-reservation.png)
+![](screens/rc-06-season-winter-mobile-menu.png)
+
+### 출시 전 사람이 해야 할 일 (RC 기준)
+- [ ] **도메인**: 도메인 구매 → `SITE_URL=https://… node scripts/build-pages.js` → 커밋 → Search Console/Bing에 sitemap.xml 제출.
+- [ ] **호스팅 리다이렉트**: `/` → `korea.html` (지금 루트 index.html은 크리스마스트리).
+- [ ] **studio.html 차단**: noindex일 뿐 공개 URL입니다. 호스팅에서 접근 제한(비밀번호/IP)을 거세요.
+- [ ] **원어민 검수**: JA/ZH/KO UI 문구(메뉴, 한글 배우기, 계절 배너), 한글 레슨 내용, 영문 장소 가이드 40편.
+- [ ] **to verify 87칸** + "Still being checked" 메모 확인. 우선순위: 부산타워 운영시간·요금, 태종대 다누비 요금, 만장굴 재개장 후 요금·휴무일, 소요시간 28칸(현장 기준으로 정하거나 칸을 빼기). 팁 칸은 목록 전체에 출처 하나 묶음이라, 출처가 받치는 팁과 편집 팁이 섞여 있습니다(예: 해녀박물관 20주년 전시 종료일).
+- [ ] **파트너 ID**: `PARTNER_ID_TODO` 247곳(생성 페이지 + 엽서·한글), `PRINT_PARTNER_TODO`, `SPONSOR_TODO`, `AD_SLOT_TODO`.
+- [ ] **분석**: `ANALYTICS_TODO`에 동의 정책에 맞는 도구 연결(이벤트는 이미 `dataLayer`로 나감).
+- [ ] 계절 시기("typical, varies by year")와 2027년 전시 일정(인왕제색도 반환, 간송 전시) 재확인.
+
 ## 출시 체크리스트
 
 ### 완료 (이 브랜치)
