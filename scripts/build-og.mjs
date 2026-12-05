@@ -6,16 +6,17 @@
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
 
 const [base = 'http://localhost:8802', exe] = process.argv.slice(2);
 const win = {};
-for (const f of ['heritage', 'seasons']) vm.runInNewContext(fs.readFileSync(new URL(`../data/${f}.js`, import.meta.url), 'utf8'), { window: win });
+for (const f of ['heritage', 'seasons', 'food']) vm.runInNewContext(fs.readFileSync(new URL(`../data/${f}.js`, import.meta.url), 'utf8'), { window: win });
 fs.mkdirSync(new URL('../og/', import.meta.url), { recursive: true });
 
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
 const jobs = [...win.HERITAGE.map((it) => [`key=${it.key}`, it.key]), ...win.REGIONS.map((r) => [`region=${r.key}`, `region-${r.key}`]),
-  ...[...win.REGIONS.map((r) => r.key), 'index'].map((k) => [`food=${k}`, `food-${k}`]),
+  ...[...Object.keys(win.FOOD_REGIONS), 'index'].map((k) => [`food=${k}`, `food-${k}`]), // only regions with dishes
   ...[...win.SEASONS.map((s) => s.key), 'index'].map((k) => [`season=${k}`, `season-${k}`]),
   // keep in step with PAGES in og.html; build-pages.js asserts every indexable page's og:image exists
   ...['home', 'map', 'places', 'postcard', 'hangul', 'kiosk', 'press', 'gallery'].map((k) => [`page=${k}`, `page-${k}`])]
@@ -23,7 +24,7 @@ const jobs = [...win.HERITAGE.map((it) => [`key=${it.key}`, it.key]), ...win.REG
 for (const [qs, name] of jobs) {
   await p.goto(`${base}/og.html?${qs}`);
   await p.waitForSelector('body[data-ready]');
-  await p.screenshot({ path: new URL(`../og/${name}.jpg`, import.meta.url).pathname, type: 'jpeg', quality: 82 });
+  await p.screenshot({ path: fileURLToPath(new URL(`../og/${name}.jpg`, import.meta.url)), type: 'jpeg', quality: 82 });
 }
 await b.close();
 console.log(`wrote ${jobs.length} cards to og/`);

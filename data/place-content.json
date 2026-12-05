@@ -504,16 +504,15 @@
     "https://www.newsis.com/view/NISX20260225_0003525866"
    ],
    "tips": [
-    "https://www.newsis.com/view/NISX20260225_0003525866",
-    "https://ich.unesco.org/en/RL/traditional-korean-wrestling-ssireum-ssirum-01533"
+    "https://www.newsis.com/view/NISX20260225_0003525866"
    ]
   },
   "unverified": [
-   "whether Ssireum is on view in December 2026",
+   "hours: whether Ssireum is on view in December 2026",
    "time_needed",
    "visual details of the painting (snack seller, spectators' hats and shoes) from general knowledge, not a source opened",
-   "holiday tournaments timing",
-   "UNESCO 2018 inscription (seen in search results only; page not opened)"
+   "tips: holiday tournaments timing",
+   "tips: UNESCO 2018 inscription (seen in search results only; page not opened)"
   ],
   "checked": "2026-12-05"
  },
@@ -1100,7 +1099,7 @@
   },
   "unverified": [
    "Iljumun construction date (1614, from the site data, not re-checked against KHS)",
-   "Geumjeongsan fortress trail from the temple (general knowledge, not from an opened source)"
+   "tips: Geumjeongsan fortress trail from the temple (general knowledge, not from an opened source)"
   ],
   "checked": "2026-12-05"
  },
@@ -2030,7 +2029,7 @@
   },
   "unverified": [
    "time_needed",
-   "when guided walks resume in winter (the timetable gives no seasonal exceptions besides July and August)"
+   "tips: when guided walks resume in winter (the timetable gives no seasonal exceptions besides July and August)"
   ],
   "checked": "2026-12-05"
  },
@@ -2490,7 +2489,7 @@
   },
   "unverified": [
    "time_needed",
-   "which months count as summer and winter for the two schedules (not defined by VisitKorea)",
+   "hours: which months count as summer and winter for the two schedules (not defined by VisitKorea)",
    "Dosan being further from central Andong than Hahoe (inferred from VisitKorea's overnight advice)"
   ],
   "checked": "2026-12-05"

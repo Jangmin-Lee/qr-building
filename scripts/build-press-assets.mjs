@@ -8,13 +8,11 @@ import fs from 'node:fs';
 const SIGNATURE = ['gyeongbokgung', 'hwaseong', 'jeonjuhanok', 'hahoe', 'bulguksa', 'seokguram', 'gamcheon', 'seongsan'];
 const [base = 'http://localhost:8802', exe] = process.argv.slice(2);
 const dir = new URL('../press/models/', import.meta.url);
-fs.rmSync(dir, { recursive: true, force: true });
-fs.mkdirSync(dir, { recursive: true });
-
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
 const p = await b.newPage();
 await p.goto(`${base}/og.html`); // loads heritage3d.js and the data files
 await p.waitForSelector('body[data-ready]');
+const out = []; // render everything before touching press/models/, so a failed run keeps the committed PNGs
 for (const key of SIGNATURE) {
   for (const bg of ['dark', 'transparent']) {
     const url = await p.evaluate(([k, dark]) => {
@@ -24,8 +22,11 @@ for (const key of SIGNATURE) {
       g.drawImage(Heritage3D.create(k).frame(1080, 1080, 6, 0.7).canvas, 0, 0);
       return c.toDataURL('image/png');
     }, [key, bg === 'dark']);
-    fs.writeFileSync(new URL(`${key}-${bg}.png`, dir), Buffer.from(url.split(',')[1], 'base64'));
+    out.push([`${key}-${bg}.png`, Buffer.from(url.split(',')[1], 'base64')]);
   }
 }
 await b.close();
+fs.rmSync(dir, { recursive: true, force: true });
+fs.mkdirSync(dir, { recursive: true });
+for (const [name, buf] of out) fs.writeFileSync(new URL(name, dir), buf);
 console.log(`wrote ${SIGNATURE.length * 2} PNGs to press/models/`);

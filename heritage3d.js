@@ -2137,7 +2137,7 @@
       prev = ms;
       if (drew) {
         drew = false;
-        rest = ms + gap - 20; // ms is already one frame cost after that frame began; a frame within a 60 Hz vsync (+ jitter) needs no rest
+        rest = ms + Math.min(gap, 250) - 20; // ms is already one frame cost after that frame began; a frame within a 60 Hz vsync (+ jitter) needs no rest
         if (ms > since) { sum += gap; n++; }
         if (n > 1 && ms - since > 1000) {
           if (sum / n > 45 && pace.level < LEVELS.length - 1) { pace.level++; window.dispatchEvent(new Event('resize')); }
@@ -2148,7 +2148,7 @@
     },
     drew() { drew = true; },
   };
-  document.addEventListener('visibilitychange', () => { prev = 0; });
+  document.addEventListener('visibilitychange', () => { prev = 0; drew = false; }); // rAF rarely runs while hidden, so reset here
 
   window.Heritage3D = { create, fx, pace, FX_KINDS: Object.keys(FX) };
 })();

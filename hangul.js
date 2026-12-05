@@ -454,7 +454,7 @@
   // ad slot + partner-ID placeholders stay hidden until sold; ?sponsor=1 shows them for sales demos (same rule as site.js; site.js is not loaded here because it would also draw the hero canvas)
   if (new URLSearchParams(location.search).get('sponsor') === '1') document.querySelectorAll('[data-ad-slot], [data-sponsor-only]').forEach((el) => { el.hidden = false; });
   const invite = new URLSearchParams(location.search).get('read');
-  if (invite && H.READ[invite]) {
+  if (invite && Object.hasOwn(H.READ, invite)) {
     const el = $('invite');
     el.innerHTML = `A friend can read <b lang="ko">${ITEMS[invite].nameKo}</b>. Can you? Four short lessons and you will. <a href="#lesson-1">Start →</a>`;
     el.hidden = false;

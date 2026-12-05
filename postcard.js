@@ -465,9 +465,9 @@
   // Boot: shared link (?n=&h=&m=&s=&f=) pre-fills the maker
   // ---------------------------------------------------------------------------
   const q = new URLSearchParams(location.search);
-  if (byKey[q.get('m')]) st.key = q.get('m');
-  if (THEMES[q.get('s')]) st.theme = q.get('s');
-  if (SIZES[q.get('f')]) st.fmt = q.get('f');
+  if (Object.hasOwn(byKey, q.get('m') || '')) st.key = q.get('m');
+  if (Object.hasOwn(THEMES, q.get('s') || '')) st.theme = q.get('s');
+  if (Object.hasOwn(SIZES, q.get('f') || '')) st.fmt = q.get('f');
   placeEl.value = st.key;
   themesEl.querySelector(`input[value="${st.theme}"]`).checked = true;
   document.querySelector(`input[name="fmt"][value="${st.fmt}"]`).checked = true;

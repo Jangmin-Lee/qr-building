@@ -68,7 +68,7 @@
     document.documentElement.lang = htmlLang(lang);
     document.title = ui('title');
     for (const a of document.querySelectorAll('[data-guide]')) a.setAttribute('href', guide(a.dataset.guide));
-    for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = ui(el.dataset.i18n);
+    for (const el of document.querySelectorAll('[data-i18n]')) { if (el._s) { clearInterval(el._s); el._s = 0; } el.textContent = ui(el.dataset.i18n); }
     for (const el of document.querySelectorAll('[data-i18n-html]')) el.innerHTML = ui(el.dataset.i18nHtml); // trusted local copy
     for (const b of langEl.children) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     buildSteps();

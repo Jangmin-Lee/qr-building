@@ -107,10 +107,11 @@
     swapping = true;
     kiosk.classList.add('swap');
     setTimeout(() => {
-      idx = (idx + step + list.length) % list.length; n++;
-      show();
       kiosk.classList.remove('swap');
       swapping = false;
+      if (card.open) return; // visitor tapped during the swap: keep the card's place and language
+      idx = (idx + step + list.length) % list.length; n++;
+      show();
     }, reduced ? 0 : 450);
   }
 

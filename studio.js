@@ -12,7 +12,7 @@
   const SANS = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
   // end-card domain: the public SITE_URL from site-config.js, else wherever the studio runs
   const SITE = (window.SITE_URL || location.origin).replace(/^https?:\/\//, '');
-  const SPONSOR = 'SPONSOR_TODO';
+  const SPONSOR = ''; // set the sponsor's name here; empty = no credit is drawn or captioned
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const $ = (id) => document.getElementById(id);
@@ -44,7 +44,7 @@
   const SPIN_HOOKS = [() => 'Can you guess what this is?', (it) => `Guess what this is. Hint: ${regionOf[it.region].nameEn}.`];
   const hookFor = (it, i, tpl) => (tpl === 'spin' ? SPIN_HOOKS[i % 2](it) : HOOKS[i % HOOKS.length](it));
   const top5Of = (rk) => ITEMS.filter((x) => x.region === rk).sort((a, b) => (b.unesco ? 1 : 0) - (a.unesco ? 1 : 0)).slice(0, 5);
-  const top5Hook = (rk) => `5 places to see in ${regionOf[rk].nameEn}`;
+  const top5Hook = (rk) => `${top5Of(rk).length} places to see in ${regionOf[rk].nameEn}`;
 
   function hashtags(cfg) {
     const r = regionOf[cfg.region];
@@ -56,13 +56,13 @@
   function caption(cfg) {
     const lines = [cfg.hook, ''];
     if (cfg.tpl === 'top5') {
-      top5Of(cfg.region).slice().reverse().forEach((it, i) => lines.push(`${5 - i}. ${it.nameEn} (${it.nameKo})`));
+      { const top = top5Of(cfg.region); top.slice().reverse().forEach((it, i) => lines.push(`${top.length - i}. ${it.nameEn} (${it.nameKo})`)); }
     } else {
       const it = byKey[cfg.item];
       lines.push(`${it.nameEn} · ${it.nameKo}`, fact(it), `${it.era} · ${it.place}`);
     }
     lines.push('', `All ${ITEMS.length} heritage sites in rotating 3D ASCII → link in bio`);
-    if (cfg.sponsor) lines.push(`Presented by ${SPONSOR} #ad`);
+    if (cfg.sponsor && SPONSOR) lines.push(`Presented by ${SPONSOR} #ad`);
     return lines.join('\n') + '\n\n' + hashtags(cfg);
   }
 
@@ -199,7 +199,7 @@
     textBlock(`All ${ITEMS.length} heritage sites, rotating in 3D. Free, in your browser.`, 60, 990, { weight: 500, size: 46, maxW: 900, color: '#cfcab9' });
     ctx.fillStyle = DAN[3]; ctx.font = `700 58px ${SANS}`; ctx.fillText('Link in bio →', 60, 1170);
     ctx.fillStyle = MUTED; ctx.font = `500 40px ${MONO}`; ctx.fillText(SITE, 60, 1250);
-    if (cfg.sponsor) { ctx.fillStyle = INK; ctx.font = `600 36px ${SANS}`; ctx.fillText(`Presented by ${SPONSOR}`, 60, 1370); }
+    if (cfg.sponsor && SPONSOR) { ctx.fillStyle = INK; ctx.font = `600 36px ${SANS}`; ctx.fillText(`Presented by ${SPONSOR}`, 60, 1370); }
     ctx.globalAlpha = 1;
   }
 
@@ -259,10 +259,10 @@
     top5: { dur: 21, draw(t, cfg) {
       const list = top5Of(cfg.region).reverse(), r = regionOf[cfg.region], col = mapR.regions[cfg.region].color;
       const k = Math.floor((t - 2) / 3.3);
-      if (t > 2 && k < 5) {
+      if (t > 2 && k < list.length) {
         const it = list[k], lt = t - 2 - k * 3.3;
         ctx.font = `800 300px ${MONO}`; ctx.fillStyle = col; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
-        ctx.globalAlpha = 0.95 * ease(seg(lt, 0, 0.3)); ctx.fillText(String(5 - k), 1020, 300); ctx.globalAlpha = 1;
+        ctx.globalAlpha = 0.95 * ease(seg(lt, 0, 0.3)); ctx.fillText(String(list.length - k), 1020, 300); ctx.globalAlpha = 1;
         drawModel(it.key, 0, 420, 1080, 780, 0.6 + t * 0.4, seg(lt, 0.05, 0.75));
         nameBlock(it, 1200, ease(seg(lt, 0.5, 0.9)), col);
       }
@@ -397,7 +397,7 @@
   // ---------------------------------------------------------------------------
   async function copy(text, what) {
     try { await navigator.clipboard.writeText(text); }
-    catch { const ta = $('caption'); ta.focus(); ta.select(); document.execCommand('copy'); } // http / old browsers
+    catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); } // http / old browsers
     $('copy-status').textContent = `${what} copied.`;
   }
   $('copy-cap').addEventListener('click', () => copy($('caption').value, 'Caption'));
@@ -415,7 +415,7 @@
   console.assert(new Set(posts.map((p) => p.it.key)).size === ITEMS.length, 'calendar must cover every item once');
 
   const startIn = $('start');
-  startIn.valueAsDate = new Date();
+  { const d = new Date(); startIn.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; } // local date; valueAsDate would use UTC
   const dateOf = (d) => { const x = startIn.valueAsDate || new Date(); x.setUTCDate(x.getUTCDate() + d); return x; };
   function renderCal() {
     const ol = $('cal');
@@ -454,9 +454,9 @@
   // deep link: studio.html?tpl=map&item=bulguksa  or  ?tpl=top5&region=jeju
   const qs = new URLSearchParams(location.search);
   const init = {};
-  if (TEMPLATES[qs.get('tpl')]) init.tpl = qs.get('tpl');
-  if (byKey[qs.get('item')]) init.item = qs.get('item');
-  if (regionOf[qs.get('region')]) init.region = qs.get('region');
+  if (Object.hasOwn(TEMPLATES, qs.get('tpl') || '')) init.tpl = qs.get('tpl');
+  if (Object.hasOwn(byKey, qs.get('item') || '')) init.item = qs.get('item');
+  if (Object.hasOwn(regionOf, qs.get('region') || '')) init.region = qs.get('region');
   if (qs.has('sponsor')) { init.sponsor = true; $('sponsor-on').checked = true; } // sponsored-series links
   setPlaying(playing && !qs.has('t'));
   load(init);
