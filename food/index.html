@@ -59,6 +59,7 @@
       <p class="kicker">Food guide</p>
       <h1>What to eat in Korea</h1>
       <p class="lede">20 regional dishes, each drawn as a live 3D ASCII model, with where to try it near the sights and a card in Korean to show when you order.</p>
+      <p class="sharebar"><button type="button" class="btn" data-share>Share this food guide ↗</button> <span class="share-status" role="status"></span></p>
     </section>
     
     <section class="nearby" style="--c:#e04b3c" aria-labelledby="h-seoul">
@@ -285,6 +286,20 @@
       </div>
       <p class="disclose">Partner offers coming soon<span data-sponsor-only hidden> (placeholder, <code>PARTNER_ID_TODO</code>)</span>. When live, we may earn a commission at no extra cost to you.</p>
     </section>
+    <section class="news" aria-labelledby="news-h">
+      <h2 id="news-h">Get the seasonal Korea guide by email</h2>
+      <p>A short note as each season starts: where it shines and the typical timing, from the same guides as this site.</p>
+      <form class="newsletter" data-newsletter novalidate>
+        <label for="nl-email">Email address</label>
+        <div class="nl-row"><input id="nl-email" type="email" autocomplete="email" inputmode="email" required>
+        <button class="btn primary" type="submit">Sign up</button></div>
+        <label class="nl-consent"><input id="nl-consent" type="checkbox" required> I agree to receive the seasonal Korea guide by email. I can unsubscribe at any time, and my address is used for nothing else.</label>
+        <p class="nl-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="disclose" data-nl-soon>Sign-up opens soon: until then this form sends nothing.<span data-sponsor-only hidden> <code>NEWSLETTER_ENDPOINT_TODO</code> · <code>PRIVACY_NOTICE_TODO</code></span></p>
+      <script src="../site-config.js"></script>
+      <script src="../newsletter.js"></script>
+    </section>
 
     <aside class="ad" data-ad-slot="food-hub" aria-label="Advertisement placeholder" hidden><span>Advertisement</span><code>AD_SLOT_TODO · food-hub</code></aside>
   </main>
@@ -307,12 +322,14 @@
       <a href="../hangul.html">Learn to read Hangul in 4 lessons</a>
       <a href="../korea.html">Home</a>
       <a href="../partners/kiosk.html">For hotels &amp; venues: Korea in ASCII Live</a>
+      <a href="../press.html">Press &amp; creator kit</a>
     </nav>
     <p>Facts marked <i>Checked</i> were compared with the linked sources on that date; details marked <span class="verify">to verify</span> are not yet confirmed. Hours, fees and closures change at short notice: always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
     <p lang="ko">방문 정보는 표시된 날짜에 출처와 대조했지만 바뀔 수 있습니다. 방문 전 VisitKorea 공식 페이지를 확인하거나 1330 관광안내전화에 문의하세요.</p>
   </footer>
   <script src="../heritage3d.js" defer></script>
   <script src="../site.js" defer></script>
+  <script src="../share.js" defer></script>
   <script src="../menu.js" defer></script>
 </body>
 </html>

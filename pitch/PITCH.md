@@ -806,3 +806,55 @@
 - [ ] 실제 CWV는 현장 데이터(CrUX/Search Console)로 확인. 위 숫자는 실험실 측정입니다.
 - [ ] 부산 지역·음식 페이지는 프레임이 45ms 안이라 단계가 안 내려가지만 메인 스레드를 약 78% 씁니다. 기준을 더 낮출지(빠른 폰도 내려갈 위험) 결정.
 - [ ] 정문 처음 5초 긴 작업(약 2.7초, 감속 4배)은 대부분 첫 모델 생성과 판단 전 1초의 최고 품질 프레임입니다. 더 줄이려면 모델 메시를 미리 만들어 두거나 워커로 옮겨야 합니다.
+
+## 성장 키트 (direction/growth-kit)
+
+`direction/launch-rc4` 위에서, 유입과 공유를 위한 도구 다섯 가지를 붙였습니다. 새 npm 의존성 없음, 외부 스크립트 없음, 상업·연락처는 모두 숨긴 자리표시자(`?sponsor=1`에서만 보임).
+
+### 1. 페이지마다 전용 OG/Twitter 카드
+- 전용 이미지가 없던 페이지에 `og.html?page=<key>` 카드 8장을 추가: `og/page-home.jpg`(korea.html), `page-map`(heritage.html), `page-places`(places/), `page-postcard`, `page-hangul`, `page-kiosk`(partners/kiosk.html), `page-press`, `page-gallery`(gallery.html은 OG 태그 자체가 없었음). 계절·음식 허브는 이미 전용 카드가 있어 그대로 둠.
+- `scripts/build-og.mjs`가 계절 카드와 페이지 카드도 그리도록 했고, `OG_ONLY=^page-`처럼 일부만 다시 그릴 수 있습니다(이번엔 page- 8장만 새로 그림, 기존 카드는 손대지 않음).
+- assert: 사이트맵의 모든 URL(77개)이 `og/` 안에 실제로 있는 og:image를 갖고, `twitter:card=summary_large_image`이며, 두 페이지가 같은 카드를 쓰지 않음.
+
+### 2. press.html: 보도·크리에이터 키트
+- 영문 한 문단 소개(복사 버튼), 핵심 수치, 모델 PNG 8종(어두운 배경·투명, 1080×1080), 워드마크 SVG(`press/wordmark.svg`), 로고(`favicon.svg`), 색상표, 임베드 안내, 사용·출처 표기 규칙(초안), 연락처(숨김 `PRESS_CONTACT_TODO`).
+- 수치는 모두 빌드가 데이터에서 셉니다: 장소 52곳·7개 지역, UNESCO 표시 18곳, 음식 20가지·음식 가이드 4개, 계절 가이드 4개, 한글 레슨 4개, 출처와 대조한 방문 정보 222칸(채워진 334칸 중).
+- 모델 PNG는 `node scripts/build-press-assets.mjs <서버주소> [chromium]`이 그립니다. 고른 8개(경복궁·화성·전주 한옥마을·하회마을·불국사·석굴암·감천문화마을·성산일출봉)는 7개 지역을 모두 덮습니다(assert). 페이지 미리보기는 PNG 대신 살아 있는 캔버스라 페이지가 무겁지 않습니다.
+- `embed.js`는 `direction/embed-widget`에만 있어 병합하지 않았고, 페이지에는 "coming soon"으로만 표시합니다. 이 브랜치에 embed.js가 생기면 링크가 켜집니다(assert가 그 전엔 링크를 막음).
+- 사이트맵에 포함, 모든 가이드 페이지 푸터와 korea.html 푸터에 "Press" 링크.
+
+### 3. 이메일 구독 폼 ("Get the seasonal Korea guide by email")
+- 위치: korea.html 푸터, 계절 페이지 4개와 계절 허브, 음식 허브. 마크업은 build-pages.js의 `newsletterBlock()` 하나이고 korea.html에는 `<!-- newsletter:start/end -->` 사이에 찍어 넣습니다.
+- 수집 안 함이 기본: `window.NEWSLETTER_ENDPOINT`(site-config.js, 지금은 빈 값)가 없으면 제출 시 "Coming soon … Nothing was sent or saved."만 보이고 네트워크 요청이 없습니다. 입력란에 `name`도 `action`도 없어서 JS가 꺼져 있어도 주소가 어디로도 가지 않습니다.
+- 엔드포인트가 설정되면: 이메일·동의 체크 검사 → POST(email, consent, source) → 완료/오류 문구. dataLayer에는 결과(`coming_soon`/`sent`/`error`)만 남고 이메일은 들어가지 않습니다(브라우저에서 확인).
+- 라벨, `autocomplete="email"`, 필수 동의 체크박스, `role="status"` 안내.
+
+### 4. 분석 이벤트 표와 UTM 공유 링크
+- `docs/analytics-events.md`(한·영): 이벤트 28개, 위치·시점·값, 이름 규칙, 바뀐 이름 목록.
+- 이름을 `snake_case` `대상_동작`으로 통일(예: `cta_start`→`hero_start_click`, `place_postcard`→`postcard_cta_click`, `copy_korean`→`text_copy`). 아직 분석 도구가 연결되지 않아 깨지는 리포트는 없습니다.
+- assert: 코드(생성 페이지, 손으로 쓴 페이지, 루트 JS)의 모든 `data-track`·`track('…')`·`event: '…'` 값이 문서 표에 있고, 표의 모든 이벤트를 코드가 실제로 보내며, 이름이 규칙(허용 동작: click/copy/share/submit/download/open/view/switch)에 맞는지. 일부러 `tileClick`을 넣어 실패하는 것도 확인.
+- `share.js`의 `shareLink(url, channel)` 하나로 공유 URL을 만듭니다: 페이지 파라미터(`?n=`, `?read=`, `?lang=`)와 `#해시`는 두고, 들어온 `utm_*`는 지우고 `utm_source=share&utm_medium=native|copy`를 붙입니다. 엽서(링크 복사·웹 공유 문구), 한글 카드(공유·링크 복사), korea.html 공유·복사 버튼이 이 함수를 씁니다. 키오스크 QR의 `utm_source=kiosk`는 그대로.
+
+### 5. 장소·음식·계절 페이지 공유 버튼
+- "Share this guide ↗": 터치 기기에 Web Share가 있으면 공유 시트, 아니면 링크 복사 + "Link copied." 안내. canonical URL을 공유하므로 주소창의 다른 UTM이 따라가지 않습니다. 장소 52, 음식 4 + 허브, 계절 4 + 허브, press에 있음.
+
+### 확인
+- `node scripts/build-pages.js`(73쪽 + 사이트맵 77개 URL), `check-hangul.js`, `romanize.test.js` 통과. 빌드를 두 번 돌려도 korea.html·press.html이 바뀌지 않음.
+- 헤드리스 Chromium(포트 8925), 콘솔 오류 0건(오류 상태 확인용으로 일부러 만든 500 응답은 제외): press(1440·390, 가로 넘침 없음, `../` 링크 없음, 다운로드 18개 모두 200), 구독 폼 상태 5가지(대기·준비 중·빈칸·완료·오류; 엔드포인트 없을 땐 POST 0건, 있을 땐 1건), 공유(데스크톱 복사 → `…/places/gyeongbokgung.html?utm_source=share&utm_medium=copy`, 모바일 웹 공유 → `utm_medium=native`, 엽서 링크는 `?n=Mia&m=bulguksa…&utm_source=share&utm_medium=copy`), 그 밖에 korea·hangul·heritage·gallery·partners/kiosk·places/·regions/busan·places/jagalchi·kiosk.
+
+| | |
+|---|---|
+| press.html 1440 | ![](screens/gk-press-desktop.png) |
+| press.html 390: 위 / 모델 / 브랜드 | ![](screens/gk-press-mobile-top.png) ![](screens/gk-press-mobile-assets-h.png) ![](screens/gk-press-mobile-brand-h.png) |
+| 새 OG 카드: 홈 / 엽서 / 한글 / 키오스크 / 보도 | ![](../og/page-home.jpg) ![](../og/page-postcard.jpg) ![](../og/page-hangul.jpg) ![](../og/page-kiosk.jpg) ![](../og/page-press.jpg) |
+| 구독 폼: 대기 / 준비 중 / 빈칸 / 완료 / 오류 | ![](screens/gk-nl-1-idle.png) ![](screens/gk-nl-2-coming-soon.png) ![](screens/gk-nl-3-invalid.png) ![](screens/gk-nl-4-sent.png) ![](screens/gk-nl-5-error.png) |
+| korea.html 푸터 폼 390 | ![](screens/gk-nl-korea-footer-mobile.png) |
+| 공유 버튼: 장소(복사됨) / 계절 390 | ![](screens/gk-share-place-desktop.png) ![](screens/gk-share-season-mobile.png) |
+
+### 사람이 해야 할 일
+- [ ] **구독**: 메일 서비스 선택, 개인정보 처리 안내문 작성, 동의 문구 법률 검토 뒤 `site-config.js`의 `NEWSLETTER_ENDPOINT`를 채우기. 그 전까지 폼은 아무것도 보내지 않습니다. 계절마다 실제로 보낼 메일 내용도 필요(폼 문구가 "각 계절 시작 때 짧은 안내"를 약속함).
+- [ ] **보도 키트**: 연락처(`PRESS_CONTACT_TODO`), 사용 조건 확정(`PRESS_TERMS_TODO`, 지금은 "Draft terms"로 표시). 소개 문단 영문 감수. 워드마크 SVG는 글꼴에 기대는 텍스트이므로 인쇄용은 아웃라인 변환 필요.
+- [ ] **임베드**: `direction/embed-widget`을 합칠 때 press.html의 "coming soon"이 `embed.html` 링크로 바뀌는지 확인(embed.js 파일이 있으면 켜짐).
+- [ ] **분석**: 도구를 고르면 `docs/analytics-events.md` 표를 그대로 이벤트 설정에 사용. 동의 배너 필요 여부 판단.
+- [ ] 실기기(iOS Safari, Android Chrome)에서 Web Share 시트와 공유 링크 확인. 테스트는 헤드리스 Chromium에서 `navigator.share`를 흉내 낸 것뿐입니다.
+- [ ] gallery.html OG 카드는 청자 모델을 씁니다. 갤러리에 지금 보이는 작품(이집트·중국·한국 5점)과 더 맞는 그림이 필요하면 바꾸기.

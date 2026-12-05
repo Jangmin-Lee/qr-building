@@ -349,3 +349,42 @@ h2 a:hover { text-decoration: underline; }
   .dish .art { height: 380px; }
   .dish .order { grid-column: 1 / -1; }
 }
+
+/* Share button (share.js) */
+.sharebar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 0; }
+.share-status { font: 600 12.5px/1.3 var(--mono); color: var(--muted); }
+
+/* Email sign-up (newsletter.js); korea.css has the same block for the home page footer */
+.news { max-width: 640px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.news h2 { font-size: clamp(20px, 2.4vw, 24px); margin-bottom: 8px; }
+.news > p { margin: 0 0 14px; color: var(--muted); }
+.newsletter label[for] { display: block; margin-bottom: 6px; font: 700 11.5px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.nl-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.nl-row input { flex: 1 1 220px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; }
+.nl-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.nl-consent input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--yellow); }
+.nl-status { min-height: 1.4em; margin: 10px 0 0; font: 600 13px/1.4 var(--mono); color: var(--text); }
+.newsletter[data-state="soon"] .nl-status { color: var(--yellow); }
+.newsletter[data-state="sent"] .nl-status { color: var(--green); }
+.newsletter[data-state="error"] .nl-status, .newsletter[data-state="invalid"] .nl-status { color: #ff8a7a; }
+
+/* Press kit (press.html) */
+.press .boiler { max-width: 70ch; }
+.pfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pfacts li { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.pfacts b { display: block; font: 800 34px/1 var(--mono); color: var(--yellow); }
+.pfacts span { display: block; margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+.passets { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.passets li { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.passets .thumb { aspect-ratio: 1; }
+.passets span { font-size: 13.5px; color: var(--muted); }
+.pbrand { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.pmark { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; font: 600 12px/1.3 var(--mono); color: var(--muted); }
+.pmark img { width: min(420px, 100%); height: auto; }
+.pmark.small img { width: 78px; image-rendering: pixelated; }
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.palette li { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center; font-size: 14px; }
+.palette i { grid-row: span 2; width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.25); }
+.palette code { font-size: 12.5px; color: var(--muted); }
+.prules { max-width: 70ch; padding-left: 20px; }
+.prules li { margin: 6px 0; }

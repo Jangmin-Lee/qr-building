@@ -296,6 +296,29 @@ function bookBlock(it, r, keys, where) {
 const adSlot = (id) => `
     <aside class="ad" data-ad-slot="${id}" aria-label="Advertisement placeholder" hidden><span>Advertisement</span><code>AD_SLOT_TODO · ${id}</code></aside>`;
 
+// share.js: Web Share on touch devices, copy-link elsewhere; the link carries utm_source=share&utm_medium=<native|copy>
+const shareBar = (what) => `<p class="sharebar"><button type="button" class="btn" data-share>Share this ${what} ↗</button> <span class="share-status" role="status"></span></p>`;
+
+// Email sign-up (newsletter.js). No action and no name attributes, so even without JS a submit sends nothing;
+// newsletter.js posts only when window.NEWSLETTER_ENDPOINT is set.
+// Also stamped into korea.html between <!-- newsletter:start --> / <!-- newsletter:end --> (prefix '').
+function newsletterBlock(prefix = '../') {
+  return `<section class="news" aria-labelledby="news-h">
+      <h2 id="news-h">Get the seasonal Korea guide by email</h2>
+      <p>A short note as each season starts: where it shines and the typical timing, from the same guides as this site.</p>
+      <form class="newsletter" data-newsletter novalidate>
+        <label for="nl-email">Email address</label>
+        <div class="nl-row"><input id="nl-email" type="email" autocomplete="email" inputmode="email" required>
+        <button class="btn primary" type="submit">Sign up</button></div>
+        <label class="nl-consent"><input id="nl-consent" type="checkbox" required> I agree to receive the seasonal Korea guide by email. I can unsubscribe at any time, and my address is used for nothing else.</label>
+        <p class="nl-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="disclose" data-nl-soon>Sign-up opens soon: until then this form sends nothing.<span data-sponsor-only hidden> <code>NEWSLETTER_ENDPOINT_TODO</code> · <code>PRIVACY_NOTICE_TODO</code></span></p>
+      <script src="${prefix}site-config.js"></script>
+      <script src="${prefix}newsletter.js"></script>
+    </section>`;
+}
+
 function card(it, i, withDesc, extra = '', href = `../places/${it.key}.html`) {
   return `<li class="card">
           <a href="${href}">
@@ -322,12 +345,14 @@ function footer() {
       <a href="../hangul.html">Learn to read Hangul in 4 lessons</a>
       <a href="../korea.html">Home</a>
       <a href="../partners/kiosk.html">For hotels &amp; venues: Korea in ASCII Live</a>
+      <a href="../press.html">Press &amp; creator kit</a>
     </nav>
     <p>Facts marked <i>Checked</i> were compared with the linked sources on that date; details marked <span class="verify">to verify</span> are not yet confirmed. Hours, fees and closures change at short notice: always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
     <p lang="ko">방문 정보는 표시된 날짜에 출처와 대조했지만 바뀔 수 있습니다. 방문 전 VisitKorea 공식 페이지를 확인하거나 1330 관광안내전화에 문의하세요.</p>
   </footer>
   <script src="../heritage3d.js" defer></script>
   <script src="../site.js" defer></script>
+  <script src="../share.js" defer></script>
   <script src="../menu.js" defer></script>
 </body>
 </html>
@@ -406,6 +431,7 @@ function placePage(it) {
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">${kind === 'object' ? 'Museum tours' : 'Tickets & tours'} →</a>
           <a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
         </div>
+        ${shareBar('guide')}
       </div>
     </section>
 
@@ -445,7 +471,7 @@ ${seasonBlock(it, r)}
       </div>
     </section>
 ${LESSON[it.key] ? `
-    <p class="learn"><a href="../hangul.html#lesson-${LESSON[it.key]}" data-track="place_hangul">Learn to read <span lang="ko">${esc(it.nameKo)}</span>: free Hangul lesson ${LESSON[it.key]} of ${HANGUL.LESSONS.length} →</a></p>
+    <p class="learn"><a href="../hangul.html#lesson-${LESSON[it.key]}" data-track="hangul_lesson_click">Learn to read <span lang="ko">${esc(it.nameKo)}</span>: free Hangul lesson ${LESSON[it.key]} of ${HANGUL.LESSONS.length} →</a></p>
 ` : ''}
     <section class="pcta" aria-labelledby="pc-h">
       <div>
@@ -453,7 +479,7 @@ ${LESSON[it.key] ? `
         <h2 id="pc-h">Make your name postcard with this landmark</h2>
         <p>Type your name: we write it in Hangul, build it out of ASCII letters and set it over this rotating ${esc(short(it))}. Download it for your Story.</p>
       </div>
-      <a class="btn primary" href="../postcard.html?m=${it.key}#make" data-track="place_postcard">Make my postcard ✉</a>
+      <a class="btn primary" href="../postcard.html?m=${it.key}#make" data-track="postcard_cta_click">Make my postcard ✉</a>
     </section>
 ${bookBlock(it, r, BOOK_BY_REGION[r.key], `place:${it.key}`)}
 ${adSlot(`place-mid-${it.key}`)}
@@ -545,7 +571,7 @@ function hubPage() {
   const url = `${SITE}/places/`;
   const title = `Korea Heritage Travel Guide: ${ITEMS.length} Places from Seoul to Jeju`;
   const desc = clip(`Palaces, temples, volcanoes and national treasures across South Korea, each with a rotating 3D ASCII model, directions in Korean for taxis and maps, and visitor tips.`, 158);
-  return `${head({ title, desc, url, image: `${SITE}/og/region-seoul.jpg` })}
+  return `${head({ title, desc, url, image: `${SITE}/og/page-places.jpg` })}
   ${topbar('all')}
   <main id="main">
   ${crumbs([['Korea', '', url]])}
@@ -671,6 +697,7 @@ function seasonPage(s) {
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="${hero.partner}" data-partner-id="PARTNER_ID_TODO" data-slot="season-hero:${s.key}">${esc(hero.title())} →</a>
           <a class="btn" href="#picks">See the ${picks.length} picks ↓</a>
         </div>
+        ${shareBar('season guide')}
       </div>
     </section>
 
@@ -698,6 +725,7 @@ ${adSlot(`season-mid-${s.key}`)}
         ${SEASONS.filter((x) => x !== s).map((x) => `<li><a href="${x.key}.html" style="--c:${x.color}"><b>${x.name}</b> <span>${esc(x.banner.en[1])}</span><small>${monthSpan(x)} →</small></a></li>`).join('\n        ')}
       </ul>
     </section>
+    ${newsletterBlock()}
   </main>
 ${footer()}`;
 }
@@ -716,6 +744,7 @@ function seasonsHub() {
       <p class="kicker">Best time to visit</p>
       <h1>Korea, season by season</h1>
       <p class="lede">The same palaces, temples and coasts change with every season. Pick yours: each guide lists the places that shine, with typical timing that varies by year.</p>
+      ${shareBar('season guide')}
     </section>
     <ul class="stiles">
       ${SEASONS.map((s) => `<li style="--c:${s.color}"><a href="${s.key}.html">
@@ -727,6 +756,7 @@ function seasonsHub() {
       </a></li>`).join('\n      ')}
     </ul>
 ${calendar(null)}
+    ${newsletterBlock()}
 ${adSlot('seasons-hub')}
   </main>
 ${footer()}`;
@@ -764,7 +794,7 @@ function partnersPage() {
     ['Let it load once.', 'After the first load the loop makes no further network requests, so a weak lobby connection does not stall it. A browser restart needs the network again.'],
     ['Leave it running.', 'The layout drifts a few pixels over minutes against burn-in, and a touched card closes itself after 60 seconds without input.'],
   ];
-  return `${head({ title, desc, url, image: `${SITE}/og/gyeongbokgung.jpg` })}
+  return `${head({ title, desc, url, image: `${SITE}/og/page-kiosk.jpg` })}
   ${topbar('')}
   <main id="main" class="partners">
     <section class="hero">
@@ -866,7 +896,7 @@ function eatNearby(it, r) {
       <ol class="grid">
         ${list.map((d, i) => card(d, i, d.gloss, `<span class="when">${esc(d.where.area)}${nearTag(d)}</span>`, `../food/${r.key}.html#${d.key}`)).join('\n        ')}
       </ol>
-      <p><a class="more" href="../food/${r.key}.html" data-track="place_food">What to eat in ${esc(r.nameEn)}: ${dishesIn(r.key).length} local dishes →</a></p>
+      <p><a class="more" href="../food/${r.key}.html" data-track="food_guide_click">What to eat in ${esc(r.nameEn)}: ${dishesIn(r.key).length} local dishes →</a></p>
     </section>`;
 }
 // region page: the region's dishes
@@ -880,7 +910,7 @@ function eatBlock(r) {
       <ol class="grid hub">
         ${list.map((d, i) => card(d, i, d.gloss, '', `../food/${r.key}.html#${d.key}`)).join('\n        ')}
       </ol>
-      <p><a class="more" href="../food/${r.key}.html" data-track="region_food">${list.length} local dishes and where to try them →</a></p>
+      <p><a class="more" href="../food/${r.key}.html" data-track="food_guide_click">${list.length} local dishes and where to try them →</a></p>
     </section>`;
 }
 
@@ -947,6 +977,7 @@ function foodPage(r) {
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food-hero:${r.key}">${esc(r.nameEn)} food tours →</a>
           <a class="btn" href="../regions/${r.key}.html">Things to do in ${esc(r.nameEn)}</a>
         </div>
+        ${shareBar('food guide')}
       </div>
     </section>
 
@@ -984,6 +1015,7 @@ function foodHub() {
       <p class="kicker">Food guide</p>
       <h1>What to eat in Korea</h1>
       <p class="lede">${FOOD.length} regional dishes, each drawn as a live 3D ASCII model, with where to try it near the sights and a card in Korean to show when you order.</p>
+      ${shareBar('food guide')}
     </section>
     ${FOOD_RS.map((r) => `
     <section class="nearby" style="--c:${COLOR[r.key]}" aria-labelledby="h-${r.key}">
@@ -994,10 +1026,116 @@ function foodHub() {
       </ol>
     </section>`).join('')}
 ${bookBlock({ key: 'korea', nameEn: 'Korea' }, { nameEn: 'Korea' }, ['foodtour', 'cooking'], 'food:hub')}
+    ${newsletterBlock()}
 ${adSlot('food-hub')}
   </main>
 ${footer()}`;
 }
+
+// ---------------------------------------------------------------------------
+// Press & creator kit (press.html, at the root). Every number is counted from the data files here.
+// Model renders: scripts/build-press-assets.mjs -> press/models/<key>-<dark|transparent>.png
+// ---------------------------------------------------------------------------
+const PRESS_MODELS = fs.existsSync(path.join(ROOT, 'press/models')) ? [...new Set(fs.readdirSync(path.join(ROOT, 'press/models')).map((f) => f.replace(/-(dark|transparent)\.png$/, '')))] : [];
+const PALETTE = [['Red', '#d9473a'], ['Green', '#3fa36a'], ['Blue', '#3b7cc4'], ['Yellow', '#e8b23a'], ['Cream', '#f2efe6'], ['Background', '#05060a'], ['Text', '#ece9e2'], ['Muted', '#a3a092']];
+// embed.js exists only on direction/embed-widget (not merged): shown as "coming soon" until the file is here
+const HAS_EMBED = fs.existsSync(path.join(ROOT, 'embed.js'));
+function pressFacts() {
+  const filled = ITEMS.flatMap((it) => FIELDS.filter((f) => CONTENT[it.key][f] != null).map((f) => !doubted(CONTENT[it.key], f)));
+  return [
+    [ITEMS.length, `heritage places and treasures, each a rotating 3D ASCII model, across ${REGIONS.length} regions (${REGIONS.map((r) => r.nameEn).join(', ')})`],
+    [ITEMS.filter((it) => it.unesco).length, 'of them marked as part of a UNESCO World Heritage Site in the site data'],
+    [FOOD.length, `regional dishes in ${FOOD_RS.length} food guides, each with its own 3D model and a card in Korean for ordering`],
+    [SEASONS.length, 'season guides with typical timing, plus a month-by-month calendar'],
+    [HANGUL.LESSONS.length, 'short Hangul lessons that end by reading a landmark\'s name'],
+    [filled.filter(Boolean).length, `visitor facts (hours, fees, transport, tips) compared with linked sources, of ${filled.length} filled in; the rest are marked “to verify”`],
+  ];
+}
+function pressPage() {
+  const url = `${SITE}/press.html`;
+  const title = `Press & Creator Kit | ${BRAND}`;
+  const desc = `About ${BRAND}: a one-paragraph description, key facts, 3D ASCII model renders, the wordmark and colour palette, and how to credit.`;
+  const json = ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, about: { '@type': 'WebSite', name: BRAND, url: `${SITE}/korea.html` } });
+  const boiler = `${BRAND} is a free travel guide to South Korea in which every palace, temple, volcano and national treasure is drawn as a rotating 3D model made of text characters. It covers ${ITEMS.length} places in ${REGIONS.length} regions, from Seoul to Jeju, with visitor facts checked against official sources, the Korean name to show a taxi driver, regional food guides, season guides, a name-in-Hangul postcard maker and ${HANGUL.LESSONS.length} short lessons in reading Hangul. It runs in any browser: no app, no sign-in.`;
+  const name = (k) => (ITEMS.find((x) => x.key === k) || {}).nameEn || k;
+  return `${head({ title, desc, url, image: `${SITE}/og/page-press.jpg` })}
+  ${topbar('')}
+  <main id="main" class="press">
+  ${crumbs([['Korea', '../places/', `${SITE}/places/`], ['Press', '', url]])}
+  ${json}
+    <section class="hubhead">
+      <p class="kicker">Press &amp; creator kit</p>
+      <h1>${BRAND}</h1>
+      <p class="nameko" lang="ko">텍스트로 그린 한국</p>
+      ${shareBar('kit')}
+    </section>
+
+    <section aria-labelledby="about-h">
+      <p class="kicker">Boilerplate · English</p>
+      <h2 id="about-h">About ${BRAND}</h2>
+      <p class="lede boiler">${esc(boiler)}</p>
+      <button type="button" class="btn" data-copy="${esc(boiler)}">Copy paragraph</button>
+    </section>
+
+    <section aria-labelledby="facts-h">
+      <p class="kicker">Counted from the site data on ${today}</p>
+      <h2 id="facts-h">Key facts</h2>
+      <ul class="pfacts">
+        ${pressFacts().map(([n, t]) => `<li><b>${n}</b> <span>${esc(t)}</span></li>`).join('\n        ')}
+      </ul>
+      <p class="disclose">Built as plain HTML, CSS and JavaScript with no framework and no third-party scripts. Guide pages are generated from data files; facts change, so please link to the guide pages rather than copying hours or prices.</p>
+    </section>
+
+    <section aria-labelledby="assets-h">
+      <p class="kicker">Downloads</p>
+      <h2 id="assets-h">${PRESS_MODELS.length} signature models</h2>
+      <p>1080 × 1080 PNG renders, one or more per region, on the site's dark background or transparent.</p>
+      <ul class="passets">
+        ${PRESS_MODELS.map((k) => `<li>
+          <canvas class="thumb" data-model="${k}" width="320" height="320" role="img" aria-label="${esc(name(k))} as a live 3D ASCII model (preview of the PNG)"></canvas>
+          <b>${esc(name(k))}</b>
+          <span><a href="press/models/${k}-dark.png" download>Dark PNG</a> · <a href="press/models/${k}-transparent.png" download>Transparent PNG</a></span>
+        </li>`).join('\n        ')}
+      </ul>
+    </section>
+
+    <section aria-labelledby="brand-h">
+      <p class="kicker">Brand</p>
+      <h2 id="brand-h">Wordmark, logo and colours</h2>
+      <div class="pbrand">
+        <a class="pmark" href="press/wordmark.svg" download><img src="press/wordmark.svg" width="640" height="120" alt="Korea in ASCII wordmark"><span>Wordmark · SVG</span></a>
+        <a class="pmark small" href="favicon.svg" download><img src="favicon.svg" width="96" height="96" alt="Korea in ASCII logo: a pixel gate under a dancheong stripe"><span>Logo · SVG</span></a>
+      </div>
+      <ul class="palette">
+        ${PALETTE.map(([n, c]) => `<li><i style="background:${c}" aria-hidden="true"></i><b>${n}</b> <code>${c}</code></li>`).join('\n        ')}
+      </ul>
+      <p class="disclose">The five logo colours are the dancheong stripe used across the site. Region accents on the map: ${REGIONS.map((r) => `${r.nameEn} <code>${COLOR[r.key]}</code>`).join(', ')}.</p>
+    </section>
+
+    <section aria-labelledby="embed-h">
+      <p class="kicker">For creators</p>
+      <h2 id="embed-h">Embed a live model</h2>
+      ${HAS_EMBED ? '<p><a class="btn" href="embed.html">Get the embed snippet →</a></p>' : '<p>A copy-and-paste snippet that puts a rotating model on your own page: <b>coming soon</b>.</p>'}
+      <p>Until then, link to any guide page or <a href="postcard.html">make a name postcard</a>: every page has a share link.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="use-h">
+      <p class="kicker">Draft terms, to be confirmed before launch</p>
+      <h2 id="use-h">Using these assets</h2>
+      <ul class="prules">
+        <li>Use the renders, the wordmark and screenshots of the site in articles, reviews, videos and posts about ${BRAND} or about travel in Korea.</li>
+        <li>Credit “${BRAND}” and link to <code>${SITE.replace(/^https?:\/\//, '')}</code> where the format allows.</li>
+        <li>Keep the renders whole: crop and resize, but do not redraw, recolour or add other logos to them.</li>
+        <li>Do not use the wordmark or renders to suggest that ${BRAND} endorses you, or on products for sale (prints, merchandise).</li>
+        <li>Opening hours, fees and transport change: link to the guide page instead of copying them.</li>
+      </ul>
+      <p class="disclose">Press contact: coming soon<span data-sponsor-only hidden> (<code>PRESS_CONTACT_TODO</code>, <code>PRESS_TERMS_TODO</code>: confirm licence wording)</span>.</p>
+    </section>
+  </main>
+${footer()}`;
+}
+// press.html lives at the root, the shared parts link one level up
+const atRoot = (html) => html.replace(/(href|src)="\.\.\//g, '$1="');
 
 // ---------------------------------------------------------------------------
 // Self-check, then write
@@ -1208,8 +1346,9 @@ write('partners/kiosk.html', partnersPage());
 for (const r of FOOD_RS) write(`food/${r.key}.html`, foodPage(r));
 write('food/index.html', foodHub());
 write('index.html', rootPage());
+write('press.html', atRoot(pressPage()));
 
-const locs = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'places/', 'seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`), 'food/', ...FOOD_RS.map((r) => `food/${r.key}.html`), ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`), 'partners/kiosk.html'];
+const locs = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'places/', 'seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`), 'food/', ...FOOD_RS.map((r) => `food/${r.key}.html`), ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`), 'partners/kiosk.html', 'press.html'];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locs.map((l) => `  <url><loc>${SITE}/${l}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
@@ -1233,14 +1372,14 @@ const koreaHero = (html) => {
   const s = seasonOfMonth(new Date().getMonth() + 1), [name, line] = s.banner.en;
   const out = html
     .replace(/(<div class="lang" role="group" aria-label="Language">)[\s\S]*?(<\/div>)/, (m, a, b) => a + i18n.I18N.langs.map(([c, label]) => `<button type="button" data-lang="${c}" lang="${c === 'zh' ? 'zh-Hans' : c}"${c === 'en' ? ' aria-pressed="true"' : ''}>${label}</button>`).join('') + b)
-    .replace(/<a class="season-now"[^>]*>[\s\S]*?<\/a>/, () => `<a class="season-now" id="season-now" href="seasons/${s.key}.html" data-track="season_banner" style="--sc: ${s.color};"><i aria-hidden="true">${esc(s.icon)}</i> <b>${esc(name)}</b> <span>${esc(line)}</span> <u>${esc(i18n.I18N.ui.en.season_cta)} →</u></a>`)
+    .replace(/<a class="season-now"[^>]*>[\s\S]*?<\/a>/, () => `<a class="season-now" id="season-now" href="seasons/${s.key}.html" data-track="season_banner_click" style="--sc: ${s.color};"><i aria-hidden="true">${esc(s.icon)}</i> <b>${esc(name)}</b> <span>${esc(line)}</span> <u>${esc(i18n.I18N.ui.en.season_cta)} →</u></a>`)
     .replace(/<span id="live-name">[^<]*<\/span>/, () => `<span id="live-name">${esc(heroFirst.nameEn)} · ${heroFirst.nameKo}</span>`);
   assert(/data-lang="ko"/.test(out) && /class="season-now"[^>]*--sc/.test(out) && out.includes(`<span id="live-name">${esc(heroFirst.nameEn)}`), 'korea.html: hero placeholders for CLS not stamped');
   return out;
 };
 for (const f of STATIC) {
   let html = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(STAMP, `$1${SITE}`);
-  if (f === 'korea.html') html = koreaHero(html);
+  if (f === 'korea.html') html = koreaHero(html).replace(/(<!-- newsletter:start[^>]*-->)[\s\S]*?(\n *<!-- newsletter:end -->)/, (m, a, b) => `${a}\n    ${newsletterBlock('')}${b}`);
   if (NOINDEX.includes(f)) assert(html.includes('<meta name="robots" content="noindex">') && html.includes(`<meta property="og:url" content="${SITE}/${f}">`) && !locs.includes(f), `${f}: internal page must be noindex with og:url and stay out of the sitemap`);
   else assert(html.includes(`<link rel="canonical" href="${SITE}/${f}">`), `${f}: no canonical link to stamp`);
   assert(html.includes('<link rel="icon" href="favicon.svg"'), `${f}: no favicon`);
@@ -1252,6 +1391,61 @@ assert(!/_TODO/.test(visibleText('<p>a<span data-sponsor-only hidden> <code>X_TO
 for (const f of [...out, ...STATIC.filter((x) => !NOINDEX.includes(x)), 'kiosk.html']) {
   const leak = visibleText(fs.readFileSync(path.join(ROOT, f), 'utf8')).match(/\w*_TODO\w*/);
   assert(!leak, `${f}: placeholder token visible to visitors: ${leak && leak[0]}`);
+}
+// growth kit: every indexable page has its own social card, share links carry UTM, sign-up never posts without an endpoint
+const ogSeen = new Map();
+for (const l of locs) {
+  const f = l.endsWith('/') ? `${l}index.html` : l, html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const img = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || '';
+  assert(img.startsWith(`${SITE}/og/`) && fs.existsSync(path.join(ROOT, img.slice(SITE.length + 1))), `${f}: og:image missing or no such file (${img}); node scripts/build-og.mjs`);
+  assert(html.includes('<meta name="twitter:card" content="summary_large_image">'), `${f}: twitter:card must be summary_large_image`);
+  assert(!ogSeen.has(img), `${f}: og:image ${img} is already the card of ${ogSeen.get(img)}`);
+  ogSeen.set(img, f);
+}
+const swin = {};
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'share.js'), 'utf8'), { window: swin, document: { addEventListener() {} }, URL });
+assert.strictEqual(swin.shareLink(`${SITE}/postcard.html?n=Mia&m=bulguksa&utm_source=kiosk&utm_campaign=x#make`, 'copy'), `${SITE}/postcard.html?n=Mia&m=bulguksa&utm_source=share&utm_medium=copy#make`, 'shareLink: keeps params and hash, replaces utm_*');
+assert.strictEqual(swin.shareLink(`${SITE}/seasons/winter.html`, 'native'), `${SITE}/seasons/winter.html?utm_source=share&utm_medium=native`);
+for (const f of ['postcard.js', 'hangul.js', 'korea.js']) {
+  const js = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  assert(/shareLink\([^;]*'native'\)|challengeUrl\(k, 'native'\)/.test(js) && /shareLink\([^;]*'copy'\)|channel = 'copy'/.test(js), `${f}: share links must go through shareLink (native + copy)`);
+}
+for (const f of ['postcard.html', 'hangul.html', 'korea.html']) assert(/<script src="share\.js"( defer)?><\/script>[\s\S]*<script src="(postcard|hangul|korea)\.js"/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), `${f}: share.js must load before the page script`);
+for (const f of out.filter((x) => /^(places\/(?!index)|food\/|seasons\/)/.test(x))) {
+  const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  assert(html.includes('data-share') && html.includes('src="../share.js"') && !/<script[^>]+src="https?:/.test(html), `${f}: share button / share.js missing, or a third-party script`);
+}
+const NL_PAGES = ['korea.html', 'food/index.html', 'seasons/index.html', ...SEASONS.map((s) => `seasons/${s.key}.html`)];
+for (const f of [...out, ...STATIC]) {
+  const html = fs.readFileSync(path.join(ROOT, f), 'utf8'), form = (html.match(/<form class="newsletter"[\s\S]*?<\/form>/) || [''])[0];
+  assert.strictEqual(!!form, NL_PAGES.includes(f), `${f}: newsletter form expected only on ${NL_PAGES.join(', ')}`);
+  if (form) assert(!/\b(action|name)=/.test(form) && /type="email"[^>]*required/.test(form) && /type="checkbox"[^>]*required>[^<]*I agree/.test(form) && /<label for="nl-email">/.test(form) && html.includes('newsletter.js"></script>'), `${f}: newsletter form must have no action/name (nothing sent without JS), a labelled email, a consent box and newsletter.js`);
+}
+{
+  const js = fs.readFileSync(path.join(ROOT, 'newsletter.js'), 'utf8');
+  assert(/if \(!endpoint\) \{[^}]*return; \}/.test(js) && !/fetch\(/.test(js.split('if (!endpoint)')[0]) && !/dataLayer[^\n]*email/.test(js), 'newsletter.js: must return before any fetch when NEWSLETTER_ENDPOINT is unset, and never send the address to dataLayer');
+}
+// analytics: every event name in the code is in docs/analytics-events.md and vice versa, all snake_case object_action
+const DOC_EVENTS = new Set([...fs.readFileSync(path.join(ROOT, 'docs/analytics-events.md'), 'utf8').matchAll(/^\| `([a-z_]+)` \|/gm)].map((m) => m[1]));
+const EVENT_FILES = [...new Set([...out, ...STATIC, ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.js'))])];
+const USED_EVENTS = new Map();
+for (const f of EVENT_FILES) for (const m of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/data-track="([^"$]+)"|\btrack\('([^']+)'|\bevent: '([^']+)'/g)) USED_EVENTS.set(m[1] || m[2] || m[3], f);
+assert(USED_EVENTS.size >= 20, `analytics: only ${USED_EVENTS.size} events found, scanner broken?`);
+for (const [e, f] of USED_EVENTS) {
+  assert(/^[a-z]+(_[a-z]+)*_(click|copy|share|submit|download|open|view|switch)$/.test(e), `${f}: event "${e}" is not snake_case object_action`);
+  assert(DOC_EVENTS.has(e), `${f}: event "${e}" is not documented in docs/analytics-events.md`);
+}
+assert.deepStrictEqual([...DOC_EVENTS].filter((e) => !USED_EVENTS.has(e)), [], 'docs/analytics-events.md lists events no code sends');
+// press kit: 8 renders in both backgrounds, every region represented, counts from data, embed only once embed.js exists
+{
+  const html = fs.readFileSync(path.join(ROOT, 'press.html'), 'utf8');
+  assert.strictEqual(PRESS_MODELS.length, 8, 'press/models: run scripts/build-press-assets.mjs (8 models)');
+  for (const k of PRESS_MODELS) for (const bg of ['dark', 'transparent']) assert(fs.existsSync(path.join(ROOT, `press/models/${k}-${bg}.png`)) && ITEMS.some((x) => x.key === k), `press/models/${k}-${bg}.png missing or unknown model`);
+  assert(REGIONS.every((r) => PRESS_MODELS.some((k) => ITEMS.find((x) => x.key === k).region === r.key)), 'press: signature models must cover every region');
+  assert(fs.existsSync(path.join(ROOT, 'press/wordmark.svg')) && html.includes('href="press/wordmark.svg"') && html.includes('href="favicon.svg"'), 'press: wordmark / logo');
+  assert(!/(href|src)="\.\.\//.test(html) && html.includes('<link rel="stylesheet" href="site.css">'), 'press.html: paths must be root-relative');
+  assert(html.includes(`<b>${ITEMS.length}</b>`) && html.includes(`<b>${FOOD.length}</b>`) && html.includes(`${REGIONS.length} regions`), 'press: counts');
+  assert(HAS_EMBED || !/embed\.(js|html)"/.test(html), 'press: links embed before embed.js exists');
 }
 const filled = ITEMS.flatMap((it) => FIELDS.filter((f) => CONTENT[it.key][f] != null).map((f) => doubted(CONTENT[it.key], f)));
 console.log(`facts: ${filled.filter((d) => !d).length} checked, ${filled.filter(Boolean).length} to verify, ${ITEMS.length * FIELDS.length - filled.length} with no data (of ${ITEMS.length * FIELDS.length} fields)`);

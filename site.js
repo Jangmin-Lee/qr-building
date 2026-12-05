@@ -107,7 +107,7 @@
     const b = e.target.closest('[data-copy]');
     if (b) {
       b.dataset.label = b.dataset.label || b.textContent; // taxi cards say 'Copy Korean name', order cards 'Copy Korean'
-      (window.dataLayer = window.dataLayer || []).push({ event: 'copy_korean', text: b.dataset.copy, page: location.pathname });
+      (window.dataLayer = window.dataLayer || []).push({ event: 'text_copy', text: b.dataset.copy, page: location.pathname });
       try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; } catch { b.textContent = b.dataset.copy; }
       setTimeout(() => { b.textContent = b.dataset.label; }, 1800);
       return;

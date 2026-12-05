@@ -375,7 +375,7 @@
   function shareUrl() {
     const p = new URLSearchParams({ n: st.latin || DEMO, m: st.key, s: st.theme, f: st.fmt });
     if (st.override) p.set('h', st.hangul);
-    return `${PAGE_URL}?${p}`;
+    return shareLink(`${PAGE_URL}?${p}`, 'copy'); // share.js: + utm_source=share&utm_medium=copy
   }
   $('download').addEventListener('click', async () => {
     statusEl.textContent = 'Rendering 1080 px PNG…';
@@ -394,7 +394,7 @@
   shareBtn.addEventListener('click', async () => {
     try {
       const file = new File([await exportBlob()], fileName(), { type: 'image/png' });
-      await navigator.share({ files: [file], title: 'My name in Korean', text: `My name in Korean is ${st.hangul}. Make yours: ${PAGE_URL}` });
+      await navigator.share({ files: [file], title: 'My name in Korean', text: `My name in Korean is ${st.hangul}. Make yours: ${shareLink(PAGE_URL, 'native')}` });
       track('postcard_share', { key: st.key, theme: st.theme, fmt: st.fmt });
     } catch (e) { if (e.name !== 'AbortError') statusEl.textContent = 'Sharing is not available here; use Download instead.'; }
   });
@@ -402,16 +402,16 @@
     const url = shareUrl();
     try { await navigator.clipboard.writeText(url); statusEl.textContent = 'Link copied. Anyone who opens it sees your postcard.'; }
     catch { statusEl.textContent = url; }
-    track('postcard_link', { key: st.key });
+    track('postcard_link_copy', { key: st.key });
   });
 
   // print upsell + affiliate placeholders
   const dlg = $('checkout');
   document.querySelectorAll('[data-checkout]').forEach((b) => b.addEventListener('click', () => {
-    track('print_intent', { product: b.dataset.checkout, key: st.key });
+    track('print_click', { product: b.dataset.checkout, key: st.key });
     if (dlg.showModal) dlg.showModal(); else alert('Printing is not connected yet.');
   }));
-  document.querySelectorAll('[data-affiliate]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); track('affiliate_intent', { partner: a.dataset.affiliate, key: st.key }); }));
+  document.querySelectorAll('[data-affiliate]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); track('affiliate_click', { partner: a.dataset.affiliate, key: st.key }); }));
 
   function updateMocks() {
     document.querySelectorAll('[data-mock]').forEach((c) => {
@@ -445,7 +445,7 @@
     setName(nameEl.value);
     $('make').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     nameEl.focus({ preventScroll: true });
-    track('quick_start', {});
+    track('postcard_quickstart_submit', {});
   });
 
   const EXAMPLES = [
@@ -475,7 +475,7 @@
   const sharedName = (q.get('n') || '').slice(0, 24), sharedH = (q.get('h') || '').replace(/[^가-힣 ]/g, '').slice(0, 12);
   nameEl.value = sharedName;
   setName(sharedName, sharedH || null);
-  if (sharedName) { $('shared').hidden = false; track('shared_open', { key: st.key }); }
+  if (sharedName) { $('shared').hidden = false; track('postcard_shared_open', { key: st.key }); }
 
   const start = () => { sizePreview(); drawExamples(); updateMocks(); requestAnimationFrame(loop); };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);

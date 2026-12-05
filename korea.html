@@ -11,7 +11,7 @@
   <meta property="og:description" content="52 Korean treasures as rotating 3D ASCII sculptures. Scroll from Seoul to Jeju.">
   <link rel="canonical" href="https://korea-in-ascii.example/korea.html">
   <meta property="og:url" content="https://korea-in-ascii.example/korea.html">
-  <meta property="og:image" content="https://korea-in-ascii.example/og/gyeongbokgung.jpg">
+  <meta property="og:image" content="https://korea-in-ascii.example/og/page-home.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/korea.html?lang=en">
   <link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/korea.html?lang=ja">
@@ -47,13 +47,13 @@
       <div class="scan" aria-hidden="true"></div>
       <div class="hero-copy">
         <!-- current season: stamped for the build month by scripts/build-pages.js (no layout shift), re-picked by date in korea.js -->
-        <a class="season-now" id="season-now" href="seasons/winter.html" data-track="season_banner" style="--sc: #9cc7ee;"><i aria-hidden="true">*</i> <b>Winter in Korea</b> <span>Snow on Hallasan and the first sunrise.</span> <u>Season guide →</u></a>
+        <a class="season-now" id="season-now" href="seasons/winter.html" data-track="season_banner_click" style="--sc: #9cc7ee;"><i aria-hidden="true">*</i> <b>Winter in Korea</b> <span>Snow on Hallasan and the first sunrise.</span> <u>Season guide →</u></a>
         <p class="eyebrow" data-i18n="hero_eyebrow">An interactive atlas · 7 regions · 52 treasures</p>
         <h1 id="hero-title" data-i18n-html="hero_title">Korea,<br><em>drawn in text.</em></h1>
         <p class="lead" data-i18n="hero_lead">Palaces, pagodas and a volcanic island, rebuilt as rotating 3D sculptures made only of characters. Scroll to travel from Seoul to Jeju.</p>
         <div class="ctas">
-          <a class="btn primary" href="#story" data-track="cta_start"><span data-i18n="hero_cta">Start the journey</span> <span aria-hidden="true">↓</span></a>
-          <a class="btn" href="heritage.html" data-track="cta_atlas"><span data-i18n="hero_cta2">Open the atlas</span> <span aria-hidden="true">→</span></a>
+          <a class="btn primary" href="#story" data-track="hero_start_click"><span data-i18n="hero_cta">Start the journey</span> <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="heritage.html" data-track="hero_atlas_click"><span data-i18n="hero_cta2">Open the atlas</span> <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <p class="sponsor-tag" data-sponsor="SPONSOR_TODO" hidden><span data-i18n="presented">Presented by</span> <b>SPONSOR_TODO</b></p>
@@ -83,9 +83,9 @@
       <h2 id="share-title" data-i18n="share_title">Send Korea to a friend.</h2>
       <p data-i18n="share_body"></p>
       <div class="ctas">
-        <button id="share" type="button" class="btn primary" data-track="share"><span data-i18n="share_btn">Share</span> <span aria-hidden="true">↗</span></button>
-        <button id="copy" type="button" class="btn" data-track="copy"><span data-i18n="copy_btn">Copy link</span></button>
-        <a class="btn" href="postcard.html" data-track="share_postcard"><span data-i18n="share_card">Make your name postcard</span> <span aria-hidden="true">✉</span></a>
+        <button id="share" type="button" class="btn primary" data-track="share_button_click"><span data-i18n="share_btn">Share</span> <span aria-hidden="true">↗</span></button>
+        <button id="copy" type="button" class="btn" data-track="link_copy_click"><span data-i18n="copy_btn">Copy link</span></button>
+        <a class="btn" href="postcard.html" data-track="postcard_cta_click"><span data-i18n="share_card">Make your name postcard</span> <span aria-hidden="true">✉</span></a>
         <span id="copied" class="copied" role="status"></span>
       </div>
     </section>
@@ -95,13 +95,29 @@
       <p class="eyebrow" id="sponsor-title" data-i18n="sponsor_kicker">Presented by</p>
       <div class="sponsor-logo" role="img" aria-label="Sponsor logo placeholder">SPONSOR_TODO</div>
       <p data-i18n="sponsor_body"></p>
-      <a class="btn" href="mailto:PARTNER_CONTACT_TODO?subject=Korea%20in%20ASCII%20partnership" data-track="sponsor_contact"><span data-i18n="sponsor_cta">Become a presenting partner</span> <span aria-hidden="true">→</span></a>
+      <a class="btn" href="mailto:PARTNER_CONTACT_TODO?subject=Korea%20in%20ASCII%20partnership" data-track="sponsor_contact_click"><span data-i18n="sponsor_cta">Become a presenting partner</span> <span aria-hidden="true">→</span></a>
     </section>
   </main>
 
   <footer class="foot">
     <div class="dancheong" aria-hidden="true"></div>
-    <p><b>KOREA/ASCII</b> · <a href="heritage.html" data-i18n="nav_atlas">Atlas</a> · <a href="places/" data-i18n="nav_guide">Guide</a> · <a href="seasons/" data-i18n="nav_seasons">Seasons</a> · <a href="postcard.html" data-i18n="nav_postcard">Postcard</a> · <a href="hangul.html" data-i18n="nav_hangul">Learn Hangul</a> · <a href="gallery.html">Gallery</a></p>
+    <!-- newsletter:start (stamped by scripts/build-pages.js: edit newsletterBlock there) -->
+    <section class="news" aria-labelledby="news-h">
+      <h2 id="news-h">Get the seasonal Korea guide by email</h2>
+      <p>A short note as each season starts: where it shines and the typical timing, from the same guides as this site.</p>
+      <form class="newsletter" data-newsletter novalidate>
+        <label for="nl-email">Email address</label>
+        <div class="nl-row"><input id="nl-email" type="email" autocomplete="email" inputmode="email" required>
+        <button class="btn primary" type="submit">Sign up</button></div>
+        <label class="nl-consent"><input id="nl-consent" type="checkbox" required> I agree to receive the seasonal Korea guide by email. I can unsubscribe at any time, and my address is used for nothing else.</label>
+        <p class="nl-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="disclose" data-nl-soon>Sign-up opens soon: until then this form sends nothing.<span data-sponsor-only hidden> <code>NEWSLETTER_ENDPOINT_TODO</code> · <code>PRIVACY_NOTICE_TODO</code></span></p>
+      <script src="site-config.js"></script>
+      <script src="newsletter.js"></script>
+    </section>
+    <!-- newsletter:end -->
+    <p><b>KOREA/ASCII</b> · <a href="heritage.html" data-i18n="nav_atlas">Atlas</a> · <a href="places/" data-i18n="nav_guide">Guide</a> · <a href="seasons/" data-i18n="nav_seasons">Seasons</a> · <a href="postcard.html" data-i18n="nav_postcard">Postcard</a> · <a href="hangul.html" data-i18n="nav_hangul">Learn Hangul</a> · <a href="gallery.html">Gallery</a> · <a href="press.html">Press</a></p>
     <p class="small" data-i18n="foot_data"></p>
   </footer>
 
@@ -109,6 +125,7 @@
   <script src="data/i18n.js" defer></script>
   <script src="data/seasons.js" defer></script>
   <script src="heritage3d.js" defer></script>
+  <script src="share.js" defer></script>
   <script src="korea.js" defer></script>
   <script src="menu.js" defer></script>
 </body>
