@@ -611,7 +611,8 @@ function seasonBlock(it, r) {
       <ul class="slist">
         ${SEASONS.map((s) => {
           const ps = it ? picksOf(s).filter((p) => p.it === it) : picksOf(s, r.key);
-          const body = !ps.length ? `<span>${esc(s.banner.en[1])}</span>`
+          // no pick here this season: a neutral line, not the national banner copy ("Snow on Hallasan" on a Jeonju page)
+          const body = !ps.length ? `<span>No ${s.name.toLowerCase()} highlight listed for ${esc(where)}; see where Korea shines this season.</span>`
             : it ? `<span class="when">${esc(ps[0].when)}</span><span>${esc(ps[0].why)}</span>`
             : `<span>${ps.map((p) => esc(short(p.it))).join(' · ')}</span>`;
           const tag = !ps.length ? 'Season guide' : it ? 'A good time to go' : `${ps.length} highlight${ps.length > 1 ? 's' : ''} here`;
@@ -1093,6 +1094,8 @@ assert(!ownSources(CONTENT.seokguram, 'admission').some((u) => u.includes('vcont
 for (const k of ['moonjar', 'crown']) assert(/1 January/.test(SEASONS.find((s) => s.key === 'winter').picks.find(([p]) => p === k)[2]), `winter ${k}: 1 January closure missing`);
 assert(placePage(ITEMS.find((x) => x.key === 'bulguksa')).includes('class="lit"'), 'place page: best-season block not lit for a pick');
 assert(regionPage(REGIONS[0]).includes('../seasons/winter.html'), 'region page: no season links');
+// a season card with no pick for the page shows a neutral line, never another region's banner copy
+assert(!regionPage(REGIONS.find((r) => r.key === 'jeonju')).includes('Snow on Hallasan'), 'region page: national season copy on a region card');
 // Hallasan: seasonal copy and the place page say the same thing as the sourced data (summit trails need a reservation)
 const winterHtml = seasonPage(SEASONS.find((s) => s.key === 'winter')), hallaHtml = placePage(ITEMS.find((x) => x.key === 'hallasan'));
 assert(/Seongpanak[^.<]*Gwaneumsa[^.<]*require/.test(winterHtml) && /Seongpanak[^.<]*Gwaneumsa[^.<]*require/.test(hallaHtml) && !/may need (an advance )?reservation/.test(winterHtml + hallaHtml + JSON.stringify(ACCESS)), 'hallasan: reservation wording differs between pages');

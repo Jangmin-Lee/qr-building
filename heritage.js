@@ -53,9 +53,11 @@
       hero: mobile
         ? { x: 12, y: H * 0.14, w: W - 24, h: H * 0.42 }
         : { x: W * 0.05, y: H * 0.1, w: W * 0.9, h: H * 0.56 },
-      map: { x: 0, y: H * 0.03, w: W, h: H * 0.94 },
+      // phones: the map box is wider than the screen; the fit allows for a full turn, but the map only sways, so it fills the width
+      map: mobile ? { x: -W * 0.15, y: H * 0.03, w: W * 1.3, h: H * 0.94 } : { x: 0, y: H * 0.03, w: W, h: H * 0.94 },
       // where the focused region lands, and how big (px radius)
-      focus: mobile ? { x: W * 0.5, y: H * 0.26, r: W * 0.2 } : { x: W * 0.3, y: H * 0.52, r: Math.min(W, H) * 0.17 },
+      // desktop: a little above centre, so tall plateaus (Jeonju) end above the pager dots
+      focus: mobile ? { x: W * 0.5, y: H * 0.26, r: W * 0.2 } : { x: W * 0.3, y: H * 0.4, r: Math.min(W, H) * 0.17 },
     });
     cueEl.textContent = mobile ? 'tap' : 'click';
     canvas.width = Math.round(W * dpr);
@@ -65,6 +67,7 @@
     track.style.height = `${N * H}px`;
     hintEl.style.left = `${L.art.x + L.art.w / 2}px`;
     hintEl.style.top = `${L.art.y + L.art.h}px`;
+    regionEls.forEach((el, i) => { el.className = `region ${labelSide(REGIONS[i])}`; });
     state.dirty = true;
   }
 
@@ -211,7 +214,7 @@
       ctx.drawImage(mapR.canvas, x, y, w, h);
       s.anchors = REGIONS.map((r) => {
         // label anchor: above the top (default), under the foot ('below') or beside the west edge ('left')
-        const g = mapR.regions[r.key], [px, py] = mapR.project(g.at), [lx, ly] = mapR.project(r.label === 'below' ? g.foot : r.label === 'left' ? [g.at[0] - g.r * 1.2, g.foot[1], g.at[2]] : g.at);
+        const side = labelSide(r), g = mapR.regions[r.key], [px, py] = mapR.project(g.at), [lx, ly] = mapR.project(side === 'below' ? g.foot : side === 'left' ? [g.at[0] - g.r * 1.2, g.foot[1], g.at[2]] : g.at);
         return { key: r.key, x: x + px * k, y: y + py * k, lx: x + lx * k, ly: y + ly * k };
       });
     }
@@ -220,7 +223,9 @@
     regionEls.forEach((el, i) => {
       const a = s.anchors[i];
       if (!a) return;
-      el.style.transform = `translate(${a.lx}px, ${a.ly}px) ${{ below: 'translate(-50%, 0)', left: 'translate(-100%, -50%)' }[REGIONS[i].label] || 'translate(-50%, -100%)'}`;
+      // keep the label on screen: the phone map runs to the edges
+      const side = labelSide(REGIONS[i]), w = el.offsetWidth, x = side === 'left' ? Math.max(a.lx, w + 4) : clamp(a.lx, w / 2 + 4, L.W - w / 2 - 4);
+      el.style.transform = `translate(${x}px, ${a.ly}px) ${{ below: 'translate(-50%, 0)', left: 'translate(-100%, -50%)' }[side] || 'translate(-50%, -100%)'}`;
       el.style.opacity = String(la);
       el.style.pointerEvents = la > 0.6 ? 'auto' : 'none';
       el.tabIndex = la > 0.6 ? 0 : -1;
@@ -310,10 +315,12 @@
     });
   }
 
+  // label side: 'below' / 'left' / '' (above); labelPhone overrides it on phones (Jeju: above the island it sits on the peninsula)
+  const labelSide = (r) => (L.mobile && r.labelPhone) || r.label || '';
   const regionEls = REGIONS.map((r) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = `region ${r.label || ''}`;
+    b.className = `region ${labelSide(r)}`;
     b.tabIndex = -1;
     b.style.setProperty('--c', mapR.regions[r.key].color);
     b.innerHTML = '<b></b><span></span>';

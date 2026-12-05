@@ -129,8 +129,16 @@
       b.setAttribute('aria-current', i === idx ? 'true' : 'false');
     });
     $('c-list').querySelector('[aria-current="true"]').scrollIntoView({ inline: 'center', block: 'nearest' });
+    edges();
     $('c-langs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.value === langNow ? 'true' : 'false'));
   }
+  // fade a chip-row edge only while chips are hidden past it, so the first / last chip is never dimmed
+  const edges = () => {
+    const l = $('c-list');
+    l.classList.toggle('fl', l.scrollLeft > 1);
+    l.classList.toggle('fr', l.scrollLeft + l.clientWidth < l.scrollWidth - 1);
+  };
+  $('c-list').addEventListener('scroll', edges, { passive: true });
   $('c-list').innerHTML = list.map((it, i) => `<button type="button" data-i="${i}"></button>`).join('');
   $('c-list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { idx = +b.dataset.i; fillCard(); } });
   $('c-langs').innerHTML = LANGS.map((l) => `<button type="button" value="${l}" lang="${l}">${LANG_NAME[l]}</button>`).join('');

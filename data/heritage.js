@@ -17,7 +17,7 @@ window.REGIONS = [
   { key: 'gyeongju', nameEn: 'Gyeongju', nameKo: '경주',
     en: 'Capital of Silla for nearly a thousand years. Royal tombs, temples and an ancient observatory make the city an open-air museum.',
     ko: '천 년 가까이 신라의 수도였던 곳. 왕릉과 사찰, 천문대가 어우러진 지붕 없는 박물관입니다.' },
-  { key: 'jeju', nameEn: 'Jeju', nameKo: '제주',
+  { key: 'jeju', nameEn: 'Jeju', nameKo: '제주', labelPhone: 'below', // on phones a label above the island sits on the peninsula (heritage.js)
     en: 'A volcanic island off the south coast. Hallasan, its lava tubes and sea cliffs are a UNESCO site; stone statues, black walls and women divers are its own.',
     ko: '남해의 화산섬. 한라산과 용암동굴, 해안 절벽이 유네스코 자연유산이며, 돌하르방과 돌담, 해녀 문화가 고유합니다.' },
   { key: 'busan', nameEn: 'Busan', nameKo: '부산', label: 'below', // above it would sit on Gyeongju
