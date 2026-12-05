@@ -346,6 +346,74 @@
   }
 
 
+  // ---------------------------------------------------------------------------
+  // Food (food/<region>.html): bowls, plates, skewers. Steam is drawn by fx('steam'), not modelled.
+  // ---------------------------------------------------------------------------
+  const EARTH = C(0x4a2c20), PORC = C(0xe8e3d6), STEEL = C(0xaeb4ba), BRASS = C(0xc29a45), CHILI = C(0xc2352a);
+  const MILK = C(0xe9e0c8), RICE = C(0xf4f1e8), NORI = C(0x1d2a22), SCALLION = C(0x5fae4a), PORK = C(0xe2bfa8), FAT = C(0xf3e6d8);
+  const CRUST = C(0x8f5420), BUN = C(0xd69a45), REDBEAN = C(0x4e2222), YOLK = C(0xf0b12a), NOODLE = C(0xefe2bd);
+  // build something with fn(), then place it (x, y, z, yaw, scale)
+  const FOOD_PITCH = 0.8; // food is seen from higher up than buildings (~46°), like a photo of a table
+  const FOOD_EDGE = 0.08; // at that angle a flat table steps more in depth per row than 0.035: only outline real rims
+  const at = (m, o, fn) => { const f = mark(m); fn(); move(m, f, o); };
+  // bowl standing on y = 0; with level (0..1) and liq (colour per ring j / segment k) it holds a liquid. Returns its surface { y, r }
+  function bowl(m, R, H, col, level = 0, liq = null) {
+    lathe(m, [[0.42 * R, 0], [0.5 * R, 0.1 * H], [0.6 * R, 0.14 * H], [0.86 * R, 0.5 * H], [R, H], [0.93 * R, H * 1.02], [0.84 * R, 0.55 * H], [0.56 * R, 0.18 * H], [0, 0.18 * H]], 28, () => col, () => 1);
+    const y = 0.18 * H + level * 0.82 * H;
+    const r = y < 0.55 * H ? 0.56 * R + (0.28 * R * (y - 0.18 * H)) / (0.37 * H) : 0.84 * R + (0.09 * R * (y - 0.55 * H)) / (0.45 * H);
+    if (liq) at(m, { y }, () => plaza(m, r, 4, 28, liq));
+    return { y, r };
+  }
+  // flat plate with a raised rim, top at y = 0.25
+  function plate(m, R, col) { lathe(m, [[0.6 * R, 0], [0.66 * R, 0.2], [R, 0.55], [0.95 * R, 0.62], [0.62 * R, 0.25], [0, 0.25]], 32, () => col, () => 1); }
+  // round cake (pancakes, buns), slightly irregular; colAt(angle, height)
+  function disc(m, x, y, z, r, h, colAt, wob = 0.05) {
+    at(m, { x, y, z }, () => lathe(m, [[0, 0], [r * 0.92, 0], [r, h * 0.35], [r * 0.94, h * 0.8], [r * 0.6, h], [0, h]], 24, colAt,
+      (a) => 1 + wob * Math.sin(5 * a) + wob * 0.5 * Math.sin(11 * a)));
+  }
+  // small bits scattered over a disc (spring onion, seeds, flakes)
+  function sprinkle(m, n, x, y, z, R, s, cols, rand) {
+    for (let k = 0; k < n; k++) {
+      const a = rand() * TAU, d = Math.sqrt(rand()) * R;
+      box(m, x + d * Math.cos(a), y, z + d * Math.sin(a), s, s * 0.6, s * 1.6, cols[k % cols.length], rand() * TAU);
+    }
+  }
+  // a heap of noodle loops on a soup surface at y
+  function noodles(m, y, R, col, rand, rr = 0.18, heap = 1) {
+    for (let k = 0; k < 8; k++) {
+      const a0 = rand() * TAU, r0 = R * (0.2 + 0.6 * rand()), pts = [];
+      for (let j = 0; j <= 16; j++) {
+        const a = a0 + (j / 16) * TAU * 1.05, rr0 = r0 + 0.35 * Math.sin(3 * a + k);
+        pts.push([rr0 * Math.cos(a), y + 0.15 + heap * 1.4 * (1 - rr0 / R) + 0.25 * Math.sin(j * 0.8 + k) ** 2, rr0 * Math.sin(a)]);
+      }
+      for (let j = 0; j < pts.length - 1; j++) tube(m, pts[j], pts[j + 1], rr, col, rr, 5);
+    }
+  }
+  // meat slice lying flat, a fat edge along one long side
+  function slice(m, x, y, z, w, d, yaw, lean = PORK, fat = FAT) {
+    box(m, x, y, z, w, 0.22, d, lean, yaw);
+    box(m, x - (d / 2) * Math.sin(yaw), y, z - (d / 2) * Math.cos(yaw), w, 0.26, 0.32, fat, yaw);
+  }
+  // half a boiled egg, cut side up
+  function egg(m, x, y, z, r = 0.9) { ball(m, x, y, z, r, C(0xf3efe2), { sy: 0.55 }); ball(m, x, y + r * 0.35, z, r * 0.5, YOLK, { sy: 0.45 }); }
+  // gimbap roll lying along x on y: seaweed outside, rice and a few fillings on the cut ends
+  function roll(m, x, y, z, len, r, yaw, fill) {
+    at(m, { x, y, z, yaw }, () => {
+      tube(m, [-len / 2, r, 0], [len / 2, r, 0], r, NORI, r, 12);
+      for (const sx of [-1, 1]) {
+        const ring = (cy, cz, rad, dx) => [...Array(10).keys()].map((k) => { const a = ((sx > 0 ? k : -k) / 10) * TAU; return [sx * (len / 2 + dx), r + cy + rad * Math.sin(a), cz + rad * Math.cos(a)]; });
+        face(m, ring(0, 0, r * 0.86, 0.01), RICE);
+        fill.forEach((c, i) => { const a = (i / fill.length) * TAU; face(m, ring(0.32 * r * Math.sin(a), 0.32 * r * Math.cos(a), r * 0.24, 0.03), c); });
+      }
+    });
+  }
+  // grilled pork belly lying on its cut side: skin, fat and lean show as stripes on top
+  function belly(m, x, y, z, w, d, yaw) {
+    const L = [[0.12, C(0x3a2a24)], [0.22, FAT], [0.28, C(0xcf8473)], [0.16, FAT], [0.22, C(0xd99482)]];
+    let o = -d / 2;
+    for (const [t, c] of L) { const oz = o + (t * d) / 2; box(m, x + oz * Math.sin(yaw), y, z + oz * Math.cos(yaw), w, 0.9, t * d, c, yaw); o += t * d; }
+  }
+
   const MODELS = {
     // South Korea seen from above, each region raised as a coloured plateau.
     // Not a slide: heritage.js uses it as the region picker (regions[key].at = label anchor).
@@ -1444,13 +1512,250 @@
       for (const [x, z, s] of [[-12, -11, 1.1], [-5, -12, 1.2], [4, -12.5, 1.1], [12, -11, 1.2], [13, 6, 1]]) pine(m, x, 0, z, s);
       return { m, spec: 0.1 };
     },
+
+    // ---- Food (data/food.js): Seoul ----
+    // Bindaetteok: a thick mung bean pancake with crisp spots, soy dip on the side
+    bindaetteok() {
+      const m = mesh(), rand = rng(51);
+      plate(m, 8, PORC);
+      disc(m, -0.6, 0.25, -0.4, 5.4, 1.2, (a, y) => (hash2(Math.floor(a * 7), Math.floor(y * 9)) < 0.3 ? CRUST : BUN), 0.07);
+      sprinkle(m, 16, -0.6, 1.35, -0.4, 4, 0.4, [SCALLION, CHILI, C(0x6b4a2a)], rand);
+      at(m, { x: 5.6, y: 0.25, z: 4.6 }, () => bowl(m, 1.9, 1.3, PORC, 0.7, () => C(0x3a2416)));
+      return { m, spec: 0.3, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Mayak gimbap: finger-sized rolls round a dipping sauce, ends showing rice and fillings
+    mayakgimbap() {
+      const m = mesh(), FILL = [C(0xe8862a), C(0x3f8a3a), C(0xf2d23a)];
+      plate(m, 7.5, C(0xd9d2c0));
+      // spokes round the dip, so cut ends face out at every angle
+      for (let k = 0; k < 10; k++) { const a = (k / 10) * TAU; roll(m, 3.4 * Math.cos(a), 0.25, 3.4 * Math.sin(a), 3, 0.7, -a, FILL); }
+      at(m, { x: 0, y: 0.25, z: 0 }, () => bowl(m, 1.3, 1, PORC, 0.7, () => C(0xc9a23a)));
+      return { m, spec: 0.45, amb: 0.46, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Samgyetang: a whole small chicken in milky broth in an earthenware pot, jujube and ginseng
+    samgyetang() {
+      const m = mesh(), rand = rng(53), CHICK = C(0xead5b2), JUJUBE = C(0x9a2a22);
+      const s = bowl(m, 6, 5, EARTH, 0.78, (j, k) => (j === 3 && k % 3 === 0 ? C(0xd9cba8) : MILK));
+      ball(m, 0, s.y, 0, 2.6, CHICK, { sx: 1.25, sy: 0.75 });
+      for (const sz of [-1, 1]) { tube(m, [1.6, s.y + 0.6, sz * 0.8], [3.4, s.y + 1.6, sz * 1.1], 0.45, CHICK, 0.35); ball(m, 3.5, s.y + 1.7, sz * 1.1, 0.5, C(0xf2e6cc)); }
+      ball(m, -1.2, s.y + 1.75, 1.2, 0.55, JUJUBE); ball(m, -2.8, s.y + 0.2, -2, 0.55, JUJUBE);
+      tube(m, [-1, s.y + 1.7, -0.6], [-3.2, s.y + 0.6, -2.6], 0.3, C(0xd7c08a), 0.16, 6);
+      sprinkle(m, 26, 0, s.y + 0.05, 0, s.r * 0.95, 0.4, [SCALLION, C(0x3f8a3a)], rand);
+      return { m, spec: 0.35, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Tteokbokki: rice cakes, fish cake and eggs in red sauce in a wide pan
+    tteokbokki() {
+      const m = mesh(), rand = rng(54), CAKE = C(0xe0705a);
+      const s = bowl(m, 8, 2.2, C(0x3a3d42), 0.7, (j, k) => ((j + k) % 5 === 0 ? C(0xd0402e) : C(0xb8281f)));
+      for (let k = 0; k < 18; k++) {
+        const a = rand() * TAU, d = Math.sqrt(rand()) * s.r * 0.8, yaw = rand() * TAU, x = d * Math.cos(a), z = d * Math.sin(a);
+        const dx = Math.cos(yaw) * 1.2, dz = Math.sin(yaw) * 1.2;
+        tube(m, [x - dx, s.y + 0.3, z - dz], [x + dx, s.y + 0.3, z + dz], 0.4, CAKE);
+      }
+      for (let k = 0; k < 4; k++) { const a = k * 1.6 + 0.4; box(m, 4 * Math.cos(a), s.y + 0.1, 4 * Math.sin(a), 2.4, 0.22, 1.6, C(0xd9a860), a); }
+      egg(m, -2.2, s.y + 0.3, 2.4); egg(m, 2.6, s.y + 0.3, -1.4);
+      sprinkle(m, 20, 0, s.y + 0.6, 0, s.r * 0.8, 0.38, [SCALLION], rand);
+      return { m, spec: 0.55, amb: 0.46, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Hotteok: three griddle pancakes, one split to show its dark sugar syrup
+    hotteok() {
+      const m = mesh(), top = (a, y) => (y > 0.6 && hash2(Math.floor(a * 5), Math.floor(y * 6)) < 0.4 ? C(0xb06a28) : BUN);
+      plate(m, 7, C(0xd9d2c0));
+      disc(m, -2.3, 0.25, -1.3, 3.2, 1.0, top); disc(m, 2.4, 0.25, -0.8, 3.1, 1.0, top); disc(m, 0, 1.15, 1.4, 3.3, 1.1, top);
+      ball(m, 0.4, 2.1, 1.6, 1.4, C(0x5e2c10), { sx: 1.4, sy: 0.35 });
+      return { m, spec: 0.4, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+
+    // ---- Food: Gyeongju ----
+    // Hwangnam bread: a gift box of round buns with the combed pattern on top
+    hwangnamppang() {
+      const m = mesh(), BOXW = C(0xc9a46a), PAPER = C(0xefe7d4);
+      boxA(m, -7.4, 0, -5.6, 7.4, 0.3, 5.6, BOXW);
+      for (const [x0, z0, x1, z1] of [[-7.4, -5.6, 7.4, -5.2], [-7.4, 5.2, 7.4, 5.6], [-7.4, -5.6, -7, 5.6], [7, -5.6, 7.4, 5.6]]) boxA(m, x0, 0.3, z0, x1, 1.6, z1, BOXW);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
+        const x = -5.1 + i * 3.4, z = -3.4 + j * 3.4;
+        boxA(m, x - 1.6, 0.3, z - 1.6, x + 1.6, 0.4, z + 1.6, PAPER);
+        disc(m, x, 0.4, z, 1.45, 1.1, (a, y) => (y > 0.8 ? (Math.floor((a / TAU) * 16) % 2 ? C(0xe7b061) : C(0xa8641f)) : C(0xc98535)), 0.01);
+      }
+      return { m, spec: 0.3, amb: 0.50, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Chalbori-ppang: barley pancakes sandwiching red bean paste, stacked on a plate
+    chalboribbang() {
+      const m = mesh(), BARLEY = C(0xb98a52), BARLEY2 = C(0x8f6236);
+      plate(m, 7, PORC);
+      const sandwich = (x, y, z) => {
+        disc(m, x, y, z, 2.2, 0.55, () => BARLEY, 0.02);
+        cyl(m, x, z, 1.95, y + 0.5, y + 0.95, REDBEAN, 16);
+        disc(m, x, y + 0.9, z, 2.2, 0.6, (a, yy) => (yy > 0.45 ? BARLEY2 : BARLEY), 0.02);
+      };
+      sandwich(-2.4, 0.25, -1.5); sandwich(2.4, 0.25, -1.2); sandwich(0, 0.25, 2.2); sandwich(-0.1, 1.75, -0.2); sandwich(0.2, 3.25, 0.1);
+      return { m, spec: 0.25, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Ssambap: a basket of leaves, rice, soybean stew and side dishes on a low table
+    ssambap() {
+      const m = mesh(), rand = rng(57), LEAVES = [C(0x7cc04f), C(0x3f7a3a), C(0x7a3a4a), C(0xa6d07a)];
+      boxA(m, -9.5, -0.6, -7, 9.5, 0, 7, C(0x6b4a2e));
+      at(m, { x: -4.6, z: -2.4 }, () => {
+        bowl(m, 3.8, 1.8, C(0xa07a45));
+        for (let k = 0; k < 7; k++) {
+          const a = (k / 7) * TAU;
+          at(m, { x: 1.2 * Math.cos(a), y: 1 + (k % 2) * 0.3, z: 1.2 * Math.sin(a), yaw: -a }, () =>
+            field(m, -1.6, -1.1, 1.6, 1.1, 0.4, (x, z) => 0.3 * x + 0.18 * z * z + 0.12 * Math.sin(5 * x + 3 * z), () => LEAVES[k % 4]));
+        }
+      });
+      at(m, { x: 4.4, z: -2.8 }, () => { const s = bowl(m, 2.8, 2.4, EARTH, 0.8, () => C(0x8a5a2a)); sprinkle(m, 8, 0, s.y + 0.1, 0, s.r * 0.7, 0.6, [C(0xf1ece0), SCALLION], rand); });
+      at(m, { x: 0.2, z: 1 }, () => { bowl(m, 2, 1.8, PORC); ball(m, 0, 1.6, 0, 1.6, RICE, { sy: 0.5 }); });
+      [[-6, 4.2, CHILI], [-2.2, 4.8, C(0x4f8a3a)], [2.6, 4.8, C(0xd9b25a)], [6.2, 3.8, C(0x6b4a2a)]].forEach(([x, z, c]) => at(m, { x, z }, () => {
+        plate(m, 1.9, PORC); ball(m, 0, 0.3, 0, 1.1, c, { sy: 0.45 });
+      }));
+      return { m, spec: 0.25, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Gondalbi bibimbap: a brass bowl of rice under coloured vegetable sectors, herb, egg yolk and chili paste
+    gondalbi() {
+      const m = mesh(), rand = rng(58);
+      const TOP = [C(0x3f7a32), C(0x6b4a2a), C(0xe8862a), C(0xf2efe2), C(0x7fae3f), C(0x2a2a24), C(0x5a9a3a), C(0xb5392c)];
+      const s = bowl(m, 6, 4, BRASS, 0.85, (j, k) => (j === 0 ? CHILI : TOP[Math.floor(k / 3.5) % 8]));
+      ball(m, 0, s.y + 0.2, 0, 1.5, C(0xf4f1e8), { sy: 0.3 }); ball(m, 0, s.y + 0.55, 0, 0.75, YOLK, { sy: 0.55 });
+      ball(m, 1.9, s.y + 0.3, 1.2, 0.7, CHILI, { sy: 0.6 });
+      sprinkle(m, 24, 0, s.y + 0.15, 0, s.r * 0.9, 0.45, [C(0x3f7a32), C(0x5a9a3a)], rand);
+      return { m, spec: 0.7, amb: 0.46, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Gyodong beopju: a white porcelain bottle and two small cups of golden rice wine on a tray
+    beopju() {
+      const m = mesh(), CERA = C(0xe3dccb), WINE = C(0xd9b25a);
+      plate(m, 7.5, C(0x5a3020));
+      at(m, { x: -2.2, y: 0.25, z: -0.6 }, () => lathe(m, [[0, 0], [1.6, 0], [2.4, 1.2], [2.6, 3], [2.2, 4.6], [1, 5.6], [0.6, 6.6], [0.8, 7.4], [0.6, 7.5], [0, 7.4]], 28,
+        (a, y) => (y > 3.4 && y < 3.9 ? C(0x3b5a8a) : CERA), () => 1));
+      at(m, { x: 2.8, y: 0.25, z: 1.8 }, () => bowl(m, 1.6, 1.3, CERA, 0.75, () => WINE));
+      at(m, { x: 3.2, y: 0.25, z: -2.2 }, () => bowl(m, 1.6, 1.3, CERA, 0.75, () => WINE));
+      return { m, spec: 0.6, amb: 0.52, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+
+    // ---- Food: Busan ----
+    // Dwaeji gukbap: milky pork-bone soup with pork slices, spring onion and chili paste; chives and salted shrimp on the side
+    dwaejigukbap() {
+      const m = mesh(), rand = rng(61);
+      const s = bowl(m, 6, 4.8, EARTH, 0.8, (j, k) => (j === 3 && k % 4 === 0 ? C(0xd8ccb0) : MILK));
+      for (let k = 0; k < 6; k++) { const a = k * 0.9 - 1.2; slice(m, 2.3 * Math.cos(a), s.y + 0.1 + k * 0.07, 2.3 * Math.sin(a), 2.6, 1.6, a + 1.57); }
+      ball(m, -2, s.y + 0.2, -1.6, 0.9, CHILI, { sy: 0.45 });
+      sprinkle(m, 40, -0.8, s.y + 0.35, 0.8, 2.4, 0.38, [SCALLION, C(0x8ccf6a)], rand);
+      at(m, { x: 5, z: 4.4 }, () => bowl(m, 1.5, 1.2, PORC, 0.7, () => C(0xe9c3b0)));
+      return { m, spec: 0.35, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Milmyeon: a steel bowl of cold broth with ice, a heap of wheat noodles, chili sauce, egg, cucumber
+    milmyeon() {
+      const m = mesh(), rand = rng(62);
+      const s = bowl(m, 6.2, 4, STEEL, 0.72, (j, k) => (hash2(j, k) < 0.15 ? C(0xe9eef0) : C(0xc8a675)));
+      for (let k = 0; k < 6; k++) { const a = rand() * TAU; box(m, s.r * 0.8 * Math.cos(a), s.y - 0.1, s.r * 0.8 * Math.sin(a), 0.8, 0.5, 0.8, C(0xeef4f6), a); }
+      noodles(m, s.y, s.r * 0.75, NOODLE, rand, 0.2);
+      ball(m, 0, s.y + 1.6, 0, 1.0, CHILI, { sy: 0.6 });
+      egg(m, 1.5, s.y + 1.3, 1, 0.8);
+      for (let k = 0; k < 6; k++) box(m, -1.6 + k * 0.18, s.y + 1.1, -1.2 + k * 0.22, 2.2, 0.26, 0.26, C(0x4f9a3a), 0.6 + k * 0.1);
+      slice(m, -1.4, s.y + 1.2, 1.5, 1.8, 1.2, 0.4, C(0xa86a50), C(0xd8b8a0));
+      return { m, spec: 0.75, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Eomuk: folded fish cake on skewers standing in a tray of hot broth
+    eomuk() {
+      const m = mesh(), CAKE = C(0xd9a45a), STICK = C(0xc9b48a);
+      boxA(m, -8, 0, -5, 8, 0.3, 5, STEEL);
+      for (const [x0, z0, x1, z1] of [[-8, -5, 8, -4.6], [-8, 4.6, 8, 5], [-8, -5, -7.6, 5], [7.6, -5, 8, 5]]) boxA(m, x0, 0.3, z0, x1, 3, z1, STEEL);
+      field(m, -7.6, -4.6, 7.6, 4.6, 0.6, (x, z) => 2.2 + 0.06 * Math.sin(x * 1.3 + z), (x, z) => (hash2(Math.floor(x * 2), Math.floor(z * 2)) < 0.15 ? C(0xd8b064) : C(0xb98a3e)));
+      for (let k = 0; k < 8; k++) {
+        const x = -5.4 + (k % 4) * 3.6, z = k < 4 ? -2 : 2, a = [x, 1, z], b = [x + 0.8, 10, z - 2.4];
+        tube(m, a, b, 0.14, STICK, 0.14, 5);
+        for (let j = 0; j < 6; j++) {
+          const t = 0.22 + j * 0.09, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+          box(m, p[0], p[1] - 0.45, p[2], 2.2, 0.85, 0.3, j % 2 ? CAKE : C(0xc98f48), j % 2 ? 0.45 : -0.45);
+        }
+      }
+      return { m, spec: 0.4, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Ssiat hotteok: a pancake split open in a paper cup, seeds spilling from the top
+    ssiathotteok() {
+      const m = mesh(), rand = rng(64), CUP = C(0xefe6d2), SEEDS = [C(0x3f6a2a), C(0xd9c9a0), C(0x8a5a2a), C(0x5a8a3a)];
+      lathe(m, [[0, 0], [2.2, 0], [3.4, 5], [3.25, 5], [2.1, 0.2], [0, 0.2]], 24, (a, y) => (y > 4.1 && y < 4.6 ? CHILI : CUP), () => 1);
+      ball(m, 0, 5.2, 0, 3.2, BUN, { sz: 0.35 });
+      ball(m, 0, 7.9, 0, 1.4, C(0x6a3412), { sy: 0.4, sz: 0.55 });
+      for (let k = 0; k < 40; k++) ball(m, (rand() - 0.5) * 3.6, 8 + rand() * 0.9, (rand() - 0.5) * 1.2, 0.28, SEEDS[k % 4], { seg: 6, sx: 1.4 });
+      return { m, spec: 0.35, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Hoe: raw fish slices fanned around shredded radish on a dark platter, chojang and wasabi
+    hoe() {
+      const m = mesh(), FISH = [C(0xf4eee6), C(0xf2c9bd), C(0xe8dccf), C(0xf0d8c8)];
+      plate(m, 9, C(0x2a3a4a));
+      at(m, { y: 0.25 }, () => lathe(m, [[0, 0], [2.4, 0], [1.4, 1.4], [0, 2]], 18, (a, y) => (hash2(Math.floor(a * 9), Math.floor(y * 6)) < 0.3 ? C(0xdedad0) : C(0xf6f4ee)), (a) => 1 + 0.12 * Math.sin(7 * a)));
+      for (const [n, r, h] of [[18, 5.6, 0.3], [12, 3.7, 0.7]]) for (let k = 0; k < n; k++) {
+        const a = (k / n) * TAU;
+        box(m, r * Math.cos(a), h + (k % 2) * 0.12, r * Math.sin(a), 2.4, 0.26, 1.3, FISH[k % 4], -a + 0.35);
+      }
+      for (let k = 0; k < 5; k++) { const a = k * 1.3; at(m, { x: 7 * Math.cos(a), y: 0.6, z: 7 * Math.sin(a), yaw: -a }, () => field(m, -1, -0.7, 1, 0.7, 0.35, (x, z) => 0.2 * z * z, () => C(0x3f7a3a))); }
+      at(m, { x: 7.4, y: 0.25, z: 5.6 }, () => bowl(m, 1.6, 1.1, PORC, 0.7, () => C(0xc8392b)));
+      ball(m, 5.6, 0.6, 7.2, 0.55, C(0x9ac04a));
+      return { m, spec: 0.6, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+
+    // ---- Food: Jeju ----
+    // Heukdwaeji: thick black-pork belly with the skin on, on a grill over coals; ferns and a pot of meljeot
+    heukdwaeji() {
+      const m = mesh(), rand = rng(66), GRILL = C(0x3a3a3c);
+      lathe(m, [[0, 0], [5.5, 0], [6.2, 2.6], [6.4, 2.8], [0, 2.8]], 28, (a, y) => (y > 2.7 && hash2(Math.floor(a * 9), 1) < 0.35 ? C(0xd8582a) : C(0x26231f)), () => 1);
+      for (let k = -6; k <= 6; k++) { const z = k * 0.9, w = Math.sqrt(Math.max(0, 36 - z * z)); tube(m, [-w, 3, z], [w, 3, z], 0.1, GRILL, 0.1, 4); }
+      [[-2.2, -1.6, 0.3], [1.6, -2.2, -0.2], [2.4, 1.4, 0.5], [-1.8, 2, -0.4], [0, 0, 1.2]].forEach(([x, z, yaw]) => belly(m, x, 3.1, z, 3.8, 1.8, yaw));
+      for (let k = 0; k < 5; k++) { const a = rand() * TAU, x = 4 * Math.cos(a), z = 4 * Math.sin(a); tube(m, [x, 3.15, z], [x + 1.8 * Math.cos(a + 1.6), 3.2, z + 1.8 * Math.sin(a + 1.6)], 0.15, C(0x6b4a2a), 0.12, 5); }
+      at(m, { x: 4.6, y: 3.1, z: 3 }, () => bowl(m, 1.3, 1.2, STEEL, 0.7, () => C(0x7a7466)));
+      return { m, spec: 0.5, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Gogi guksu: thick noodles in pork-bone broth, boiled pork slices fanned on top
+    gogiguksu() {
+      const m = mesh(), rand = rng(67);
+      const s = bowl(m, 6.4, 4, PORC, 0.75, () => MILK);
+      noodles(m, s.y, s.r * 0.8, NOODLE, rand, 0.26, 0.5);
+      for (let k = 0; k < 4; k++) slice(m, 1.6 + k * 0.5, s.y + 0.9 + k * 0.15, -0.8 + k * 0.7, 3, 2, 0.7 + k * 0.12);
+      sprinkle(m, 26, -1.4, s.y + 1, 0.6, 1.8, 0.36, [SCALLION, C(0x222222), CHILI], rand);
+      return { m, spec: 0.35, amb: 0.50, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Jeonbok-juk: green-tinged abalone porridge with abalone slices; an abalone shell beside the bowl
+    jeonbokjuk() {
+      const m = mesh(), rand = rng(68);
+      const s = bowl(m, 6, 4.4, EARTH, 0.82, (j, k) => (hash2(j * 7, k) < 0.25 ? C(0x9a9a5a) : C(0xc9c48a)));
+      for (let k = 0; k < 6; k++) { const a = 2.4 + (k / 9) * TAU; ball(m, 2.6 * Math.cos(a), s.y + 0.1, 2.4 * Math.sin(a), 0.9, C(0xe6d6b0), { sx: 1.3, sy: 0.25 }); }
+      sprinkle(m, 30, 0, s.y + 0.1, 0, s.r * 0.6, 0.3, [C(0x222222), C(0xf2e6c8), SCALLION], rand);
+      at(m, { x: 1.4, y: s.y + 0.15, z: 1.2, yaw: 0.6, sx: 0.55, sy: 0.55, sz: 0.55 }, () => lathe(m, [[0, 0.1], [2.4, 0.3], [2.8, 0.9], [2.6, 1], [0, 0.45]], 24,
+        (a, y) => mix(C(0x8fa6a8), C(0xc9a6b8), 0.5 + 0.5 * Math.sin(a * 3 + y * 4)), (a) => 1 + 0.35 * Math.cos(a)));
+      return { m, spec: 0.55, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Galchi: grilled pieces of silver beltfish on a long plate
+    galchi() {
+      const m = mesh(), SILVER = C(0xc9cdd2), CHAR = C(0x6a4a2a);
+      boxA(m, -7.6, 0, -3, 7.6, 0.4, 3, PORC);
+      for (let k = 0; k < 3; k++) {
+        const x0 = -6.4 + k * 4.4, x1 = x0 + 3.8;
+        boxA(m, x0, 0.4, -1.1, x1, 1.5, 1.1, SILVER);
+        for (let j = 0; j < 3; j++) boxA(m, x0 + 0.5 + j * 1.2, 1.5, -1.12, x0 + 0.8 + j * 1.2, 1.56, 1.12, CHAR);
+        boxA(m, x0, 1.5, -0.12, x1, 1.9, 0.12, C(0xd9c48a));
+      }
+      return { m, spec: 0.8, amb: 0.50, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
+    // Hallabong: knobbed Jeju citrus with leaves in a shallow basket
+    hallabong() {
+      const m = mesh(), LEAFG = C(0x2f6a32);
+      bowl(m, 8, 2.6, C(0xa57a42));
+      const fruit = (x, y, z, s) => at(m, { x, y, z, sx: s, sy: s, sz: s }, () => {
+        lathe(m, [[0, 0], [1.6, 0.2], [2.4, 1], [2.6, 2], [2.2, 3], [1.2, 3.4], [1, 3.6], [1.1, 4.2], [0.6, 4.7], [0, 4.8]], 24,
+          (a, yy) => (hash2(Math.floor(a * 20), Math.floor(yy * 8)) < 0.3 ? C(0xe0761a) : C(0xf08a1c)), () => 1);
+        tube(m, [0, 4.7, 0], [0.2, 5.3, 0], 0.15, C(0x4a3a20), 0.12, 5);
+        at(m, { x: 0.9, y: 5.1 }, () => field(m, 0, -0.5, 2, 0.5, 0.33, (xx, zz) => 0.3 * xx - 0.4 * zz * zz, () => LEAFG));
+      });
+      fruit(-2.6, 0.45, -1.4, 1); fruit(2.5, 0.45, -1, 1); fruit(0, 0.45, 2.4, 1);
+      return { m, spec: 0.45, amb: 0.48, pitch: FOOD_PITCH, edge: FOOD_EDGE };
+    },
   };
 
   // ---------------------------------------------------------------------------
   // Renderer
   // ---------------------------------------------------------------------------
   function create(key) {
-    const { m, spec, amb = 0.3, pitch = PITCH, yaws = null, regions = null } = MODELS[key]();
+    const { m, spec, amb = 0.3, pitch = PITCH, yaws = null, regions = null, edge = 0.035 } = MODELS[key](); // edge: depth step (x model radius) drawn as an outline
     const P = Float32Array.from(m.p), Nn = Float32Array.from(m.n), Cc = Float32Array.from(m.c), I = Uint32Array.from(m.i);
     const nv = P.length / 3;
     let minY = Infinity, maxY = -Infinity, rad = 0;
@@ -1593,7 +1898,7 @@
         rgb[id * 3 + 2] = Math.min(255, 255 * ((Bb / cov) * 1.08 + 0.05));
       }
       px.fill(0);
-      const dz = Rs * 0.035;
+      const dz = Rs * edge;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         const id = r * cols + c;
         if (!cover[id]) continue;
@@ -1674,6 +1979,8 @@
       { n: 30, g: '.*', c: ['#f3e96b', '#c9f26b'], vy: [-0.01, 0.01], vx: 0, sway: 0.03, blink: 1, size: 0.8 }],
     leaves: [{ n: 90, g: '&%*@', c: ['#d9473a', '#e8b23a', '#e0742c', '#b5392c'], vy: [0.06, 0.13], vx: 0.05, sway: 0.07, spin: 3, size: 1.25 }],
     snow: [{ n: 220, g: '**.+', c: ['#f2efe6', '#ffffff', '#cfe3f5'], vy: [0.03, 0.08], vx: -0.01, sway: 0.015, spin: 0.6 }],
+    // hot food: wisps rise from the middle (x: spawn band, y0: start height, fading toward the top)
+    steam: [{ n: 70, g: "~()~'", c: ['#f2efe6', '#d9dee2', '#e8e2d4'], vy: [-0.05, -0.1], vx: 0, sway: 0.03, spin: 0.5, x: [0.3, 0.7], y0: 0.45, alpha: 0.95, size: 1.15 }],
   };
   const pick = (a) => a[(Math.random() * a.length) | 0];
   function fx(kind) {
@@ -1684,7 +1991,8 @@
     function spawn(p, top) {
       const L = p.L;
       p.z = Math.random(); // depth: < 0.5 behind the model, larger and brighter in front
-      p.x = Math.random() * W; p.y = top ? -0.05 * H : Math.random() * H;
+      p.x = L.x ? W * (L.x[0] + Math.random() * (L.x[1] - L.x[0])) : Math.random() * W;
+      p.y = L.y0 != null ? H * L.y0 * (top ? 1 : Math.random()) : top ? -0.05 * H : Math.random() * H;
       p.v = L.vy[0] + Math.random() * (L.vy[1] - L.vy[0]);
       p.g = pick(L.g); p.c = pick(L.c); p.ph = Math.random() * TAU; p.a = Math.random() * TAU;
     }
@@ -1701,7 +2009,7 @@
           p.y += p.v * d * H * dt;
           p.x += (L.vx + L.sway * Math.sin(t * 1.3 + p.ph)) * d * H * dt;
           p.a += (L.spin || 0) * dt * (p.ph > Math.PI ? 1 : -1);
-          if (p.y > H * 1.05 || (L.blink && Math.random() < dt * 0.05)) spawn(p, !L.blink);
+          if (p.y > H * 1.05 || p.y < -H * 0.05 || (L.blink && Math.random() < dt * 0.05)) spawn(p, !L.blink);
           if (p.x < -20) p.x += W + 40; else if (p.x > W + 20) p.x -= W + 40;
         }
       },
@@ -1714,6 +2022,7 @@
           const L = p.L, size = (9 + p.z * 17) * (L.size || 1) * s;
           let a = (front ? 0.75 : 0.38) + p.z * 0.25;
           if (L.alpha) a *= L.alpha;
+          if (L.y0 != null) a *= Math.min(1, 0.2 + p.y / (H * L.y0));
           if (L.blink) a *= 0.5 + 0.5 * Math.sin(t * 2.4 + p.ph * 3);
           ctx.globalAlpha = Math.max(0, Math.min(1, a));
           ctx.fillStyle = p.c;

@@ -9,8 +9,8 @@
   // shortcut: ja/zh/th kiosk strings have had no native review; check them before a venue goes live
   const UI = {
     en: { scan: 'Scan to read the guide on your phone', hint: 'Touch the screen to explore', prev: 'Previous', next: 'Next', close: 'Close' },
-    ja: { scan: 'スマートフォンでスキャンしてガイドを読む', hint: '画面にタッチして詳しく見る', prev: '前へ', next: '次へ', close: '閉じる' },
-    zh: { scan: '用手机扫码阅读导览', hint: '触摸屏幕了解更多', prev: '上一个', next: '下一个', close: '关闭' },
+    ja: { scan: 'スマートフォンで\u200bスキャンして\u200bガイドを読む', hint: '画面にタッチして詳しく見る', prev: '前へ', next: '次へ', close: '閉じる' },
+    zh: { scan: '用手机扫码\u200b阅读导览', hint: '触摸屏幕了解更多', prev: '上一个', next: '下一个', close: '关闭' },
     th: { scan: 'สแกนเพื่ออ่านคู่มือบนโทรศัพท์ของคุณ', hint: 'แตะหน้าจอเพื่อดูเพิ่มเติม', prev: 'ก่อนหน้า', next: 'ถัดไป', close: 'ปิด' },
   };
 
@@ -27,7 +27,7 @@
       brand: /_TODO/.test(brand) ? '' : brand, // an unsold placeholder name never reaches the screen
     };
   }
-  // a region's 10 places, or the 12 featured ones (they have JA/ZH names) across all regions
+  // a region's places (4-10), or the featured ones (they have JA/ZH names) across all regions
   const playlist = (cfg, items, i18n) => (cfg.region
     ? items.filter((it) => it.region === cfg.region)
     : Object.values(i18n.featured).flat().map((k) => items.find((it) => it.key === k)));

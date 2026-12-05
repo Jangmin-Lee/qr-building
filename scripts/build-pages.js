@@ -5,6 +5,7 @@
 //   places/index.html   hub listing every place
 //   seasons/<key>.html  one page per season (data/seasons.js), seasons/index.html
 //   partners/kiosk.html sales page for the kiosk / signage mode (kiosk.html, kiosk.js)
+//   food/<region>.html  what to eat per region (data/food.js), food/index.html
 //   index.html          site root: sends visitors to korea.html (old tree QR links to tree.html)
 //   sitemap.xml, robots.txt
 // and stamps the domain into the canonical / hreflang / OG tags of the hand-written pages (STATIC).
@@ -37,7 +38,8 @@ const win = {};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/heritage.js'), 'utf8'), { window: win });
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/hangul.js'), 'utf8'), { window: win });
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/seasons.js'), 'utf8'), { window: win });
-const { REGIONS, HERITAGE: ITEMS, HANGUL, SEASONS, MONTHS } = win;
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/food.js'), 'utf8'), { window: win });
+const { REGIONS, HERITAGE: ITEMS, HANGUL, SEASONS, MONTHS, FOOD, FOOD_REGIONS, FOOD_CHECKED } = win;
 // place key -> Hangul lesson that ends by reading its name (hangul.html#lesson-<n>)
 const LESSON = Object.fromEntries(HANGUL.LESSONS.map((l) => [l.key, l.n]));
 const models = fs.readFileSync(path.join(ROOT, 'heritage3d.js'), 'utf8');
@@ -124,6 +126,8 @@ const BOOK = {
   foliage: { partner: 'klook', icon: '[&&]', title: () => 'Autumn foliage day tours', text: () => 'Day trips to mountain and temple foliage with transport included.' },
   night: { partner: 'klook', icon: '[~~]', title: () => 'Night tours & harbour cruises', text: () => 'Evening city tours and cruises, when the summer heat drops.' },
   ski: { partner: 'klook', icon: '[/\\/]', title: () => 'Ski & snow day trips', text: () => 'Day trips to ski resorts with transport, gear and lift passes in one booking.' },
+  foodtour: { partner: 'klook', icon: '[~o~]', title: (it, r) => `${r.nameEn} food tours`, text: (it, r) => `Market and street-food walks in ${r.nameEn} with a local guide who orders for you.` },
+  cooking: { partner: 'kkday', icon: '[_U_]', title: () => 'Korean cooking classes', text: (it, r) => `Learn to cook Korean dishes in ${r.nameEn} and eat what you make.` },
   esim: { partner: 'airalo', icon: '[((]', title: () => 'Korea eSIM / data', text: () => 'Mobile data for maps, translation and ride apps from the moment you land.' },
 };
 // Region intros, written only from facts in data/place-content.json that are not on an 'unverified' list
@@ -255,6 +259,7 @@ function topbar(active) {
       ${REGIONS.map((r) => `<a href="../regions/${r.key}.html" style="--c:${COLOR[r.key]}"${active === r.key ? ' aria-current="page"' : ''}>${r.nameEn}</a>`).join('\n      ')}
       <a href="../places/"${active === 'all' ? ' aria-current="page"' : ''}>All places</a>
       <a href="../seasons/"${active === 'seasons' ? ' aria-current="page"' : ''}>Seasons</a>
+      <a href="../food/"${active === 'food' ? ' aria-current="page"' : ''}>Food</a>
       <a href="../heritage.html">3D map</a>
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
@@ -291,9 +296,9 @@ function bookBlock(it, r, keys, where) {
 const adSlot = (id) => `
     <aside class="ad" data-ad-slot="${id}" aria-label="Advertisement placeholder" hidden><span>Advertisement</span><code>AD_SLOT_TODO · ${id}</code></aside>`;
 
-function card(it, i, withDesc, extra = '') {
+function card(it, i, withDesc, extra = '', href = `../places/${it.key}.html`) {
   return `<li class="card">
-          <a href="../places/${it.key}.html">
+          <a href="${href}">
             <canvas class="thumb" data-model="${it.key}" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">${String(i + 1).padStart(2, '0')}${it.unesco ? ' · UNESCO' : ''}</span>
             <b>${esc(it.nameEn)}</b>
@@ -311,6 +316,7 @@ function footer() {
       ${REGIONS.map((r) => `<a href="../regions/${r.key}.html">Things to do in ${r.nameEn}</a>`).join('\n      ')}
       <a href="../places/">All ${ITEMS.length} places</a>
       <a href="../seasons/">Best time to visit: Korea by season</a>
+      <a href="../food/">What to eat in Korea</a>
       <a href="../heritage.html">3D ASCII map</a>
       <a href="../postcard.html">Your name in Korean: postcard</a>
       <a href="../hangul.html">Learn to read Hangul in 4 lessons</a>
@@ -451,7 +457,7 @@ ${LESSON[it.key] ? `
     </section>
 ${bookBlock(it, r, BOOK_BY_REGION[r.key], `place:${it.key}`)}
 ${adSlot(`place-mid-${it.key}`)}
-
+${eatNearby(it, r)}
     <section class="nearby" aria-labelledby="near-h">
       <p class="kicker">Same trip</p>
       <h2 id="near-h">More to see in ${esc(r.nameEn)}</h2>
@@ -521,6 +527,7 @@ function regionPage(r) {
     </section>
 ${adSlot(`region-mid-${r.key}`)}
 ${bookBlock({ key: r.key, nameEn: r.nameEn }, r, BOOK_BY_REGION[r.key].concat('esim').filter((k, i, a) => a.indexOf(k) === i).slice(0, 3), `region:${r.key}`)}
+${eatBlock(r)}
 ${seasonBlock(null, r)}
 
     <section class="nearby" aria-labelledby="other-h">
@@ -733,7 +740,7 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'kiosk.js'), 'utf8'), { windo
 const KIOSK = kwin.Kiosk;
 const KIOSK_LOOP = KIOSK.playlist(KIOSK.config('', []), ITEMS, kwin.I18N);
 const KIOSK_PARAMS = [
-  ['region', REGIONS.map((r) => r.key).join(' | '), `Loop one region's ${itemsIn(REGIONS[0].key).length} places. Default: ${KIOSK_LOOP.length} highlights from all ${REGIONS.length} regions.`],
+  ['region', REGIONS.map((r) => r.key).join(' | '), `Loop one region's places (${Math.min(...REGIONS.map((r) => itemsIn(r.key).length))}–${Math.max(...REGIONS.map((r) => itemsIn(r.key).length))}). Default: ${KIOSK_LOOP.length} highlights from all ${REGIONS.length} regions.`],
   ['lang', KIOSK.LANGS.join(' | '), 'Fix the headline language. Default: rotate EN → 日本語 → 中文 → ไทย, one per place.'],
   ['orientation', 'portrait | landscape', 'Force a layout. Default: follow the screen (1080×1920 or 1920×1080).'],
   ['interval', '6–120', 'Seconds per place. Default: 12.'],
@@ -829,6 +836,164 @@ function partnersPage() {
       <details><summary>Which languages are there?</summary><p>Headlines and the scan prompt rotate through English, Japanese, Chinese (Simplified) and Thai. Japanese and Chinese place names exist for the ${KIOSK_LOOP.length} highlights in the default loop; other places show their English name. Translations are awaiting native review.</p></details>
       <details><summary>What hardware has it been tested on?</summary><p>So far only a desktop Chromium browser, at 1920×1080, 1080×1920, 1440×900 and a 390×844 phone size. Tests on signage players, smart TVs and kiosk tablets are still to do.</p></details>
     </section>
+  </main>
+${footer()}`;
+}
+
+// ---------------------------------------------------------------------------
+// Food guides (data/food.js): food/<region>.html, food/index.html, "Eat nearby" on place pages
+// ---------------------------------------------------------------------------
+const dishesIn = (rk) => FOOD.filter((d) => d.region === rk);
+// only regions with a food intro get a food page / links (newer regions have no dishes yet)
+const FOOD_RS = REGIONS.filter((r) => FOOD_REGIONS[r.key]);
+const foodUrl = (r) => `${SITE}/food/${r.key}.html`;
+// the dish shown big (hero, OG card): the first steaming one, as in og.html
+const heroDish = (list) => list.find((d) => d.hot) || list[0];
+const DIET = { pork: 'Pork', chicken: 'Chicken', meat: 'Meat', seafood: 'Fish / seafood', egg: 'Egg', dairy: 'Dairy', wheat: 'Wheat', nuts: 'Nuts / seeds', alcohol: 'Alcohol' };
+const VEG = { yes: 'Usually vegetarian', ask: 'Vegetarian? Ask', no: 'Not vegetarian' };
+const orderOf = (d) => [d.order || d.nameKo, d.orderEn || d.nameEn];
+const nearTag = (d) => (d.where.nearOk ? '' : ' <span class="verify">to verify</span>');
+
+// place page: dishes whose where-to-try is next to this place
+function eatNearby(it, r) {
+  const list = FOOD.filter((d) => d.where.near.includes(it.key));
+  if (!list.length) return '';
+  return `
+    <section class="nearby eat" aria-labelledby="eat-h">
+      <p class="kicker">Eat nearby</p>
+      <h2 id="eat-h">What to eat near ${esc(short(it))}</h2>
+      <ol class="grid">
+        ${list.map((d, i) => card(d, i, d.gloss, `<span class="when">${esc(d.where.area)}${nearTag(d)}</span>`, `../food/${r.key}.html#${d.key}`)).join('\n        ')}
+      </ol>
+      <p><a class="more" href="../food/${r.key}.html" data-track="place_food">What to eat in ${esc(r.nameEn)}: ${dishesIn(r.key).length} local dishes →</a></p>
+    </section>`;
+}
+// region page: the region's dishes
+function eatBlock(r) {
+  if (!FOOD_REGIONS[r.key]) return '';
+  const list = dishesIn(r.key);
+  return `
+    <section class="nearby eat" aria-labelledby="eat-h">
+      <p class="kicker">Food guide</p>
+      <h2 id="eat-h">What to eat in ${esc(r.nameEn)}</h2>
+      <ol class="grid hub">
+        ${list.map((d, i) => card(d, i, d.gloss, '', `../food/${r.key}.html#${d.key}`)).join('\n        ')}
+      </ol>
+      <p><a class="more" href="../food/${r.key}.html" data-track="region_food">${list.length} local dishes and where to try them →</a></p>
+    </section>`;
+}
+
+function dishBlock(d, i) {
+  const w = d.where, near = w.near.map((k) => ITEMS.find((x) => x.key === k));
+  const [ko, en] = orderOf(d), say = `${ko} 주세요`;
+  return `
+    <article class="dish" id="${d.key}" aria-labelledby="d-${d.key}">
+      <div class="art">
+        <canvas class="model" data-model="${d.key}"${d.hot ? ' data-season="steam"' : ''} data-spin role="img" aria-label="Rotating 3D ASCII model of ${esc(d.nameEn)}${d.hot ? ', steaming' : ''}"></canvas>
+      </div>
+      <div class="dtext">
+        <p class="kicker">${String(i + 1).padStart(2, '0')} · ${esc(d.gloss)}</p>
+        <h2 id="d-${d.key}">${esc(d.nameEn)} <span class="ko" lang="ko">${esc(d.nameKo)}</span></h2>
+        <p class="roman">Romanized: <i>${esc(d.roman)}</i></p>
+        <p>${esc(d.en)}</p>
+        <ul class="diet" aria-label="Dietary notes (general)">${d.diet.map((t) => `<li>${DIET[t]}</li>`).join('')}<li class="veg-${d.veg}">${VEG[d.veg]}</li></ul>
+        <div class="where">
+          <h3>Where to try it${w.ok ? '' : ' <span class="verify">to verify</span>'}</h3>
+          <p>${esc(w.text)}</p>
+          ${near.length ? `<p class="near">Near: ${near.map((x) => `<a href="../places/${x.key}.html">${esc(short(x))}</a>`).join(' · ')}${nearTag(d)}</p>` : ''}
+        </div>
+        <p class="gsrc">${d.sources.length ? `Sources, checked ${FOOD_CHECKED}: ${d.sources.map((u, j) => `<a href="${esc(u)}" target="_blank" rel="noopener">${j + 1}. ${esc(host(u))}</a>`).join(' · ')}` : 'No source checked yet.'}</p>
+      </div>
+      <div class="taxi order">
+        <div>
+          <p class="kicker">Show this to order</p>
+          <p class="big" lang="ko" style="--n:${[...say].length}">${esc(say)}</p>
+          <p class="sub"><span lang="en">“${esc(en)}, please.”</span></p>
+        </div>
+        <div class="maps"><button type="button" class="btn" data-copy="${esc(say)}">Copy Korean</button></div>
+      </div>
+    </article>`;
+}
+
+function foodPage(r) {
+  const list = dishesIn(r.key), url = foodUrl(r), image = `${SITE}/og/food-${r.key}.jpg`, hero = heroDish(list);
+  const title = `What to Eat in ${r.nameEn}: ${list.length} Local Dishes & Where to Try Them`;
+  const desc = clip(`${list.map((d) => d.nameEn).join(', ')}: what to eat in ${r.nameEn}, where to try each dish near the sights, and a card in Korean to show when you order.`, 158);
+  const org = { '@type': 'Organization', name: BRAND, url: `${SITE}/korea.html` };
+  const article = ld({
+    '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, url, mainEntityOfPage: url, image, inLanguage: 'en',
+    dateModified: today, about: { '@type': 'Place', name: `${r.nameEn}, South Korea` }, author: org, publisher: org,
+  });
+  const itemList = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: `What to eat in ${r.nameEn}`, itemListElement: list.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.nameEn, url: `${url}#${d.key}` })) });
+  return `${head({ title: fitTitle(title), desc, url, image, type: 'article', color: COLOR[r.key] })}
+  ${topbar('food')}
+  <main id="main" class="food">
+  ${crumbs([['Korea', '../places/', `${SITE}/places/`], ['Food', './', `${SITE}/food/`], [r.nameEn, '', url]])}
+  ${article}
+  ${itemList}
+    <section class="hero">
+      <div class="art">
+        <canvas class="model" data-model="${hero.key}"${hero.hot ? ' data-season="steam"' : ''} data-spin role="img" aria-label="Rotating 3D ASCII model of ${esc(hero.nameEn)}"></canvas>
+        <p class="artcap" aria-hidden="true">live 3D · ${esc(hero.nameEn.toLowerCase())}</p>
+      </div>
+      <div class="intro">
+        <p class="kicker">Food guide · ${list.length} dishes</p>
+        <h1>What to eat in ${esc(r.nameEn)}</h1>
+        <p class="nameko" lang="ko">${esc(r.nameKo)} 먹거리</p>
+        <p class="lede">${esc(FOOD_REGIONS[r.key])}</p>
+        <ul class="jump" aria-label="Dishes on this page">${list.map((d) => `<li><a href="#${d.key}">${esc(d.nameEn)}</a></li>`).join('')}</ul>
+        <div class="cta">
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food-hero:${r.key}">${esc(r.nameEn)} food tours →</a>
+          <a class="btn" href="../regions/${r.key}.html">Things to do in ${esc(r.nameEn)}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dishes" aria-label="${esc(r.nameEn)} dishes">
+${list.map(dishBlock).join('\n')}
+      <p class="disclose">Dietary notes are general: recipes vary from kitchen to kitchen, so ask about stock and sauces if it matters. The order cards say “… 주세요” (“…, please”).</p>
+    </section>
+${bookBlock({ key: r.key, nameEn: r.nameEn }, r, ['foodtour', 'cooking'], `food:${r.key}`)}
+${adSlot(`food-mid-${r.key}`)}
+
+    <section class="nearby" aria-labelledby="other-h">
+      <p class="kicker">Keep going</p>
+      <h2 id="other-h">What to eat elsewhere</h2>
+      <ul class="regions">
+        ${FOOD_RS.filter((x) => x !== r).map((x) => `<li><a href="${x.key}.html" style="--c:${COLOR[x.key]}"><b>${x.nameEn}</b> <span lang="ko">${x.nameKo}</span><small>${dishesIn(x.key).length} dishes →</small></a></li>`).join('\n        ')}
+      </ul>
+    </section>
+  </main>
+${footer()}`;
+}
+
+function foodHub() {
+  const url = `${SITE}/food/`;
+  const title = `What to Eat in Korea: ${FOOD.length} Regional Dishes in Seoul, Gyeongju, Busan & Jeju`;
+  const desc = clip(`Local dishes worth the trip, from Gwangjang Market pancakes to Busan pork soup and Jeju black pork: where to try each one near the sights, with a card in Korean for ordering.`, 158);
+  const json = ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, hasPart: FOOD_RS.map((r) => ({ '@type': 'Article', headline: `What to eat in ${r.nameEn}`, url: foodUrl(r) })) });
+  const itemList = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'What to eat in Korea', itemListElement: FOOD_RS.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: `What to eat in ${r.nameEn}`, url: foodUrl(r) })) });
+  return `${head({ title: fitTitle(title), desc, url, image: `${SITE}/og/food-index.jpg` })}
+  ${topbar('food')}
+  <main id="main" class="food">
+  ${crumbs([['Korea', '../places/', `${SITE}/places/`], ['Food', '', url]])}
+  ${json}
+  ${itemList}
+    <section class="hubhead">
+      <p class="kicker">Food guide</p>
+      <h1>What to eat in Korea</h1>
+      <p class="lede">${FOOD.length} regional dishes, each drawn as a live 3D ASCII model, with where to try it near the sights and a card in Korean to show when you order.</p>
+    </section>
+    ${FOOD_RS.map((r) => `
+    <section class="nearby" style="--c:${COLOR[r.key]}" aria-labelledby="h-${r.key}">
+      <p class="kicker">${r.nameKo}</p>
+      <h2 id="h-${r.key}"><a href="${r.key}.html">What to eat in ${r.nameEn} →</a></h2>
+      <ol class="grid hub">
+        ${dishesIn(r.key).map((d, i) => card(d, i, d.gloss, '', `${r.key}.html#${d.key}`)).join('\n        ')}
+      </ol>
+    </section>`).join('')}
+${bookBlock({ key: 'korea', nameEn: 'Korea' }, { nameEn: 'Korea' }, ['foodtour', 'cooking'], 'food:hub')}
+${adSlot('food-hub')}
   </main>
 ${footer()}`;
 }
@@ -940,6 +1105,10 @@ assert.deepStrictEqual(kc('?region=mars&lang=xx&orientation=up&interval=1&brand=
 assert.strictEqual(kc('?interval=999').interval, 120); assert.strictEqual(kc('?interval=abc').interval, 12);
 assert.deepStrictEqual(KIOSK.playlist(kc('?region=jeju'), ITEMS, kwin.I18N).map((it) => it.key).join(), itemsIn('jeju').map((it) => it.key).join());
 assert(KIOSK_LOOP.length >= 8 && KIOSK_LOOP.every(Boolean), 'kiosk: default playlist has unknown keys');
+assert(REGIONS.every((r) => KIOSK_LOOP.some((it) => it.region === r.key)), 'kiosk: default playlist must feature every region');
+assert.strictEqual(KIOSK.playlist(kc('?region=suwon'), ITEMS, kwin.I18N).map((it) => it.key).join(), 'hwaseong,haenggung,paldalmun,banghwa', 'kiosk: ?region=suwon loops its 4 places');
+for (const l of ['ja', 'zh']) assert(/^[^\s]+\u200b[^\s]+/.test(KIOSK.UI[l].scan), `kiosk: UI.${l}.scan needs zero-width break points (no mid-word wrap)`);
+assert(/temple tradition/.test(ITEMS.find((x) => x.key === 'yonggungsa').era) && /寺伝/.test(kwin.I18N.items.yonggungsa.ja.era) && /传说/.test(kwin.I18N.items.yonggungsa.zh.era) && /전승/.test(kwin.I18N.koEra.yonggungsa), 'yonggungsa: 1376 is the temple tradition, not a fact');
 for (const it of KIOSK_LOOP) for (const l of ['ja', 'zh']) assert.strictEqual(KIOSK.text(it, l, REGIONS, kwin.I18N).nameLang, l, `kiosk: ${it.key} has no ${l} name`);
 const kGb = ITEMS.find((x) => x.key === 'gyeongbokgung'), kPen = ITEMS.find((x) => x.key === 'pensive');
 assert.strictEqual(KIOSK.text(kGb, 'ja', REGIONS, kwin.I18N).name, '景福宮');
@@ -951,6 +1120,51 @@ assert(!/(src|href)="(https?:)?\/\//.test(kHtml) && !/fetch\(|XMLHttpRequest|imp
 assert(['site-config.js', 'data/heritage.js', 'data/i18n.js', 'vendor/qrcode.js', 'heritage3d.js', 'kiosk.js'].every((f) => kHtml.includes(`src="${f}"`)), 'kiosk.html: script missing');
 assert(partnersPage().includes('href="../kiosk.html"') && /Pricing on request<span data-sponsor-only hidden>/.test(partnersPage()) && footer().includes('../partners/kiosk.html'), 'partners/kiosk.html: demo link / hidden price / footer link');
 assert(['class="plan', 'The guide', 'Best season to visit'].every((t) => placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes(t)), 'place page: facts / guide / best-season block missing');
+
+// food: 5-8 known dishes per region, each with its own model, real heritage links, honest sourcing, order card
+const isHangul = (s) => /^[가-힣 ]+$/.test(s);
+for (const r of REGIONS.filter((x) => !FOOD_REGIONS[x.key])) {
+  assert(!dishesIn(r.key).length && !regionPage(r).includes('../food/' + r.key) && !foodHub().includes(`href="${r.key}.html`), `${r.key}: no food data, so no food page or link`);
+}
+assert(Object.keys(FOOD_REGIONS).every((k) => REGIONS.some((r) => r.key === k)), 'FOOD_REGIONS: unknown region');
+for (const r of FOOD_RS) {
+  const n = dishesIn(r.key).length;
+  assert(n >= 5 && n <= 8 && FOOD_REGIONS[r.key], `${r.key}: needs 5-8 dishes and a food intro (has ${n})`);
+  assert(fs.existsSync(path.join(ROOT, `og/food-${r.key}.jpg`)), `og/food-${r.key}.jpg missing (screenshot og.html?food=${r.key})`);
+  assert(regionPage(r).includes(`href="../food/${r.key}.html"`), `${r.key}: region page does not link its food guide`);
+}
+assert(fs.existsSync(path.join(ROOT, 'og/food-index.jpg')), 'og/food-index.jpg missing (screenshot og.html?food=index)');
+assert(/^\d{4}-\d\d-\d\d$/.test(FOOD_CHECKED), 'FOOD_CHECKED date');
+for (const d of FOOD) {
+  assert(!keys.has(d.key), `food ${d.key}: key already used`); keys.add(d.key);
+  assert(regionOf(d), `food ${d.key}: unknown region`);
+  assert(new RegExp(`\\b${d.key}\\(\\)\\s*\\{`).test(models), `food ${d.key}: no model in heritage3d.js`);
+  assert(isHangul(d.nameKo) && isHangul(d.order || d.nameKo) && d.roman && d.gloss && d.en.split(/\s+/).length >= 30, `food ${d.key}: Korean name / romanization / gloss / description`);
+  assert(!d.order === !d.orderEn, `food ${d.key}: order and orderEn go together`);
+  assert(d.diet.every((t) => DIET[t]) && VEG[d.veg], `food ${d.key}: unknown diet flag`);
+  assert(d.sources.every((u) => /^https:\/\/[^\s/]+\.[^\s]+$/.test(u)), `food ${d.key}: bad source URL`);
+  assert(!d.where.ok || d.sources.length, `food ${d.key}: where-to-try marked checked without a source`);
+  assert(!d.where.nearOk || (d.where.ok && d.where.near.length), `food ${d.key}: nearOk needs a checked where and near items`);
+  for (const k of d.where.near) {
+    const it = ITEMS.find((x) => x.key === k);
+    assert(it && it.region === d.region, `food ${d.key}: near item ${k} missing or in another region`);
+    assert(placePage(it).includes(`href="../food/${d.region}.html#${d.key}"`), `food ${d.key}: no "Eat nearby" link on ${k}`);
+  }
+  const html = dishBlock(d, 0), say = `${d.order || d.nameKo} 주세요`;
+  assert(html.includes(`data-copy="${say}"`) && html.includes(`>${say}</p>`), `food ${d.key}: order card`);
+  assert(/Where to try it <span class="verify">to verify<\/span>/.test(html) === !d.where.ok, `food ${d.key}: to-verify tag does not match where.ok`);
+  assert(html.includes('data-season="steam"') === !!d.hot, `food ${d.key}: steam`);
+}
+assert(new RegExp(`\\bsteam: \\[`).test(models), 'no steam fx in heritage3d.js');
+assert(!placePage(ITEMS.find((x) => x.key === 'hallasan')).includes('Eat nearby') && placePage(ITEMS.find((x) => x.key === 'jagalchi')).includes('Eat nearby'), 'Eat nearby: only on pages with dishes near');
+{
+  const html = foodPage(REGIONS.find((r) => r.key === 'busan'));
+  const types = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])['@type']);
+  assert.deepStrictEqual(types, ['BreadcrumbList', 'Article', 'ItemList'], 'food page: JSON-LD');
+  assert(/og:image" content="[^"]+\/og\/food-busan\.jpg"/.test(html) && html.includes('data-slot="food:busan:cooking"') && html.includes('href="../places/jagalchi.html"'), 'food page: OG card / cooking-class slot / heritage link');
+  assert(fitTitle(`What to Eat in Gyeongju: 5 Local Dishes & Where to Try Them`).length <= 70 && foodHub().includes('href="seoul.html#samgyetang"'), 'food hub / title');
+  assert(topbar('all').includes('href="../food/"') && footer().includes('href="../food/"'), 'nav: Food link');
+}
 
 const out = [];
 const write = (rel, html) => {
@@ -964,9 +1178,11 @@ write('places/index.html', hubPage());
 for (const s of SEASONS) write(`seasons/${s.key}.html`, seasonPage(s));
 write('seasons/index.html', seasonsHub());
 write('partners/kiosk.html', partnersPage());
+for (const r of FOOD_RS) write(`food/${r.key}.html`, foodPage(r));
+write('food/index.html', foodHub());
 write('index.html', rootPage());
 
-const locs = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'places/', 'seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`), ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`), 'partners/kiosk.html'];
+const locs = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'places/', 'seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`), 'food/', ...FOOD_RS.map((r) => `food/${r.key}.html`), ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`), 'partners/kiosk.html'];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locs.map((l) => `  <url><loc>${SITE}/${l}</loc><lastmod>${today}</lastmod></url>`).join('\n')}

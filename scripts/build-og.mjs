@@ -1,4 +1,4 @@
-// Screenshots og.html into og/<key>.jpg (1200x630 social cards) for every item and og/region-<key>.jpg per region.
+// Screenshots og.html into og/<key>.jpg (1200x630 social cards) for every item, og/region-<key>.jpg per region and og/food-<region|index>.jpg.
 // Needs a running static server and playwright-core with a Chromium (not a repo dependency):
 //   python3 -m http.server 8802 & node scripts/build-og.mjs http://localhost:8802 [chromium path]
 import { chromium } from 'playwright-core';
@@ -12,7 +12,8 @@ fs.mkdirSync(new URL('../og/', import.meta.url), { recursive: true });
 
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
-const jobs = [...win.HERITAGE.map((it) => [`key=${it.key}`, it.key]), ...win.REGIONS.map((r) => [`region=${r.key}`, `region-${r.key}`])];
+const jobs = [...win.HERITAGE.map((it) => [`key=${it.key}`, it.key]), ...win.REGIONS.map((r) => [`region=${r.key}`, `region-${r.key}`]),
+  ...[...win.REGIONS.map((r) => r.key), 'index'].map((k) => [`food=${k}`, `food-${k}`])];
 for (const [qs, name] of jobs) {
   await p.goto(`${base}/og.html?${qs}`);
   await p.waitForSelector('body[data-ready]');

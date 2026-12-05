@@ -526,3 +526,122 @@
 - **사실 정확성**: QR로 가는 장소 페이지에 "to verify" 항목이 남아 있습니다. 호텔 이름을 걸고 틀린 정보가 나가면 B2B 신뢰가 떨어집니다.
 - **번역 품질**: 키오스크 문구 JA/ZH/TH는 미검수. 공공 장소에 걸리는 글이라 출시 전 검수 필수.
 - **조달·승인**: 공항·공공기관은 화면 콘텐츠 승인 절차가 길 수 있습니다(확인 전).
+
+## 6라운드: 음식 가이드 (direction/food-guides)
+
+`direction/launch-rc2` 위에 지역별 "무엇을 먹을까" 가이드를 얹었습니다. 새 페이지 5개(`food/seoul|gyeongju|busan|jeju.html`, `food/index.html`), 새 3D ASCII 음식 모델 20개, 기존 장소·지역 페이지에서 들어오는 내부 링크입니다.
+
+### 컨셉·타깃
+- **"이 유적 옆에서 이걸 먹어라"**: 장소 가이드(유적)와 음식을 묶습니다. 자갈치시장 페이지에서 회로, 대릉원 페이지에서 쌈밥·황남빵으로, 경복궁 페이지에서 삼계탕으로 넘어갑니다.
+- 1차 타깃: 한국 여행을 계획 중인 영어권 20–35세. 여행 일정의 상당 부분을 "어디서 뭘 먹지"로 짜는 사람.
+- 2차 타깃: K-드라마·먹방으로 음식 이름은 아는데 주문할 자신이 없는 사람. "Show this to order" 카드(한글 크게 + 복사 버튼)가 해결하는 문제입니다.
+
+### 트래픽 메커니즘 (구체적 검색어/채널)
+- **검색(구글)**: 지역+음식 롱테일. 페이지 제목이 그대로 노리는 형태입니다(가정, 검색량 미측정).
+  - "what to eat in busan", "busan food guide", "dwaeji gukbap busan", "milmyeon", "jagalchi market raw fish how to order"
+  - "what to eat in jeju", "jeju black pork street", "gogi guksu jeju", "abalone porridge jeju"
+  - "gyeongju bread", "hwangnam bread", "gyeongju ssambap street", "gyodong beopju"
+  - "gwangjang market bindaetteok", "mayak gimbap", "tosokchon samgyetang", "sindang dong tteokbokki"
+  - "how to order food in korean", "korean food names in hangul"
+- **내부 링크**: 상단 내비 "Food", 푸터 "What to eat in Korea", 지역 페이지 4곳에 "What to eat in X" 카드 줄, 장소 페이지 14곳에 "Eat nearby". 이미 유입이 있는 장소 페이지의 체류와 페이지뷰를 늘리는 구조입니다.
+- **공유**: 주문 카드는 식당에서 휴대폰 화면을 보여 주는 용도라 북마크·스크린샷이 생기기 쉽다고 봅니다(가정). 지역별 OG 카드(`og/food-*.jpg`)는 김이 오르는 ASCII 그릇이라 SNS 미리보기에서 눈에 띕니다.
+- **구조화 데이터**: 음식 페이지마다 `Article` + `ItemList`(요리별 `#앵커` URL) + `BreadcrumbList`, 허브는 `CollectionPage` + `ItemList`. 사이트맵에 5개 URL 추가(54 → 60).
+
+### 수익 모델 (모두 자리표시자, 계약 전)
+| 슬롯 | 위치 | 상태 |
+|---|---|---|
+| 푸드 투어 | 음식 페이지 히어로 버튼 + "Plan the trip" 카드 | `data-affiliate="klook"`, `PARTNER_ID_TODO`, 클릭은 `dataLayer`에만 기록 |
+| 쿠킹 클래스 | 음식 페이지·허브 "Plan the trip" 카드 | `data-affiliate="kkday"`, `PARTNER_ID_TODO` |
+| 디스플레이 광고 | 음식 페이지·허브 중간 | `AD_SLOT_TODO`, 기본 숨김, `?sponsor=1`에서만 표시 |
+
+파트너 이름은 슬롯 라벨일 뿐이고 가격·후기·인원수는 하나도 넣지 않았습니다. 식당 제휴(예약·쿠폰)는 이번 범위 밖입니다.
+
+### 비주얼
+- 기존 렌더러(`heritage3d.js`) 그대로, 음식만 **위에서 더 내려다보는 각도**(`pitch` 0.8, 약 46°, 상차림 사진 각도)와 **완화된 윤곽선 기준**(`edge` 0.08)을 모델별로 넘깁니다. 낮은 각도에서는 평평한 접시가 줄마다 `_` 윤곽선으로 뒤덮였기 때문입니다. 렌더러에 `edge` 옵션 하나만 추가했고 기존 모델 값은 그대로(0.035)입니다.
+- 새 헬퍼: `bowl`(뚝배기·놋그릇·스테인리스, 국물 높이), `plate`, `disc`(전·빵), `noodles`, `slice`(비계 붙은 고기), `egg`, `roll`(김밥 단면), `belly`(흑돼지 오겹 줄무늬), `sprinkle`(파·깨).
+- **김(steam)**: 계절 효과(`fx`)에 `steam` 종류를 추가했습니다. `~ ( ) '` 글자가 그릇 위에서 올라가며 옅어집니다. 뜨거운 음식 10개에만 붙고, `prefers-reduced-motion`이면 멈춥니다.
+- 20개 모델 모두 한 프레임 2–7ms(300×300, 헤드리스 Chromium).
+
+### 구현한 것
+- `data/food.js`: 20개 요리(서울 5, 경주 5, 부산 5, 제주 5). 요리마다 한글명, 로마자, 영문 한 줄 설명, 독자 원문 설명 한 문단, 식단 표시(돼지고기·해산물·달걀·밀·견과·주류 등, 채식 가능 여부 yes/ask/no, 모두 일반론), "Where to try it", 가까운 유적(기존 장소 키), 출처 URL.
+- `scripts/build-pages.js`: `food/<region>.html` 4개 + `food/index.html`, 장소 페이지 "Eat nearby", 지역 페이지 "What to eat in X", 내비·푸터 링크, 사이트맵, 제휴 카드(`foodtour`, `cooking`).
+- 주문 카드는 택시 카드(`.taxi`)를 재사용합니다: "삼계탕 주세요" + 영어 뜻 + "Copy Korean" 버튼. 메뉴 이름과 실제 주문명이 다른 경우만 따로 둡니다(회 → 모둠회, 흑돼지 → 흑돼지 오겹살, 갈치 → 갈치구이).
+- `og.html?food=<region|index>` + `scripts/build-og.mjs`에 음식 카드 5장 추가, `og/food-*.jpg` 커밋.
+- **빌드 자체 검사(추가)**: 지역마다 5–8개, 키 중복 없음(유적 키와도), 요리마다 `heritage3d.js` 모델 존재, 한글명·주문명이 한글인지, 식단 표시가 정해진 값인지, 출처 URL 형식, **출처 없는 "where" 확인 표시 금지**, `nearOk`는 확인된 where가 있을 때만, 가까운 유적이 같은 지역에 실재하고 그 장소 페이지에 "Eat nearby" 링크가 실제로 생기는지, "to verify" 표시가 데이터와 일치하는지, 주문 카드 문구·복사 값, 김 효과, JSON-LD 종류(BreadcrumbList/Article/ItemList), OG 이미지 파일 존재, 내비 링크. 기존 "보이는 텍스트에 `*_TODO` 금지" 검사는 음식 페이지 5개도 자동으로 포함합니다.
+
+| 부산 음식 (데스크톱) | 요리 블록 + 주문 카드 |
+|---|---|
+| ![](screens/r6-1-food-busan-desktop.png) | ![](screens/r6-2-food-dish-order-desktop.png) |
+
+| 서울 (모바일) | 주문 카드 (모바일) | 자갈치 "Eat nearby" (모바일) |
+|---|---|---|
+| ![](screens/r6-3-food-seoul-mobile.png) | ![](screens/r6-4-food-order-mobile.png) | ![](screens/r6-6-place-eat-nearby-mobile.png) |
+
+![](screens/r6-5-food-hub-desktop.png)
+
+### 출처 현황 (2026-12-05에 직접 연 페이지만)
+- 고유 출처 19개: VisitKorea(빈대떡 노점, 토속촌, 신당동 떡볶이골목, 황남빵, 경주 쌈밥거리, 교촌마을, 제주 고기국수 식당 2곳), korea.net(광장시장), VisitJeju(흑돼지거리, 제주 음식), 문화체육관광부 영문 웹진(돼지국밥, 어묵, 부평깡통시장), Google Arts & Culture(밀면), Wikipedia(황남빵·찰보리빵·법주·한라봉), Korea Times(경주 먹거리), VisitBusan(자갈치, 기존 장소 데이터 재사용).
+- "Where to try it" **확인 12 / to verify 8**: 호떡(남대문), 찰보리빵(판매처), 곤달비비빔밥(별채반 위치), 돼지국밥·밀면(특정 거리 없음), 씨앗호떡(BIFF광장), 전복죽(동부 해안), 한라봉(판매처).
+- "Near: 유적" 줄은 출처가 그 근접성까지 말해 줄 때만 확인 표시(4개: 삼계탕–경복궁, 황남빵·쌈밥–대릉원 일대, 회–자갈치). 나머지 11개 요리의 근접 링크는 **to verify**로 보입니다(예: 흑돼지거리–관덕정, 부평깡통시장–부산타워).
+- 호떡·씨앗호떡은 연 출처가 없어 "No source checked yet."으로 나갑니다. 요리 설명 문단은 요리 일반론 + 출처에 있는 사실만 썼고, 가격·영업시간·줄 길이·순위는 출처에 있는 영업시간 2건(빈대떡 노점, 토속촌) 외에는 넣지 않았습니다.
+
+### 다음 단계
+- to verify 8칸 + 근접 링크 11개 확인(현장 또는 VisitKorea/VisitBusan 식당 목록). 특히 남대문 야채호떡, BIFF광장 씨앗호떡, 동부 해안 전복죽.
+- 요리별 단독 페이지(`food/<region>/<dish>.html`)는 만들지 않았습니다. 검색 유입이 요리명 단독 검색어("dwaeji gukbap")에서 나오면 그때 분리.
+- 원어민 검수: 주문 문구("모둠회 주세요", "흑돼지 오겹살 주세요" 등)와 로마자 표기, 영어 설명 20편.
+- 알레르기 문구 카드("돼지고기 빼 주세요" 등)는 원어민·영양 전문가 검수 없이 넣지 않았습니다.
+- 정문 `korea.html`(4개 언어)에는 아직 음식 링크가 없습니다(i18n 문구 필요).
+- 작은 카드 썸네일(모바일 2열)에서는 일부 모델(마약김밥, 갈치)이 덜 읽힙니다. 모델 단순화 또는 썸네일 전용 각도 검토.
+
+### KPI (모든 수치는 가정)
+| 지표 | 목표 (가정) | 측정 |
+|---|---|---|
+| 음식 페이지 자연 검색 유입 | 출시 3개월 후 월 3천 세션 (가정) | Search Console, `food/` 경로 |
+| 장소 페이지 → 음식 페이지 클릭률 | "Eat nearby"가 있는 14개 장소에서 4% (가정) | `place_food` / 페이지뷰 |
+| 지역 페이지 → 음식 페이지 | 5% (가정) | `region_food` |
+| 주문 카드 "Copy Korean" 사용 | 음식 페이지뷰의 3% (가정) | `copy_korean` 이벤트(택시 카드 복사도 같은 이벤트, `page`로 구분) |
+| 푸드 투어·쿠킹 클래스 제휴 클릭률 | 2% (가정) | `affiliate_click`, slot `food:*` |
+
+### 리스크
+- **식당·거리 정보 변화**: 영업시간과 노점 위치는 장소보다 자주 바뀝니다. 영업시간은 출처에 있는 2건만 썼지만 "checked" 날짜 관리가 필요합니다.
+- **식단 표시 오해**: 일반론이라고 명시했지만 알레르기·종교 식단 사용자가 그대로 믿을 수 있습니다. "Vegetarian? Ask"를 기본값처럼 넓게 썼습니다.
+- **얇은 콘텐츠**: 요리 문단이 짧고(30–60단어) 지역당 5개뿐입니다. 경쟁 페이지(블로그·관광공사)는 사진이 많습니다. ASCII 모델과 주문 카드가 차별점이라는 가설은 검증 전입니다.
+- **성능**: 음식 페이지는 회전하는 캔버스가 6개(히어로 + 요리 5)이고 그중 다수가 김 효과를 그립니다. 화면에 보이는 것만 그리지만 저가 안드로이드 측정은 하지 않았습니다.
+- **번역 없음**: 영어 전용입니다. 일본어·중국어권 음식 검색량이 크다면 i18n 브랜치와 합쳐야 합니다.
+
+## RC3 (direction/launch-rc3)
+
+`direction/launch-rc2`에서 시작해 `direction/more-regions` → `direction/kiosk-signage` → `direction/food-guides` 순서로 합쳤습니다. 앞의 둘은 충돌 없이 합쳐졌고(키오스크 합친 뒤 재생성한 페이지 16개는 따로 커밋), 음식 가이드에서 `heritage3d.js`(새 지역 모델 + 음식 모델 둘 다 유지), `scripts/build-pages.js`(머리 주석, write 호출, sitemap: `food/`와 `partners/kiosk.html` 둘 다), `site.css`(파트너 + 음식 스타일 둘 다), 이 문서(6라운드 두 절 순서대로)가 충돌해 양쪽을 모두 살렸습니다.
+
+### 들어간 것
+- 7개 지역·52개 장소(수원·전주·안동 추가), 키오스크/사이니지 모드(`kiosk.html`)와 영업 페이지(`partners/kiosk.html`), 음식 가이드 4개 지역 + 허브(`food/`, 요리 20개).
+- 생성 결과: 장소 페이지 52 + 허브, 지역 7, 계절 5 + 허브, 음식 4 + 허브, 파트너 1 = 72쪽, sitemap 76개 URL.
+
+### 고친 것 (심사 지적)
+- **a. 음식 페이지는 음식 데이터가 있는 지역만**: `FOOD_RS`(= `FOOD_REGIONS`에 있는 지역)로만 음식 페이지 생성, 5–8개 요리 assert, sitemap, 음식 허브, "What to eat elsewhere", 지역 페이지의 "What to eat in X" 블록을 돌립니다. 수원·전주·안동은 음식 페이지와 링크가 없다는 것을 빌드 assert로 확인. (전에는 `suwon: needs 5-8 dishes`로 빌드가 멈춤.)
+- **b. 자갈치 회 '어디서'**: 출처(visitbusan.net uc_seq=412)가 뒷받침하는 내용만 남김: 활어 수조, 바다가 보이는 회 식당, 가게마다 다른 상차림비(가격 먼저 물어보기). 1층 수조·2층 식당 구조 같은 출처에 없는 설명은 뺌.
+- **c. 키오스크 일본어 줄바꿈**: 스캔 문구에 줄바꿈 지점(U+200B)을 넣고 `.scan`에 `word-break: keep-all`, JA/ZH 전체에 `line-break: strict`. 1080×1920 세로에서 "スマートフォンで / スキャンしてガイドを読む"로 끊김 확인. 빌드 assert 추가.
+- **d. 해동 용궁사 1376년**: 사실이 아니라 사찰 전승으로 표시. EN "Founded 1376 according to temple tradition", KO "사찰 전승상 1376년 창건", JA "寺伝では1376年創建", ZH "据寺院传说创建于1376年". TH는 따로 번역이 없어 EN 문구로 나옵니다. 장소 페이지·키오스크·정문 스토리 모두 같은 데이터에서 나옴. 빌드 assert 추가.
+- **e. 지도 한글 라벨 대비**: heritage.html 지도의 지역 라벨에 어두운 헤일로, 한글 보조 라벨에 반투명 어두운 배경을 넣어 고원 위의 수원·안동도 읽힘. 390px에서 GYEONGJU 라벨(위 297px)과 안동 라벨(아래 272px)이 25px 떨어져 겹치지 않음을 측정.
+- **f. 키오스크 재생 목록**: 기본 재생 목록(추천 21곳)에 7개 지역이 모두 들어감을 assert. `?region=suwon`은 4곳(화성, 행궁, 팔달문, 방화수류정)을 돎(화면 "01 / 04"). 새 지역 색(보라·분홍·청록)을 키오스크 CSS에 추가, 파트너 페이지 설명은 "지역당 4–10곳"으로 수정.
+
+### 확인한 숫자
+- 장소 방문 정보: 확인 222 / 확인 필요 112 / 데이터 없음 30 (364칸 중).
+- 음식 '어디서': 확인 12 / 확인 필요 8 (요리 20개), "근처" 링크 확인 4.
+- 빌드 자체 검사 전부, `check-hangul.js`, `romanize.test.js` 통과.
+- 헤드리스 Chromium: korea.html(1440, 390; 수원·전주·안동 챕터), heritage.html 지도(1440, 390), regions/suwon.html, places/hahoe.html(390), places/yonggungsa.html, food/busan.html, food/index.html, kiosk.html(1920×1080 가로, `?region=suwon&lang=ja&orientation=portrait` 1080×1920, 부산 JA·ZH 카드), partners/kiosk.html: 콘솔 에러 0, 4xx 응답 0.
+
+| | |
+|---|---|
+| 지도 라벨 390px | ![](screens/rc3-1-atlas-mobile-labels.png) |
+| 정문 수원 챕터 | ![](screens/rc3-2-korea-suwon-chapter.png) |
+| 키오스크 수원·JA 세로 | ![](screens/rc3-3-kiosk-suwon-ja-portrait.png) |
+| 키오스크 용궁사 카드 | ![](screens/rc3-4-kiosk-yonggungsa-tradition.png) |
+| 부산 음식: 회 | ![](screens/rc3-5-food-busan-hoe.png) |
+| 음식 허브 | ![](screens/rc3-6-food-hub.png) |
+
+### 사람이 확인할 것
+- [ ] JA/ZH/TH 키오스크 문구와 용궁사 전승 문구 원어민 검수(특히 ZH "据寺院传说").
+- [ ] 음식 '어디서' 확인 필요 8건과 장소 방문 정보 확인 필요 112건.
+- [ ] 수원·전주·안동 음식 데이터를 넣을지 결정(넣으면 `FOOD_REGIONS`에 소개문 + 요리 5–8개 + `og/food-<지역>.jpg`).
+- [ ] 키오스크 실기기(사이니지 플레이어, TV, 태블릿)에서 일본어 줄바꿈·성능·번인 확인. 테스트는 데스크톱 Chromium뿐.

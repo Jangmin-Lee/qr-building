@@ -7,6 +7,7 @@
 }
 [data-region="seoul"] { --c: #e04b3c; } [data-region="gyeongju"] { --c: #e8b23a; }
 [data-region="busan"] { --c: #3f8fd8; } [data-region="jeju"] { --c: #46b37a; }
+[data-region="suwon"] { --c: #a074e0; } [data-region="jeonju"] { --c: #e0709a; } [data-region="andong"] { --c: #4fc3d9; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); }
 body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -57,6 +58,9 @@ p, h1, h2 { margin: 0; }
 .qrbox canvas, .c-qr canvas { flex: none; width: max(120px, calc(var(--u) * 22)); height: max(120px, calc(var(--u) * 22)); border-radius: calc(var(--u) * 1); }
 .scan { font-size: max(16px, calc(var(--u) * 2.6)); line-height: 1.3; font-weight: 700; max-width: 18ch; }
 .scan::before { content: "▸ "; color: var(--c); }
+/* CJK prompts wrap only at the zero-width spaces in UI.scan (kiosk.js), never mid-word (スキャ/ン) */
+:lang(ja), :lang(zh) { line-break: strict; }
+.scan:lang(ja), .scan:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
 
 .foot { grid-area: foot; display: flex; align-items: center; gap: calc(var(--u) * 3); font: 600 max(12px, calc(var(--u) * 1.8))/1.2 var(--mono); color: var(--muted); }
 .hint { animation: pulse 3s ease-in-out infinite; white-space: nowrap; }

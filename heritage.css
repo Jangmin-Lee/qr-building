@@ -91,7 +91,9 @@ a { color: inherit; }
   will-change: transform;
 }
 .region b { font: 700 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
-.region span { font-size: 12px; color: var(--muted); }
+.region span { padding: 1px 4px; border-radius: 3px; background: rgba(5, 6, 10, 0.72); font-size: 12px; color: #cfccbf; }
+/* dark halo: the Korean sub-labels sit on the lit plateau (Suwon, Andong) and need it to stay readable */
+.region b, .region span { text-shadow: 0 0 2px var(--bg), 0 0 4px var(--bg), 0 0 8px var(--bg), 0 1px 2px var(--bg); }
 .region::after { content: ""; width: 1px; height: 14px; margin-top: 2px; background: var(--c); }
 .region.below { flex-direction: column-reverse; padding: 10px 10px 6px; }
 .region.left { align-items: flex-end; padding: 6px 4px 6px 10px; }

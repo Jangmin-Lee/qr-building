@@ -308,3 +308,32 @@ h2 a:hover { text-decoration: underline; }
 .partners code { font-family: var(--mono); font-size: 0.92em; overflow-wrap: anywhere; }
 .params th code { overflow-wrap: normal; }
 @media (max-width: 600px) { .params td:nth-child(2) { font-size: 12px; } }
+/* Food guides (food/): one block per dish = model, text, "Show this to order" card (taxi-card style) */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.jump a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; text-decoration: none; }
+.jump a:hover, .jump a:focus-visible { border-color: var(--c); }
+.dishes { margin: 8px 0 40px; }
+.dish { display: grid; gap: 14px 32px; padding: 28px 0; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.dish .art { height: min(38vh, 300px); }
+.dish h2 { margin: 4px 0 2px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; }
+.dish h2 .ko { margin-left: 8px; font-size: 0.72em; color: var(--muted); }
+.dish .roman { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.dtext > p { margin: 0 0 12px; }
+.diet { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; padding: 0; list-style: none; }
+.diet li { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font: 700 12px/1.7 var(--mono); color: var(--muted); }
+.diet .veg-yes { color: #8fd49a; border-color: rgba(143, 212, 154, 0.5); }
+.diet .veg-ask { color: var(--yellow); border-color: rgba(232, 178, 58, 0.5); }
+.diet .veg-no { color: #ef9a8e; border-color: rgba(239, 154, 142, 0.5); }
+.where { margin: 0 0 12px; padding: 14px 16px; border-left: 3px solid var(--c); border-radius: 0 12px 12px 0; background: var(--card); }
+.where h3 { margin: 0 0 6px; font-size: 15px; }
+.where p { margin: 0 0 6px; }
+.where p:last-child { margin: 0; }
+.dish .gsrc { font: 12px/1.7 var(--mono); color: var(--dim); }
+.dish .gsrc a { color: var(--muted); }
+.order { margin: 0; }
+.order .big { font-size: clamp(30px, calc((min(100vw, 1200px) - 96px) / var(--n, 4)), 72px); }
+@media (min-width: 900px) {
+  .dish { grid-template-columns: 5fr 7fr; align-items: start; }
+  .dish .art { height: 380px; }
+  .dish .order { grid-column: 1 / -1; }
+}

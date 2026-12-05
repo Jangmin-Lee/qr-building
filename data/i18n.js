@@ -215,8 +215,8 @@ window.I18N = {
       zh: { name: '甘川文化村', era: '1950年代', line: '朝鲜战争难民在山坡上建起的彩色房屋，如今是遍布小巷与艺术的村落。' },
     },
     yonggungsa: {
-      ja: { name: '海東龍宮寺', era: '高麗・1376年', line: '海辺の岩の上に建つ寺。寺の多くが山中にある韓国では珍しい存在です。' },
-      zh: { name: '海东龙宫寺', era: '高丽·1376年', line: '建在海边岩石上的寺庙——在寺庙多藏于山中的韩国十分罕见。' },
+      ja: { name: '海東龍宮寺', era: '寺伝では1376年創建', line: '海辺の岩の上に建つ寺。寺の多くが山中にある韓国では珍しい存在です。' },
+      zh: { name: '海东龙宫寺', era: '据寺院传说创建于1376年', line: '建在海边岩石上的寺庙——在寺庙多藏于山中的韩国十分罕见。' },
     },
     gwangan: {
       ja: { name: '広安大橋', era: '2003年', line: '広安里の湾を渡る全長7.4kmの2層吊り橋。夜は色とりどりにライトアップされます。' },
@@ -240,7 +240,7 @@ window.I18N = {
   koEra: {
     gyeongbokgung: '조선, 1395년', changdeokgung: '조선, 1405년', moonjar: '조선, 17–18세기',
     bulguksa: '통일신라, 8세기', seokguram: '통일신라, 8세기', cheomseongdae: '신라, 7세기',
-    gamcheon: '1950년대', yonggungsa: '고려, 1376년', gwangan: '2003년',
+    gamcheon: '1950년대', yonggungsa: '사찰 전승상 1376년 창건', gwangan: '2003년',
     seongsan: '응회구', dolhareubang: '조선, 18세기', haenyeo: '살아 있는 전통',
     hwaseong: '조선, 1794–1796년', haenggung: '조선, 1789–1796년', banghwa: '조선, 1794년',
     hahoe: '조선, 15세기부터', byeongsan: '조선, 1572년', bongjeongsa: '672년 창건',

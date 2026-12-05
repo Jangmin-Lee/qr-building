@@ -91,12 +91,14 @@
   const m = document.querySelector(`.cal [data-month="${new Date().getMonth() + 1}"]`);
   if (m) { m.classList.add('now'); m.setAttribute('aria-current', 'date'); }
 
-  // Copy the Korean name for taxi / map apps
+  // Copy the Korean name for taxi / map apps, or the order phrase on food pages
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-copy]');
     if (b) {
+      b.dataset.label = b.dataset.label || b.textContent; // taxi cards say 'Copy Korean name', order cards 'Copy Korean'
+      (window.dataLayer = window.dataLayer || []).push({ event: 'copy_korean', text: b.dataset.copy, page: location.pathname });
       try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; } catch { b.textContent = b.dataset.copy; }
-      setTimeout(() => { b.textContent = 'Copy Korean name'; }, 1800);
+      setTimeout(() => { b.textContent = b.dataset.label; }, 1800);
       return;
     }
     const t = e.target.closest('[data-track]');
