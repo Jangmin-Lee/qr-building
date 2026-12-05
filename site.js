@@ -83,8 +83,9 @@
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-copy]');
     if (b) {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; } catch { b.textContent = b.dataset.copy; }
-      setTimeout(() => { b.textContent = 'Copy Korean name'; }, 1800);
+      b.dataset.label ||= b.textContent; // button text is localized by the page
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = b.dataset.copied || 'Copied ✓'; } catch { b.textContent = b.dataset.copy; }
+      setTimeout(() => { b.textContent = b.dataset.label; }, 1800);
       return;
     }
     const t = e.target.closest('[data-track]');

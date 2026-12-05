@@ -1,51 +1,1266 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://korea-in-ascii.example/korea.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://korea-in-ascii.example/heritage.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://korea-in-ascii.example/postcard.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/regions/seoul.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/regions/gyeongju.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/regions/jeju.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/regions/busan.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/gyeongbokgung.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/changdeokgung.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/jongmyo.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/sungnyemun.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/pensive.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/celadon.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/moonjar.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/hunminjeongeum.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/inwang.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/ssireum.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/bulguksa.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/seokguram.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/cheomseongdae.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/daereungwon.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/wolji.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/bunhwangsa.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/crown.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/bell.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/woljeonggyo.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/yangdong.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/yonggungsa.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/beomeosa.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/dongnae.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/busantower.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/jagalchi.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/yeongdo.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/gamcheon.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/unmemorial.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/taejongdae.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/gwangan.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/hallasan.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/seongsan.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/manjanggul.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/jusangjeolli.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/jeongbang.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/yongduam.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/dolhareubang.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/seongeup.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/mokgwana.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://korea-in-ascii.example/places/haenyeo.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://korea-in-ascii.example/places/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/regions/seoul.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/seoul.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/regions/seoul.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/seoul.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/regions/seoul.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/seoul.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/regions/seoul.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/seoul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/seoul.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/regions/gyeongju.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/gyeongju.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/regions/gyeongju.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/gyeongju.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/regions/gyeongju.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/gyeongju.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/regions/gyeongju.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/gyeongju.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/gyeongju.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/regions/jeju.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/jeju.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/regions/jeju.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/jeju.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/regions/jeju.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/jeju.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/regions/jeju.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/jeju.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/jeju.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/regions/busan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/busan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/regions/busan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/busan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/regions/busan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/busan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/regions/busan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/regions/busan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/busan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/gyeongbokgung.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gyeongbokgung.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/gyeongbokgung.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gyeongbokgung.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/gyeongbokgung.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gyeongbokgung.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/gyeongbokgung.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gyeongbokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gyeongbokgung.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/changdeokgung.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/changdeokgung.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/changdeokgung.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/changdeokgung.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/changdeokgung.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/changdeokgung.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/changdeokgung.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/changdeokgung.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/changdeokgung.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/jongmyo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jongmyo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/jongmyo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jongmyo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/jongmyo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jongmyo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/jongmyo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jongmyo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jongmyo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/sungnyemun.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/sungnyemun.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/sungnyemun.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/sungnyemun.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/sungnyemun.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/sungnyemun.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/sungnyemun.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/sungnyemun.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/sungnyemun.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/pensive.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/pensive.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/pensive.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/pensive.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/pensive.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/pensive.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/pensive.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/pensive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/pensive.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/celadon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/celadon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/celadon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/celadon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/celadon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/celadon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/celadon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/celadon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/celadon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/moonjar.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/moonjar.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/moonjar.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/moonjar.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/moonjar.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/moonjar.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/moonjar.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/moonjar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/moonjar.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/hunminjeongeum.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/hunminjeongeum.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/hunminjeongeum.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/hunminjeongeum.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/hunminjeongeum.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/hunminjeongeum.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/hunminjeongeum.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/hunminjeongeum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/hunminjeongeum.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/inwang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/inwang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/inwang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/inwang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/inwang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/inwang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/inwang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/inwang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/inwang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/ssireum.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/ssireum.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/ssireum.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/ssireum.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/ssireum.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/ssireum.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/ssireum.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/ssireum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/ssireum.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/bulguksa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bulguksa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/bulguksa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bulguksa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/bulguksa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bulguksa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/bulguksa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bulguksa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bulguksa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/seokguram.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seokguram.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/seokguram.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seokguram.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/seokguram.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seokguram.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/seokguram.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seokguram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seokguram.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/cheomseongdae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/cheomseongdae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/cheomseongdae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/cheomseongdae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/cheomseongdae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/cheomseongdae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/cheomseongdae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/cheomseongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/cheomseongdae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/daereungwon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/daereungwon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/daereungwon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/daereungwon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/daereungwon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/daereungwon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/daereungwon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/daereungwon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/daereungwon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/wolji.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/wolji.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/wolji.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/wolji.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/wolji.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/wolji.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/wolji.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/wolji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/wolji.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/bunhwangsa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bunhwangsa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/bunhwangsa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bunhwangsa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/bunhwangsa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bunhwangsa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/bunhwangsa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bunhwangsa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bunhwangsa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/crown.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/crown.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/crown.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/crown.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/crown.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/crown.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/crown.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/crown.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/crown.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/bell.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bell.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/bell.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bell.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/bell.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bell.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/bell.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/bell.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/bell.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/woljeonggyo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/woljeonggyo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/woljeonggyo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/woljeonggyo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/woljeonggyo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/woljeonggyo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/woljeonggyo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/woljeonggyo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/woljeonggyo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/yangdong.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yangdong.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/yangdong.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yangdong.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/yangdong.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yangdong.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/yangdong.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yangdong.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yangdong.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/yonggungsa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yonggungsa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/yonggungsa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yonggungsa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/yonggungsa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yonggungsa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/yonggungsa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yonggungsa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yonggungsa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/beomeosa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/beomeosa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/beomeosa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/beomeosa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/beomeosa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/beomeosa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/beomeosa.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/beomeosa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/beomeosa.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/dongnae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/dongnae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/dongnae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/dongnae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/dongnae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/dongnae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/dongnae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/dongnae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/dongnae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/busantower.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/busantower.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/busantower.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/busantower.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/busantower.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/busantower.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/busantower.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/busantower.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/busantower.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/jagalchi.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jagalchi.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/jagalchi.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jagalchi.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/jagalchi.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jagalchi.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/jagalchi.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jagalchi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jagalchi.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/yeongdo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yeongdo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/yeongdo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yeongdo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/yeongdo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yeongdo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/yeongdo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yeongdo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yeongdo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/gamcheon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gamcheon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/gamcheon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gamcheon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/gamcheon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gamcheon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/gamcheon.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gamcheon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gamcheon.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/unmemorial.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/unmemorial.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/unmemorial.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/unmemorial.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/unmemorial.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/unmemorial.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/unmemorial.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/unmemorial.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/unmemorial.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/taejongdae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/taejongdae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/taejongdae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/taejongdae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/taejongdae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/taejongdae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/taejongdae.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/taejongdae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/taejongdae.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/gwangan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gwangan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/gwangan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gwangan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/gwangan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gwangan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/gwangan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/gwangan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/gwangan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/hallasan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/hallasan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/hallasan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/hallasan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/hallasan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/hallasan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/hallasan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/hallasan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/hallasan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/seongsan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seongsan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/seongsan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seongsan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/seongsan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seongsan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/seongsan.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seongsan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seongsan.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/manjanggul.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/manjanggul.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/manjanggul.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/manjanggul.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/manjanggul.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/manjanggul.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/manjanggul.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/manjanggul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/manjanggul.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/jusangjeolli.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jusangjeolli.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/jusangjeolli.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jusangjeolli.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/jusangjeolli.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jusangjeolli.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/jusangjeolli.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jusangjeolli.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jusangjeolli.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/jeongbang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jeongbang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/jeongbang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jeongbang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/jeongbang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jeongbang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/jeongbang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/jeongbang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/jeongbang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/yongduam.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yongduam.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/yongduam.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yongduam.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/yongduam.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yongduam.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/yongduam.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/yongduam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/yongduam.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/dolhareubang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/dolhareubang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/dolhareubang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/dolhareubang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/dolhareubang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/dolhareubang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/dolhareubang.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/dolhareubang.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/dolhareubang.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/seongeup.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seongeup.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/seongeup.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seongeup.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/seongeup.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seongeup.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/seongeup.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/seongeup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/seongeup.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/mokgwana.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/mokgwana.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/mokgwana.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/mokgwana.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/mokgwana.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/mokgwana.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/mokgwana.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/mokgwana.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/mokgwana.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/places/haenyeo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/haenyeo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/ja/places/haenyeo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/haenyeo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/zh-hant/places/haenyeo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/haenyeo.html"/>
+  </url>
+  <url><loc>https://korea-in-ascii.example/th/places/haenyeo.html</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/ja/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/zh-hant/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/th/places/haenyeo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/haenyeo.html"/>
+  </url>
 </urlset>
