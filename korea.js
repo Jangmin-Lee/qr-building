@@ -234,7 +234,9 @@
     const { W, H, d } = sizeCanvas(storyCv), m = mobile();
     const s = STEPS[Math.max(0, story.cur)];
     // items sit in a box beside the card; the map gets a bigger box that runs off screen when zoomed
-    const ibox = m ? { x: 0, y: H * 0.06, w: W, h: H * 0.5 } : { x: W * 0.32, y: H * 0.06, w: W * 0.58, h: H * 0.9 };
+    // on mobile the chapter rail is a row under the header: items start below it
+    const top = m ? railEl.parentElement.offsetTop + railEl.parentElement.offsetHeight + 12 : 0;
+    const ibox = m ? { x: 0, y: top, w: W, h: H * 0.56 - top } : { x: W * 0.32, y: H * 0.06, w: W * 0.58, h: H * 0.9 };
     const mbox = m ? { x: -8, y: 0, w: W + 16, h: H * 0.62 } : { x: W * 0.14, y: H * 0.07, w: W * 0.86, h: H * 0.92 };
     const px = (b) => [Math.round(b.w * d), Math.round(b.h * d)], cell = (m ? 3.4 : 4.6) * d;
     const [ibw, ibh] = px(ibox), [mbw, mbh] = px(mbox), box = mbox;

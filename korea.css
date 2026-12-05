@@ -204,8 +204,9 @@ h1 em, h2 em { font-style: italic; color: var(--yellow); }
 .sec-head { max-width: 760px; margin-bottom: 48px; }
 .sec-head h2 { font-size: var(--fs-h2); line-height: 1; }
 .sec-head .lead { margin: 22px 0 0; }
-.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.grid li { background: var(--bg); }
+.grid { list-style: none; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1px; padding: 1px; }
+/* lines are each tile's own shadow, so empty cells in a short last row stay page-coloured */
+.grid li { background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
 .tile { display: flex; flex-direction: column; height: 100%; padding: 14px 16px 18px; text-decoration: none; position: relative; transition: background 0.3s; }
 .tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
 .tile:hover, .tile:focus-visible { background: #0b0d13; }

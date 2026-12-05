@@ -4,6 +4,7 @@
 //   regions/<key>.html  one page per region ("things to do in ...")
 //   places/index.html   hub listing every place
 //   seasons/<key>.html  one page per season (data/seasons.js), seasons/index.html
+//   index.html          site root: sends visitors to korea.html (old tree QR links to tree.html)
 //   sitemap.xml, robots.txt
 // and stamps the domain into the canonical / hreflang / OG tags of the hand-written pages (STATIC).
 // The domain lives in site-config.js (also read by postcard.js for the card watermark + QR).
@@ -24,7 +25,7 @@ const SITE = (process.env.SITE_URL || cfg.SITE_URL).replace(/\/$/, '');
 if (!/^https?:\/\/[^/\s"]+$/.test(SITE)) throw new Error(`SITE_URL must look like https://domain, got ${SITE}`);
 if (SITE !== cfg.SITE_URL) fs.writeFileSync(CONFIG, fs.readFileSync(CONFIG, 'utf8').replace(/window\.SITE_URL = '[^']*'/, `window.SITE_URL = '${SITE}'`));
 // hand-written pages whose canonical / hreflang / og:url / og:image get the domain stamped in
-const STATIC = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'studio.html'];
+const STATIC = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'studio.html'];
 // internal tools: og tags stamped, but noindex, no canonical and not in sitemap.xml
 const NOINDEX = ['studio.html'];
 const BRAND = 'Korea in ASCII';
@@ -546,6 +547,27 @@ ${adSlot('hub-bottom')}
 ${footer()}`;
 }
 
+// Site root: the landing is korea.html, so / redirects there (canonical too, so it stays out of the sitemap).
+// Old tree-QR share links (/?link=...&theme=...&view=qr) go on to the tree page that now lives at tree.html.
+function rootPage() {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${BRAND}</title>
+  <link rel="canonical" href="${SITE}/korea.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>location.replace((/[?&](link|theme|view)=/.test(location.search) ? 'tree.html' : 'korea.html') + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url=korea.html"></noscript>
+</head>
+<body>
+  <h1>${BRAND}</h1>
+  <p><a href="korea.html">Continue to ${BRAND} →</a></p>
+</body>
+</html>
+`;
+}
 
 // ---------------------------------------------------------------------------
 // Seasons (data/seasons.js)
@@ -743,6 +765,7 @@ assert(placePage(ITEMS[0]).includes(`href="../postcard.html?m=${ITEMS[0].key}#ma
 for (const l of HANGUL.LESSONS) assert(placePage(ITEMS.find((it) => it.key === l.key)).includes(`href="../hangul.html#lesson-${l.n}"`), `${l.key}: no Hangul lesson link`);
 assert(!placePage(ITEMS.find((it) => !LESSON[it.key])).includes('hangul.html#lesson-'), 'lesson link on a page with no lesson');
 assert(/aria-controls="site-menu"[\s\S]*id="site-menu"/.test(topbar('all')) && topbar('all').includes('href="../hangul.html"'), 'top nav: menu button / Hangul link missing');
+assert(/rel="canonical" href="[^"]+\/korea\.html"[\s\S]*<h1>/.test(rootPage()) && fs.readFileSync(path.join(ROOT, 'tree.html'), 'utf8').includes('content="noindex"'), 'root: must point at korea.html; tree.html must stay noindex');
 assert(hubPage().includes('href="../hangul.html"') && hubPage().includes('href="../favicon.svg"'), 'hub: Hangul link / favicon missing');
 // seasons: every month in exactly one season, picks are real items, titles fit, OG cards exist
 assert.strictEqual(MONTHS.length, 12);
@@ -781,8 +804,9 @@ for (const r of REGIONS) write(`regions/${r.key}.html`, regionPage(r));
 write('places/index.html', hubPage());
 for (const s of SEASONS) write(`seasons/${s.key}.html`, seasonPage(s));
 write('seasons/index.html', seasonsHub());
+write('index.html', rootPage());
 
-const locs = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'places/', 'seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`), ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
+const locs = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'places/', 'seasons/', ...SEASONS.map((s) => `seasons/${s.key}.html`), ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locs.map((l) => `  <url><loc>${SITE}/${l}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
