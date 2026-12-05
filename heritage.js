@@ -439,6 +439,7 @@
     note.textContent = it.note ? `${it.note} ${it.noteKo || ''}` : '';
     $('p-link').href = it.url;
     $('p-guide').href = `places/${it.key}.html`;
+    $('p-card').href = `postcard.html?m=${it.key}`;
   }
 
   function toggleQR() {

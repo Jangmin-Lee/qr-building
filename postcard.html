@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your Name in Korean, as a Korea ASCII Postcard · Korea in ASCII</title>
+  <meta name="description" content="Type your name and see it written in Hangul (Korean letters) as colourful ASCII art over a rotating 3D Korean landmark. Free postcard for Instagram Stories, made in seconds.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What's your name in Korean? Make a Korea ASCII postcard">
+  <meta property="og:description" content="Your name in Hangul, made of ASCII, over Gyeongbokgung, Bulguksa, Jeju and 37 more Korean landmarks.">
+  <!-- shortcut: og:image needs an absolute URL on the real domain; add og-postcard.png once deployed -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05060a">
+  <link rel="stylesheet" href="postcard.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="heritage.html">KOREA<span>in</span>ASCII</a>
+    <nav aria-label="Site">
+      <a href="#make">Make</a>
+      <a href="#print">Print</a>
+      <a href="heritage.html">Explore map ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">Free · 30 seconds · no sign-up</p>
+        <h1 id="hero-title">What's your name <em>in Korean?</em></h1>
+        <p class="lede">Type your name. We write it in <strong>Hangul</strong>, build it out of ASCII letters and set it over a rotating 3D Korean landmark. Download it for your Story.</p>
+        <form id="quick" class="quick" autocomplete="off">
+          <label for="quick-name" class="sr">Your first name</label>
+          <input id="quick-name" name="n" maxlength="24" placeholder="Your first name, e.g. Emma" spellcheck="false" autocapitalize="words">
+          <button type="submit" class="btn primary">Make my postcard →</button>
+        </form>
+        <p id="quick-out" class="quick-out" aria-live="polite"></p>
+        <p id="shared" class="shared" hidden>A friend sent you this postcard. Now make yours ↓</p>
+      </div>
+      <div class="examples" aria-label="Example postcards">
+        <figure><canvas data-ex="0" width="360" height="640" role="img" aria-label="Example: Emma, 엠마, over Gyeongbokgung Palace"></canvas><figcaption>Emma → 엠마</figcaption></figure>
+        <figure><canvas data-ex="1" width="360" height="640" role="img" aria-label="Example: Liam, 리암, over Gwangan Bridge in neon"></canvas><figcaption>Liam → 리암</figcaption></figure>
+        <figure><canvas data-ex="2" width="360" height="640" role="img" aria-label="Example: Sofia, 소피아, over a Dol Hareubang statue in ink"></canvas><figcaption>Sofia → 소피아</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="make" class="maker" aria-labelledby="make-title">
+      <div class="preview-wrap">
+        <div id="preview-frame" class="preview-frame story">
+          <canvas id="preview" role="img" aria-label="Postcard preview"></canvas>
+        </div>
+        <button id="spin" type="button" class="chip spin" aria-pressed="true">❚❚ Pause to pick the angle</button>
+      </div>
+
+      <form id="controls" class="controls" autocomplete="off" onsubmit="return false">
+        <h2 id="make-title">Make your postcard <span lang="ko">엽서 만들기</span></h2>
+
+        <div class="field">
+          <label for="name">1 · Your name <small>Latin letters</small></label>
+          <input id="name" maxlength="24" placeholder="Emma" spellcheck="false" autocapitalize="words">
+        </div>
+        <div class="field">
+          <label for="hangul">In Hangul <small lang="ko">한글</small></label>
+          <div class="hangul-row">
+            <input id="hangul" lang="ko" maxlength="12" placeholder="엠마" aria-describedby="hangul-note">
+            <button id="hangul-reset" type="button" class="chip" hidden>Undo edit</button>
+          </div>
+          <p id="hangul-note" class="note">Spelled by sound, the way Korean signs write foreign names.</p>
+        </div>
+
+        <div class="field">
+          <label for="place">2 · Backdrop <small>40 landmarks, 3D</small></label>
+          <div class="place-row">
+            <select id="place"></select>
+            <button id="shuffle" type="button" class="chip" aria-label="Random landmark">⟳ Surprise me</button>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>3 · Style</legend>
+          <div id="themes" class="swatches"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>4 · Size</legend>
+          <div class="seg" id="formats">
+            <label><input type="radio" name="fmt" value="story" checked><span>Story 9:16</span></label>
+            <label><input type="radio" name="fmt" value="square"><span>Post 1:1</span></label>
+          </div>
+        </fieldset>
+
+        <div class="cta">
+          <button id="download" type="button" class="btn primary big">Download PNG ↓</button>
+          <button id="share" type="button" class="btn big" hidden>Share…</button>
+          <button id="copy" type="button" class="btn">Copy link</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p class="tagline">Tag <b>#KoreaInASCII</b> so we can repost the best ones.</p>
+      </form>
+    </section>
+
+    <section class="visit" aria-labelledby="visit-title">
+      <div>
+        <p class="kicker">Your backdrop is real</p>
+        <h2 id="visit-title"><span id="v-name"></span> <span id="v-ko" lang="ko" class="ko"></span></h2>
+        <p id="v-desc"></p>
+        <p id="v-meta" class="note"></p>
+      </div>
+      <div class="visit-links">
+        <a id="v-link" class="btn" target="_blank" rel="noopener">Visitor info on VisitKorea ↗</a>
+        <!-- placeholder: affiliate tour link, no partner connected -->
+        <a class="btn ghost" href="#" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" aria-disabled="true">Tours &amp; tickets <small>(partner link · coming soon)</small></a>
+        <a class="btn ghost" href="heritage.html">See it in 3D on the map →</a>
+      </div>
+    </section>
+
+    <section id="print" class="print" aria-labelledby="print-title">
+      <p class="kicker">Keep it</p>
+      <h2 id="print-title">Print your postcard for real</h2>
+      <p class="lede">The same design, printed on thick matte card. Ships worldwide, or pick it up in Seoul.</p>
+      <div class="products">
+        <article class="product">
+          <div class="mock card" aria-hidden="true"><canvas data-mock="square"></canvas></div>
+          <h3>Postcard set</h3>
+          <p>3 cards, 148×105&nbsp;mm, with envelope</p>
+          <p class="price">Price: TBD</p>
+          <button type="button" class="btn" data-checkout="postcard" data-partner-id="PRINT_PARTNER_TODO">Order (preview)</button>
+        </article>
+        <article class="product">
+          <div class="mock poster" aria-hidden="true"><canvas data-mock="story"></canvas></div>
+          <h3>Poster</h3>
+          <p>A3 or A2 giclée, your name + landmark</p>
+          <p class="price">Price: TBD</p>
+          <button type="button" class="btn" data-checkout="poster" data-partner-id="PRINT_PARTNER_TODO">Order (preview)</button>
+        </article>
+        <article class="product">
+          <div class="mock tee" aria-hidden="true"><canvas data-mock="square"></canvas></div>
+          <h3>Tote / tee</h3>
+          <p>Print on demand, your Hangul name</p>
+          <p class="price">Price: TBD</p>
+          <button type="button" class="btn" data-checkout="merch" data-partner-id="PRINT_PARTNER_TODO">Order (preview)</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><a href="heritage.html">Korea in ASCII</a> · 40 landmarks of Seoul, Gyeongju, Busan and Jeju as rotating 3D ASCII art.</p>
+    <p class="note">Hangul spellings are approximate; Korean spells foreign names by sound and people differ. Landmark info links to VisitKorea (Korea Tourism Organization).</p>
+  </footer>
+
+  <dialog id="checkout" aria-labelledby="co-title">
+    <form method="dialog">
+      <h2 id="co-title">Checkout preview</h2>
+      <p>Printing isn't connected yet: this button will hand your postcard file to a print-on-demand partner's checkout.</p>
+      <p class="note">PRINT_PARTNER_TODO · no order is placed, nothing is charged.</p>
+      <button class="btn primary" value="ok">OK</button>
+    </form>
+  </dialog>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="data/heritage.js"></script>
+  <script src="heritage3d.js"></script>
+  <script src="romanize.js"></script>
+  <script src="postcard.js"></script>
+</body>
+</html>

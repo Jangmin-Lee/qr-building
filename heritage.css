@@ -299,3 +299,26 @@ a { color: inherit; }
 }
 
 .panel.moving { opacity: 0; pointer-events: none; }
+
+/* Entry to the postcard maker */
+.maker-link {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 3;
+  padding: 8px 12px;
+  font: 700 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  color: #0b0c10;
+  text-decoration: none;
+  background: var(--yellow);
+  border-radius: 999px;
+}
+.maker-link:hover { filter: brightness(1.08); }
+.maker-link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.maker-link .narrow { display: none; }
+@media (max-width: 899px) {
+  .maker-link { top: 12px; right: 10px; padding: 7px 10px; font-size: 11px; }
+  .maker-link .wide { display: none; }
+  .maker-link .narrow { display: inline; }
+}
