@@ -917,3 +917,46 @@
 - [ ] 위 목록 + i18n-rc 목록 원어민 검수 → `LOCALES_INDEXABLE = true` → 빌드 → 커밋 → Search Console에 sitemap 재제출.
 - [ ] 음식 페이지 번역 여부 결정(지금은 영어 전용, 번역하면 `RELS`에 넣고 locale JSON에 요리 문구 추가).
 - [ ] 키오스크에 번체를 넣을지(지금은 EN/日本語/中文(간체)/ไทย).
+
+## RC5 (direction/launch-rc5)
+
+`direction/launch-rc4`에서 `direction/perf-cwv` → `direction/growth-kit` → `direction/i18n-rc4` 순서로 병합했습니다. 생성 HTML은 손으로 합치지 않고 모두 새로 빌드했습니다.
+
+**충돌을 어떻게 합쳤나**
+- `scripts/build-pages.js`: i18n의 언어별 헬퍼(`head(L, …)`, `footer(L)`, `build()`)를 기준으로 삼고, growth-kit의 OG 카드·press.html·공유 버튼·뉴스레터·이벤트 검사와 perf의 `defer` 스크립트·pacing 검사를 그 위에 다시 얹었습니다. press.html은 `build()` 안에서 영어 페이지로 만들고 sitemap에 넣습니다(77 URL).
+- 이벤트 이름은 growth-kit 규칙(snake_case `object_action`)으로 통일했습니다. i18n 쪽의 `region_guide`, `place_guide`, `visitkorea`, `atlas_region`, `copy_korean`, `place_hangul`, `place_postcard`, `place_food`를 새 이름으로 바꿨고, 문서에 없는 이벤트가 있으면 빌드가 실패합니다.
+- 모든 언어에 ui 키 2개(`press_long`, `share_guide`)를 추가했습니다. 그래서 다국어 장소 페이지에도 번역된 "이 가이드 공유" 버튼과 푸터의 Press 링크(영어 페이지라고 표시)가 나옵니다. 새 문구 3개 언어 모두 기계 번역이라 검수가 필요합니다.
+- `site.js`/`korea.js`: perf의 프레임 루프와 i18n의 `data-copied` 및 언어별 가이드 링크를 함께 남겼고, 이벤트 이름은 growth-kit 것을 따랐습니다. korea.html은 perf의 CLS용 미리 채운 hero, growth-kit의 뉴스레터, i18n의 `data-guide` 링크를 모두 포함합니다.
+- PITCH.md: 세 섹션(성능, 성장 키트, RC4 다국어)을 모두 유지했습니다.
+
+**검증 숫자** (헤드리스 Chromium, 포트 8927, 별도 스크립트)
+- 빌드: 253페이지(영어 73 + ja/zh-hant/th 각 60), sitemap 77 URL. `build-pages.js`, `check-hangul.js`, `romanize.test.js` 모두 통과했고, 두 번째 빌드에서 바뀐 파일은 0개입니다.
+- 전체 크롤링(추적 중인 .html 262개): 콘솔 오류 0, 실패한 요청 0, 4xx/5xx 응답 0, 깨진 내부 링크 0(검사한 링크 14,001개). sitemap URL 77개는 모두 존재합니다. 색인 대상 페이지 77개는 모두 실제로 있는 og:image를 가집니다. 다국어 페이지 180개는 모두 noindex이고 sitemap에 없습니다.
+- 눈에 보이는 `*_TODO`: 공개 페이지에는 0개입니다. 내부용 noindex 페이지 `studio.html`에만 5개(LICENCE_PRICE_TODO 등) 있는데, RC4부터 바뀌지 않은 상태입니다.
+- 기능: ja 장소 페이지에서 공유를 누르면 `…/ja/places/hwaseong.html?utm_source=share&utm_medium=copy`가 복사됩니다. korea.html 뉴스레터는 "Coming soon"만 보여 주고 POST 요청은 0개입니다. 언어를 ja로 바꾸면 가이드 링크가 `ja/places/`로 바뀌고 이벤트 `lang_switch`가 기록됩니다.
+- 성능(`scripts/perf-check.js`, CPU 4배 감속, 390×844 DPR 3, 5회 중앙값). 비교 기준은 `pitch/perf-after.json`이고, 괄호 안은 같은 날 같은 서버에서 perf-cwv 브랜치만 다시 잰 값입니다.
+
+| 페이지 (390) | 지표 | perf-after | RC5 | 차이 |
+|---|---|---|---|---|
+| korea.html | 평균 프레임 | 30.8ms | 30.8ms | 0% |
+| korea.html | 메인 스레드 사용률 | 64% | 63% | -1p |
+| korea.html | 처음 5초 긴 작업 | 2716ms | 2789ms | +2.7% |
+| korea.html | LCP / CLS | 208ms / 0.0001 | 220ms / 0.0001 | +6% / 0 |
+| korea.html | 전송량 | 258KB | 293KB | +13.6% (뉴스레터, share.js, i18n) |
+| food/index.html | 처음 5초 긴 작업 | 261ms (오늘 287) | 300ms | +15% (오늘 기준 +5%) |
+| food/index.html | TBT | 111ms (오늘 137) | 146ms | +35ms, +32% (오늘 기준 +7%) |
+| food/index.html | 프레임 / LCP | 16.6ms / 216ms | 16.6ms / 228ms | 0 / +6% |
+
+`perf-check` 예산(+20%, 최소 여유 포함)은 4개 항목(2페이지 × 2기기) 모두 통과했습니다. food/index의 TBT만 상대값으로 20%를 넘는데, 같은 날 perf-cwv 자체도 137ms가 나와 대부분 서버 측정 편차로 봅니다. 뉴스레터 스크립트를 `defer`로 바꿔 다시 재도 차이가 없어서(155ms) 그대로 두었습니다.
+
+| korea.html 390 | korea.html 1440 |
+|---|---|
+| ![](screens/rc5-1-korea-390.png) | ![](screens/rc5-2-korea-1440.png) |
+| press.html 1440 | /ja/regions/suwon.html 390 |
+| ![](screens/rc5-3-press-1440.png) | ![](screens/rc5-4-ja-suwon-390.png) |
+
+### 사람이 확인할 일
+- [ ] 새 ui 문구(`press_long`, `share_guide`)의 ja/zh-hant/th 원어민 검수.
+- [ ] 공유 후 상태 문구("Link copied.")와 뉴스레터 폼은 모든 언어에서 영어입니다. 번역할지 결정.
+- [ ] 이벤트 이름 변경(i18n 쪽 8개)을 분석 도구 설정에 반영. `docs/analytics-events.md`가 기준입니다.
+- [ ] 실기기 확인은 아직 하지 않았습니다(성능 단계 내려감, Web Share, 태국어 키오스크 줄바꿈).
