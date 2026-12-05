@@ -21,9 +21,18 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font: 16px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
+/* System fonts only; per-language order so Han characters get Japanese / Traditional Chinese forms */
+:root { --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+:lang(ja) { --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", sans-serif; line-break: strict; }
+:lang(zh-Hant) { --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; }
+:lang(th) { --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Thonburi", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Thai UI", sans-serif; }
+/* headings: keep CJK phrases together where supported; Thai needs room above and below for stacked marks */
+:lang(ja) :is(h1, h2, .lede, dd, summary), :lang(zh-Hant) :is(h1, h2) { word-break: auto-phrase; }
+:lang(th) :is(h1, h2) { line-height: 1.35; }
+:lang(th) :is(.kicker, .regnav, .crumbs, .facts dt, .bcard em, .more, .to3d a, .verify) { letter-spacing: 0; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -40,6 +49,11 @@ main, .top, .foot { width: min(1200px, 100% - 32px); margin: 0 auto; }
 .regnav a { padding: 8px 0; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
 .regnav a:hover { color: var(--text); }
 .regnav a[aria-current] { color: var(--c, var(--text)); border-color: var(--c, var(--text)); }
+/* language switcher: same page in every locale */
+.langs { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; font: 600 12.5px/1 var(--sans); }
+.langs a { padding: 8px 11px; border-radius: 999px; color: var(--muted); text-decoration: none; }
+.langs a:hover { color: var(--text); }
+.langs a[aria-current] { background: var(--text); color: var(--bg); }
 
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; font: 600 11.5px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
 .crumbs a { color: var(--muted); text-decoration: none; }

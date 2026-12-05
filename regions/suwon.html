@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://korea-in-ascii.example/regions/suwon.html">
   <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/regions/suwon.html">
   <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/regions/suwon.html">
-  <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
+  <!-- hreflang: ja, zh-Hant, th pages are built but stay noindex, with no hreflang, until LOCALES_INDEXABLE (scripts/build-pages.js); ko, zh-Hans not translated yet -->
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -26,7 +26,6 @@
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/region-suwon.jpg">
   <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
   <link rel="stylesheet" href="../site.css">
-  
 </head>
 <body style="--c: #a074e0">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,6 +48,12 @@
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
+    <nav class="langs" aria-label="Language">
+      <a href="../regions/suwon.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="../ja/regions/suwon.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../zh-hant/regions/suwon.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      <a href="../th/regions/suwon.html" hreflang="th" lang="th">ไทย</a>
+    </nav>
   </header>
   <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Korea</a><span aria-hidden="true">›</span><span aria-current="page">Suwon</span></nav>
@@ -66,7 +71,7 @@
         <p class="lede">A walled city built by King Jeongjo in the 1790s. The 5.7 km Hwaseong Fortress, a UNESCO site, still rings the old centre, with the king's temporary palace inside.</p>
         <p class="lede ko" lang="ko">1790년대 정조가 세운 성곽 도시. 유네스코 세계유산 수원 화성 약 5.7km가 옛 도심을 둘러싸고, 그 안에 화성행궁이 있습니다.</p>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:suwon">Suwon tours & passes →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:suwon">Suwon tours &amp; passes →</a>
           <a class="btn" href="#list">See the 4 places ↓</a>
         </div>
       </div>

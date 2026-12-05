@@ -95,9 +95,9 @@
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-copy]');
     if (b) {
-      b.dataset.label = b.dataset.label || b.textContent; // taxi cards say 'Copy Korean name', order cards 'Copy Korean'
+      b.dataset.label ||= b.textContent; // button text is localized by the page
       (window.dataLayer = window.dataLayer || []).push({ event: 'copy_korean', text: b.dataset.copy, page: location.pathname });
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; } catch { b.textContent = b.dataset.copy; }
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = b.dataset.copied || 'Copied ✓'; } catch { b.textContent = b.dataset.copy; }
       setTimeout(() => { b.textContent = b.dataset.label; }, 1800);
       return;
     }

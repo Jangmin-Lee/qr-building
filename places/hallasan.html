@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://korea-in-ascii.example/places/hallasan.html">
   <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/places/hallasan.html">
   <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/hallasan.html">
-  <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
+  <!-- hreflang: ja, zh-Hant, th pages are built but stay noindex, with no hreflang, until LOCALES_INDEXABLE (scripts/build-pages.js); ko, zh-Hans not translated yet -->
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
@@ -26,7 +26,6 @@
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/hallasan.jpg">
   <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
   <link rel="stylesheet" href="../site.css">
-  
 </head>
 <body style="--c: #46b37a">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,6 +48,12 @@
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
+    <nav class="langs" aria-label="Language">
+      <a href="../places/hallasan.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a href="../ja/places/hallasan.html" hreflang="ja" lang="ja">日本語</a>
+      <a href="../zh-hant/places/hallasan.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      <a href="../th/places/hallasan.html" hreflang="th" lang="th">ไทย</a>
+    </nav>
   </header>
   <main id="main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Korea</a><span aria-hidden="true">›</span><a href="../regions/jeju.html">Jeju</a><span aria-hidden="true">›</span><span aria-current="page">Hallasan Mountain</span></nav>
@@ -68,7 +73,7 @@
         <p class="lede ko" lang="ko">남한에서 가장 높은 산. 정상 분화구에 백록담이 있는 순상화산입니다. 유네스코 세계유산.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets & tours →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110937" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
         </div>
       </div>
@@ -124,7 +129,7 @@
         <p class="sub" lang="ko">한라산으로 가 주세요 <span lang="en">· “Please take me to Hallasan Mountain”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="한라산">Copy Korean name</button>
+        <button type="button" class="btn" data-copy="한라산" data-copied="Copied ✓">Copy Korean name</button>
         <a class="btn" href="https://map.naver.com/p/search/%ED%95%9C%EB%9D%BC%EC%82%B0" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%ED%95%9C%EB%9D%BC%EC%82%B0" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hallasan%20Mountain%20Jeju" target="_blank" rel="noopener">Google Maps ↗</a>
