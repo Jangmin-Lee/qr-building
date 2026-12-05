@@ -645,3 +645,39 @@
 - [ ] 음식 '어디서' 확인 필요 8건과 장소 방문 정보 확인 필요 112건.
 - [ ] 수원·전주·안동 음식 데이터를 넣을지 결정(넣으면 `FOOD_REGIONS`에 소개문 + 요리 5–8개 + `og/food-<지역>.jpg`).
 - [ ] 키오스크 실기기(사이니지 플레이어, TV, 태블릿)에서 일본어 줄바꿈·성능·번인 확인. 테스트는 데스크톱 Chromium뿐.
+
+## R8 모델 개선 (direction/visual-models)
+
+시각 QA에서 "무엇인지 안 읽힌다"고 지적된 3D ASCII 모델을 다시 만들었습니다. 저폴리 ASCII 스타일과 팔레트는 그대로이고, 썸네일(약 120px)과 히어로 크기에서 한눈에 알아보는 것이 목표입니다.
+
+- **성산일출봉**: 물 위의 성곽 블록 → 바다에서 솟은 넓은 응회암 분화구. 사발 모양 분화구와 들쭉날쭉한 옅은 테두리, 초록 분화구 바닥, 골이 진 해안 절벽, 서쪽의 낮은 초록 목(육지 연결부)과 흰 파도. 둥근 바다판으로 바꿔 분화구가 화면을 채우고, 시점을 높여(pitch 0.62) 분화구 안이 보입니다.
+- **돌하르방**: 체스 룩 두 개 → 낮은 받침 위의 하르방 한 기. 넓은 챙과 높은 버섯 모자, 튀어나온 눈(검은 눈동자), 넓은 코, 한 손은 높고 한 손은 낮게 배 위에 얹은 두 손. 몸은 다공질 현무암, 튀어나온 부분은 한 톤 밝게. 정지 썸네일 각도(yaw 0.7)에서 얼굴이 정면으로 보이게 돌려 놓았습니다. `hareubang()` 헬퍼를 고쳤으므로 성읍민속마을·제주목 관아의 작은 하르방도 같이 바뀝니다(차이는 미미).
+- **갈치**: 판자 → 어두운 긴 접시 위에 S자로 누운 통갈치 한 마리. 뾰족한 머리와 큰 눈, 튀어나온 아래턱, 은빛 몸통에 밝은 옆줄, 노란 등지느러미, 구운 자국, 실처럼 가늘어지는 꼬리, 레몬과 잎.
+- **어묵**: 건물 → 손잡이 달린 스테인리스 냄비의 국물에 꽂힌 꼬치 6개. 꼬치마다 지그재그로 접힌 어묵 띠, 김은 페이지의 steam 효과.
+- **씨앗호떡**: 랜턴·항아리 → 반으로 접혀 위가 벌어진 납작한 호떡이 짧은 종이컵에 꽂혀 있고, 벌어진 틈에 씨앗·견과가 수북. 바삭한 테두리와 갈색 반점.
+- **전주 한옥마을**: 추상 블록 → 처마가 맞닿게 붙은 기와 한옥 12채와 ㄱ자 별채, 가운데 골목, 뒤편 오목대 정자와 소나무. 시점을 높여 기와지붕 군락이 화면을 채웁니다. 지도(korea 모델)의 전주 고원은 다른 지역과 같은 색 도장 방식이라 바꾸지 않았고, 전주 지역 페이지의 한옥마을 썸네일이 이 모델입니다.
+- **신규 지역 나머지 11개 검토**: 넓고 평평한 바닥이 화면을 먹고 바닥이 "____" 줄무늬로 나오던 4개를 손봤습니다. 화성(바닥을 줄여 성벽·공심돈이 커짐), 하회(물돌이 반도를 작게 모아 강 굽이·초가와 기와집·부용대가 한 화면에), 병산서원·도산서원(바닥 축소, 시점 상향). 이 4개는 `edge: 0.08`로 평지 줄무늬 대신 음영이 나옵니다. 행궁·팔달문·방화수류정·경기전·전동성당·풍남문·봉정사는 대상이 이미 읽혀서 그대로 뒀습니다.
+- **버그 수정**: `roof()`에서 처마 꼭짓점의 부동소수 오차로 `pow(음수)` → NaN이 되어 모델 전체가 사라질 수 있던 문제(폭이 딱 떨어지지 않는 한옥에서 재현). 0으로 고정.
+- **헬퍼 추가**: `surf(m, nu, nv, P(u, v), colAt)` 매개변수 곡면(갈치 몸통, 어묵 띠, 호떡 반쪽). SKILL.md 헬퍼 표에 추가.
+
+전후 비교: 각 PNG에는 실제 페이지에서 찍은 히어로(places/<key>.html 또는 food/<region>.html), 썸네일(korea.html 컬렉션 타일 또는 food/index.html), 썸네일을 120px로 줄인 것이 함께 있습니다. 1440×900, `prefers-reduced-motion`으로 회전을 멈추고 Math.random을 고정해 같은 각도·같은 김에서 찍었습니다. BEFORE는 손대지 않은 direction/launch-rc3 체크아웃입니다.
+
+| 모델 | 전 | 후 |
+|---|---|---|
+| 성산일출봉 | ![](screens/r8m-seongsan-before.png) | ![](screens/r8m-seongsan-after.png) |
+| 돌하르방 | ![](screens/r8m-dolhareubang-before.png) | ![](screens/r8m-dolhareubang-after.png) |
+| 갈치 | ![](screens/r8m-galchi-before.png) | ![](screens/r8m-galchi-after.png) |
+| 어묵 | ![](screens/r8m-eomuk-before.png) | ![](screens/r8m-eomuk-after.png) |
+| 씨앗호떡 | ![](screens/r8m-ssiathotteok-before.png) | ![](screens/r8m-ssiathotteok-after.png) |
+| 전주 한옥마을 | ![](screens/r8m-jeonjuhanok-before.png) | ![](screens/r8m-jeonjuhanok-after.png) |
+| 수원 화성 | ![](screens/r8m-hwaseong-before.png) | ![](screens/r8m-hwaseong-after.png) |
+| 하회마을 | ![](screens/r8m-hahoe-before.png) | ![](screens/r8m-hahoe-after.png) |
+| 병산서원 | ![](screens/r8m-byeongsan-before.png) | ![](screens/r8m-byeongsan-after.png) |
+| 도산서원 | ![](screens/r8m-dosan-before.png) | ![](screens/r8m-dosan-after.png) |
+| 성읍민속마을(하르방 헬퍼) | ![](screens/r8m-seongeup-before.png) | ![](screens/r8m-seongeup-after.png) |
+| 제주목 관아(하르방 헬퍼) | ![](screens/r8m-mokgwana-before.png) | ![](screens/r8m-mokgwana-after.png) |
+
+### 사람이 확인할 것
+- [ ] 외국인 몇 명에게 120px 썸네일만 보여 주고 이름을 맞히는지(특히 성산일출봉, 씨앗호떡). 히어로는 여전히 어둡고 글리프가 촘촘해 세부가 약합니다.
+- [ ] 돌하르방 얼굴은 정지 썸네일 각도에 맞춰 돌려 놓았습니다. 회전 중 뒷모습은 모자와 몸통만 보입니다.
+- [ ] 갈치는 통구이 한 마리입니다. 식당에서 흔한 토막구이를 원하면 바꿔야 합니다.

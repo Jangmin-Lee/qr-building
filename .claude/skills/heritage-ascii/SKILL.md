@@ -50,6 +50,7 @@ Build from the helpers already there rather than writing new geometry code:
 | `lathe` | anything turned: jars, bells, pedestals, towers (colour and radius can vary with angle and height) |
 | `ball`, `tube`, `limb` | heads, joints, limbs, branches, chains |
 | `field` | terrain, water, curved pages |
+| `surf` | any parametric sheet `P(u, v)`: ribbons, folded cakes, a fish body |
 | `plaza`, `halo` | flat discs on the ground, upright halos |
 | `slab` | land or plateaus cut out along a polygon (used by the map) |
 | `pine`, `hanok`, `sea` | trees, small tiled or thatched houses, rippled water |
