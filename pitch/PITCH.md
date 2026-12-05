@@ -1,5 +1,7 @@
 # Korea in ASCII: 런칭 후보 (direction/launch-combined → direction/launch-plus)
 
+> 스크린샷(205장, 약 70MB)은 배포물 크기를 줄이려고 master에서 뺐습니다. 이 문서의 이미지는 커밋 `140b7fa`(브랜치 `direction/launch-rc5`)에 있는 원본을 가리킵니다.
+
 > 3라운드(`direction/launch-plus`): 런칭 후보에 한글 배우기(`hangul.html`)와 숏폼 스튜디오(`studio.html`, 내부 도구)를 합쳤습니다. 아래 "3라운드" 절 참고.
 
 심사위원이 추천한 세 갈래를 하나의 사이트로 합친 통합 브랜치입니다. 새 아이디어가 아니라 **출시 직전 버전**입니다.
@@ -55,8 +57,8 @@
 - heritage.html 장소 패널 버튼은 3개로 정리했습니다: VisitKorea ↗ / Visitor guide → / Make a postcard ✉ (엽서는 `?m=<key>#make`로 연결).
 - 서로 겹치던 우측 상단 링크 두 개(가이드 링크, 엽서 알약 버튼)는 하나의 사이트 내비 `Home · Guide · Postcard`로 합쳤습니다. 모바일에서는 브레드크럼을 내비 아래로 내렸습니다.
 
-![](screens/launch-11-heritage-panel-desktop.png)
-![](screens/launch-12-heritage-panel-mobile.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-11-heritage-panel-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-12-heritage-panel-mobile.png)
 
 ### 2. 정문 korea.html → SEO 페이지 연결
 - 컬렉션 타일 40개 → `places/<key>.html`
@@ -64,39 +66,39 @@
 - 장소 카드 → `places/<key>.html` + VisitKorea
 - 상단 내비에 Guide, Postcard 추가, 공유 섹션에 "Make your name postcard" 버튼, 푸터 링크 추가 (4개 언어 문구 추가)
 
-![](screens/launch-01-korea-desktop.png)
-![](screens/launch-02-korea-chapter-links-desktop.png)
-![](screens/launch-03-korea-mobile.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-01-korea-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-02-korea-chapter-links-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-03-korea-mobile.png)
 
 ### 3. 스폰서·광고 박스 기본 숨김
 - `SPONSOR_TODO`(korea.html), `AD_SLOT_TODO`(SEO 페이지)는 `hidden` 상태로 나가고, `?sponsor=1`일 때만 보입니다.
 
-![](screens/launch-15-korea-share-no-sponsor.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-15-korea-share-no-sponsor.png)
 
 ### 4. 모든 장소 페이지에 엽서 CTA
 - `scripts/build-pages.js`에 "Make your name postcard with this landmark" 섹션을 추가하고 재생성했습니다(빌드 자체 검사에 CTA 존재 assert 포함).
 
-![](screens/launch-04-place-desktop.png)
-![](screens/launch-05-place-postcard-cta-desktop.png)
-![](screens/launch-06-place-postcard-cta-mobile.png)
-![](screens/launch-07-region-jeju-desktop.png)
-![](screens/launch-08-region-jeju-mobile.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-04-place-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-05-place-postcard-cta-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-06-place-postcard-cta-mobile.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-07-region-jeju-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-08-region-jeju-mobile.png)
 
 ### 5. 엽서: 기본 Hanji + 어두운 스타일 가독성
 - `?m=<key>`는 이미 지원되어 있었고 그대로 씁니다(장소 페이지 CTA가 이 값을 넘김).
 
-![](screens/launch-09-postcard-bulguksa-desktop.png)
-![](screens/launch-10-postcard-bulguksa-mobile.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-09-postcard-bulguksa-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-10-postcard-bulguksa-mobile.png)
 
 전/후 비교 (Neon, "Alexander → 알렉산더"):
 
 | 전 | 후 |
 |---|---|
-| ![](screens/launch-13b-card-neon-before.png) | ![](screens/launch-13-card-neon-legible.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-13b-card-neon-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-13-card-neon-legible.png) |
 
 기본 스타일 Ink & Hanji:
 
-![](screens/launch-14-card-hanji-default.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/launch-14-card-hanji-default.png)
 
 ### 6. 도메인은 한 곳에서: `SITE_URL`
 - `site-config.js`의 `window.SITE_URL = 'https://korea-in-ascii.example'` 한 줄이 기준입니다.
@@ -128,8 +130,8 @@
 - `scripts/build-pages.js`가 두 페이지에도 도메인을 찍고, 자체 검사가 확인합니다: studio는 noindex + og:url + 사이트맵 제외, 나머지 손으로 쓴 페이지는 canonical, 모든 손으로 쓴 페이지에 favicon.
 - 한글 페이지의 광고 자리(`AD_SLOT_TODO`)가 항상 보이고 있어서 다른 페이지와 같은 규칙(기본 숨김, `?sponsor=1`일 때만 표시)으로 맞췄습니다.
 
-![](screens/r3-05-hangul-card-site-url.png)
-![](screens/r3-06-studio-endcard-site-url.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-05-hangul-card-site-url.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-06-studio-endcard-site-url.png)
 
 ### 3. 한글 배우기를 사이트 곳곳에서 연결
 - 정문 `korea.html`: 상단 내비와 푸터에 "Learn Hangul"(4개 언어 문구: Learn Hangul / ハングルを学ぶ / 学韩文 / 한글 배우기).
@@ -137,8 +139,8 @@
 - 레슨이 이름을 읽게 하는 장소 4곳(석굴암·돌하르방·경복궁·창덕궁)의 장소 페이지에 "Learn to read 경복궁: free Hangul lesson 3 of 4 →"를 택시용 한글 이름 바로 아래에 넣었고 `hangul.html#lesson-<n>`으로 바로 갑니다. 레슨 목록은 `data/hangul.js`에서 읽으므로 레슨이 바뀌면 빌드가 따라갑니다(자체 검사 assert 포함).
 - heritage.html, postcard.html 상단 내비에도 "Hangul" 추가. hangul.html 로고는 정문으로, 푸터에 가이드·엽서·3D 지도 링크를 넣었습니다.
 
-![](screens/r3-03-place-learn-hangul-link.png)
-![](screens/r3-04-hub-desktop-hangul.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-03-place-learn-hangul-link.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-04-hub-desktop-hangul.png)
 
 ### 4. 모바일 상단 메뉴
 - 전에는 390px에서 정문 내비가 아예 숨겨져 있었고, SEO 페이지는 링크 8개가 3줄로 쌓였습니다.
@@ -147,7 +149,7 @@
 
 | 정문 (모바일, 메뉴 열림) | 장소 페이지 (모바일, 메뉴 열림) |
 |---|---|
-| ![](screens/r3-01-korea-mobile-menu.png) | ![](screens/r3-02-place-mobile-menu.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-01-korea-mobile-menu.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-02-place-mobile-menu.png) |
 
 ### 5. favicon
 - `favicon.svg`: 단청 띠 아래 픽셀로 그린 문(빨강 처마, 청색 들보, 흰 기둥, 황색 기단). 모든 페이지(정문, heritage, postcard, hangul, studio, SEO 45개, index, gallery, og)에서 링크하므로 favicon 404가 없어졌습니다.
@@ -228,12 +230,12 @@
 - **내부 링크**: 장소 페이지 40개와 지역 페이지 4개에 **"Best season to visit …"** 섹션(4계절 카드, 추천된 계절은 색이 켜지고 시기·이유 표시). 모든 SEO 페이지 상단 내비와 푸터에 Seasons.
 - 빌드 자체 검사 추가: 12개월이 정확히 한 계절에 속하는지, 추천 키·모델·파티클 종류·예약 슬롯이 실제로 있는지, 제목 70자·설명 160자, OG 카드 존재, 시기 라벨 존재, 장소·지역 페이지의 계절 링크.
 
-![](screens/r3-01-korea-season-banner-desktop.png)
-![](screens/r3-02-korea-season-banner-mobile.png)
-![](screens/r3-03-season-spring-desktop.png)
-![](screens/r3-04-seasons-hub-desktop.png)
-![](screens/r3-05-season-winter-mobile.png)
-![](screens/r3-06-place-best-season-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-01-korea-season-banner-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-02-korea-season-banner-mobile.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-03-season-spring-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-04-seasons-hub-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-05-season-winter-mobile.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r3-06-place-best-season-desktop.png)
 
 ### 검증
 - korea.html(EN·KO), seasons 5페이지, places/bulguksa.html, regions/jeju.html을 1440×900, 390×844로 열어 확인. 새 콘솔 에러 없음(korea.html의 기존 favicon 404만 남음).
@@ -291,12 +293,12 @@
 
 | 정문 데스크톱 | 정문 모바일 Menu |
 |---|---|
-| ![](screens/rc-01-korea-desktop-season-banner.png) | ![](screens/rc-02-korea-mobile-menu-seasons.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc-01-korea-desktop-season-banner.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc-02-korea-mobile-menu-seasons.png) |
 
-![](screens/rc-03-bulguksa-per-field-sources.png)
-![](screens/rc-04-yeongdo-saturday-lift.png)
-![](screens/rc-05-hallasan-reservation.png)
-![](screens/rc-06-season-winter-mobile-menu.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc-03-bulguksa-per-field-sources.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc-04-yeongdo-saturday-lift.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc-05-hallasan-reservation.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc-06-season-winter-mobile-menu.png)
 
 ### 출시 전 사람이 해야 할 일 (RC 기준)
 - [ ] **도메인**: 도메인 구매 → `SITE_URL=https://… node scripts/build-pages.js` → 커밋 → Search Console/Bing에 sitemap.xml 제출.
@@ -327,15 +329,15 @@
 
 | | 전 | 후 |
 |---|---|---|
-| 1 TODO 토큰 | ![](screens/rc2-1-partner-before.png) | ![](screens/rc2-1-partner-after.png) |
-| 1 한글 제휴 카드 | ![](screens/rc2-1-hangul-before.png) | ![](screens/rc2-1-hangul-after.png) |
-| 2 히어로 1150px | ![](screens/rc2-2-hero-1150-before.png) | ![](screens/rc2-2-hero-1150-after.png) |
-| 3 레일 1024px | ![](screens/rc2-3-rail-1024-before.png) | ![](screens/rc2-3-rail-1024-after.png) |
-| 4 부산 라벨 | ![](screens/rc2-4-busan-label-before.png) | ![](screens/rc2-4-busan-label-after.png) |
-| 5 계절 1024px | ![](screens/rc2-5-season-1024-before.png) | ![](screens/rc2-5-season-1024-after.png) |
-| 5 계절 390px | ![](screens/rc2-5-season-390-before.png) | ![](screens/rc2-5-season-390-after.png) |
-| 7 엽서 390px | ![](screens/rc2-7-postcard-390-before.png) | ![](screens/rc2-7-postcard-390-after.png) |
-| 10 모바일 지도 | ![](screens/rc2-10-mobile-map-before.png) | ![](screens/rc2-10-mobile-map-after.png) |
+| 1 TODO 토큰 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-1-partner-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-1-partner-after.png) |
+| 1 한글 제휴 카드 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-1-hangul-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-1-hangul-after.png) |
+| 2 히어로 1150px | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-2-hero-1150-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-2-hero-1150-after.png) |
+| 3 레일 1024px | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-3-rail-1024-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-3-rail-1024-after.png) |
+| 4 부산 라벨 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-4-busan-label-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-4-busan-label-after.png) |
+| 5 계절 1024px | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-5-season-1024-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-5-season-1024-after.png) |
+| 5 계절 390px | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-5-season-390-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-5-season-390-after.png) |
+| 7 엽서 390px | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-7-postcard-390-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-7-postcard-390-after.png) |
+| 10 모바일 지도 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-10-mobile-map-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc2-10-mobile-map-after.png) |
 
 남은 것: 엽서 선택 칸의 가장 긴 이름("Celadon Incense Burner with Openwork Design")은 테스트 환경의 넓은 DejaVu 글꼴에서는 끝 몇 글자가 잘리고, Arial 계열 폭(실기기 SF/Roboto에 가까움)으로 재면 295px < 308px로 들어갑니다. 실기기 확인 필요.
 
@@ -371,14 +373,14 @@
 
 | 지도 데스크톱 | 지도 모바일 |
 |---|---|
-| ![](screens/r6-01-atlas-map-desktop.png) | ![](screens/r6-02-atlas-map-mobile.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-01-atlas-map-desktop.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-02-atlas-map-mobile.png) |
 
 | 정문 스토리 7장 | 안동 지역 모바일 |
 |---|---|
-| ![](screens/r6-03-story-map-desktop.png) | ![](screens/r6-04-region-andong-mobile.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-03-story-map-desktop.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-04-region-andong-mobile.png) |
 
-![](screens/r6-05-place-hahoe-facts-desktop.png)
-![](screens/r6-06-atlas-jeondong-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-05-place-hahoe-facts-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-06-atlas-jeondong-desktop.png)
 
 ### 다음 단계
 - to verify 25칸 확인. 우선순위: 소요시간 12칸(현장 기준), 화성행궁·경기전 운영시간 충돌, 봉정사 요금, 병산서원 운영시간·요금(VisitKorea에 없음).
@@ -492,12 +494,12 @@
 
 | | |
 |---|---|
-| 가로 1920×1080 (brand 표시) | ![](screens/r6-1-kiosk-landscape.png) |
-| 세로 1080×1920, 부산·日本語 | ![](screens/r6-2-kiosk-portrait-busan-ja.png) |
-| 터치 카드 (가로, ไทย) | ![](screens/r6-3-kiosk-touch-card.png) |
-| 터치 카드 (세로, 제주) | ![](screens/r6-4-kiosk-touch-card-portrait.png) |
-| 휴대폰 390px 카드 | ![](screens/r6-5-kiosk-mobile-card.png) |
-| 영업 페이지 partners/kiosk.html | ![](screens/r6-6-partners-desktop.png) |
+| 가로 1920×1080 (brand 표시) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-1-kiosk-landscape.png) |
+| 세로 1080×1920, 부산·日本語 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-2-kiosk-portrait-busan-ja.png) |
+| 터치 카드 (가로, ไทย) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-3-kiosk-touch-card.png) |
+| 터치 카드 (세로, 제주) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-4-kiosk-touch-card-portrait.png) |
+| 휴대폰 390px 카드 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-5-kiosk-mobile-card.png) |
+| 영업 페이지 partners/kiosk.html | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-6-partners-desktop.png) |
 
 ### 다음 단계
 
@@ -571,13 +573,13 @@
 
 | 부산 음식 (데스크톱) | 요리 블록 + 주문 카드 |
 |---|---|
-| ![](screens/r6-1-food-busan-desktop.png) | ![](screens/r6-2-food-dish-order-desktop.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-1-food-busan-desktop.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-2-food-dish-order-desktop.png) |
 
 | 서울 (모바일) | 주문 카드 (모바일) | 자갈치 "Eat nearby" (모바일) |
 |---|---|---|
-| ![](screens/r6-3-food-seoul-mobile.png) | ![](screens/r6-4-food-order-mobile.png) | ![](screens/r6-6-place-eat-nearby-mobile.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-3-food-seoul-mobile.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-4-food-order-mobile.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-6-place-eat-nearby-mobile.png) |
 
-![](screens/r6-5-food-hub-desktop.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r6-5-food-hub-desktop.png)
 
 ### 출처 현황 (2026-12-05에 직접 연 페이지만)
 - 고유 출처 19개: VisitKorea(빈대떡 노점, 토속촌, 신당동 떡볶이골목, 황남빵, 경주 쌈밥거리, 교촌마을, 제주 고기국수 식당 2곳), korea.net(광장시장), VisitJeju(흑돼지거리, 제주 음식), 문화체육관광부 영문 웹진(돼지국밥, 어묵, 부평깡통시장), Google Arts & Culture(밀면), Wikipedia(황남빵·찰보리빵·법주·한라봉), Korea Times(경주 먹거리), VisitBusan(자갈치, 기존 장소 데이터 재사용).
@@ -633,12 +635,12 @@
 
 | | |
 |---|---|
-| 지도 라벨 390px | ![](screens/rc3-1-atlas-mobile-labels.png) |
-| 정문 수원 챕터 | ![](screens/rc3-2-korea-suwon-chapter.png) |
-| 키오스크 수원·JA 세로 | ![](screens/rc3-3-kiosk-suwon-ja-portrait.png) |
-| 키오스크 용궁사 카드 | ![](screens/rc3-4-kiosk-yonggungsa-tradition.png) |
-| 부산 음식: 회 | ![](screens/rc3-5-food-busan-hoe.png) |
-| 음식 허브 | ![](screens/rc3-6-food-hub.png) |
+| 지도 라벨 390px | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc3-1-atlas-mobile-labels.png) |
+| 정문 수원 챕터 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc3-2-korea-suwon-chapter.png) |
+| 키오스크 수원·JA 세로 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc3-3-kiosk-suwon-ja-portrait.png) |
+| 키오스크 용궁사 카드 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc3-4-kiosk-yonggungsa-tradition.png) |
+| 부산 음식: 회 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc3-5-food-busan-hoe.png) |
+| 음식 허브 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc3-6-food-hub.png) |
 
 ### 사람이 확인할 것
 - [ ] JA/ZH/TH 키오스크 문구와 용궁사 전승 문구 원어민 검수(특히 ZH "据寺院传说").
@@ -664,18 +666,18 @@
 
 | 모델 | 전 | 후 |
 |---|---|---|
-| 성산일출봉 | ![](screens/r8m-seongsan-before.png) | ![](screens/r8m-seongsan-after.png) |
-| 돌하르방 | ![](screens/r8m-dolhareubang-before.png) | ![](screens/r8m-dolhareubang-after.png) |
-| 갈치 | ![](screens/r8m-galchi-before.png) | ![](screens/r8m-galchi-after.png) |
-| 어묵 | ![](screens/r8m-eomuk-before.png) | ![](screens/r8m-eomuk-after.png) |
-| 씨앗호떡 | ![](screens/r8m-ssiathotteok-before.png) | ![](screens/r8m-ssiathotteok-after.png) |
-| 전주 한옥마을 | ![](screens/r8m-jeonjuhanok-before.png) | ![](screens/r8m-jeonjuhanok-after.png) |
-| 수원 화성 | ![](screens/r8m-hwaseong-before.png) | ![](screens/r8m-hwaseong-after.png) |
-| 하회마을 | ![](screens/r8m-hahoe-before.png) | ![](screens/r8m-hahoe-after.png) |
-| 병산서원 | ![](screens/r8m-byeongsan-before.png) | ![](screens/r8m-byeongsan-after.png) |
-| 도산서원 | ![](screens/r8m-dosan-before.png) | ![](screens/r8m-dosan-after.png) |
-| 성읍민속마을(하르방 헬퍼) | ![](screens/r8m-seongeup-before.png) | ![](screens/r8m-seongeup-after.png) |
-| 제주목 관아(하르방 헬퍼) | ![](screens/r8m-mokgwana-before.png) | ![](screens/r8m-mokgwana-after.png) |
+| 성산일출봉 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-seongsan-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-seongsan-after.png) |
+| 돌하르방 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-dolhareubang-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-dolhareubang-after.png) |
+| 갈치 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-galchi-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-galchi-after.png) |
+| 어묵 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-eomuk-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-eomuk-after.png) |
+| 씨앗호떡 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-ssiathotteok-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-ssiathotteok-after.png) |
+| 전주 한옥마을 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-jeonjuhanok-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-jeonjuhanok-after.png) |
+| 수원 화성 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-hwaseong-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-hwaseong-after.png) |
+| 하회마을 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-hahoe-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-hahoe-after.png) |
+| 병산서원 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-byeongsan-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-byeongsan-after.png) |
+| 도산서원 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-dosan-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-dosan-after.png) |
+| 성읍민속마을(하르방 헬퍼) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-seongeup-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-seongeup-after.png) |
+| 제주목 관아(하르방 헬퍼) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-mokgwana-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8m-mokgwana-after.png) |
 
 ### 사람이 확인할 것
 - [ ] 외국인 몇 명에게 120px 썸네일만 보여 주고 이름을 맞히는지(특히 성산일출봉, 씨앗호떡). 히어로는 여전히 어둡고 글리프가 촘촘해 세부가 약합니다.
@@ -701,19 +703,19 @@
 
 | | 전 | 후 |
 |---|---|---|
-| 1 키오스크 카드 가로 | ![](screens/r8l-1-before.png) | ![](screens/r8l-1-after.png) |
-| 1 키오스크 카드 세로 | ![](screens/r8l-1p-before.png) | ![](screens/r8l-1p-after.png) |
-| 2 스토리 390 | ![](screens/r8l-2-before.png) | ![](screens/r8l-2-after.png) |
-| 2 스토리 390 (+300px) | ![](screens/r8l-2b-before.png) | ![](screens/r8l-2b-after.png) |
-| 3 히어로 390 | ![](screens/r8l-3-before.png) | ![](screens/r8l-3-after.png) |
-| 3 히어로 1024 메뉴 | ![](screens/r8l-3t-before.png) | ![](screens/r8l-3t-after.png) |
-| 4 지도 390 | ![](screens/r8l-4-before.png) | ![](screens/r8l-4-after.png) |
-| 4 전주 1440 | ![](screens/r8l-4r-before.png) | ![](screens/r8l-4r-after.png) |
-| 5 전주 목록 390 | ![](screens/r8l-5-before.png) | ![](screens/r8l-5-after.png) |
-| 5 전주 계절 1024 | ![](screens/r8l-5s-before.png) | ![](screens/r8l-5s-after.png) |
-| 6 경복궁 계획 1024 | ![](screens/r8l-6-before.png) | ![](screens/r8l-6-after.png) |
-| 6 전동성당 More to see 390 | ![](screens/r8l-6m-before.png) | ![](screens/r8l-6m-after.png) |
-| 7 파트너 히어로 1440 | ![](screens/r8l-7-before.png) | ![](screens/r8l-7-after.png) |
+| 1 키오스크 카드 가로 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-1-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-1-after.png) |
+| 1 키오스크 카드 세로 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-1p-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-1p-after.png) |
+| 2 스토리 390 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-2-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-2-after.png) |
+| 2 스토리 390 (+300px) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-2b-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-2b-after.png) |
+| 3 히어로 390 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-3-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-3-after.png) |
+| 3 히어로 1024 메뉴 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-3t-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-3t-after.png) |
+| 4 지도 390 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-4-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-4-after.png) |
+| 4 전주 1440 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-4r-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-4r-after.png) |
+| 5 전주 목록 390 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-5-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-5-after.png) |
+| 5 전주 계절 1024 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-5s-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-5s-after.png) |
+| 6 경복궁 계획 1024 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-6-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-6-after.png) |
+| 6 전동성당 More to see 390 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-6m-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-6m-after.png) |
+| 7 파트너 히어로 1440 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-7-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/r8l-7-after.png) |
 
 ### 남은 것
 - 키오스크 세로에서 납작한 모델(예: 화성행궁)은 모델 상자 위아래에 여백이 남습니다. 모델 크기는 한 바퀴 돌 때의 최대 폭에 맞춰지므로(heritage3d.js), 상자를 키워도 폭이 한계입니다. 모델 쪽 맞춤 방식을 바꾸면 해결.
@@ -731,10 +733,10 @@
 
 | | |
 |---|---|
-| 키오스크 세로 카드: 성산일출봉 | ![](screens/rc4-1-kiosk-portrait-seongsan.png) |
-| 키오스크 가로 카드: 전주 한옥마을 | ![](screens/rc4-2-kiosk-landscape-jeonjuhanok.png) |
-| 정문 스토리 390: 수원 화성 | ![](screens/rc4-3-story-390-hwaseong.png) |
-| 장소 페이지 390: 돌하르방 | ![](screens/rc4-4-place-390-dolhareubang.png) |
+| 키오스크 세로 카드: 성산일출봉 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc4-1-kiosk-portrait-seongsan.png) |
+| 키오스크 가로 카드: 전주 한옥마을 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc4-2-kiosk-landscape-jeonjuhanok.png) |
+| 정문 스토리 390: 수원 화성 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc4-3-story-390-hwaseong.png) |
+| 장소 페이지 390: 돌하르방 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc4-4-place-390-dolhareubang.png) |
 
 ### 사람이 확인할 것
 - [ ] 실기기(iPhone Safari의 sticky 카드·svh, 사이니지 플레이어)에서 모바일 스토리와 키오스크 카드. 테스트는 헤드리스 Chromium뿐.
@@ -798,8 +800,8 @@
 
 | | 전 | 후 |
 |---|---|---|
-| 정문 1440 (모양 동일) | ![](screens/perf-1-korea-1440-before.png) | ![](screens/perf-1-korea-1440-after.png) |
-| 경복궁 390 | ![](screens/perf-2-gyeongbokgung-390-before.png) | ![](screens/perf-2-gyeongbokgung-390-after.png) |
+| 정문 1440 (모양 동일) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/perf-1-korea-1440-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/perf-1-korea-1440-after.png) |
+| 경복궁 390 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/perf-2-gyeongbokgung-390-before.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/perf-2-gyeongbokgung-390-after.png) |
 
 ### 사람이 확인할 것
 - [ ] 실제 중저가 안드로이드(Chrome)와 iPhone(Safari, 저전력 모드 30Hz)에서 단계가 내려가는지, 내려간 모양이 괜찮은지. 이 서버는 GPU가 없어 감속 없이도 정문이 가장 낮은 단계까지 내려갑니다. 빠른 기기에서 단계가 내려가지 않는다는 것은 Node 시뮬레이션(assert)으로만 확인했습니다.
@@ -844,12 +846,12 @@
 
 | | |
 |---|---|
-| press.html 1440 | ![](screens/gk-press-desktop.png) |
-| press.html 390: 위 / 모델 / 브랜드 | ![](screens/gk-press-mobile-top.png) ![](screens/gk-press-mobile-assets-h.png) ![](screens/gk-press-mobile-brand-h.png) |
+| press.html 1440 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-press-desktop.png) |
+| press.html 390: 위 / 모델 / 브랜드 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-press-mobile-top.png) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-press-mobile-assets-h.png) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-press-mobile-brand-h.png) |
 | 새 OG 카드: 홈 / 엽서 / 한글 / 키오스크 / 보도 | ![](../og/page-home.jpg) ![](../og/page-postcard.jpg) ![](../og/page-hangul.jpg) ![](../og/page-kiosk.jpg) ![](../og/page-press.jpg) |
-| 구독 폼: 대기 / 준비 중 / 빈칸 / 완료 / 오류 | ![](screens/gk-nl-1-idle.png) ![](screens/gk-nl-2-coming-soon.png) ![](screens/gk-nl-3-invalid.png) ![](screens/gk-nl-4-sent.png) ![](screens/gk-nl-5-error.png) |
-| korea.html 푸터 폼 390 | ![](screens/gk-nl-korea-footer-mobile.png) |
-| 공유 버튼: 장소(복사됨) / 계절 390 | ![](screens/gk-share-place-desktop.png) ![](screens/gk-share-season-mobile.png) |
+| 구독 폼: 대기 / 준비 중 / 빈칸 / 완료 / 오류 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-nl-1-idle.png) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-nl-2-coming-soon.png) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-nl-3-invalid.png) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-nl-4-sent.png) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-nl-5-error.png) |
+| korea.html 푸터 폼 390 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-nl-korea-footer-mobile.png) |
+| 공유 버튼: 장소(복사됨) / 계절 390 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-share-place-desktop.png) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/gk-share-season-mobile.png) |
 
 ### 사람이 해야 할 일
 - [ ] **구독**: 메일 서비스 선택, 개인정보 처리 안내문 작성, 동의 문구 법률 검토 뒤 `site-config.js`의 `NEWSLETTER_ENDPOINT`를 채우기. 그 전까지 폼은 아무것도 보내지 않습니다. 계절마다 실제로 보낼 메일 내용도 필요(폼 문구가 "각 계절 시작 때 짧은 안내"를 약속함).
@@ -880,15 +882,15 @@
 
 | 일본어 수원(390) | 일본어 수원 계절 카드 |
 |---|---|
-| ![](screens/i18nrc4-01-ja-suwon-390-top.png) | ![](screens/i18nrc4-01b-ja-suwon-390-seasons.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/i18nrc4-01-ja-suwon-390-top.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/i18nrc4-01b-ja-suwon-390-seasons.png) |
 
 | 번체 하회마을(390) | 번체 하회마을 사실 표 |
 |---|---|
-| ![](screens/i18nrc4-02-zh-hant-hahoe-390-top.png) | ![](screens/i18nrc4-02b-zh-hant-hahoe-390-facts.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/i18nrc4-02-zh-hant-hahoe-390-top.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/i18nrc4-02b-zh-hant-hahoe-390-facts.png) |
 
 | 태국어 전주 한옥마을(390) | 영어 페이지 언어 전환 |
 |---|---|
-| ![](screens/i18nrc4-03-th-jeonjuhanok-390-top.png) | ![](screens/i18nrc4-04-en-switcher.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/i18nrc4-03-th-jeonjuhanok-390-top.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/i18nrc4-04-en-switcher.png) |
 
 ### 원어민 검수 목록 (새로 추가된 것, 위험한 순서)
 기존 i18n-rc 목록에 아래를 더합니다. 전부 기계 보조 초안입니다.
@@ -951,9 +953,9 @@
 
 | korea.html 390 | korea.html 1440 |
 |---|---|
-| ![](screens/rc5-1-korea-390.png) | ![](screens/rc5-2-korea-1440.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc5-1-korea-390.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc5-2-korea-1440.png) |
 | press.html 1440 | /ja/regions/suwon.html 390 |
-| ![](screens/rc5-3-press-1440.png) | ![](screens/rc5-4-ja-suwon-390.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc5-3-press-1440.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/rc5-4-ja-suwon-390.png) |
 
 ### 사람이 확인할 일
 - [ ] 새 ui 문구(`press_long`, `share_guide`)의 ja/zh-hant/th 원어민 검수.

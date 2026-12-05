@@ -90,10 +90,10 @@
 ### 스크린샷
 | | |
 |---|---|
-| 장소 페이지 (데스크톱) ![](screens/01-place-desktop.png) | 장소 페이지 전체 ![](screens/02-place-desktop-full.png) |
-| 모바일 히어로 (반가사유상) ![](screens/03-place-mobile.png) | 모바일 택시 카드 ![](screens/04-place-mobile-taxi.png) |
-| 지역 페이지 (경주) ![](screens/05-region-desktop-full.png) | 허브 (모바일) ![](screens/06-hub-mobile.png) |
-| 기존 3D 체험 → 가이드 링크 ![](screens/07-heritage-guide-link.png) | OG 카드 예시 ![](../og/seokguram.jpg) |
+| 장소 페이지 (데스크톱) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/01-place-desktop.png) | 장소 페이지 전체 ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/02-place-desktop-full.png) |
+| 모바일 히어로 (반가사유상) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/03-place-mobile.png) | 모바일 택시 카드 ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/04-place-mobile-taxi.png) |
+| 지역 페이지 (경주) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/05-region-desktop-full.png) | 허브 (모바일) ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/06-hub-mobile.png) |
+| 기존 3D 체험 → 가이드 링크 ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/07-heritage-guide-link.png) | OG 카드 예시 ![](../og/seokguram.jpg) |
 
 ### 로드맵
 **2주**

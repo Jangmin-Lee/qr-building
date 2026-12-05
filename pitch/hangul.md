@@ -27,11 +27,11 @@
 ## 구현한 것
 | 화면 | 데스크톱 1440×900 | 모바일 390×844 |
 |---|---|---|
-| 히어로 | ![](screens/hangul-desktop-1-hero.png) | ![](screens/hangul-mobile-1-hero.png) |
-| 레슨 → 유적 읽기 → 3D 잠금 해제 | ![](screens/hangul-desktop-2-lesson-unlock.png) | ![](screens/hangul-mobile-2-lesson.png) |
-| 음절 블록 빌더 | ![](screens/hangul-desktop-3-builder.png) | ![](screens/hangul-mobile-3-builder.png) |
-| 10문항 퀴즈 | ![](screens/hangul-desktop-4-quiz.png) | ![](screens/hangul-mobile-4-quiz.png) |
-| 공유 카드 | ![](screens/hangul-desktop-5-card.png) | ![](screens/hangul-card-gyeongbokgung.png) (실제 내보낸 PNG) |
+| 히어로 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/hangul-desktop-1-hero.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/hangul-mobile-1-hero.png) |
+| 레슨 → 유적 읽기 → 3D 잠금 해제 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/hangul-desktop-2-lesson-unlock.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/hangul-mobile-2-lesson.png) |
+| 음절 블록 빌더 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/hangul-desktop-3-builder.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/hangul-mobile-3-builder.png) |
+| 10문항 퀴즈 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/hangul-desktop-4-quiz.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/hangul-mobile-4-quiz.png) |
+| 공유 카드 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/hangul-desktop-5-card.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/hangul-card-gyeongbokgung.png) (실제 내보낸 PNG) |
 
 - `hangul.html`: 소개(제자 원리: 발음기관 상형, 가획, 천·지·인), 레슨 1–4, 빌더, 퀴즈, 컬렉션, 카드, 제휴/광고 슬롯, FAQ. 모든 학습 텍스트는 정적 HTML.
   - 레슨 1: ㅏㅓㅗㅜㅡㅣ + ㄱㄴㄹㅁㅅㅇ → **석굴암** (Seokguram, 연음 설명)

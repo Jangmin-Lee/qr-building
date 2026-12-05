@@ -2,7 +2,7 @@
 
 브랜치: `direction/viral-ascii-postcard` · 진입 페이지: `postcard.html` (기존 `heritage.html`에서도 진입)
 
-![](screens/01-desktop-hero.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/01-desktop-hero.png)
 
 ---
 
@@ -61,7 +61,7 @@
 
 | Story · Dancheong | Story · Ink & Hanji | Post 1:1 · Celadon |
 |---|---|---|
-| ![](screens/export-story-dancheong.png) | ![](screens/export-story-hanji.png) | ![](screens/export-square-celadon.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/export-story-dancheong.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/export-story-hanji.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/export-square-celadon.png) |
 
 ## 5. 이번 브랜치에서 구현한 것 vs 로드맵
 
@@ -85,11 +85,11 @@
 
 | 데스크톱 메이커 | 프린트 업셀 |
 |---|---|
-| ![](screens/02-desktop-maker.png) | ![](screens/03-desktop-print-upsell.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/02-desktop-maker.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/03-desktop-print-upsell.png) |
 
 | 모바일 히어로 | 모바일 메이커 | heritage.html에서 진입 |
 |---|---|---|
-| ![](screens/04-mobile-hero.png) | ![](screens/05-mobile-maker.png) | ![](screens/06-mobile-heritage-entry.png) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/04-mobile-hero.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/05-mobile-maker.png) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/06-mobile-heritage-entry.png) |
 
 ### 2주 로드맵
 1. 실제 도메인 확정, `og:image`(대표 엽서), `canonical`, favicon. 워터마크와 QR이 실제 도메인을 가리키게 한다.

@@ -108,11 +108,11 @@ C가 바이럴의 불씨를 붙이고(공유, 백링크, 디자인 어워드), A
 
 | | |
 |---|---|
-| ![](screens/01-hero-desktop.png) 히어로 (EN, 1440×900) | ![](screens/02-hero-cycle-desktop.png) 7초 뒤 다보탑으로 전환 |
-| ![](screens/04-story-map-desktop.png) 스토리 인트로: 4개 챕터 지도 | ![](screens/05-story-zoom-desktop.png) 챕터 02 경주로 줌인 |
-| ![](screens/06-story-item-desktop-ja.png) 석굴암 (日本語) | ![](screens/08-collection-desktop.png) 컬렉션 40점 |
-| ![](screens/03-hero-mobile-ja.png) 모바일 히어로 (日本語, 390×844 @2x) | ![](screens/07-story-mobile-zh.png) 모바일 스토리 (简体中文) |
-| ![](screens/09-share-sponsor-mobile-ko.png) 공유와 스폰서 밴드 (한국어) | |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/01-hero-desktop.png) 히어로 (EN, 1440×900) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/02-hero-cycle-desktop.png) 7초 뒤 다보탑으로 전환 |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/04-story-map-desktop.png) 스토리 인트로: 4개 챕터 지도 | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/05-story-zoom-desktop.png) 챕터 02 경주로 줌인 |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/06-story-item-desktop-ja.png) 석굴암 (日本語) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/08-collection-desktop.png) 컬렉션 40점 |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/03-hero-mobile-ja.png) 모바일 히어로 (日本語, 390×844 @2x) | ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/07-story-mobile-zh.png) 모바일 스토리 (简体中文) |
+| ![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/09-share-sponsor-mobile-ko.png) 공유와 스폰서 밴드 (한국어) | |
 
 ### 다음 단계 로드맵
 

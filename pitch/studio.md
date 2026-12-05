@@ -54,26 +54,26 @@
 ### 스크린샷
 
 데스크톱 — 스튜디오(Reveal 템플릿, 불국사 다보탑):
-![](screens/studio-desktop-studio-reveal.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/studio-desktop-studio-reveal.png)
 
 데스크톱 — Map → place, 앱 safe zone 오버레이 켬:
-![](screens/studio-desktop-map-safezones.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/studio-desktop-map-safezones.png)
 
 영상 프레임(1080×1920 원본에서 축소): 인트로 훅 · 스캔라인 리빌 · 이름+사실 · Spin 퀴즈 · 지도 · 지역 줌 · 5 to see · 스폰서 아웃트로
-![](screens/studio-video-frames.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/studio-video-frames.png)
 
 **헤드리스 Chromium에서 실제로 녹화한 WebM 파일**에서 ffmpeg로 뽑은 프레임(Map → place, 성산일출봉):
-![](screens/studio-recorded-webm-frames.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/studio-recorded-webm-frames.png)
 
 모바일 390×844 — 5 to see(제주) 미리보기:
-![](screens/studio-mobile-top5.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/studio-mobile-top5.png)
 
 콘텐츠 캘린더 (데스크톱 / 모바일):
-![](screens/studio-desktop-calendar.png)
-![](screens/studio-mobile-calendar.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/studio-desktop-calendar.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/studio-mobile-calendar.png)
 
 크리에이터·스폰서 섹션(자리표시자):
-![](screens/studio-desktop-partners.png)
+![](https://github.com/Jangmin-Lee/qr-building/raw/140b7fa/pitch/screens/studio-desktop-partners.png)
 
 ### 검증 결과
 
