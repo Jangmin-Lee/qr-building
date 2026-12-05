@@ -52,7 +52,24 @@ const KIND = {
 const SHORT = { bulguksa: 'Bulguksa Temple', beomeosa: 'Beomeosa Temple', bunhwangsa: 'Bunhwangsa Temple', mokgwana: 'Jeju Mokgwana', ssireum: "Kim Hong-do's Ssireum" };
 const kindOf = (key) => Object.keys(KIND).find((k) => KIND[k].includes(key)) || 'site';
 
-// Draft directions, written from general knowledge: shown with a "to verify" tag until checked
+// Researched visitor facts + original guide text (copy_en), one entry per place. Each place lists its
+// sources and an 'unverified' list; a fact field shows "Checked <date> · sources" unless a note doubts it.
+const CONTENT = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/place-content.json'), 'utf8')).map((c) => [c.key, c]));
+const FIELDS = ['hours', 'closed', 'admission', 'getting_there', 'time_needed', 'best_time', 'tips'];
+const LABEL = { hours: 'Opening hours', closed: 'Closed', admission: 'Admission', getting_there: 'Getting there', time_needed: 'Time needed', best_time: 'Best time to go', tips: 'Tips' };
+// which fields a free-text 'unverified' note casts doubt on (only the part before its " (reason)" is read)
+const DOUBT = {
+  hours: /\bhours\b|last entry|pedestrian/, closed: /^closed\b/, admission: /admission|fares/,
+  getting_there: /getting_there|walking time from|bus (travel time|route)/, time_needed: /time_needed/,
+  best_time: /best_time|seasons|festival|lighting/, tips: /\btips\b|cancellation|loop/,
+};
+const doubted = (c, f) => c.unverified.some((n) => DOUBT[f].test(n.split(' (')[0]));
+const host = (u) => new URL(u).hostname.replace(/^www\./, '');
+// notes worth showing readers (a bare field name is already shown as a "to verify" tag), in plain words
+const notesFor = (c) => c.unverified.filter((n) => !FIELDS.includes(n)).map((n) => n.replace(/_/g, ' ')
+  .replace(/(the )?site data/g, 'the summary at the top').replace(/in copy/g, 'in the guide text').replace(/copy says/g, 'the guide says').replace(/^./, (ch) => ch.toUpperCase()));
+
+// Fallback directions (general knowledge) for places with no researched getting_there: shown "to verify"
 const MUSEUM = 'Ichon Station (Line 4 / Gyeongui–Jungang Line), Exit 2, then walk to the National Museum of Korea';
 const GJ_CENTRE = 'Central Gyeongju: walkable from Cheomseongdae and Daereungwon; city buses from the bus terminals';
 const ACCESS = {
@@ -99,6 +116,25 @@ const BOOK = {
   car: { partner: 'klook', icon: '[o-o]', title: () => 'Car rental on Jeju', text: () => 'Most of the island\'s sights sit far apart; a car makes a loop of them possible.' },
   esim: { partner: 'airalo', icon: '[((]', title: () => 'Korea eSIM / data', text: () => 'Mobile data for maps, translation and ride apps from the moment you land.' },
 };
+// Region intros, written only from facts in data/place-content.json that are not on an 'unverified' list
+const REGION_INTRO = {
+  seoul: [
+    "Seoul's royal quarter is compact. Gyeongbokgung, founded in 1395 as the first palace of the Joseon dynasty, Changdeokgung with its Secret Garden, and Jongmyo, the royal ancestral shrine, all stand in Jongno-gu, and Sungnyemun, the old south gate, rises beside Namdaemun Market. Mind the closing days: Gyeongbokgung and Jongmyo close on Tuesdays and Changdeokgung on Mondays. A 6,000 won integrated pass covers four palaces and Jongmyo.",
+    'In Yongsan, the National Museum of Korea is free to enter and holds the two pensive bodhisattvas in a room of their own, a Goryeo celadon incense burner and a Joseon moon jar. Some works are shown only part of the time: the Inwang painting is on loan to the British Museum until 31 January 2027, and the Hunminjeongeum Haerye is kept by the Kansong Art Museum, which opens only for short exhibition periods. Each guide below says what is known.',
+  ],
+  gyeongju: [
+    'Gyeongju was the capital of the Silla kingdom, and its centre is an open, walkable historic area. The royal tomb park of Daereungwon, the 7th-century Cheomseongdae tower, Woljeonggyo Bridge and Wolji Pond are a short walk apart and stay open into the evening, when they are lit. The Gyeongju National Museum, across the road from Wolji Pond, holds Silla gold and the great bronze bell, and its permanent galleries are free.',
+    'Bulguksa and, on the mountain above it, Seokguram were listed together by UNESCO in 1995. Both have been free to enter since May 2023; bus 12 links them roughly hourly, or you can walk a forest trail of about 3 km. Bunhwangsa, with the oldest surviving Silla pagoda, is on the same bus route from the downtown terminal. Yangdong Village lies outside the city and its buses are infrequent, so plan it as a separate trip.',
+  ],
+  busan: [
+    "Busan's sights fall into a few clusters. In the old downtown, Jagalchi fish market, Yeongdo Bridge and Busan Tower on Yongdusan are within walking distance of each other, and the bridge's span lifts on Saturdays at 14:00. Across the bridge, the cliffs of Taejongdae end the island of Yeongdo. Gamcheon Culture Village climbs a hillside in western Busan, a village-bus ride from Toseong Station on Metro Line 1.",
+    'In eastern Busan, Gwangalli Beach faces Gwangan Bridge, lit after dark, and Haedong Yonggungsa stands on the sea rocks at Gijang, open from 04:30. Beomeosa, founded in 678 on Geumjeongsan, the walls of Dongnae fortress and the UN Memorial Cemetery, the only cemetery in the world managed by the United Nations, cover the longer history of the city.',
+  ],
+  jeju: [
+    "Jeju is a volcanic island. Hallasan, Seongsan Ilchulbong and the Geomunoreum lava tube system, which includes Manjanggul, together make up the UNESCO World Natural Heritage site 'Jeju Volcanic Island and Lava Tubes', listed in 2007. Hallasan's two summit trails, Seongpanak and Gwaneumsa, need an advance online booking and a full day.",
+    'The sights are far apart, so group them. The east side has Seongsan Ilchulbong, Manjanggul, the Haenyeo Museum in Gujwa and Seongeup Folk Village. Around Seogwipo on the south coast are Jeongbang Waterfall and the Jusangjeolli basalt columns near Jungmun. Jeju City, close to the airport, has Yongduam rock and the Mokgwana government office, where original dol hareubang still stand beside Gwandeokjeong.',
+  ],
+};
 const BOOK_BY_REGION = { seoul: ['tours', 'hanbok', 'hotels'], gyeongju: ['tours', 'rail', 'hotels'], busan: ['tours', 'hotels', 'esim'], jeju: ['tours', 'car', 'hotels'] };
 
 // Where a taxi should go: museum objects and scattered statues go to the place that holds them
@@ -128,10 +164,23 @@ function titleFor(it) {
   const tries = [`${n}${where}: ${tail} | ${BRAND}`, `${n}${where}: ${tail}`, `${n}: ${tail}`, `${n}: ${tail.replace('How to Get There', 'Getting There')}`];
   return tries.find((t) => t.length <= 70) || tries[tries.length - 1];
 }
+// short verified facts for the meta description: "Adults 3,000 won, closed Tuesdays. "
+function quickFacts(it) {
+  const c = CONTENT[it.key], out = [];
+  if (c.admission && !doubted(c, 'admission')) {
+    const m = c.admission.match(/^Adults?\b[^.;]*?([\d,]+ won)/);
+    if (/^free\b/i.test(c.admission)) out.push('Free entry'); else if (m) out.push(`Adults ${m[1]}`);
+  }
+  if (c.closed && !doubted(c, 'closed')) {
+    const d = c.closed.match(/^(Mondays|Tuesdays)\b/);
+    if (/^open all year(, including weekends and holidays)?\.?$/i.test(c.closed)) out.push('open all year'); else if (d) out.push(`closed ${d[1]}`);
+  }
+  return out.length ? out.join(', ').replace(/^./, (ch) => ch.toUpperCase()) + '. ' : '';
+}
 function descFor(it) {
   const r = regionOf(it);
   const tail = kindOf(it.key) === 'object' ? ` Where to see it, how to get there and what else to see in ${r.nameEn}.` : ` Opening hours, tickets, how to get there and nearby sights in ${r.nameEn}.`;
-  return clip(it.en.replace(/ A UNESCO World Heritage Site\.$/, it.unesco ? ' UNESCO World Heritage.' : '') + tail, 158);
+  return clip(quickFacts(it) + it.en.replace(/ A UNESCO World Heritage Site\.$/, it.unesco ? ' UNESCO World Heritage.' : '') + tail, 158);
 }
 
 // ---------------------------------------------------------------------------
@@ -242,8 +291,8 @@ function footer() {
       <a href="../hangul.html">Learn to read Hangul in 4 lessons</a>
       <a href="../korea.html">Home</a>
     </nav>
-    <p>Visitor details on this site are drafts marked <span class="verify">to verify</span>; always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
-    <p lang="ko">방문 정보는 확인이 필요한 초안입니다. 방문 전 VisitKorea 공식 페이지를 확인하세요.</p>
+    <p>Facts marked <i>Checked</i> were compared with the linked sources on that date; details marked <span class="verify">to verify</span> are not yet confirmed. Hours, fees and closures change at short notice: always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
+    <p lang="ko">방문 정보는 표시된 날짜에 출처와 대조했지만 바뀔 수 있습니다. 방문 전 VisitKorea 공식 페이지를 확인하거나 1330 관광안내전화에 문의하세요.</p>
   </footer>
   <script src="../heritage3d.js"></script>
   <script src="../site.js"></script>
@@ -269,23 +318,37 @@ function placePage(it) {
       ? { temporalCoverage: it.era, contentLocation: { '@type': 'Museum', name: it.place.replace(/, Seoul$/, ''), address: { '@type': 'PostalAddress', addressLocality: cityOf(it), addressCountry: 'KR' } } }
       : { address: { '@type': 'PostalAddress', addressLocality: cityOf(it), addressRegion: r.nameEn, addressCountry: 'KR' }, touristType: ['Cultural tourism', 'Heritage tourism'] }),
   };
+  const c = CONTENT[it.key];
+  const ok = (f) => c[f] != null && !doubted(c, f);
+  const srcs = c.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(host(u))}" aria-label="Source ${i + 1}: ${esc(host(u))}">${i + 1}</a>`).join(' ');
+  const checked = `<small class="checked">Checked ${c.checked} · sources ${srcs}</small>`;
+  const tag = (good) => (good ? '' : ' <span class="verify">to verify</span>');
+  // [label, value, verified, show "Checked" stamp]
   const facts = [
-    ['Opening hours', 'Seasonal; check before you go', true],
-    ['Admission', 'See official page for current fees', true],
-    ['Closed on', 'Check the weekly closing day', true],
-    ['Getting there', ACCESS[it.key] || 'See official page', true],
-    [museum ? 'Where' : 'Location', it.place, false],
-    ['Period', it.era, false],
+    ...['hours', 'closed', 'admission'].filter((f) => c[f] != null).map((f) => [LABEL[f], c[f], ok(f), true]),
+    c.getting_there != null ? [LABEL.getting_there, c.getting_there, ok('getting_there'), true] : [LABEL.getting_there, ACCESS[it.key] || 'See official page', false, false],
+    [museum ? 'Where' : 'Location', it.place, true, false],
+    ['Period', it.era, !c.unverified.some((n) => /site data/.test(n)), false],
   ];
+  const tips = c.tips.filter((t) => !/^Note for site data/.test(t));
+  const plan = ['time_needed', 'best_time'].filter((f) => c[f] != null);
+  const notes = notesFor(c);
+  const paras = c.copy_en.split(/\n\n+/);
   const [taxiKo, taxiEn] = TAXI[it.key] || [it.nameKo, short(it)];
   const ko = encodeURIComponent(taxiKo);
   const others = list.filter((x) => x !== it);
+  if (kind !== 'object' && ok('admission') && /^free\b/i.test(c.admission)) entity.isAccessibleForFree = true;
+  // FAQ answers use the researched values; doubted ones say so
+  const val = (f) => c[f] + (ok(f) ? '' : ' (Still being checked.)');
   const faq = [
     [`What is ${short(it)} called in Korean?`, `${it.nameKo}. ${TAXI[it.key] ? `To get there, show a taxi driver ${taxiKo} (${taxiEn}) or type it` : 'Show the Korean name to a taxi driver or type it'} into Naver Map or Kakao Map, which give better directions in Korea than Google Maps.`],
-    [`Where is ${short(it)}?`, `${it.place}, in the ${r.nameEn} area of South Korea. ${ACCESS[it.key] ? `Draft directions: ${ACCESS[it.key]} (to verify).` : ''}`],
+    [`Where is ${short(it)} and how do I get there?`, `${it.place}, in the ${r.nameEn} area of South Korea. ${c.getting_there != null ? val('getting_there') : ACCESS[it.key] ? `Draft directions: ${ACCESS[it.key]} (to verify).` : ''}`],
+    c.hours != null && [`What are the opening hours of ${short(it)}?`, `${val('hours')}${c.closed != null ? ` ${/^open/i.test(c.closed) ? '' : 'Closed: '}${val('closed')}` : ''}`],
+    c.admission != null && [`How much does it cost to visit ${short(it)}?`, val('admission')],
+    c.time_needed != null && [`How much time do I need at ${short(it)}?`, val('time_needed')],
     [`Is ${short(it)} a UNESCO World Heritage Site?`, it.unesco ? `Yes. ${it.en.match(/UNESCO[^.]*\./) ? it.en.match(/UNESCO[^.]*\./)[0] : ''}` : 'It is not listed as a UNESCO World Heritage Site on its own, but it is a highlight of Korean heritage.'],
-    ['Where can I check current opening hours and ticket prices?', 'On the official VisitKorea page linked above, or by calling the Korea Travel Hotline 1330 (English, Japanese and Chinese).'],
-  ];
+    ['Where can I check current opening hours and ticket prices?', `These details were last checked on ${c.checked} and can change at short notice. Check the official VisitKorea page linked above, or call the Korea Travel Hotline 1330 (English, Japanese and Chinese).`],
+  ].filter(Boolean);
   return `${head({ title, desc, url, image, type: 'article', color: COLOR[r.key] })}
   ${topbar(r.key)}
   <main id="main">
@@ -300,7 +363,7 @@ function placePage(it) {
         <p class="kicker">${esc(r.nameEn)} · ${kind === 'object' ? 'Treasure' : kind === 'nature' ? 'Nature' : kind === 'city' ? 'City sight' : kind === 'culture' ? 'Living culture' : 'Heritage site'}${it.unesco ? ' <span class="unesco">UNESCO</span>' : ''}</p>
         <h1>${esc(it.nameEn)}</h1>
         <p class="nameko" lang="ko">${esc(it.nameKo)}</p>
-        <p class="meta">${esc(it.era)} · ${esc(it.place)}</p>
+        <p class="meta">${esc(it.era)} · ${esc(it.place)} · <a href="#visit-h">visitor facts checked ${c.checked}</a></p>
         <p class="lede">${esc(it.en)}</p>
         <p class="lede ko" lang="ko">${esc(it.ko)}</p>
         ${it.note ? `<p class="note">${esc(it.note)} <span lang="ko">${esc(it.noteKo || '')}</span></p>` : ''}
@@ -315,9 +378,21 @@ function placePage(it) {
       <p class="kicker">Before you go</p>
       <h2 id="visit-h">Plan your visit</h2>
       <dl class="facts">
-        ${facts.map(([k, v, tv]) => `<div><dt>${k}${tv ? ' <span class="verify">to verify</span>' : ''}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}
+        ${facts.map(([k, v, good, stamp]) => `<div><dt>${k}${tag(good)}</dt><dd>${esc(v)}${good && stamp ? checked : ''}</dd></div>`).join('\n        ')}
       </dl>
+      <div class="plan">
+        ${plan.map((f) => `<div><h3>${LABEL[f]}${tag(ok(f))}</h3><p>${esc(c[f])}</p>${ok(f) ? checked : ''}</div>`).join('\n        ')}
+        ${tips.length ? `<div class="tips"><h3>Tips${tag(ok('tips'))}</h3><ul>${tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${ok('tips') ? checked : ''}</div>` : ''}
+      </div>
     </section>
+
+    <article class="guide" aria-labelledby="guide-h">
+      <p class="kicker">The guide</p>
+      <h2 id="guide-h">${esc(kind === 'object' ? `Seeing ${short(it)}` : `Visiting ${short(it)}`)}</h2>
+      ${paras.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
+      <p class="gsrc">Sources, checked ${c.checked}: ${c.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}. ${esc(host(u))}</a>`).join(' · ')}</p>
+      ${notes.length ? `<details class="gnotes"><summary>Still being checked (${notes.length})</summary><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}
+    </article>
 
     <section class="taxi" aria-labelledby="taxi-h">
       <div>
@@ -401,6 +476,12 @@ function regionPage(r) {
       </div>
     </section>
 
+    <section class="guide rintro" aria-labelledby="intro-h">
+      <p class="kicker">Planning ${esc(r.nameEn)}</p>
+      <h2 id="intro-h">How the ${esc(r.nameEn)} sights fit together</h2>
+      ${REGION_INTRO[r.key].map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
+    </section>
+
     <section class="nearby" id="list" aria-labelledby="list-h">
       <p class="kicker">Top ${list.length}</p>
       <h2 id="list-h">${list.length} heritage sights in ${esc(r.nameEn)}</h2>
@@ -461,7 +542,28 @@ for (const it of ITEMS) {
   assert(titleFor(it).length <= 70, `${it.key}: title too long (${titleFor(it).length}): ${titleFor(it)}`);
   assert(descFor(it).length <= 160, `${it.key}: description too long`);
 }
-for (const r of REGIONS) assert(COLOR[r.key] && BOOK_BY_REGION[r.key], `${r.key}: no colour / booking slots`);
+for (const r of REGIONS) assert(COLOR[r.key] && BOOK_BY_REGION[r.key] && REGION_INTRO[r.key], `${r.key}: no colour / booking slots / intro`);
+// researched content: every place has it, the guide text is substantial, every fact shown has a source
+for (const it of ITEMS) {
+  const c = CONTENT[it.key];
+  assert(c, `${it.key}: no entry in data/place-content.json`);
+  const words = c.copy_en.split(/\s+/).length;
+  assert(words >= 200, `${it.key}: copy_en has only ${words} words (need 200+)`);
+  assert(/^\d{4}-\d\d-\d\d$/.test(c.checked) && Array.isArray(c.unverified), `${it.key}: needs 'checked' date and 'unverified' list`);
+  for (const f of FIELDS) if (c[f] != null) assert(c.sources.filter((u) => /^https?:\/\/[^\s/]+\.[^\s]+$/.test(u)).length >= 1, `${it.key}.${f}: fact without a source URL`);
+  const html = placePage(it);
+  assert(html.includes('1330') && html.includes('VisitKorea'), `${it.key}: hedge (VisitKorea / 1330) missing`);
+  assert(html.includes(esc(c.copy_en.split(/\n\n/)[0])), `${it.key}: guide text not rendered`);
+  assert(!/Note for site data/.test(html), `${it.key}: internal note leaked into the page`);
+}
+assert.deepStrictEqual(Object.keys(CONTENT).filter((k) => !keys.has(k)), [], 'place-content.json has keys with no heritage item');
+assert(!doubted(CONTENT.gyeongbokgung, 'hours') && doubted(CONTENT.gyeongbokgung, 'tips'), 'doubt: field-name notes');
+assert(doubted(CONTENT.busantower, 'hours') && doubted(CONTENT.busantower, 'admission') && !doubted(CONTENT.busantower, 'tips'), 'doubt: "hours and admission"');
+assert(doubted(CONTENT.taejongdae, 'admission') && doubted(CONTENT.taejongdae, 'getting_there') && doubted(CONTENT.jagalchi, 'tips'), 'doubt: free-text notes');
+assert(placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes('<dd>Tuesdays.'), 'place page: closed day not rendered');
+assert.strictEqual(quickFacts(ITEMS.find((x) => x.key === 'gyeongbokgung')), 'Adults 3,000 won, closed Tuesdays. ');
+assert.strictEqual(quickFacts(ITEMS.find((x) => x.key === 'busantower')), 'Open all year. ');
+assert.strictEqual(quickFacts(ITEMS.find((x) => x.key === 'hallasan')), 'Free entry. '); // "open all year, but trails close..." is not shortened
 assert.strictEqual(ro('경복궁'), '경복궁으로'); assert.strictEqual(ro('부산타워'), '부산타워로'); assert.strictEqual(ro('한라산'), '한라산으로');
 assert.strictEqual(clip('one two three', 8), 'one two…');
 assert(placePage(ITEMS[0]).includes(`href="../postcard.html?m=${ITEMS[0].key}#make"`), 'place page: postcard CTA missing');
@@ -503,4 +605,6 @@ for (const f of STATIC) {
   assert(html.includes('<link rel="icon" href="favicon.svg"'), `${f}: no favicon`);
   fs.writeFileSync(path.join(ROOT, f), html);
 }
+const filled = ITEMS.flatMap((it) => FIELDS.filter((f) => CONTENT[it.key][f] != null).map((f) => doubted(CONTENT[it.key], f)));
+console.log(`facts: ${filled.filter((d) => !d).length} checked, ${filled.filter(Boolean).length} to verify, ${ITEMS.length * FIELDS.length - filled.length} with no data (of ${ITEMS.length * FIELDS.length} fields)`);
 console.log(`wrote ${out.length} pages + sitemap.xml (${locs.length} urls) + robots.txt for ${SITE}`);
