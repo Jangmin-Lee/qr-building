@@ -25,13 +25,25 @@
   <div class="bar"></div>
   <script src="data/heritage.js"></script>
   <script src="data/seasons.js"></script>
+  <script src="data/food.js"></script>
   <script src="heritage3d.js"></script>
   <script>
     const q = new URLSearchParams(location.search);
     const COLOR = { seoul: '#e04b3c', gyeongju: '#e8b23a', busan: '#3f8fd8', jeju: '#46b37a' };
     // og.html?season=<key|index>: the model with its seasonal glyphs (og/season-*.jpg)
-    const sk = q.get('season');
-    if (sk) {
+    const sk = q.get('season'), fk = q.get('food');
+    // og.html?food=<region|index>: the first steaming dish (as on food/<region>.html) with steam glyphs (og/food-*.jpg)
+    if (fk) {
+      const reg = REGIONS.find((r) => r.key === fk), list = FOOD.filter((d) => !reg || d.region === reg.key), d = list.find((x) => x.hot) || list[0];
+      document.body.style.setProperty('--c', reg ? COLOR[reg.key] : '#e8b23a');
+      document.getElementById('k').textContent = `Food guide · ${list.length} dishes`;
+      document.getElementById('t').textContent = `What to eat in ${reg ? reg.nameEn : 'Korea'}`;
+      document.getElementById('ko').textContent = list.slice(0, 3).map((x) => x.nameKo).join(' · ');
+      const g = document.getElementById('c').getContext('2d'), fx = d.hot && Heritage3D.fx('steam');
+      if (fx) { fx.step(0, 640, 630); fx.draw(g, false); }
+      g.drawImage(Heritage3D.create(d.key).frame(640, 630, 4, 0.7).canvas, 0, 0);
+      if (fx) fx.draw(g, true);
+    } else if (sk) {
       const s = SEASONS.find((x) => x.key === sk), M = s && s.months;
       document.body.style.setProperty('--c', s ? s.color : '#f08fae');
       document.getElementById('k').textContent = s ? `Season guide · ${MONTHS[M[0] - 1][0]} – ${MONTHS[M[M.length - 1] - 1][0]}` : 'Best time to visit';
