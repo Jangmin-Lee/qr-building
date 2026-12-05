@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/places/mokgwana.html">
   <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
   <meta name="theme-color" content="#05060a">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Korea in ASCII">
   <meta property="og:title" content="Jeju Mokgwana: Hours, Tickets &amp; How to Get There | Korea in ASCII">
@@ -33,13 +33,15 @@
   
   <header class="top">
     <a class="logo" href="../korea.html" aria-label="Korea in ASCII: home"><span style="color:#d9473a">K</span><span style="color:#3fa36a">O</span><span style="color:#3b7cc4">R</span><span style="color:#e8b23a">E</span><span style="color:#f2efe6">A</span><small> in ASCII</small></a>
-    <nav class="regnav" aria-label="Regions">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">≡</span></button>
+    <nav class="regnav" id="site-menu" aria-label="Site">
       <a href="../regions/seoul.html" style="--c:#e04b3c">Seoul</a>
       <a href="../regions/gyeongju.html" style="--c:#e8b23a">Gyeongju</a>
       <a href="../regions/jeju.html" style="--c:#46b37a" aria-current="page">Jeju</a>
       <a href="../regions/busan.html" style="--c:#3f8fd8">Busan</a>
       <a href="../places/">All places</a>
       <a href="../heritage.html">3D map</a>
+      <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
   </header>
@@ -245,6 +247,7 @@
       <a href="../places/">All 40 places</a>
       <a href="../heritage.html">3D ASCII map</a>
       <a href="../postcard.html">Your name in Korean: postcard</a>
+      <a href="../hangul.html">Learn to read Hangul in 4 lessons</a>
       <a href="../korea.html">Home</a>
     </nav>
     <p>Visitor details on this site are drafts marked <span class="verify">to verify</span>; always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
@@ -252,5 +255,6 @@
   </footer>
   <script src="../heritage3d.js"></script>
   <script src="../site.js"></script>
+  <script src="../menu.js"></script>
 </body>
 </html>

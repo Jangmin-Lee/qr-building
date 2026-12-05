@@ -370,7 +370,9 @@
     $('card-msg').textContent = has ? 'Pick a landmark you have read, then share the card or save it.' : 'Finish a lesson to make a card with the landmark you read.';
     if (has) drawCard();
   }
-  const challengeUrl = (k) => `${location.origin}${location.pathname}?read=${k}`;
+  // public domain from site-config.js; without it, wherever this page runs
+  const PAGE_URL = (window.SITE_URL || location.origin + location.pathname.replace(/[^/]*$/, '').replace(/\/$/, '')) + '/hangul.html';
+  const challengeUrl = (k) => `${PAGE_URL}?read=${k}`;
   function drawCard() {
     const k = $('card-word').value, it = ITEMS[k], cv = $('card-canvas'), g = cv.getContext('2d');
     const W = cv.width, Hh = cv.height;
@@ -388,7 +390,7 @@
     g.fillStyle = '#e8b23a'; g.font = `700 30px ${MONO}`;
     g.fillText(S.best ? `Hangul quiz ${S.best}/10 · ${lessonsDone()}/4 lessons` : `${lessonsDone()}/4 Hangul lessons`, W / 2, 1230);
     g.fillStyle = '#67655c'; g.font = `400 26px ${MONO}`;
-    g.fillText(`Can you? ${location.host || 'Korea in ASCII'}${location.pathname}`, W / 2, 1285, W - 120);
+    g.fillText(`Can you? ${PAGE_URL.replace(/^https?:\/\//, '')}`, W / 2, 1285, W - 120);
   }
   function setupCard() {
     const st = $('card-status');
@@ -439,6 +441,8 @@
   }
 
   // ---------------------------------------------------------------------------
+  // ad slot stays hidden until sold; ?sponsor=1 shows it for sales demos (same rule as the guide pages)
+  if (new URLSearchParams(location.search).get('sponsor') === '1') document.querySelectorAll('[data-ad-slot]').forEach((el) => { el.hidden = false; });
   const invite = new URLSearchParams(location.search).get('read');
   if (invite && H.READ[invite]) {
     const el = $('invite');

@@ -9,7 +9,7 @@ window.I18N = {
     en: {
       title: 'Korea in ASCII — 40 Korean treasures as living 3D text art',
       skip: 'Skip to the story',
-      nav_story: 'Journey', nav_collection: 'Collection', nav_atlas: 'Atlas', nav_guide: 'Guide', nav_postcard: 'Postcard', guide: 'Visitor guide', region_guide: 'Travel guide: all 10 places', share_card: 'Make your name postcard',
+      nav_story: 'Journey', nav_collection: 'Collection', nav_atlas: 'Atlas', nav_guide: 'Guide', nav_postcard: 'Postcard', nav_hangul: 'Learn Hangul', nav_menu: 'Menu', guide: 'Visitor guide', region_guide: 'Travel guide: all 10 places', share_card: 'Make your name postcard',
       presented: 'Presented by',
       hero_eyebrow: 'An interactive atlas · 4 regions · 40 treasures',
       hero_title: 'Korea,<br><em>drawn in text.</em>',
@@ -30,7 +30,7 @@ window.I18N = {
     ja: {
       title: 'Korea in ASCII — 文字で描く韓国の文化遺産40選',
       skip: 'ストーリーへ移動',
-      nav_story: '旅', nav_collection: 'コレクション', nav_atlas: 'アトラス', nav_guide: 'ガイド', nav_postcard: 'ポストカード', guide: '観光ガイド', region_guide: '旅行ガイド：10か所すべて', share_card: '名前のポストカードを作る',
+      nav_story: '旅', nav_collection: 'コレクション', nav_atlas: 'アトラス', nav_guide: 'ガイド', nav_postcard: 'ポストカード', nav_hangul: 'ハングルを学ぶ', nav_menu: 'メニュー', guide: '観光ガイド', region_guide: '旅行ガイド：10か所すべて', share_card: '名前のポストカードを作る',
       presented: '協賛',
       hero_eyebrow: 'インタラクティブ・アトラス · 4地域 · 40の文化遺産',
       hero_title: '韓国を、<br><em>文字で描く。</em>',
@@ -51,7 +51,7 @@ window.I18N = {
     zh: {
       title: 'Korea in ASCII — 用字符描绘的40处韩国文化遗产',
       skip: '跳到故事',
-      nav_story: '旅程', nav_collection: '收藏', nav_atlas: '地图', nav_guide: '指南', nav_postcard: '明信片', guide: '游览指南', region_guide: '旅行指南：全部10处', share_card: '制作你的名字明信片',
+      nav_story: '旅程', nav_collection: '收藏', nav_atlas: '地图', nav_guide: '指南', nav_postcard: '明信片', nav_hangul: '学韩文', nav_menu: '菜单', guide: '游览指南', region_guide: '旅行指南：全部10处', share_card: '制作你的名字明信片',
       presented: '呈献',
       hero_eyebrow: '互动地图 · 4个地区 · 40处文化遗产',
       hero_title: '韩国，<br><em>用字符描绘。</em>',
@@ -72,7 +72,7 @@ window.I18N = {
     ko: {
       title: 'Korea in ASCII — 문자로 그린 한국 문화유산 40선',
       skip: '스토리로 건너뛰기',
-      nav_story: '여정', nav_collection: '컬렉션', nav_atlas: '지도', nav_guide: '가이드', nav_postcard: '엽서', guide: '방문 가이드', region_guide: '여행 가이드: 10곳 모두', share_card: '내 이름 엽서 만들기',
+      nav_story: '여정', nav_collection: '컬렉션', nav_atlas: '지도', nav_guide: '가이드', nav_postcard: '엽서', nav_hangul: '한글 배우기', nav_menu: '메뉴', guide: '방문 가이드', region_guide: '여행 가이드: 10곳 모두', share_card: '내 이름 엽서 만들기',
       presented: '후원',
       hero_eyebrow: '인터랙티브 아틀라스 · 4개 지역 · 문화유산 40선',
       hero_title: '한국을,<br><em>문자로 그리다.</em>',

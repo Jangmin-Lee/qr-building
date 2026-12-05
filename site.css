@@ -189,3 +189,15 @@ h2 a:hover { text-decoration: underline; }
 .pcta p:not(.kicker) { margin: 0; color: var(--muted); max-width: 60ch; }
 .pcta .btn { justify-self: start; }
 @media (min-width: 700px) { .pcta { grid-template-columns: 1fr auto; padding: 30px 36px; } }
+/* Mobile: one "Menu" tap shows every site link (menu.js) */
+.menu-btn { display: none; }
+.learn { margin: -28px 0 0; font: 700 14px/1.5 var(--mono); }
+.learn a { color: var(--c); text-underline-offset: 4px; }
+@media (max-width: 699px) {
+  .menu-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font: 700 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .menu-btn[aria-expanded="true"] { border-color: var(--yellow); color: var(--yellow); }
+  .menu-btn:not([hidden])[aria-expanded="false"] + .regnav { display: none; }
+  .regnav { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .regnav a { padding: 14px 0; }
+  .regnav a.pc { grid-column: 1 / -1; justify-self: start; padding: 12px 18px; margin-top: 6px; }
+}

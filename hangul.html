@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learn the Korean Alphabet (Hangul) with Korea's Landmarks · Korea in ASCII</title>
   <meta name="description" content="Learn to read Hangul, the Korean alphabet, in four short lessons: 14 consonants, 10 vowels and how syllable blocks work. Read 경복궁, 석굴암 and more, then take a 10-question quiz.">
-  <!-- shortcut: no canonical/og:url until the site has a domain (SITE_URL_TODO) -->
+  <link rel="canonical" href="https://korea-in-ascii.example/hangul.html">
+  <meta property="og:url" content="https://korea-in-ascii.example/hangul.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Learn Hangul with Korea's landmarks">
   <meta property="og:description" content="24 letters, 4 lessons. Read the names of Korea's palaces and temples, and unlock each one as a 3D ASCII model.">
-  <meta property="og:image" content="pitch/screens/card-gyeongbokgung.png">
+  <!-- shortcut: borrows a landmark OG card; render a 1200x630 "I can read" card before launch -->
+  <meta property="og:image" content="https://korea-in-ascii.example/og/gyeongbokgung.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#05060a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="hangul.css">
   <script type="application/ld+json">
   {
@@ -47,7 +50,7 @@
   <a class="skip" href="#lesson-1">Skip to lesson 1</a>
 
   <header class="top">
-    <a class="brand" href="heritage.html">Korea in ASCII</a>
+    <a class="brand" href="korea.html">Korea in ASCII</a>
     <nav aria-label="Sections">
       <a href="#lessons">Lessons</a>
       <a href="#builder">Builder</a>
@@ -149,7 +152,7 @@
       </div>
     </article>
 
-    <aside class="ad-slot" aria-label="Advertisement" data-ad-slot="AD_SLOT_TODO">
+    <aside class="ad-slot" aria-label="Advertisement" data-ad-slot="AD_SLOT_TODO" hidden>
       <span>Advertisement</span>
       <small>Ad slot placeholder · AD_SLOT_TODO</small>
     </aside>
@@ -288,9 +291,11 @@
   </main>
 
   <footer class="foot">
-    <p>Part of <a href="heritage.html">Korea in ASCII</a>: Korea's heritage as rotating 3D ASCII models. Place information links to VisitKorea.</p>
+    <p>Part of <a href="korea.html">Korea in ASCII</a>: Korea's heritage as rotating 3D ASCII models. Place information links to VisitKorea.</p>
+    <p><a href="places/">Visitor guide</a> · <a href="postcard.html">Your name in Korean: postcard</a> · <a href="heritage.html">3D map</a></p>
   </footer>
 
+  <script src="site-config.js"></script>
   <script src="data/heritage.js"></script>
   <script src="data/hangul.js"></script>
   <script src="heritage3d.js"></script>

@@ -86,8 +86,10 @@ h1 em, h2 em { font-style: italic; color: var(--yellow); }
 .brand { font: 700 14px/1 var(--mono); letter-spacing: 0.12em; text-decoration: none; white-space: nowrap; }
 .brand i { font-style: normal; color: var(--yellow); }
 .brand-mark { color: var(--red); margin-right: 4px; }
-.bar-nav { display: flex; gap: 22px; margin-left: auto; }
-.bar-nav a { font: 500 12px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 0.2s; }
+.bar-menu { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.bar-nav { display: flex; gap: 22px; }
+.menu-btn { display: none; }
+.bar-nav a { white-space: nowrap; font: 500 12px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 0.2s; }
 .bar-nav a:hover { color: var(--ink); }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
 .lang button {
@@ -236,11 +238,28 @@ h1 em, h2 em { font-style: italic; color: var(--yellow); }
 .foot b { color: var(--ink); letter-spacing: 0.1em; }
 .foot .small { max-width: 60em; }
 
+/* Narrow: links + languages move behind a "Menu" button */
+@media (max-width: 1199px) {
+  /* one "Menu" tap shows Guide / Postcard / Hangul, the other links and the languages (menu.js) */
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: 8px; margin-left: auto; min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--line); border-radius: 999px; background: rgba(5, 6, 10, 0.5); color: var(--ink); cursor: pointer;
+    font: 600 12px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .menu-btn[aria-expanded="true"] { border-color: var(--yellow); color: var(--yellow); }
+  .menu-btn:not([hidden])[aria-expanded="false"] + .bar-menu { display: none; }
+  .bar-menu {
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 14px; margin: 0;
+    padding: 6px var(--pad) 22px; background: rgba(5, 6, 10, 0.97); border-bottom: 1px solid var(--line);
+  }
+  .bar-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; width: 100%; max-width: 520px; }
+  .bar-nav a { padding: 15px 0; font-size: 13px; }
+  .bar-nav a:nth-child(-n+3) { color: var(--ink); }
+}
+
 /* Mobile */
 @media (max-width: 899px) {
   .bar { gap: 12px; height: 56px; }
-  .bar-nav { display: none; }
-  .lang { margin-left: auto; }
   .lang button { padding: 6px 7px; font-size: 11px; }
   .brand { font-size: 12px; letter-spacing: 0.06em; }
   .hero::before { background: linear-gradient(0deg, rgba(5, 6, 10, 0.95) 0, rgba(5, 6, 10, 0.7) 40%, transparent 62%); }

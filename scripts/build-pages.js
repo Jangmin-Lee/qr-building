@@ -23,14 +23,19 @@ const SITE = (process.env.SITE_URL || cfg.SITE_URL).replace(/\/$/, '');
 if (!/^https?:\/\/[^/\s"]+$/.test(SITE)) throw new Error(`SITE_URL must look like https://domain, got ${SITE}`);
 if (SITE !== cfg.SITE_URL) fs.writeFileSync(CONFIG, fs.readFileSync(CONFIG, 'utf8').replace(/window\.SITE_URL = '[^']*'/, `window.SITE_URL = '${SITE}'`));
 // hand-written pages whose canonical / hreflang / og:url / og:image get the domain stamped in
-const STATIC = ['korea.html', 'heritage.html', 'postcard.html'];
+const STATIC = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'studio.html'];
+// internal tools: og tags stamped, but noindex, no canonical and not in sitemap.xml
+const NOINDEX = ['studio.html'];
 const BRAND = 'Korea in ASCII';
 // hreflang skeleton: add a locale here once its translated pages exist under /<locale>/
 const LOCALES = [{ code: 'en', prefix: '' }];
 
 const win = {};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/heritage.js'), 'utf8'), { window: win });
-const { REGIONS, HERITAGE: ITEMS } = win;
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/hangul.js'), 'utf8'), { window: win });
+const { REGIONS, HERITAGE: ITEMS, HANGUL } = win;
+// place key -> Hangul lesson that ends by reading its name (hangul.html#lesson-<n>)
+const LESSON = Object.fromEntries(HANGUL.LESSONS.map((l) => [l.key, l.n]));
 const models = fs.readFileSync(path.join(ROOT, 'heritage3d.js'), 'utf8');
 
 // Region accent colours: same as the plateaus of the 'korea' model in heritage3d.js
@@ -146,7 +151,7 @@ function head({ title, desc, url, image, type = 'website', color, extra = '' }) 
   <link rel="alternate" hreflang="x-default" href="${url}">
   <!-- hreflang TODO: ko, ja, zh-Hant, zh-Hans, th once translated pages exist (add to LOCALES in scripts/build-pages.js) -->
   <meta name="theme-color" content="#05060a">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="${type}">
   <meta property="og:site_name" content="${BRAND}">
   <meta property="og:title" content="${esc(title)}">
@@ -173,10 +178,12 @@ function topbar(active) {
   return `
   <header class="top">
     <a class="logo" href="../korea.html" aria-label="${BRAND}: home">${logo}<small> in ASCII</small></a>
-    <nav class="regnav" aria-label="Regions">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">≡</span></button>
+    <nav class="regnav" id="site-menu" aria-label="Site">
       ${REGIONS.map((r) => `<a href="../regions/${r.key}.html" style="--c:${COLOR[r.key]}"${active === r.key ? ' aria-current="page"' : ''}>${r.nameEn}</a>`).join('\n      ')}
       <a href="../places/"${active === 'all' ? ' aria-current="page"' : ''}>All places</a>
       <a href="../heritage.html">3D map</a>
+      <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
   </header>`;
@@ -232,6 +239,7 @@ function footer() {
       <a href="../places/">All ${ITEMS.length} places</a>
       <a href="../heritage.html">3D ASCII map</a>
       <a href="../postcard.html">Your name in Korean: postcard</a>
+      <a href="../hangul.html">Learn to read Hangul in 4 lessons</a>
       <a href="../korea.html">Home</a>
     </nav>
     <p>Visitor details on this site are drafts marked <span class="verify">to verify</span>; always check the official VisitKorea page or call the Korea Travel Hotline 1330 before you go. Booking links are placeholders.</p>
@@ -239,6 +247,7 @@ function footer() {
   </footer>
   <script src="../heritage3d.js"></script>
   <script src="../site.js"></script>
+  <script src="../menu.js"></script>
 </body>
 </html>
 `;
@@ -324,7 +333,9 @@ function placePage(it) {
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(taxiEn + ' ' + r.nameEn)}" target="_blank" rel="noopener">Google Maps ↗</a>
       </div>
     </section>
-
+${LESSON[it.key] ? `
+    <p class="learn"><a href="../hangul.html#lesson-${LESSON[it.key]}" data-track="place_hangul">Learn to read <span lang="ko">${esc(it.nameKo)}</span>: free Hangul lesson ${LESSON[it.key]} of ${HANGUL.LESSONS.length} →</a></p>
+` : ''}
     <section class="pcta" aria-labelledby="pc-h">
       <div>
         <p class="kicker">Free · no sign-up</p>
@@ -423,6 +434,7 @@ function hubPage() {
       <p class="kicker">Heritage travel guide</p>
       <h1>${ITEMS.length} places to see in Korea</h1>
       <p class="lede">Every palace, temple and treasure here is a live 3D model drawn in ASCII. Hover or tap one to visit.</p>
+      <p><a class="more" href="../hangul.html">New to Korean signs? Learn to read Hangul in 4 short lessons →</a></p>
     </section>
     ${REGIONS.map((r) => `
     <section class="nearby" style="--c:${COLOR[r.key]}" aria-labelledby="h-${r.key}">
@@ -453,6 +465,10 @@ for (const r of REGIONS) assert(COLOR[r.key] && BOOK_BY_REGION[r.key], `${r.key}
 assert.strictEqual(ro('경복궁'), '경복궁으로'); assert.strictEqual(ro('부산타워'), '부산타워로'); assert.strictEqual(ro('한라산'), '한라산으로');
 assert.strictEqual(clip('one two three', 8), 'one two…');
 assert(placePage(ITEMS[0]).includes(`href="../postcard.html?m=${ITEMS[0].key}#make"`), 'place page: postcard CTA missing');
+for (const l of HANGUL.LESSONS) assert(placePage(ITEMS.find((it) => it.key === l.key)).includes(`href="../hangul.html#lesson-${l.n}"`), `${l.key}: no Hangul lesson link`);
+assert(!placePage(ITEMS.find((it) => !LESSON[it.key])).includes('hangul.html#lesson-'), 'lesson link on a page with no lesson');
+assert(/aria-controls="site-menu"[\s\S]*id="site-menu"/.test(topbar('all')) && topbar('all').includes('href="../hangul.html"'), 'top nav: menu button / Hangul link missing');
+assert(hubPage().includes('href="../hangul.html"') && hubPage().includes('href="../favicon.svg"'), 'hub: Hangul link / favicon missing');
 
 const out = [];
 const write = (rel, html) => {
@@ -465,7 +481,7 @@ for (const r of REGIONS) write(`regions/${r.key}.html`, regionPage(r));
 write('places/index.html', hubPage());
 
 const today = new Date().toISOString().slice(0, 10);
-const locs = ['korea.html', 'heritage.html', 'postcard.html', 'places/', ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
+const locs = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'places/', ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locs.map((l) => `  <url><loc>${SITE}/${l}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
@@ -482,7 +498,9 @@ Sitemap: ${SITE}/sitemap.xml
 const STAMP = /(<(?:link rel="(?:canonical|alternate)"|meta property="og:(?:url|image)")[^>]*?(?:href|content)=")https?:\/\/[^/"]+/g;
 for (const f of STATIC) {
   const html = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(STAMP, `$1${SITE}`);
-  assert(html.includes(`<link rel="canonical" href="${SITE}/${f}">`), `${f}: no canonical link to stamp`);
+  if (NOINDEX.includes(f)) assert(html.includes('<meta name="robots" content="noindex">') && html.includes(`<meta property="og:url" content="${SITE}/${f}">`) && !locs.includes(f), `${f}: internal page must be noindex with og:url and stay out of the sitemap`);
+  else assert(html.includes(`<link rel="canonical" href="${SITE}/${f}">`), `${f}: no canonical link to stamp`);
+  assert(html.includes('<link rel="icon" href="favicon.svg"'), `${f}: no favicon`);
   fs.writeFileSync(path.join(ROOT, f), html);
 }
 console.log(`wrote ${out.length} pages + sitemap.xml (${locs.length} urls) + robots.txt for ${SITE}`);

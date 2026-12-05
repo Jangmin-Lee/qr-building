@@ -10,8 +10,8 @@
   const DAN = ['#d9473a', '#3fa36a', '#3b7cc4', '#e8b23a', '#f2efe6'];
   const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
   const SANS = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-  // shortcut: no production domain yet, so local previews show DOMAIN_TODO; set it here once the site is live.
-  const SITE = /^(localhost|127\.|\[::1\]|$)/.test(location.hostname) ? 'DOMAIN_TODO' : location.host;
+  // end-card domain: the public SITE_URL from site-config.js, else wherever the studio runs
+  const SITE = (window.SITE_URL || location.origin).replace(/^https?:\/\//, '');
   const SPONSOR = 'SPONSOR_TODO';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

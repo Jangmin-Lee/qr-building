@@ -1,4 +1,6 @@
-# Korea in ASCII: 런칭 후보 (direction/launch-combined)
+# Korea in ASCII: 런칭 후보 (direction/launch-combined → direction/launch-plus)
+
+> 3라운드(`direction/launch-plus`): 런칭 후보에 한글 배우기(`hangul.html`)와 숏폼 스튜디오(`studio.html`, 내부 도구)를 합쳤습니다. 아래 "3라운드" 절 참고.
 
 심사위원이 추천한 세 갈래를 하나의 사이트로 합친 통합 브랜치입니다. 새 아이디어가 아니라 **출시 직전 버전**입니다.
 
@@ -111,6 +113,58 @@
 - 진입 페이지 5개(korea.html, places/gyeongbokgung.html, regions/jeju.html, postcard.html?m=bulguksa, heritage.html)를 1440×900, 390×844로 헤드리스 Chromium에서 열었고, 새로 생긴 콘솔 에러는 없습니다(남은 것은 기존 favicon 404뿐).
 - `node scripts/romanize.test.js` 통과, `node scripts/build-pages.js` 자체 검사 통과.
 
+## 3라운드: direction/launch-plus
+
+심사에서 승인된 2라운드 추가 기능 두 개를 런칭 후보 위에 병합하고, 사이트 전체에 연결했습니다.
+
+### 1. 병합
+- `git merge direction/shortform-studio`, `git merge direction/learn-hangul`. 두 브랜치의 PITCH.md는 [pitch/studio.md](studio.md), [pitch/hangul.md](hangul.md)로 보존했습니다.
+- 스크린샷 이름이 `desktop-1-hero.png`처럼 일반적이라 앞으로 겹치지 않게 `studio-*`, `hangul-*` 접두어를 붙이고 각 md의 링크도 고쳤습니다(실제 충돌 파일은 없었음).
+
+### 2. 도메인은 계속 `SITE_URL` 하나로
+- `hangul.js`의 공유 카드 하단 주소와 챌린지 링크(`?read=<key>`), `studio.js`의 엔드카드 주소가 이제 `site-config.js`의 `window.SITE_URL`을 씁니다(없으면 `location.origin`). `location.host`와 `DOMAIN_TODO`는 없어졌습니다.
+- `hangul.html`: canonical, og:url, og:image를 `SITE_URL`로. og:image는 `pitch/screens/` 안의 이미지를 가리키고 있었는데(robots.txt에서 막힌 경로) 경복궁 OG 카드로 바꿨습니다. 사이트맵에 추가(49개 URL).
+- `studio.html`: 내부 도구로 정리. `noindex`, canonical 없음, 사이트맵 제외, 공개 내비에 링크 없음. og:url/og:image만 찍습니다.
+- `scripts/build-pages.js`가 두 페이지에도 도메인을 찍고, 자체 검사가 확인합니다: studio는 noindex + og:url + 사이트맵 제외, 나머지 손으로 쓴 페이지는 canonical, 모든 손으로 쓴 페이지에 favicon.
+- 한글 페이지의 광고 자리(`AD_SLOT_TODO`)가 항상 보이고 있어서 다른 페이지와 같은 규칙(기본 숨김, `?sponsor=1`일 때만 표시)으로 맞췄습니다.
+
+![](screens/r3-05-hangul-card-site-url.png)
+![](screens/r3-06-studio-endcard-site-url.png)
+
+### 3. 한글 배우기를 사이트 곳곳에서 연결
+- 정문 `korea.html`: 상단 내비와 푸터에 "Learn Hangul"(4개 언어 문구: Learn Hangul / ハングルを学ぶ / 学韩文 / 한글 배우기).
+- SEO 페이지 상단 내비에 "Learn Hangul", 푸터에 "Learn to read Hangul in 4 lessons", 허브(`places/`) 상단에 한 줄 링크.
+- 레슨이 이름을 읽게 하는 장소 4곳(석굴암·돌하르방·경복궁·창덕궁)의 장소 페이지에 "Learn to read 경복궁: free Hangul lesson 3 of 4 →"를 택시용 한글 이름 바로 아래에 넣었고 `hangul.html#lesson-<n>`으로 바로 갑니다. 레슨 목록은 `data/hangul.js`에서 읽으므로 레슨이 바뀌면 빌드가 따라갑니다(자체 검사 assert 포함).
+- heritage.html, postcard.html 상단 내비에도 "Hangul" 추가. hangul.html 로고는 정문으로, 푸터에 가이드·엽서·3D 지도 링크를 넣었습니다.
+
+![](screens/r3-03-place-learn-hangul-link.png)
+![](screens/r3-04-hub-desktop-hangul.png)
+
+### 4. 모바일 상단 메뉴
+- 전에는 390px에서 정문 내비가 아예 숨겨져 있었고, SEO 페이지는 링크 8개가 3줄로 쌓였습니다.
+- 이제 두 곳 모두 "Menu ≡" 버튼 한 번으로 Guide / Postcard / Learn Hangul이 맨 위에 보이는 패널이 열립니다. `aria-expanded`, `aria-controls`, Esc로 닫고 버튼으로 포커스 복귀, 링크를 누르면 닫힘(`menu.js`, 두 곳 공유). 버튼은 `hidden`으로 나가고 JS가 켜므로 JS가 없으면 링크가 그냥 다 보입니다.
+- 정문은 1000px 근처에서 링크 6개 + 언어 선택이 줄바꿈되어서, 1199px 이하에서는 메뉴 패널로 넣었습니다(언어 선택도 패널 안. 언어는 원래 브라우저 언어로 자동 선택됨).
+
+| 정문 (모바일, 메뉴 열림) | 장소 페이지 (모바일, 메뉴 열림) |
+|---|---|
+| ![](screens/r3-01-korea-mobile-menu.png) | ![](screens/r3-02-place-mobile-menu.png) |
+
+### 5. favicon
+- `favicon.svg`: 단청 띠 아래 픽셀로 그린 문(빨강 처마, 청색 들보, 흰 기둥, 황색 기단). 모든 페이지(정문, heritage, postcard, hangul, studio, SEO 45개, index, gallery, og)에서 링크하므로 favicon 404가 없어졌습니다.
+
+### 검증
+- 1440×900, 390×844 헤드리스 Chromium: korea.html, places/gyeongbokgung.html, places/, regions/jeju.html, hangul.html, studio.html, postcard.html?m=bulguksa, heritage.html, index.html, gallery.html 모두 콘솔 에러 0건, 서버 로그 404 0건.
+- 동작 확인: 모바일 메뉴 키보드 조작(Enter로 열림 → Tab으로 첫 링크 → Esc로 닫히고 버튼 포커스), 메뉴에서 hangul.html·postcard.html 이동, 장소 페이지 → `hangul.html#lesson-3`, 한글 카드 "Copy link" = `https://korea-in-ascii.example/hangul.html?read=gyeongbokgung`, 스튜디오 엔드카드 = `korea-in-ascii.example`.
+- `node scripts/build-pages.js`, `node scripts/check-hangul.js`, `node scripts/romanize.test.js` 통과.
+
+### 사람이 해야 할 일 (3라운드 추가분)
+- [ ] 새 UI 문구(ハングルを学ぶ, 学韩文, メニュー, 菜单) 원어민 검수.
+- [ ] 한글 레슨 내용(발음 설명, 정인지 서문 인용은 "paraphrased" 표기) 한국어 교육 전문가 검수.
+- [ ] hangul.html 전용 1200×630 OG 이미지("I can read 경복궁" 카드). 지금은 경복궁 OG 카드를 빌려 씀.
+- [ ] 한글 페이지 제휴 자리(`PARTNER_ID_TODO` 한국어 강좌·앱, `TOUR_PARTNER_ID_TODO`)와 스튜디오 스폰서(`SPONSOR_TODO`, `RATE_TODO`, `CONTACT_TODO`) 계약.
+- [ ] 스튜디오는 공개 URL로 배포되지만 noindex일 뿐 비밀번호는 없습니다. 외부에 숨겨야 하면 호스팅에서 접근 제한이 필요합니다.
+- [ ] 정문 모바일에서 언어 선택이 메뉴 안으로 들어갔습니다. JA/ZH 유입이 많으면 상단에 다시 꺼낼지 지표(`lang_switch`)로 판단.
+
 ## 출시 체크리스트
 
 ### 완료 (이 브랜치)
@@ -122,14 +176,15 @@
 - [x] 엽서 기본 Hanji, 어두운 스타일 한글 가독성 개선
 - [x] `SITE_URL` 단일 설정 (canonical / sitemap / OG / 엽서 워터마크·QR)
 - [x] 정문으로 가는 상단 내비, index.html 링크
+- [x] (3라운드) 한글 배우기·숏폼 스튜디오 병합, `SITE_URL` 적용, 사이트맵·내비 연결, 모바일 메뉴, favicon
 
 ### 사람이 해야 할 일 (출시 전 필수)
 - [ ] **사실 확인**: 장소 페이지의 "to verify" 표시 항목(교통편 초안 40개, 운영시간·요금·휴무일 문구), 각 항목의 시대·소장처, UNESCO 표기, "Taxi" 한글 목적지(박물관 소장품은 소장처로 안내함), VisitKorea 링크 40개가 살아 있는지. 특히 간송미술관 소장 위치와 한라산 탐방 예약 문구.
 - [ ] **독자 원문 카피**: 장소 설명(EN/KO)은 1–2문장 초안입니다. 검색 순위를 위해 페이지당 고유한 방문 팁 300–600단어를 사람이 쓰거나 검수해야 합니다(얇은 콘텐츠 위험). 정문의 JA/ZH 번역과 이번에 추가한 UI 문구(가이드·엽서 버튼) 원어민 검수.
 - [ ] **도메인**: 도메인 구매 → `SITE_URL=https://… node scripts/build-pages.js` → 커밋·배포 → Search Console/Bing Webmaster에 sitemap.xml 제출. 루트 `/`는 아직 크리스마스트리이므로, 도메인 루트를 korea.html로 보낼지(호스팅 리다이렉트 또는 index 교체) 결정이 필요합니다.
-- [ ] **OG 이미지**: korea.html·postcard.html은 기존 랜드마크 OG 카드를 빌려 쓰고 있습니다. 엽서 전용 1200×630 이미지를 만들 것. favicon도 없습니다.
+- [ ] **OG 이미지**: korea.html·postcard.html은 기존 랜드마크 OG 카드를 빌려 쓰고 있습니다. 엽서 전용 1200×630 이미지를 만들 것. (favicon은 3라운드에서 추가)
 - [ ] **파트너 가입**: Klook/KKday/Agoda/Airalo 등 제휴 프로그램 가입 후 `PARTNER_ID_TODO`(225곳, 빌드 템플릿 한 곳에서 생성) 교체, 링크 형식 확인. 인쇄 POD 파트너(`PRINT_PARTNER_TODO`) 선정과 실제 가격. 스폰서 계약 시 `SPONSOR_TODO`, `PARTNER_CONTACT_TODO` 교체 후 `hidden` 제거. 광고 네트워크 승인 후 `AD_SLOT_TODO`.
-- [ ] **분석**: `ANALYTICS_TODO` 자리에 동의 정책에 맞는 분석 도구(GA4 또는 Plausible 등) 연결. 이미 `window.dataLayer`로 나가는 이벤트: `cta_start`, `cta_atlas`, `tile`, `region_guide`, `place_guide`, `visitkorea`, `share`, `copy`, `share_postcard`, `lang_switch`, `place_postcard`, `affiliate_click`, `quick_start`, `postcard_download`, `postcard_share`, `postcard_link`, `shared_open`, `print_intent`, `affiliate_intent`.
+- [ ] **분석**: `ANALYTICS_TODO` 자리에 동의 정책에 맞는 분석 도구(GA4 또는 Plausible 등) 연결. 이미 `window.dataLayer`로 나가는 이벤트: `cta_start`, `cta_atlas`, `tile`, `region_guide`, `place_guide`, `visitkorea`, `share`, `copy`, `share_postcard`, `lang_switch`, `place_postcard`, `affiliate_click`, `quick_start`, `postcard_download`, `postcard_share`, `postcard_link`, `shared_open`, `print_intent`, `affiliate_intent`, `place_hangul`(3라운드).
 - [ ] **법적 고지**: 개인정보처리방침, 쿠키 동의(EU 방문자), 제휴 수익 고지(장소 페이지에는 이미 한 줄 있음), VisitKorea 링크·명칭 사용 확인.
 
 ## KPI (모든 수치는 가정)
