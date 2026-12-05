@@ -189,3 +189,27 @@ h2 a:hover { text-decoration: underline; }
 .pcta p:not(.kicker) { margin: 0; color: var(--muted); max-width: 60ch; }
 .pcta .btn { justify-self: start; }
 @media (min-width: 700px) { .pcta { grid-template-columns: 1fr auto; padding: 30px 36px; } }
+
+/* Researched content (data/place-content.json) */
+.checked { display: block; margin-top: 8px; font: 11px/1.5 var(--mono); color: var(--dim); }
+.checked a { color: var(--muted); padding: 0 2px; }
+.plan { display: grid; gap: 14px; margin-top: 14px; align-items: start; }
+.plan > div { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; }
+.plan h3 { margin: 0 0 6px; font: 700 11.5px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); }
+.plan p { margin: 0; }
+.plan ul { margin: 0; padding-left: 1.1em; }
+.plan li + li { margin-top: 6px; }
+.guide { max-width: 70ch; }
+.guide > p:not(.kicker) { margin: 0 0 1.1em; font-size: 17px; line-height: 1.72; }
+.guide .gsrc { font: 12px/1.7 var(--mono) !important; color: var(--dim); }
+.guide .gsrc a { color: var(--muted); }
+.gnotes summary { cursor: pointer; font: 700 12px/1.6 var(--mono); color: var(--yellow); }
+.gnotes ul { margin: 8px 0 0; padding-left: 1.1em; font-size: 14px; color: var(--muted); }
+@media (min-width: 700px) {
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .plan { grid-template-columns: 1fr 1fr; }
+  .plan .tips { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) { .plan { grid-template-columns: 1fr 1fr 2fr; } .plan .tips { grid-column: auto; } }
+.guide h2 + p::first-letter { float: left; margin: 6px 10px 0 0; font: 800 3.3em/0.85 var(--mono); color: var(--c); }
+.checked a { display: inline-block; min-width: 24px; line-height: 24px; text-align: center; }

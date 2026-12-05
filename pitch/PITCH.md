@@ -111,6 +111,53 @@
 - 진입 페이지 5개(korea.html, places/gyeongbokgung.html, regions/jeju.html, postcard.html?m=bulguksa, heritage.html)를 1440×900, 390×844로 헤드리스 Chromium에서 열었고, 새로 생긴 콘솔 에러는 없습니다(남은 것은 기존 favicon 404뿐).
 - `node scripts/romanize.test.js` 통과, `node scripts/build-pages.js` 자체 검사 통과.
 
+## 3라운드: 콘텐츠 보강 (direction/launch-content)
+
+출시 1순위 리스크였던 **"얇고 검증 안 된 장소 페이지 40개"**를 해결했습니다.
+
+### 무엇이 바뀌었나
+- **`data/place-content.json` 신설**: 40곳 모두 운영시간·휴무·요금·교통·소요시간·추천 시간대·팁, 영문 원문 가이드(장소당 261–349단어, 합계 약 12,300단어), 출처 URL, `unverified`(아직 확인 못 한 항목) 목록, `"checked": "2026-12-05"`.
+- **장소 페이지(`scripts/build-pages.js`)**
+  - "Plan your visit" 표에 실제 값이 들어갑니다. 출처가 있고 의심 목록에 없는 항목은 `Checked 2026-12-05 · sources 1 2 3` 링크가 붙고, `unverified`에 걸린 항목만 노란 **to verify** 태그가 남습니다. `unverified`는 자유 문장이라 문장 앞부분을 읽어 어느 칸에 해당하는지 정하는 규칙(`DOUBT`)을 두었고, 의심이 가면 보수적으로 to verify를 붙입니다.
+  - 소요시간·추천 시간대·팁 블록과, 원문 가이드 본문("The guide" H2 + 문단)을 추가했습니다. 본문 아래에 출처 목록과 "Still being checked (n)" 접이식 목록이 있어 본문 속 미확인 내용(예: 동래 온천·파전 언급, 1446년 축성 연도)을 독자에게 그대로 밝힙니다. 히어로에 "visitor facts checked 2026-12-05" 링크가 생겼습니다.
+  - FAQ 답이 실제 값(교통, 운영시간+휴무, 요금, 소요시간)을 씁니다. 미확인 값 뒤에는 "(Still being checked.)"가 붙습니다. 모든 페이지에 VisitKorea·1330 확인 문장을 유지했습니다(빌드 assert).
+  - 메타 설명 앞머리에 확인된 사실만 짧게 넣습니다. 예: "Adults 3,000 won, closed Tuesdays." / "Free entry, open all year." 날씨로 닫힐 수 있는 곳(한라산·석굴암)은 "open all year"를 쓰지 않습니다. 확인된 무료 명소에는 JSON-LD `isAccessibleForFree`.
+- **지역 페이지**: 4개 지역마다 "How the … sights fit together" 원문 소개 2문단(휴무일 조합, 동선 묶음, 무료 박물관 등)을 넣었습니다. `unverified`에 없는 사실만 썼습니다.
+- **데이터 수정**: 영도대교 소개가 "하루 한 번 들어 올린다"였는데 현재는 **토요일 14:00 한 번**이라 `data/heritage.js`의 EN/KO 문장을 고쳤습니다.
+- **빌드 assert 추가**: 40곳 모두 콘텐츠 존재, copy_en 200단어 이상, 값이 있는 모든 사실 칸에 출처 URL 1개 이상, `checked` 날짜 형식, 모든 페이지에 1330/VisitKorea 문장, 본문 렌더링 확인, 내부 메모("Note for site data") 노출 금지, DOUBT 규칙·메타 요약 단위 검사.
+
+### 확인 현황 (빌드 로그 기준, 40곳 × 7칸 = 280칸)
+
+| 항목 | 확인됨 (Checked) | to verify | 데이터 없음 |
+|---|---|---|---|
+| 운영시간 | 27 | 13 | 0 |
+| 휴무 | 33 | 4 | 3 (다리·바위 등 해당 없음) |
+| 요금 | 34 | 6 | 0 |
+| 교통 | 27 | 8 | 5 (기존 초안 + to verify로 대체) |
+| 소요시간 | 15 | 17 | 8 |
+| 추천 시간대 | 18 | 19 | 3 |
+| 팁 | 34 | 6 | 0 |
+| **합계** | **188** | **73** | **19** |
+
+이와 별도로 본문·기간 관련 자유 메모 64건이 페이지의 "Still being checked" 목록에 공개되어 있습니다.
+
+### 스크린샷
+- `screens/r3-01-palace-facts-desktop.png`: 경복궁, 확인된 사실 표 + 출처 링크
+- `screens/r3-02-palace-guide-mobile.png`: 경복궁 원문 가이드 (모바일)
+- `screens/r3-03-museum-object-desktop.png`: 청자 향로, 소요시간·팁 + 가이드
+- `screens/r3-04-museum-object-mobile.png`: 청자 향로 사실 표 (모바일)
+- `screens/r3-05-jeju-nature-desktop.png`: 한라산, 확인/미확인 혼재 표
+- `screens/r3-06-jeju-nature-mobile.png`: 한라산 소요시간·추천 시간대·팁 (모바일)
+
+헤드리스 Chromium 1440×900, 390×844에서 콘솔 에러 없음.
+
+### 아직 사람이 해야 할 일
+- **to verify 73칸 + 메모 64건 확인**: 특히 제주 교통(버스 번호), 부산타워 요금·시간(공식 사이트 미접속), 경주박물관 시간(사이트 내 표기 충돌), 간송미술관 전시 일정, 만장굴 재개장 후 요금·휴무일.
+- **전시 중 여부가 바뀌는 4점**: 인왕제색도(2027-01-31까지 런던), 씨름(순환 전시), 훈민정음 해례본(간송 전시 기간만), 금관(대여·교체). 2027년 초 재확인 필요.
+- **원문 카피 편집 검수**: 연구 단계 원고라 사람이 한 번 읽고 어조·사실을 승인해야 합니다. 한국어·일본어·중국어 장소 본문은 아직 없습니다(영어만).
+- **정기 재확인 주기**: `checked` 날짜가 6개월 넘으면 다시 확인하도록 운영 규칙을 정할 것.
+- `places/*.html`의 "Period" 칸은 자연 명소에서도 같은 이름이라(예: 한라산 "Volcano, 1,947 m") 라벨 정리가 필요합니다.
+
 ## 출시 체크리스트
 
 ### 완료 (이 브랜치)
@@ -125,7 +172,7 @@
 
 ### 사람이 해야 할 일 (출시 전 필수)
 - [ ] **사실 확인**: 장소 페이지의 "to verify" 표시 항목(교통편 초안 40개, 운영시간·요금·휴무일 문구), 각 항목의 시대·소장처, UNESCO 표기, "Taxi" 한글 목적지(박물관 소장품은 소장처로 안내함), VisitKorea 링크 40개가 살아 있는지. 특히 간송미술관 소장 위치와 한라산 탐방 예약 문구.
-- [ ] **독자 원문 카피**: 장소 설명(EN/KO)은 1–2문장 초안입니다. 검색 순위를 위해 페이지당 고유한 방문 팁 300–600단어를 사람이 쓰거나 검수해야 합니다(얇은 콘텐츠 위험). 정문의 JA/ZH 번역과 이번에 추가한 UI 문구(가이드·엽서 버튼) 원어민 검수.
+- [ ] **독자 원문 카피**: 3라운드에서 장소당 영문 가이드 261–349단어와 출처를 넣었습니다(launch-content 브랜치). 사람의 편집 검수가 남았습니다. 정문의 JA/ZH 번역과 이번에 추가한 UI 문구(가이드·엽서 버튼) 원어민 검수.
 - [ ] **도메인**: 도메인 구매 → `SITE_URL=https://… node scripts/build-pages.js` → 커밋·배포 → Search Console/Bing Webmaster에 sitemap.xml 제출. 루트 `/`는 아직 크리스마스트리이므로, 도메인 루트를 korea.html로 보낼지(호스팅 리다이렉트 또는 index 교체) 결정이 필요합니다.
 - [ ] **OG 이미지**: korea.html·postcard.html은 기존 랜드마크 OG 카드를 빌려 쓰고 있습니다. 엽서 전용 1200×630 이미지를 만들 것. favicon도 없습니다.
 - [ ] **파트너 가입**: Klook/KKday/Agoda/Airalo 등 제휴 프로그램 가입 후 `PARTNER_ID_TODO`(225곳, 빌드 템플릿 한 곳에서 생성) 교체, 링크 형식 확인. 인쇄 POD 파트너(`PRINT_PARTNER_TODO`) 선정과 실제 가격. 스폰서 계약 시 `SPONSOR_TODO`, `PARTNER_CONTACT_TODO` 교체 후 `hidden` 제거. 광고 네트워크 승인 후 `AD_SLOT_TODO`.
