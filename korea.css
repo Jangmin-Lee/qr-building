@@ -47,6 +47,7 @@ h1 em, h2 em { font-style: italic; color: var(--yellow); }
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 2px; }
 .eyebrow {
   margin: 0 0 18px;
+  text-wrap: balance; /* no lone word on the second line (hero kicker on phones) */
   font: 500 var(--fs-label)/1.4 var(--mono);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -258,6 +259,13 @@ h1 em, h2 em { font-style: italic; color: var(--yellow); }
   .bar-nav a:nth-child(-n+3) { color: var(--ink); }
 }
 
+/* tablet: the open menu is one short band (links in a row of four, languages beside them), so it ends above the hero's season pill */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .bar-menu { flex-direction: row; align-items: center; justify-content: space-between; padding-bottom: 12px; }
+  .bar-nav { grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 32px; width: auto; max-width: none; }
+  .bar-nav a { padding: 12px 0; }
+}
+
 /* Mobile */
 @media (max-width: 899px) {
   .bar { gap: 12px; height: 56px; }
@@ -274,6 +282,10 @@ h1 em, h2 em { font-style: italic; color: var(--yellow); }
   .step, .step.intro, .step.region { min-height: 100svh; align-items: flex-end; padding-bottom: 5svh; }
   .story-stage::before { background: linear-gradient(0deg, rgba(5, 6, 10, 0.9) 0, transparent 45%); }
   .card { max-width: none; width: 100%; padding: 22px 20px; background: rgba(5, 6, 10, 0.86); }
+  /* cards dock at the bottom while their step scrolls by; the model is drawn above the docked card (korea.js),
+     and a card that has handed over fades out so it never sits on the next model */
+  .step .card { position: sticky; bottom: 5svh; opacity: 0; }
+  .step.on .card { opacity: 1; }
   .card h2 { font-size: 38px; }
   .card h3 { font-size: 30px; }
   .card p:not(.eyebrow) { font-size: 15px; }

@@ -127,7 +127,8 @@
   const heroCopy = document.querySelector('.hero-copy');
   // desktop: the model box starts right of the text column, so pill / headline / lead never sit on the glyphs
   const heroBox = (W, H) => {
-    if (mobile()) return { x: 0, y: H * 0.1, w: W, h: H * 0.46 };
+    // mobile: the model ends above the season pill (the copy block's top), so its base never runs behind it
+    if (mobile()) return { x: 0, y: H * 0.09, w: W, h: Math.max(H * 0.2, heroCopy.offsetTop - 12 - H * 0.09) };
     const x = Math.max(W * 0.34, heroCopy.getBoundingClientRect().right + 16);
     return { x, y: H * 0.08, w: W * 0.98 - x, h: H * 0.86 };
   };
@@ -213,11 +214,12 @@
 
   function updateStory() {
     const vh = innerHeight, els = stepsEl.children;
-    // the active step is the one whose card is nearest the middle of the screen
+    // the active step is the one whose card is nearest the middle of the screen; on mobile cards dock at the
+    // bottom (korea.css), so it is the last card that has risen into view and the model above it stays clear
     let cur = 0, best = Infinity;
     for (let i = 0; i < els.length; i++) {
       const c = els[i].firstElementChild.getBoundingClientRect(), dd = Math.abs((c.top + c.bottom) / 2 - vh / 2);
-      if (dd < best) { best = dd; cur = i; }
+      if (mobile() ? c.top < vh * 0.88 : dd < best) { best = dd; cur = i; }
     }
     const r = els[cur].getBoundingClientRect();
     story.prog = clamp((vh - r.top) / (r.height + vh), 0, 1);
@@ -243,7 +245,9 @@
     // on mobile the chapter rail is a row under the header: items start below it
     const top = m ? railEl.parentElement.offsetTop + railEl.parentElement.offsetHeight + 12 : 0;
     // desktop: the item box ends left of the chapter rail, so wide models never run under it
-    const ibox = m ? { x: 0, y: top, w: W, h: H * 0.56 - top } : { x: W * 0.32, y: H * 0.06, w: Math.min(W * 0.58, railEl.getBoundingClientRect().left - 16 - W * 0.32), h: H * 0.9 };
+    // mobile: the item fills the space between the rail and the top of the docked card
+    const dock = m ? H - stepsEl.children[Math.max(0, story.cur)].firstElementChild.offsetHeight - H * 0.05 - 12 : 0;
+    const ibox = m ? { x: 0, y: top, w: W, h: Math.max(H * 0.25, dock - top) } : { x: W * 0.32, y: H * 0.06, w: Math.min(W * 0.58, railEl.getBoundingClientRect().left - 16 - W * 0.32), h: H * 0.9 };
     // the map starts below the rail too (overview labels sit above each region, so leave them room)
     const mbox = m ? { x: -8, y: top + 18, w: W + 16, h: H * 0.62 - top - 18 } : { x: W * 0.14, y: H * 0.07, w: W * 0.86, h: H * 0.92 };
     const px = (b) => [Math.round(b.w * d), Math.round(b.h * d)], cell = (m ? 3.4 : 4.6) * d;

@@ -64,7 +64,8 @@ section { margin: 56px 0; }
 .artcap { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font: 600 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
 .artcap::before { content: "● "; color: var(--c); animation: blink 1.6s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.nameko { margin: 8px 0 0; font-size: clamp(20px, 2.4vw, 28px); font-weight: 650; color: var(--muted); }
+.nameko { margin: 8px 0 0; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.3; font-weight: 650; color: var(--muted); }
+.nameko + .lede { margin-top: 16px; }
 .meta { margin: 10px 0 18px; font: 500 13px/1.4 var(--mono); color: var(--dim); }
 .lede { margin: 0 0 10px; font-size: 17px; line-height: 1.6; max-width: 60ch; }
 .lede.ko { font-size: 15px; color: var(--muted); }
@@ -117,7 +118,7 @@ code { font: 12px var(--mono); color: var(--muted); }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .card a { display: flex; flex-direction: column; height: 100%; padding: 8px 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); text-decoration: none; transition: border-color 0.2s; }
 .card a:hover, .card a:focus-visible { border-color: var(--c); }
-.thumb { display: block; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 6px; }
+.thumb { display: block; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 6px; filter: brightness(1.45) saturate(1.3); } /* small glyphs read faint at thumbnail size */
 .num { font: 700 10.5px/1.4 var(--mono); letter-spacing: 0.12em; color: var(--c); }
 .card b { margin-top: 2px; font-size: 15px; line-height: 1.3; }
 .card .ko { font-size: 13px; color: var(--muted); }
@@ -127,6 +128,17 @@ code { font: 12px var(--mono); color: var(--muted); }
 .wide .card a { display: grid; grid-template-columns: 40% 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 14px; align-content: start; }
 .wide .thumb { grid-row: 1 / 5; margin: 0; align-self: center; }
 .wide .num { margin-top: 10px; }
+@media (max-width: 699px) {
+  /* region list on phones: thumbnail full width above the text, so the model is big enough to read */
+  .wide .card a { grid-template-columns: 1fr; }
+  .wide .thumb { grid-row: auto; aspect-ratio: 16 / 9; margin-bottom: 2px; }
+  .wide .num { margin-top: 4px; }
+  /* two-column card grids: an odd last card takes the full row (thumbnail beside the text) instead of leaving a hole */
+  .grid:not(.wide) > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .grid:not(.wide) > .card:last-child:nth-child(odd) a { display: grid; grid-template-columns: 46% 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 14px; align-content: start; }
+  .grid:not(.wide) > .card:last-child:nth-child(odd) .thumb { grid-row: 1 / 5; margin: 0; align-self: center; }
+  .grid:not(.wide) > .card:last-child:nth-child(odd) .num { margin-top: 10px; }
+}
 .more { display: inline-block; margin-top: 18px; font: 700 13px/1.4 var(--mono); letter-spacing: 0.08em; color: var(--c); }
 
 .regions { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -207,8 +219,10 @@ h2 a:hover { text-decoration: underline; }
 /* Researched content (data/place-content.json) */
 .checked { display: block; margin-top: 8px; font: 11px/1.5 var(--mono); color: var(--dim); }
 .checked a { color: var(--muted); padding: 0 2px; }
-.plan { display: grid; gap: 14px; margin-top: 14px; align-items: start; }
-.plan > div { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; }
+/* short facts share a row at equal height; tips always get a full-width row of their own */
+.plan { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+.plan > div { flex: 1 1 260px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; }
+.plan > .tips { flex-basis: 100%; }
 .plan h3 { margin: 0 0 6px; font: 700 11.5px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); }
 .plan p { margin: 0; }
 .plan ul { margin: 0; padding-left: 1.1em; }
@@ -221,10 +235,7 @@ h2 a:hover { text-decoration: underline; }
 .gnotes ul { margin: 8px 0 0; padding-left: 1.1em; font-size: 14px; color: var(--muted); }
 @media (min-width: 700px) {
   .facts { grid-template-columns: repeat(2, 1fr); }
-  .plan { grid-template-columns: 1fr 1fr; }
-  .plan .tips { grid-column: 1 / -1; }
 }
-@media (min-width: 1000px) { .plan { grid-template-columns: 1fr 1fr 2fr; } .plan .tips { grid-column: auto; } }
 .guide h2 + p::first-letter { float: left; margin: 6px 10px 0 0; font: 800 3.3em/0.85 var(--mono); color: var(--c); }
 .checked a { display: inline-block; min-width: 24px; line-height: 24px; text-align: center; }
 
@@ -291,6 +302,7 @@ h2 a:hover { text-decoration: underline; }
 /* season picks carry one more line (timing) than region cards */
 .season .wide .card a { grid-template-rows: auto auto auto auto 1fr; }
 .season .wide .thumb { grid-row: 1 / 6; }
+@media (max-width: 699px) { .season .wide .thumb { grid-row: auto; } } /* phones: thumbnail above the text, as on region pages */
 
 /* partners/kiosk.html: B2B one-pager for the kiosk mode */
 .partners .bcard:hover { transform: none; border-color: var(--line); }

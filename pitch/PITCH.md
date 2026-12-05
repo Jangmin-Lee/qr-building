@@ -645,3 +645,40 @@
 - [ ] 음식 '어디서' 확인 필요 8건과 장소 방문 정보 확인 필요 112건.
 - [ ] 수원·전주·안동 음식 데이터를 넣을지 결정(넣으면 `FOOD_REGIONS`에 소개문 + 요리 5–8개 + `og/food-<지역>.jpg`).
 - [ ] 키오스크 실기기(사이니지 플레이어, TV, 태블릿)에서 일본어 줄바꿈·성능·번인 확인. 테스트는 데스크톱 Chromium뿐.
+
+## R8 레이아웃 개선 (direction/visual-layout)
+
+비주얼 QA에서 나온 배치·여백 문제만 고쳤습니다. 3D 모델 형태(heritage3d.js)는 건드리지 않았고 CSS와 배치 JS만 바꿨습니다. 전후 사진은 같은 뷰포트·스크롤 위치에서 direction/launch-rc3(전)와 이 브랜치(후)를 찍었습니다.
+
+### 고친 것
+1. **키오스크 터치 카드 (kiosk.html)**: 카드를 한 그리드로 다시 짰습니다. 가로(1920×1080)는 왼쪽 절반이 모델, 오른쪽에 글·QR·언어 버튼, 맨 아래 장소 칩. 세로(1080×1920)는 모델이 화면 폭 전체, 그 아래 글과 QR이 나란히. 모델 상자 587×652 → 879×906(가로), 972×877 → 1080×1122(세로). 장소 칩 줄은 가로 스크롤 그대로 두고, 가려진 칩이 있는 쪽 가장자리만 흐리게(첫·끝 칩은 흐려지지 않음), 선택한 칩은 가운데로 옵니다. 세로에서 이름이 단어 중간에서 끊기지 않게 글자 크기를 맞췄습니다(7개 지역 × 4개 언어 전부 측정).
+2. **정문 스토리 모바일 (korea.html, 390×844)**: 카드가 화면 아래에 붙어 있고(sticky), 모델은 레일과 카드 윗변 사이에 그립니다. 활성 카드는 "화면에 올라온 마지막 카드"로 정하고, 넘겨준 카드는 사라져 다음 모델을 가리지 않습니다. 데스크톱은 그대로.
+3. **정문 히어로**: 390에서 모델 상자가 시즌 배지 위에서 끝남(배지 뒤로 기단이 들어가지 않음). eyebrow는 `text-wrap: balance`로 "TREASURES"만 홀로 남지 않음. 1024에서 열린 메뉴를 4열 한 띠 + 언어 버튼 옆으로 바꿔 메뉴가 157px에서 끝나고 시즌 배지(248px)를 자르지 않음.
+4. **지도 (heritage.html)**: 폰에서 지도 상자를 화면보다 넓게(1.3배) 잡아 반도가 폭을 채움. 라벨은 화면 안으로 고정, 제주 라벨은 폰에서 섬 아래(`labelPhone: 'below'`)로 가서 전주 라벨과 겹치지 않고 반도 위에 앉지 않음. 데스크톱 지역 확대 지점을 위로 올려 전주 고원이 페이지 점(pager) 위에서 끝남.
+5. **지역 페이지**: 폰에서 'N heritage sights' 썸네일을 글 위 전체 폭(16:9)으로, 썸네일은 전부 조금 더 밝게. 계절 카드는 그 지역(장소)에 데이터가 있을 때만 지역 문구, 없으면 "No winter highlight listed for Jeonju; see where Korea shines this season."처럼 중립 문구 + 계절 페이지 링크(전주 페이지에 "Snow on Hallasan"이 나오지 않음을 빌드 assert로 확인).
+6. **장소 페이지**: 'Plan your visit'은 짧은 항목(소요 시간·좋은 때)이 같은 높이로 한 줄, Tips는 항상 전체 폭 한 줄. 폰 2열 카드 그리드에서 홀수 마지막 카드는 전체 폭(썸네일 옆에 글)으로 빈 칸이 생기지 않음.
+7. **파트너 페이지 히어로**: 부제 줄간격 1.6 → 1.3, 부제와 본문 사이 0 → 16px(장소·음식 페이지의 같은 구조에도 적용).
+
+### 확인
+- `node scripts/build-pages.js`, `check-hangul.js`, `romanize.test.js` 통과, 72쪽 재생성.
+- 헤드리스 Chromium으로 아래 전후 사진을 찍고 전부 직접 확인. 데스크톱 정문 스토리·지도(1440)도 회귀 없음 확인.
+
+| | 전 | 후 |
+|---|---|---|
+| 1 키오스크 카드 가로 | ![](screens/r8l-1-before.png) | ![](screens/r8l-1-after.png) |
+| 1 키오스크 카드 세로 | ![](screens/r8l-1p-before.png) | ![](screens/r8l-1p-after.png) |
+| 2 스토리 390 | ![](screens/r8l-2-before.png) | ![](screens/r8l-2-after.png) |
+| 2 스토리 390 (+300px) | ![](screens/r8l-2b-before.png) | ![](screens/r8l-2b-after.png) |
+| 3 히어로 390 | ![](screens/r8l-3-before.png) | ![](screens/r8l-3-after.png) |
+| 3 히어로 1024 메뉴 | ![](screens/r8l-3t-before.png) | ![](screens/r8l-3t-after.png) |
+| 4 지도 390 | ![](screens/r8l-4-before.png) | ![](screens/r8l-4-after.png) |
+| 4 전주 1440 | ![](screens/r8l-4r-before.png) | ![](screens/r8l-4r-after.png) |
+| 5 전주 목록 390 | ![](screens/r8l-5-before.png) | ![](screens/r8l-5-after.png) |
+| 5 전주 계절 1024 | ![](screens/r8l-5s-before.png) | ![](screens/r8l-5s-after.png) |
+| 6 경복궁 계획 1024 | ![](screens/r8l-6-before.png) | ![](screens/r8l-6-after.png) |
+| 6 전동성당 More to see 390 | ![](screens/r8l-6m-before.png) | ![](screens/r8l-6m-after.png) |
+| 7 파트너 히어로 1440 | ![](screens/r8l-7-before.png) | ![](screens/r8l-7-after.png) |
+
+### 남은 것
+- 키오스크 세로에서 납작한 모델(예: 화성행궁)은 모델 상자 위아래에 여백이 남습니다. 모델 크기는 한 바퀴 돌 때의 최대 폭에 맞춰지므로(heritage3d.js), 상자를 키워도 폭이 한계입니다. 모델 쪽 맞춤 방식을 바꾸면 해결.
+- 모바일 스토리에서 카드가 바뀌는 순간(다음 카드가 아래에서 올라오는 동안)에는 다음 카드 아래쪽이 잠깐 화면 밖에 있습니다.
