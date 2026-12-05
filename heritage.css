@@ -172,6 +172,9 @@ a { color: inherit; }
 }
 .places button:hover, .places button:focus-visible { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
+/* author display rules (e.g. .crumbs flex) would otherwise beat the hidden attribute; same as site.css */
+[hidden] { display: none !important; }
+
 /* Breadcrumb, top left: Korea (title) › Map › Region */
 .crumbs {
   position: absolute;
