@@ -87,7 +87,7 @@
       document.getElementById('ko').textContent = it ? it.nameKo : reg ? reg.nameKo : REGIONS.map((x) => x.nameKo).join(' · ');
       const r = Heritage3D.create(it ? it.key : 'korea');
       const g = !it && reg && r.regions[reg.key];
-      const out = r.frame(640, 630, 4, it ? 0.7 : 0, g ? { at: g.at, r: g.r, e: 0.03, fit: 190, sx: 320, sy: 315, dim: 18 } : null);
+      const out = r.frame(640, 630, 4, it ? 0.7 : 0, g ? { at: g.at, r: g.r, e: 1, fit: 230, sx: 320, sy: 315, dim: 0.85 } : null);
       document.getElementById('c').getContext('2d').drawImage(out.canvas, 0, 0);
     }
     document.body.dataset.ready = '1';
