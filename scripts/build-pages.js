@@ -1202,7 +1202,7 @@ assert.deepStrictEqual([...ROUTE].sort(), [...REGIONS.map((r) => r.key)].sort(),
 // hand-written counts on the front door follow the data
 for (const t of [i18n.I18N.ui.en.hero_eyebrow, fs.readFileSync(path.join(ROOT, 'korea.html'), 'utf8')]) assert(t.includes(`${REGIONS.length} regions · ${ITEMS.length} treasures`), 'korea.html / i18n: region or treasure count out of date');
 for (const r of REGIONS) {
-  assert(new RegExp(`\\b${r.key}: \\{ c: \\[[\\d.]+, [\\d.]+\\][^}]*css: '${COLOR[r.key]}'`).test(models), `${r.key}: no plateau in the korea model with colour ${COLOR[r.key]}`);
+  assert(new RegExp(`\\b${r.key}: \\{ col: C\\(0x[0-9a-f]{6}\\), css: '${COLOR[r.key]}', pts: \\[\\[`).test(models), `${r.key}: no region outline in the korea model with colour ${COLOR[r.key]}`);
   assert(itemsIn(r.key).length >= 4, `${r.key}: fewer than 4 places`);
   assert(i18n.I18N.regions[r.key] && i18n.I18N.regions[r.key].en.tag, `${r.key}: no story chapter text in data/i18n.js`);
   assert(i18n.I18N.featured[r.key].length === 3 && i18n.I18N.featured[r.key].every((k) => ITEMS.some((it) => it.key === k && it.region === r.key)), `${r.key}: featured items must be 3 of its own`);
