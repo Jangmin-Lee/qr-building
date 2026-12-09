@@ -29,26 +29,21 @@ or if a name breaks the naming rule.
 
 | Event | Where / 위치 | When / 언제 | Payload / 값 |
 | --- | --- | --- | --- |
-| `hero_start_click` | korea.html | "Start the journey" button / 여정 시작 버튼 | key, lang |
-| `hero_atlas_click` | korea.html | "Open the atlas" button / 지도 열기 버튼 | key, lang |
+| `hero_start_click` | korea.html | "Explore 7 regions" button (jumps to the region cards) / "7개 지역 둘러보기" 버튼 | key, lang |
+| `hero_atlas_click` | korea.html | "Open the 3D map" button / 3D 지도 열기 버튼 | key, lang |
 | `season_banner_click` | korea.html | Current-season banner / 현재 계절 배너 | key, lang |
-| `region_guide_click` | korea.html (korea.js) | Region chapter → region guide / 지역 장 → 지역 가이드 | key (region), lang |
-| `region_atlas_click` | korea.html (korea.js) | Region chapter → 3D map / 지역 장 → 3D 지도 | key, lang |
-| `place_guide_click` | korea.html (korea.js) | Featured place → place guide / 대표 장소 → 장소 가이드 | key (place), lang |
-| `visitkorea_link_click` | korea.html (korea.js) | Featured place → VisitKorea / 대표 장소 → VisitKorea | key, lang |
-| `place_tile_click` | korea.html (korea.js) | Collection grid tile / 전체 모아보기 타일 | key, lang |
-| `share_button_click` | korea.html | Share button (then Web Share or copy) / 공유 버튼 | key, lang |
-| `link_copy_click` | korea.html | Copy link button / 링크 복사 버튼 | key, lang |
+| `season_card_click` | korea.html | "Plan by season" card / 계절 카드 | key (season), lang |
+| `region_guide_click` | korea.html | Region card → region guide / 지역 카드 → 지역 가이드 | key (region), lang |
+| `region_atlas_click` | korea.html | "Every region on the 3D map" card / 3D 지도 카드 | key, lang |
+| `place_guide_click` | korea.html | Must-see card or the hero model name → place guide / 꼭 가볼 곳 카드·히어로 모델 이름 → 장소 가이드 | key (place), lang |
 | `postcard_cta_click` | korea.html, places/* | "Make your postcard" links / 엽서 만들기 링크 | page or key, lang |
-| `sponsor_contact_click` | korea.html (hidden, ?sponsor=1) | Sponsor contact placeholder / 스폰서 문의 자리표시자 | key, lang |
 | `lang_switch` | korea.html (korea.js) | Language switch / 언어 전환 | lang |
-| `chapter_view` | korea.html (korea.js) | A region chapter scrolls into view / 지역 장이 화면에 들어옴 | region |
-| `hangul_lesson_click` | places/* | "Learn to read …" Hangul lesson link / 한글 레슨 링크 | page |
-| `food_guide_click` | places/*, regions/* | "What to eat in …" link / 먹거리 가이드 링크 | page |
+| `hangul_lesson_click` | korea.html, places/* | "Learn to read …" Hangul lesson link / 한글 레슨 링크 | page |
+| `food_guide_click` | korea.html, places/*, regions/* | "What to eat in …" link / 먹거리 가이드 링크 | page |
 | `text_copy` | places/*, food/*, press.html | Copy Korean name, order phrase or press paragraph / 한국어 이름·주문 문구·보도 문단 복사 | text, page |
 | `affiliate_click` | guide pages, postcard.html | Partner placeholder (goes nowhere yet) / 제휴 자리표시자 클릭 | partner, slot or key |
-| `page_share` | places/*, food/*, seasons/*, press.html (share.js) | Share button finished: native sheet or link copied / 공유 완료(네이티브 또는 링크 복사) | channel (`native`/`copy`), page |
-| `newsletter_submit` | korea.html, seasons/*, food/index.html | Email form submitted / 이메일 폼 제출 | status (`coming_soon`/`sent`/`error`), page |
+| `page_share` | korea.html, places/*, food/*, seasons/*, press.html (share.js) | Share button finished: native sheet or link copied / 공유 완료(네이티브 또는 링크 복사) | channel (`native`/`copy`), page |
+| `newsletter_submit` | seasons/*, food/index.html (korea.html once NEWSLETTER_ENDPOINT is set) | Email form submitted / 이메일 폼 제출 | status (`coming_soon`/`sent`/`error`), page |
 | `postcard_quickstart_submit` | postcard.html | Name typed in the top quick form / 상단 빠른 입력 | (none) |
 | `postcard_download` | postcard.html | PNG downloaded / PNG 저장 | key, theme, fmt, source |
 | `postcard_share` | postcard.html | Card shared with Web Share / 웹 공유로 카드 공유 | key, theme, fmt |
