@@ -331,7 +331,7 @@ const shareBar = (label) => `<p class="sharebar"><button type="button" class="bt
 
 // Email sign-up (newsletter.js). No action and no name attributes, so even without JS a submit sends nothing;
 // newsletter.js posts only when window.NEWSLETTER_ENDPOINT is set.
-// Also stamped into korea.html between <!-- newsletter:start --> / <!-- newsletter:end --> (prefix '').
+// Also in the korea.html footer (prefix ''), but only once window.NEWSLETTER_ENDPOINT is set (homeFooter).
 function newsletterBlock(prefix = '../') {
   return `<section class="news" aria-labelledby="news-h">
       <h2 id="news-h">Get the seasonal Korea guide by email</h2>
@@ -652,6 +652,119 @@ function rootPage() {
 </body>
 </html>
 `;
+}
+
+// ---------------------------------------------------------------------------
+// Home (korea.html): head text, the sections under the hero and the footer, all from the data. The HTML is
+// English with crawlable links; korea.js relabels data-i18n / data-rn / data-rt / data-in / data-sn / data-sl for ?lang=.
+// Cards use the OG images (art on the left 630 px, cropped square by korea.css).
+// ---------------------------------------------------------------------------
+const HOME_PICKS = ['gyeongbokgung', 'changdeokgung', 'hwaseong', 'jeonjuhanok', 'hahoe', 'bulguksa', 'gamcheon', 'seongsan'];
+const homeUi = (k, vars = {}) => i18n.I18N.ui.en[k].replace(/\{(\w+)\}/g, (m, v) => vars[v]);
+// <tag data-i18n="k" data-n="n">text</tag>: korea.js fills {n} again after translating
+const tr = (tag, k, n, attrs = '') => `<${tag}${attrs} data-i18n="${k}"${n != null ? ` data-n="${n}"` : ''}>${esc(homeUi(k, { n }))}</${tag}>`;
+const checkedFacts = () => ITEMS.reduce((n, it) => n + FIELDS.filter((f) => CONTENT[it.key][f] != null && !doubted(CONTENT[it.key], f)).length, 0);
+const homeImg = (src, name) => `<img src="${src}" width="1200" height="630" loading="lazy" decoding="async" alt="${esc(homeUi('img_alt', { name }))}">`;
+const homeTitle = () => i18n.I18N.ui.en.title;
+const homeDesc = () => `${ITEMS.length} sights in ${REGIONS.length} regions of Korea, from Seoul's palaces to Jeju's volcano: checked hours, fees and directions, ${FOOD.length} local dishes and when to go.`;
+const secHead = (id, kicker, title, lead) => `<div class="sec-head">
+        ${tr('p', kicker, null, ' class="eyebrow"')}
+        ${tr('h2', title, null, ` id="${id}-h"`)}${lead ? `\n        ${tr('p', lead, null, ' class="lead"')}` : ''}
+      </div>`;
+function homeSections() {
+  const now = seasonOfMonth(new Date().getMonth() + 1);
+  const regionCard = (r) => `<li><a class="card" href="regions/${r.key}.html" data-guide="regions/${r.key}.html" style="--c:${COLOR[r.key]}" data-track="region_guide_click" data-key="${r.key}">
+          ${homeImg(`og/region-${r.key}.jpg`, r.nameEn)}
+          <span class="cbody"><b data-rn="${r.key}">${esc(r.nameEn)}</b> <span class="ko" lang="ko">${r.nameKo}</span>
+          <span class="cline" data-rt="${r.key}">${esc(i18n.I18N.regions[r.key].en.tag)}</span>
+          ${tr('small', 'n_places', itemsIn(r.key).length)}</span></a></li>`;
+  const seasonCard = (s) => `<li><a class="card${s === now ? ' now' : ''}" href="seasons/${s.key}.html" style="--c:${s.color}" data-track="season_card_click" data-key="${s.key}" data-season="${s.key}">
+          ${homeImg(`og/season-${s.key}.jpg`, s.banner.en[0])}
+          <span class="cbody">${tr('em', 'season_now', null, ' class="nowtag"')}<b data-sn="${s.key}">${esc(s.banner.en[0])}</b>
+          <small class="when" data-months="${s.months.join(',')}">${esc(monthSpan(s))}</small>
+          <span class="cline" data-sl="${s.key}">${esc(s.banner.en[1])}</span></span></a></li>`;
+  const placeCard = (it) => `<li><a class="card" href="places/${it.key}.html" data-guide="places/${it.key}.html" style="--c:${COLOR[it.region]}" data-track="place_guide_click" data-key="${it.key}">
+          ${homeImg(`og/${it.key}.jpg`, it.nameEn)}
+          <span class="cbody"><span class="kick"><span data-rn="${it.region}">${esc(regionOf(it).nameEn)}</span>${it.unesco ? ` · ${tr('span', 'unesco')}` : ''}</span>
+          <b data-in="${it.key}">${esc(it.nameEn)}</b> <span class="ko" lang="ko">${it.nameKo}</span>${quickFacts(it) ? `
+          <span class="cline qf" lang="en">${esc(quickFacts(it).trim())}</span>` : ''}</span></a></li>`;
+  const foodCard = (r) => `<li><a class="card" href="food/${r.key}.html" hreflang="en" style="--c:${COLOR[r.key]}" data-track="food_guide_click" data-key="${r.key}">
+          ${homeImg(`og/food-${r.key}.jpg`, `What to eat in ${r.nameEn}`)}
+          <span class="cbody"><b data-i18n="food_in" data-r="${r.key}">${esc(homeUi('food_in', { region: r.nameEn }))}</b>
+          <span class="cline">${dishesIn(r.key).slice(0, 3).map((d) => esc(d.nameEn)).join(' · ')}</span>
+          ${tr('small', 'n_dishes', dishesIn(r.key).length)}</span></a></li>`;
+  return `<section id="regions" class="sec" aria-labelledby="regions-h">
+      ${secHead('regions', 'regions_kicker', 'regions_title', 'regions_lead')}
+      <ul class="cards">
+        ${REGIONS.map(regionCard).join('\n        ')}
+        <li><a class="card map" href="heritage.html" data-track="region_atlas_click">
+          ${homeImg('og/page-map.jpg', '3D map of Korea')}
+          <span class="cbody">${tr('b', 'map_card')}
+          ${tr('span', 'map_card_sub', null, ' class="cline"')}</span></a></li>
+      </ul>
+    </section>
+
+    <section id="seasons" class="sec" aria-labelledby="seasons-h">
+      ${secHead('seasons', 'seasons_kicker', 'seasons_title')}
+      <ul class="cards four">
+        ${SEASONS.map(seasonCard).join('\n        ')}
+      </ul>
+    </section>
+
+    <section id="places" class="sec" aria-labelledby="places-h">
+      ${secHead('places', 'places_kicker', 'places_title')}
+      <ul class="cards">
+        ${HOME_PICKS.map((k) => placeCard(ITEMS.find((it) => it.key === k))).join('\n        ')}
+      </ul>
+      <p class="more"><a href="places/" data-guide="places/">${tr('span', 'browse_all', ITEMS.length)} <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section id="food" class="sec" aria-labelledby="food-h">
+      ${secHead('food', 'food_kicker', 'food_title')}
+      <ul class="cards four">
+        ${FOOD_RS.map(foodCard).join('\n        ')}
+      </ul>
+      <p class="more"><a href="food/" hreflang="en">${tr('span', 'food_all')} <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section id="tools" class="sec tools" aria-labelledby="tools-h">
+      ${tr('h2', 'tools_kicker', null, ' id="tools-h" class="eyebrow"')}
+      <div class="tool-row">
+        <a class="tool" href="hangul.html" data-track="hangul_lesson_click"><span class="tglyph" lang="ko" aria-hidden="true">한글</span><span>${tr('b', 'hangul_title')}${tr('span', 'hangul_body', HANGUL.LESSONS.length)}</span></a>
+        <a class="tool" href="postcard.html" data-track="postcard_cta_click"><span class="tglyph" aria-hidden="true">[✉]</span><span>${tr('b', 'postcard_title')}${tr('span', 'postcard_body')}</span></a>
+        <p class="tool share"><button type="button" class="btn" data-share>${tr('span', 'share_btn')} <span aria-hidden="true">↗</span></button> <span class="share-status" role="status"></span></p>
+      </div>
+      ${tr('p', 'trust', checkedFacts(), ' class="trust"')}
+    </section>`;
+}
+function homeFooter() {
+  const col = (id, links) => `<nav aria-labelledby="f-${id}">${tr('h2', `foot_${id}`, null, ` id="f-${id}"`)}
+        <ul>${links.map((l) => `\n          <li>${l}</li>`).join('')}
+        </ul>
+      </nav>`;
+  return `<div class="dancheong" aria-hidden="true"></div>
+    <div class="fcols">
+      ${col('regions', REGIONS.map((r) => `<a href="regions/${r.key}.html" data-guide="regions/${r.key}.html" data-rn="${r.key}">${esc(r.nameEn)}</a>`))}
+      ${col('plan', [`<a href="places/" data-guide="places/">${tr('span', 'foot_all', ITEMS.length)}</a>`, `<a href="seasons/">${tr('span', 'nav_seasons')}</a>`, `<a href="food/" hreflang="en">${tr('span', 'nav_food')}</a>`, `<a href="heritage.html">${tr('span', 'nav_atlas')}</a>`])}
+      ${col('tools', [`<a href="hangul.html">${tr('span', 'nav_hangul')}</a>`, `<a href="postcard.html">${tr('span', 'nav_postcard')}</a>`, `<a href="gallery.html">${tr('span', 'foot_gallery')}</a>`])}
+      ${col('about', [`<a href="press.html">${tr('span', 'foot_press')}</a>`, `<a href="partners/kiosk.html">${tr('span', 'foot_partners')}</a>`])}
+    </div>${cfg.NEWSLETTER_ENDPOINT ? `\n    ${newsletterBlock('')}` : ''}
+    <p class="small"><b>KOREA/ASCII</b> · ${tr('span', 'foot_data')}</p>`;
+}
+const homeLd = () => ld({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': `${SITE}/#website`, name: BRAND, url: `${SITE}/korea.html`, description: homeDesc(), inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` } },
+  { '@type': 'Organization', '@id': `${SITE}/#organization`, name: BRAND, url: `${SITE}/korea.html` },
+] });
+// newsletter form on the home only once there is somewhere to send it (keeps "Sign-up opens soon" off the front door)
+function stampHome(html) {
+  const title = esc(homeTitle()), desc = esc(homeDesc());
+  return html
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g, `$1${desc}`)
+    .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*/g, `$1${title}`)
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => homeLd())
+    .replace(/(<!-- home:start[^>]*-->)[\s\S]*?(\n *<!-- home:end -->)/, (m, a, b) => `${a}\n    ${homeSections()}${b}`)
+    .replace(/(<!-- foot:start[^>]*-->)[\s\S]*?(\n *<!-- foot:end -->)/, (m, a, b) => `${a}\n    ${homeFooter()}${b}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -1194,15 +1307,13 @@ for (const it of ITEMS) {
   assert(descFor(it).length <= 160, `${it.key}: description too long`);
 }
 for (const r of REGIONS) assert(COLOR[r.key] && BOOK_BY_REGION[r.key] && REGION_INTRO[r.key], `${r.key}: no colour / booking slots / intro`);
-// every region: a plateau in the 'korea' map model in the same colour, 4+ items, a story chapter on korea.html (ROUTE, i18n, 3 featured items of its own), OG cards
+// every region: a plateau in the 'korea' map model in the same colour, 4+ items, a region text in data/i18n.js (home cards, kiosk), 3 featured items of its own, OG cards
 const i18n = {};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/i18n.js'), 'utf8'), { window: i18n });
-const ROUTE = JSON.parse(fs.readFileSync(path.join(ROOT, 'korea.js'), 'utf8').match(/const ROUTE = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
-assert.deepStrictEqual([...ROUTE].sort(), [...REGIONS.map((r) => r.key)].sort(), 'korea.js ROUTE must list every region once');
 // hand-written counts on the front door follow the data
-for (const t of [i18n.I18N.ui.en.hero_eyebrow, fs.readFileSync(path.join(ROOT, 'korea.html'), 'utf8')]) assert(t.includes(`${REGIONS.length} regions · ${ITEMS.length} treasures`), 'korea.html / i18n: region or treasure count out of date');
+for (const t of [i18n.I18N.ui.en.hero_eyebrow, fs.readFileSync(path.join(ROOT, 'korea.html'), 'utf8')]) assert(t.includes(`${REGIONS.length} regions · ${ITEMS.length} sights`), 'korea.html / i18n: region or sight count out of date');
 for (const r of REGIONS) {
-  assert(new RegExp(`\\b${r.key}: \\{ c: \\[[\\d.]+, [\\d.]+\\][^}]*css: '${COLOR[r.key]}'`).test(models), `${r.key}: no plateau in the korea model with colour ${COLOR[r.key]}`);
+  assert(new RegExp(`\\b${r.key}: \\{ col: C\\(0x[0-9a-f]{6}\\), css: '${COLOR[r.key]}', pts: \\[\\[`).test(models), `${r.key}: no region outline in the korea model with colour ${COLOR[r.key]}`);
   assert(itemsIn(r.key).length >= 4, `${r.key}: fewer than 4 places`);
   assert(i18n.I18N.regions[r.key] && i18n.I18N.regions[r.key].en.tag, `${r.key}: no story chapter text in data/i18n.js`);
   assert(i18n.I18N.featured[r.key].length === 3 && i18n.I18N.featured[r.key].every((k) => ITEMS.some((it) => it.key === k && it.region === r.key)), `${r.key}: featured items must be 3 of its own`);
@@ -1509,7 +1620,11 @@ for (const L of LOCALES.slice(1)) {
 }
 assert(!build(false).out.some(([L, rel]) => L !== EN && !RELS.includes(rel)), 'only place / region / hub pages are translated (food, seasons, partners stay English)');
 assert(/傳說/.test(i18n.I18N.items.yonggungsa['zh-hant'].era) && /ตำนาน/.test(i18n.I18N.items.yonggungsa.th.era) && /寺伝/.test(LOCALES[1].places.yonggungsa.era), 'yonggungsa: tradition wording in zh-hant / th / ja guide pages');
-for (const [l, u] of Object.entries(i18n.I18N.ui)) assert(u.hero_eyebrow.includes(String(REGIONS.length)) && u.hero_eyebrow.includes(String(ITEMS.length)) && u.title.includes(String(ITEMS.length)), `data/i18n.js ui.${l}: region / treasure count out of date`);
+for (const [l, u] of Object.entries(i18n.I18N.ui)) {
+  assert(u.hero_eyebrow.includes(String(REGIONS.length)) && u.hero_eyebrow.includes(String(ITEMS.length)) && u.title.includes(String(ITEMS.length)) && u.hero_cta.includes(String(REGIONS.length)), `data/i18n.js ui.${l}: region / sight count out of date`);
+  assert.deepStrictEqual(Object.keys(u).sort(), Object.keys(i18n.I18N.ui.en).sort(), `data/i18n.js ui.${l}: keys differ from ui.en`);
+  for (const k in u) assert.strictEqual(holes(u[k]), holes(i18n.I18N.ui.en[k]), `data/i18n.js ui.${l}.${k}: placeholders differ from en`);
+}
 
 const { out, sitemap, count } = build(LOCALES_INDEXABLE);
 const fileOf = (L, rel) => L.dir + (rel.endsWith('/') ? `${rel}index.html` : rel);
@@ -1529,8 +1644,8 @@ Disallow: /og.html
 Sitemap: ${SITE}/sitemap.xml
 `);
 // stamp the domain into the hand-written pages
-const STAMP = /(<(?:link rel="(?:canonical|alternate)"|meta property="og:(?:url|image)")[^>]*?(?:href|content)=")https?:\/\/[^/"]+/g;
-// korea.html: what korea.js writes into the hero on load (language buttons, the season pill, the first live model name)
+const STAMP = /(<(?:link rel="(?:canonical|alternate)"|meta property="og:(?:url|image)"|meta name="twitter:image")[^>]*?(?:href|content)=")https?:\/\/[^/"]+/g;
+// korea.html: what korea.js writes into the hero on load (language buttons, the season pill, the first model's guide link)
 // is already in the HTML in English, so filling it in does not move the hero (layout shift / CLS). The pill is for the
 // build month; korea.js re-picks it by today's date and the visitor's language.
 const KOREA_JS = fs.readFileSync(path.join(ROOT, 'korea.js'), 'utf8');
@@ -1540,13 +1655,13 @@ const koreaHero = (html) => {
   const out = html
     .replace(/(<div class="lang" role="group" aria-label="Language">)[\s\S]*?(<\/div>)/, (m, a, b) => a + i18n.I18N.langs.map(([c, label]) => `<button type="button" data-lang="${c}" lang="${c === 'zh' ? 'zh-Hans' : c}"${c === 'en' ? ' aria-pressed="true"' : ''}>${label}</button>`).join('') + b)
     .replace(/<a class="season-now"[^>]*>[\s\S]*?<\/a>/, () => `<a class="season-now" id="season-now" href="seasons/${s.key}.html" data-track="season_banner_click" style="--sc: ${s.color};"><i aria-hidden="true">${esc(s.icon)}</i> <b>${esc(name)}</b> <span>${esc(line)}</span> <u>${esc(i18n.I18N.ui.en.season_cta)} →</u></a>`)
-    .replace(/<span id="live-name">[^<]*<\/span>/, () => `<span id="live-name">${esc(heroFirst.nameEn)} · ${heroFirst.nameKo}</span>`);
-  assert(/data-lang="ko"/.test(out) && /class="season-now"[^>]*--sc/.test(out) && out.includes(`<span id="live-name">${esc(heroFirst.nameEn)}`), 'korea.html: hero placeholders for CLS not stamped');
+    .replace(/<a class="live" id="live-name"[^>]*>[\s\S]*?<\/a>/, () => `<a class="live" id="live-name" href="places/${heroFirst.key}.html" data-guide="places/${heroFirst.key}.html" data-track="place_guide_click">${esc(heroFirst.nameEn)} <span lang="ko">${heroFirst.nameKo}</span> <span aria-hidden="true">→</span></a>`);
+  assert(/data-lang="ko"/.test(out) && /class="season-now"[^>]*--sc/.test(out) && out.includes(`id="live-name" href="places/${heroFirst.key}.html"`), 'korea.html: hero placeholders for CLS not stamped');
   return out;
 };
 for (const f of STATIC) {
   let html = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(STAMP, `$1${SITE}`);
-  if (f === 'korea.html') html = koreaHero(html).replace(/(<!-- newsletter:start[^>]*-->)[\s\S]*?(\n *<!-- newsletter:end -->)/, (m, a, b) => `${a}\n    ${newsletterBlock('')}${b}`);
+  if (f === 'korea.html') html = stampHome(koreaHero(html));
   if (NOINDEX.includes(f)) assert(html.includes('<meta name="robots" content="noindex">') && html.includes(`<meta property="og:url" content="${SITE}/${f}">`) && !locs.includes(f), `${f}: internal page must be noindex with og:url and stay out of the sitemap`);
   else assert(html.includes(`<link rel="canonical" href="${SITE}/${f}">`), `${f}: no canonical link to stamp`);
   assert(html.includes('<link rel="icon" href="favicon.svg"'), `${f}: no favicon`);
@@ -1558,6 +1673,38 @@ assert(!/_TODO/.test(visibleText('<p>a<span data-sponsor-only hidden> <code>X_TO
 for (const f of [...out.map(([L, rel]) => fileOf(L, rel)), 'index.html', ...STATIC.filter((x) => !NOINDEX.includes(x)), 'kiosk.html']) {
   const leak = visibleText(fs.readFileSync(path.join(ROOT, f), 'utf8')).match(/\w*_TODO\w*/);
   assert(!leak, `${f}: placeholder token visible to visitors: ${leak && leak[0]}`);
+}
+// the home: short sections in this order, every card / link / image points at a real file, counts from the data,
+// none of the old long-scroll pieces, hreflang en + x-default only, WebSite + Organization JSON-LD, same nav as the guide pages
+{
+  const html = fs.readFileSync(path.join(ROOT, 'korea.html'), 'utf8');
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</footer>'));
+  assert.deepStrictEqual([...main.matchAll(/<section id="(\w+)"/g)].map((m) => m[1]), ['regions', 'seasons', 'places', 'food', 'tools'], 'korea.html: home sections / order');
+  assert(html.includes('<a class="skip" href="#main"') && html.includes('<main id="main"'), 'korea.html: skip link to #main');
+  assert(!/id="(story|collection|steps|grid|live-count)"|href="#(story|collection)"|data-sponsor|class="share"|Live render/.test(html), 'korea.html: a removed long-scroll piece is back');
+  assert.strictEqual(/<form class="newsletter"/.test(html), !!cfg.NEWSLETTER_ENDPOINT, 'korea.html: newsletter form only once NEWSLETTER_ENDPOINT is set');
+  const hrefs = [...html.matchAll(/<a [^>]*href="([^"#:]+)[^"]*"/g)].map((m) => m[1]).filter((h) => !/^(https?|mailto):/.test(h));
+  for (const h of hrefs) assert(fs.existsSync(path.join(ROOT, h.endsWith('/') ? `${h}index.html` : h)), `korea.html: link to missing ${h}`);
+  for (const [, g] of html.matchAll(/data-guide="([^"]+)"/g)) for (const l of i18n.I18N.guideLangs) assert(fs.existsSync(path.join(ROOT, l, g.endsWith('/') ? `${g}index.html` : g)), `korea.html: no ${l}/${g} for data-guide`);
+  const imgs = [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
+  assert.strictEqual(imgs.length, REGIONS.length + 1 + SEASONS.length + HOME_PICKS.length + FOOD_RS.length, 'korea.html: card image count');
+  for (const im of imgs) {
+    const src = im.match(/src="([^"]+)"/)[1];
+    assert(fs.existsSync(path.join(ROOT, src)) && /width="1200" height="630" loading="lazy"/.test(im) && /alt="[^"]{8,}"/.test(im), `korea.html: ${src} missing, or no size / lazy / alt`);
+  }
+  for (const r of REGIONS) assert(html.includes(`href="regions/${r.key}.html" data-guide="regions/${r.key}.html" style="--c:${COLOR[r.key]}" data-track="region_guide_click"`) && html.includes(`data-i18n="n_places" data-n="${itemsIn(r.key).length}"`), `korea.html: ${r.key} card / place count`);
+  for (const s of SEASONS) assert(html.includes(`href="seasons/${s.key}.html" style="--c:${s.color}" data-track="season_card_click"`), `korea.html: ${s.key} card`);
+  for (const r of FOOD_RS) assert(html.includes(`href="food/${r.key}.html"`) && html.includes(`data-i18n="n_dishes" data-n="${dishesIn(r.key).length}"`), `korea.html: ${r.key} food card / dish count`);
+  assert(HOME_PICKS.every((k) => html.includes(`href="places/${k}.html" data-guide="places/${k}.html"`)) && html.includes(`data-i18n="browse_all" data-n="${ITEMS.length}"`), 'korea.html: highlights / browse-all count');
+  assert(html.includes(`data-i18n="hangul_body" data-n="${HANGUL.LESSONS.length}"`) && html.includes(`data-i18n="trust" data-n="${checkedFacts()}"`) && html.includes('data-share'), 'korea.html: tools band (lessons, checked facts, share)');
+  assert(html.includes(`<meta name="description" content="${esc(homeDesc())}">`) && width(homeDesc()) <= 160 && width(homeTitle()) <= 70, 'korea.html: description / title');
+  assert.deepStrictEqual(alts(html), { en: `${SITE}/korea.html`, 'x-default': `${SITE}/korea.html` }, 'korea.html: hreflang must be en + x-default only (?lang= is not a page)');
+  const types = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])['@graph'].map((x) => x['@type']));
+  assert.deepStrictEqual(types, ['WebSite', 'Organization'], 'korea.html: JSON-LD');
+  const nav = (s) => [...s.matchAll(/<a [^>]*href="(?:\.\.\/)?([^"]+)"/g)].map((m) => m[1]);
+  assert.deepStrictEqual(nav(html.match(/<nav class="bar-nav"[\s\S]*?<\/nav>/)[0]), nav(topbar(EN, '', 'places/').match(/<a href="\.\.\/places\/"[\s\S]*?<\/nav>/)[0]), 'korea.html: top nav differs from the guide pages');
+  const ui = i18n.I18N.ui.en;
+  for (const [, k] of html.matchAll(/data-i18n(?:-html|-aria)?="(\w+)"/g)) assert(ui[k], `korea.html: data-i18n="${k}" not in data/i18n.js`);
 }
 const outFiles = out.map(([L, rel]) => fileOf(L, rel));
 // growth kit: every indexable page has its own social card, share links carry UTM, sign-up never posts without an endpoint
@@ -1574,7 +1721,7 @@ const swin = {};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'share.js'), 'utf8'), { window: swin, document: { addEventListener() {} }, URL });
 assert.strictEqual(swin.shareLink(`${SITE}/postcard.html?n=Mia&m=bulguksa&utm_source=kiosk&utm_campaign=x#make`, 'copy'), `${SITE}/postcard.html?n=Mia&m=bulguksa&utm_source=share&utm_medium=copy#make`, 'shareLink: keeps params and hash, replaces utm_*');
 assert.strictEqual(swin.shareLink(`${SITE}/seasons/winter.html`, 'native'), `${SITE}/seasons/winter.html?utm_source=share&utm_medium=native`);
-for (const f of ['postcard.js', 'hangul.js', 'korea.js']) {
+for (const f of ['postcard.js', 'hangul.js']) { // the home shares with share.js ([data-share])
   const js = fs.readFileSync(path.join(ROOT, f), 'utf8');
   assert(/shareLink\([^;]*'native'\)|challengeUrl\(k, 'native'\)/.test(js) && /shareLink\([^;]*'copy'\)|channel = 'copy'/.test(js), `${f}: share links must go through shareLink (native + copy)`);
 }
@@ -1583,7 +1730,7 @@ for (const f of outFiles.filter((x) => /^((ja|zh-hant|th)\/)?(places\/(?!index)|
   const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
   assert(html.includes('data-share') && /src="(\.\.\/)+share\.js"/.test(html) && !/<script[^>]+src="https?:/.test(html), `${f}: share button / share.js missing, or a third-party script`);
 }
-const NL_PAGES = ['korea.html', 'food/index.html', 'seasons/index.html', ...SEASONS.map((s) => `seasons/${s.key}.html`)];
+const NL_PAGES = [...(cfg.NEWSLETTER_ENDPOINT ? ['korea.html'] : []), 'food/index.html', 'seasons/index.html', ...SEASONS.map((s) => `seasons/${s.key}.html`)];
 for (const f of [...outFiles, ...STATIC]) {
   const html = fs.readFileSync(path.join(ROOT, f), 'utf8'), form = (html.match(/<form class="newsletter"[\s\S]*?<\/form>/) || [''])[0];
   assert.strictEqual(!!form, NL_PAGES.includes(f), `${f}: newsletter form expected only on ${NL_PAGES.join(', ')}`);

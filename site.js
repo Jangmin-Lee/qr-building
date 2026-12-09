@@ -25,8 +25,8 @@
       const g = cv.dataset.focus && v.r.regions && v.r.regions[cv.dataset.focus];
       if (g) {
         yaw = reduced ? 0 : 0.05 * Math.sin(v.t * 0.35);
-        // barely zoomed: the whole peninsula stays readable, everything but the region is dimmed (dim is scaled by e)
-        zoom = { at: g.at, r: g.r, e: 0.03, fit: Math.min(bw, bh) * 0.3, sx: bw * 0.5, sy: bh * 0.5, dim: 18 };
+        // zoomed in on the region so its real outline is readable, the surrounding land dimmed
+        zoom = { at: g.at, r: g.r, e: 1, fit: Math.min(bw, bh) * 0.38, sx: bw * 0.5, sy: bh * 0.5, dim: 0.85 };
       }
       const out = v.r.frame(bw, bh, cell, yaw, zoom);
       v.ctx.clearRect(0, 0, bw, bh);

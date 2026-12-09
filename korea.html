@@ -3,125 +3,280 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Korea in ASCII — 52 Korean treasures as living 3D text art</title>
-  <meta name="description" content="Gyeongbokgung, Bulguksa, Gamcheon, Seongsan Ilchulbong and 36 more Korean heritage sites, rebuilt as rotating 3D ASCII sculptures. A scroll journey from Seoul to Jeju.">
+  <!-- title, description, og/twitter text and JSON-LD: stamped from the data by scripts/build-pages.js -->
+  <title>Korea Travel Guide: 52 Sights, Food &amp; Seasons | Korea in ASCII</title>
+  <meta name="description" content="52 sights in 7 regions of Korea, from Seoul's palaces to Jeju's volcano: checked hours, fees and directions, 20 local dishes and when to go.">
   <meta name="theme-color" content="#05060a">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Korea, drawn in text.">
-  <meta property="og:description" content="52 Korean treasures as rotating 3D ASCII sculptures. Scroll from Seoul to Jeju.">
   <link rel="canonical" href="https://korea-in-ascii.example/korea.html">
+  <!-- ?lang= is a runtime translation of this page, not a separate page: hreflang en + x-default only -->
+  <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/korea.html">
+  <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/korea.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Korea in ASCII">
+  <meta property="og:title" content="Korea Travel Guide: 52 Sights, Food &amp; Seasons | Korea in ASCII">
+  <meta property="og:description" content="52 sights in 7 regions of Korea, from Seoul's palaces to Jeju's volcano: checked hours, fees and directions, 20 local dishes and when to go.">
   <meta property="og:url" content="https://korea-in-ascii.example/korea.html">
   <meta property="og:image" content="https://korea-in-ascii.example/og/page-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="en" href="https://korea-in-ascii.example/korea.html?lang=en">
-  <link rel="alternate" hreflang="ja" href="https://korea-in-ascii.example/korea.html?lang=ja">
-  <link rel="alternate" hreflang="zh-Hans" href="https://korea-in-ascii.example/korea.html?lang=zh">
-  <link rel="alternate" hreflang="zh-Hant" href="https://korea-in-ascii.example/korea.html?lang=zh-hant">
-  <link rel="alternate" hreflang="th" href="https://korea-in-ascii.example/korea.html?lang=th">
-  <link rel="alternate" hreflang="ko" href="https://korea-in-ascii.example/korea.html?lang=ko">
+  <meta name="twitter:title" content="Korea Travel Guide: 52 Sights, Food &amp; Seasons | Korea in ASCII">
+  <meta name="twitter:description" content="52 sights in 7 regions of Korea, from Seoul's palaces to Jeju's volcano: checked hours, fees and directions, 20 local dishes and when to go.">
+  <meta name="twitter:image" content="https://korea-in-ascii.example/og/page-home.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://korea-in-ascii.example/#website","name":"Korea in ASCII","url":"https://korea-in-ascii.example/korea.html","description":"52 sights in 7 regions of Korea, from Seoul's palaces to Jeju's volcano: checked hours, fees and directions, 20 local dishes and when to go.","inLanguage":"en","publisher":{"@id":"https://korea-in-ascii.example/#organization"}},{"@type":"Organization","@id":"https://korea-in-ascii.example/#organization","name":"Korea in ASCII","url":"https://korea-in-ascii.example/korea.html"}]}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="alternate" hreflang="x-default" href="https://korea-in-ascii.example/korea.html">
   <link rel="stylesheet" href="korea.css">
 </head>
 <body>
-  <a class="skip" href="#story" data-i18n="skip">Skip to the story</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
 
   <header class="bar">
     <a class="brand" href="korea.html" aria-label="Korea in ASCII, home"><span class="brand-mark" aria-hidden="true">[韓]</span> KOREA<i>/</i>ASCII</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="bar-menu" hidden><span data-i18n="nav_menu">Menu</span> <span aria-hidden="true">≡</span></button>
     <div class="bar-menu" id="bar-menu">
-      <nav class="bar-nav" aria-label="Site">
-        <a href="places/" data-guide="places/" data-i18n="nav_guide">Guide</a>
-        <a href="postcard.html" data-i18n="nav_postcard">Postcard</a>
-        <a href="hangul.html" data-i18n="nav_hangul">Learn Hangul</a>
+      <!-- same links as the top nav of the generated pages (topbar() in scripts/build-pages.js) -->
+      <nav class="bar-nav" aria-label="Site" data-i18n-aria="nav_site">
+        <a href="places/" data-guide="places/" data-i18n="nav_guide">Destinations</a>
         <a href="seasons/" data-i18n="nav_seasons">Seasons</a>
-        <a href="#story" data-i18n="nav_story">Journey</a>
-        <a href="#collection" data-i18n="nav_collection">Collection</a>
-        <a href="heritage.html" data-i18n="nav_atlas">Atlas</a>
+        <a href="food/" hreflang="en" data-i18n="nav_food">Food</a>
+        <a href="heritage.html" data-i18n="nav_atlas">3D map</a>
+        <a href="hangul.html" data-i18n="nav_hangul">Learn Hangul</a>
+        <a href="postcard.html" data-i18n="nav_postcard">Postcard</a>
       </nav>
       <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="zh" lang="zh-Hans">简体</button><button type="button" data-lang="zh-hant" lang="zh-hant">繁體</button><button type="button" data-lang="th" lang="th">ไทย</button><button type="button" data-lang="ko" lang="ko">한국어</button></div>
     </div>
   </header>
   <div class="dancheong" aria-hidden="true"></div>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <canvas id="hero-art" class="art" role="img" aria-label="Rotating 3D ASCII model of a Korean heritage site"></canvas>
+      <canvas id="hero-art" class="art" role="img" aria-label="Rotating 3D ASCII model of a Korean heritage site" data-i18n-aria="hero_aria"></canvas>
       <div class="scan" aria-hidden="true"></div>
       <div class="hero-copy">
         <!-- current season: stamped for the build month by scripts/build-pages.js (no layout shift), re-picked by date in korea.js -->
         <a class="season-now" id="season-now" href="seasons/winter.html" data-track="season_banner_click" style="--sc: #9cc7ee;"><i aria-hidden="true">*</i> <b>Winter in Korea</b> <span>Snow on Hallasan and the first sunrise.</span> <u>Season guide →</u></a>
-        <p class="eyebrow" data-i18n="hero_eyebrow">An interactive atlas · 7 regions · 52 treasures</p>
-        <h1 id="hero-title" data-i18n-html="hero_title">Korea,<br><em>drawn in text.</em></h1>
-        <p class="lead" data-i18n="hero_lead">Palaces, pagodas and a volcanic island, rebuilt as rotating 3D sculptures made only of characters. Scroll to travel from Seoul to Jeju.</p>
+        <p class="eyebrow" data-i18n="hero_eyebrow">Korea travel guide · 7 regions · 52 sights</p>
+        <h1 id="hero-title" data-i18n-html="hero_title">See Korea<br><em>before you go.</em></h1>
+        <p class="lead" data-i18n="hero_lead">Where to go, when to go and what to eat, from Seoul's palaces to Jeju's volcano. Opening hours, fees and directions are checked against official sources, and every sight is drawn as a 3D model made of text.</p>
         <div class="ctas">
-          <a class="btn primary" href="#story" data-track="hero_start_click"><span data-i18n="hero_cta">Start the journey</span> <span aria-hidden="true">↓</span></a>
-          <a class="btn" href="heritage.html" data-track="hero_atlas_click"><span data-i18n="hero_cta2">Open the atlas</span> <span aria-hidden="true">→</span></a>
+          <a class="btn primary" href="#regions" data-track="hero_start_click"><span data-i18n="hero_cta">Explore 7 regions</span> <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="heritage.html" data-track="hero_atlas_click"><span data-i18n="hero_cta2">Open the 3D map</span> <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <p class="sponsor-tag" data-sponsor="SPONSOR_TODO" hidden><span data-i18n="presented">Presented by</span> <b>SPONSOR_TODO</b></p>
-      <p class="live" aria-live="off"><span class="rec" aria-hidden="true"></span><span class="l-full"><span data-i18n="live">Live render</span> · <span id="live-name">Gyeongbokgung Palace · 경복궁</span> · </span><span id="live-count">0</span> <span data-i18n="glyphs">glyphs</span></p>
+      <!-- the model on screen, linked to its guide (korea.js keeps it in step with the hero cycle) -->
+      <a class="live" id="live-name" href="places/gyeongbokgung.html" data-guide="places/gyeongbokgung.html" data-track="place_guide_click">Gyeongbokgung Palace <span lang="ko">경복궁</span> <span aria-hidden="true">→</span></a>
     </section>
-
-    <section id="story" class="story" aria-label="Journey from Seoul to Jeju">
-      <div class="story-stage">
-        <canvas id="story-art" class="art" aria-hidden="true"></canvas>
-        <div class="scan" aria-hidden="true"></div>
-        <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
-        <nav class="rail" aria-label="Chapters"><ol id="rail"></ol></nav>
+    <!-- home:start (sections stamped by scripts/build-pages.js from the data: edit homeSections() there) -->
+    <section id="regions" class="sec" aria-labelledby="regions-h">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="regions_kicker">Where to go</p>
+        <h2 id="regions-h" data-i18n="regions_title">Start with a region</h2>
+        <p class="lead" data-i18n="regions_lead">Each guide lists the sights, how to get there, what to eat nearby and when to visit.</p>
       </div>
-      <div id="steps" class="steps"></div>
+      <ul class="cards">
+        <li><a class="card" href="regions/seoul.html" data-guide="regions/seoul.html" style="--c:#e04b3c" data-track="region_guide_click" data-key="seoul">
+          <img src="og/region-seoul.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Seoul">
+          <span class="cbody"><b data-rn="seoul">Seoul</b> <span class="ko" lang="ko">서울</span>
+          <span class="cline" data-rt="seoul">The 600-year capital</span>
+          <small data-i18n="n_places" data-n="10">10 places</small></span></a></li>
+        <li><a class="card" href="regions/suwon.html" data-guide="regions/suwon.html" style="--c:#a074e0" data-track="region_guide_click" data-key="suwon">
+          <img src="og/region-suwon.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Suwon">
+          <span class="cbody"><b data-rn="suwon">Suwon</b> <span class="ko" lang="ko">수원</span>
+          <span class="cline" data-rt="suwon">A king's walled city</span>
+          <small data-i18n="n_places" data-n="4">4 places</small></span></a></li>
+        <li><a class="card" href="regions/jeonju.html" data-guide="regions/jeonju.html" style="--c:#e0709a" data-track="region_guide_click" data-key="jeonju">
+          <img src="og/region-jeonju.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Jeonju">
+          <span class="cbody"><b data-rn="jeonju">Jeonju</b> <span class="ko" lang="ko">전주</span>
+          <span class="cline" data-rt="jeonju">A city of tiled roofs</span>
+          <small data-i18n="n_places" data-n="4">4 places</small></span></a></li>
+        <li><a class="card" href="regions/andong.html" data-guide="regions/andong.html" style="--c:#4fc3d9" data-track="region_guide_click" data-key="andong">
+          <img src="og/region-andong.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Andong">
+          <span class="cbody"><b data-rn="andong">Andong</b> <span class="ko" lang="ko">안동</span>
+          <span class="cline" data-rt="andong">Scholars by the river</span>
+          <small data-i18n="n_places" data-n="4">4 places</small></span></a></li>
+        <li><a class="card" href="regions/gyeongju.html" data-guide="regions/gyeongju.html" style="--c:#e8b23a" data-track="region_guide_click" data-key="gyeongju">
+          <img src="og/region-gyeongju.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Gyeongju">
+          <span class="cbody"><b data-rn="gyeongju">Gyeongju</b> <span class="ko" lang="ko">경주</span>
+          <span class="cline" data-rt="gyeongju">A museum without walls</span>
+          <small data-i18n="n_places" data-n="10">10 places</small></span></a></li>
+        <li><a class="card" href="regions/jeju.html" data-guide="regions/jeju.html" style="--c:#46b37a" data-track="region_guide_click" data-key="jeju">
+          <img src="og/region-jeju.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Jeju">
+          <span class="cbody"><b data-rn="jeju">Jeju</b> <span class="ko" lang="ko">제주</span>
+          <span class="cline" data-rt="jeju">An island born of fire</span>
+          <small data-i18n="n_places" data-n="10">10 places</small></span></a></li>
+        <li><a class="card" href="regions/busan.html" data-guide="regions/busan.html" style="--c:#3f8fd8" data-track="region_guide_click" data-key="busan">
+          <img src="og/region-busan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Busan">
+          <span class="cbody"><b data-rn="busan">Busan</b> <span class="ko" lang="ko">부산</span>
+          <span class="cline" data-rt="busan">Where the city meets the sea</span>
+          <small data-i18n="n_places" data-n="10">10 places</small></span></a></li>
+        <li><a class="card map" href="heritage.html" data-track="region_atlas_click">
+          <img src="og/page-map.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: 3D map of Korea">
+          <span class="cbody"><b data-i18n="map_card">Every region on the 3D map</b>
+          <span class="cline" data-i18n="map_card_sub">Spin the peninsula, pick a place</span></span></a></li>
+      </ul>
     </section>
 
-    <section id="collection" class="collection" aria-labelledby="coll-title">
-      <header class="sec-head">
-        <p class="eyebrow" data-i18n="coll_kicker">The collection</p>
-        <h2 id="coll-title" data-i18n-html="coll_title">Fifty-two treasures.<br>Every one turns.</h2>
-        <p class="lead" data-i18n="coll_body"></p>
-      </header>
-      <ul id="grid" class="grid"></ul>
-    </section>
-
-    <section class="share" aria-labelledby="share-title">
-      <h2 id="share-title" data-i18n="share_title">Send Korea to a friend.</h2>
-      <p data-i18n="share_body"></p>
-      <div class="ctas">
-        <button id="share" type="button" class="btn primary" data-track="share_button_click"><span data-i18n="share_btn">Share</span> <span aria-hidden="true">↗</span></button>
-        <button id="copy" type="button" class="btn" data-track="link_copy_click"><span data-i18n="copy_btn">Copy link</span></button>
-        <a class="btn" href="postcard.html" data-track="postcard_cta_click"><span data-i18n="share_card">Make your name postcard</span> <span aria-hidden="true">✉</span></a>
-        <span id="copied" class="copied" role="status"></span>
+    <section id="seasons" class="sec" aria-labelledby="seasons-h">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="seasons_kicker">When to go</p>
+        <h2 id="seasons-h" data-i18n="seasons_title">Plan by season</h2>
       </div>
+      <ul class="cards four">
+        <li><a class="card" href="seasons/spring-blossom.html" style="--c:#f08fae" data-track="season_card_click" data-key="spring-blossom" data-season="spring-blossom">
+          <img src="og/season-spring-blossom.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Spring in Korea">
+          <span class="cbody"><em class="nowtag" data-i18n="season_now">Now</em><b data-sn="spring-blossom">Spring in Korea</b>
+          <small class="when" data-months="3,4,5">Mar – May</small>
+          <span class="cline" data-sl="spring-blossom">Cherry blossoms move from Jeju to Seoul.</span></span></a></li>
+        <li><a class="card" href="seasons/summer.html" style="--c:#4fb27a" data-track="season_card_click" data-key="summer" data-season="summer">
+          <img src="og/season-summer.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Summer in Korea">
+          <span class="cbody"><em class="nowtag" data-i18n="season_now">Now</em><b data-sn="summer">Summer in Korea</b>
+          <small class="when" data-months="6,7,8">Jun – Aug</small>
+          <span class="cline" data-sl="summer">Beaches, night views and cool caves.</span></span></a></li>
+        <li><a class="card" href="seasons/autumn-foliage.html" style="--c:#e0612f" data-track="season_card_click" data-key="autumn-foliage" data-season="autumn-foliage">
+          <img src="og/season-autumn-foliage.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Autumn in Korea">
+          <span class="cbody"><em class="nowtag" data-i18n="season_now">Now</em><b data-sn="autumn-foliage">Autumn in Korea</b>
+          <small class="when" data-months="9,10,11">Sep – Nov</small>
+          <span class="cline" data-sl="autumn-foliage">Maple leaves over palaces and temples.</span></span></a></li>
+        <li><a class="card now" href="seasons/winter.html" style="--c:#9cc7ee" data-track="season_card_click" data-key="winter" data-season="winter">
+          <img src="og/season-winter.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Winter in Korea">
+          <span class="cbody"><em class="nowtag" data-i18n="season_now">Now</em><b data-sn="winter">Winter in Korea</b>
+          <small class="when" data-months="12,1,2">Dec – Feb</small>
+          <span class="cline" data-sl="winter">Snow on Hallasan and the first sunrise.</span></span></a></li>
+      </ul>
     </section>
 
-    <!-- Sponsor slot: placeholder only, hidden unless ?sponsor=1 (sales demo). Replace SPONSOR_TODO / PARTNER_CONTACT_TODO after a signed deal, then drop the hidden attribute. -->
-    <section class="sponsor" aria-labelledby="sponsor-title" data-sponsor="SPONSOR_TODO" hidden>
-      <p class="eyebrow" id="sponsor-title" data-i18n="sponsor_kicker">Presented by</p>
-      <div class="sponsor-logo" role="img" aria-label="Sponsor logo placeholder">SPONSOR_TODO</div>
-      <p data-i18n="sponsor_body"></p>
-      <a class="btn" href="mailto:PARTNER_CONTACT_TODO?subject=Korea%20in%20ASCII%20partnership" data-track="sponsor_contact_click"><span data-i18n="sponsor_cta">Become a presenting partner</span> <span aria-hidden="true">→</span></a>
+    <section id="places" class="sec" aria-labelledby="places-h">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="places_kicker">Must-see</p>
+        <h2 id="places-h" data-i18n="places_title">Places to start with</h2>
+      </div>
+      <ul class="cards">
+        <li><a class="card" href="places/gyeongbokgung.html" data-guide="places/gyeongbokgung.html" style="--c:#e04b3c" data-track="place_guide_click" data-key="gyeongbokgung">
+          <img src="og/gyeongbokgung.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Gyeongbokgung Palace">
+          <span class="cbody"><span class="kick"><span data-rn="seoul">Seoul</span></span>
+          <b data-in="gyeongbokgung">Gyeongbokgung Palace</b> <span class="ko" lang="ko">경복궁</span>
+          <span class="cline qf" lang="en">Adults 3,000 won, closed Tuesdays.</span></span></a></li>
+        <li><a class="card" href="places/changdeokgung.html" data-guide="places/changdeokgung.html" style="--c:#e04b3c" data-track="place_guide_click" data-key="changdeokgung">
+          <img src="og/changdeokgung.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Changdeokgung Palace">
+          <span class="cbody"><span class="kick"><span data-rn="seoul">Seoul</span> · <span data-i18n="unesco">UNESCO</span></span>
+          <b data-in="changdeokgung">Changdeokgung Palace</b> <span class="ko" lang="ko">창덕궁</span>
+          <span class="cline qf" lang="en">Closed Mondays.</span></span></a></li>
+        <li><a class="card" href="places/hwaseong.html" data-guide="places/hwaseong.html" style="--c:#a074e0" data-track="place_guide_click" data-key="hwaseong">
+          <img src="og/hwaseong.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Suwon Hwaseong Fortress">
+          <span class="cbody"><span class="kick"><span data-rn="suwon">Suwon</span> · <span data-i18n="unesco">UNESCO</span></span>
+          <b data-in="hwaseong">Suwon Hwaseong Fortress</b> <span class="ko" lang="ko">수원 화성</span>
+          <span class="cline qf" lang="en">Free entry, open all year.</span></span></a></li>
+        <li><a class="card" href="places/jeonjuhanok.html" data-guide="places/jeonjuhanok.html" style="--c:#e0709a" data-track="place_guide_click" data-key="jeonjuhanok">
+          <img src="og/jeonjuhanok.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Jeonju Hanok Village">
+          <span class="cbody"><span class="kick"><span data-rn="jeonju">Jeonju</span></span>
+          <b data-in="jeonjuhanok">Jeonju Hanok Village</b> <span class="ko" lang="ko">전주 한옥마을</span>
+          <span class="cline qf" lang="en">Free entry, open all year.</span></span></a></li>
+        <li><a class="card" href="places/hahoe.html" data-guide="places/hahoe.html" style="--c:#4fc3d9" data-track="place_guide_click" data-key="hahoe">
+          <img src="og/hahoe.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Andong Hahoe Village">
+          <span class="cbody"><span class="kick"><span data-rn="andong">Andong</span> · <span data-i18n="unesco">UNESCO</span></span>
+          <b data-in="hahoe">Andong Hahoe Village</b> <span class="ko" lang="ko">안동 하회마을</span>
+          <span class="cline qf" lang="en">Adults 5,000 won, open all year.</span></span></a></li>
+        <li><a class="card" href="places/bulguksa.html" data-guide="places/bulguksa.html" style="--c:#e8b23a" data-track="place_guide_click" data-key="bulguksa">
+          <img src="og/bulguksa.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Dabotap Pagoda, Bulguksa Temple">
+          <span class="cbody"><span class="kick"><span data-rn="gyeongju">Gyeongju</span> · <span data-i18n="unesco">UNESCO</span></span>
+          <b data-in="bulguksa">Dabotap Pagoda, Bulguksa Temple</b> <span class="ko" lang="ko">불국사 다보탑</span>
+          <span class="cline qf" lang="en">Free entry, open all year.</span></span></a></li>
+        <li><a class="card" href="places/gamcheon.html" data-guide="places/gamcheon.html" style="--c:#3f8fd8" data-track="place_guide_click" data-key="gamcheon">
+          <img src="og/gamcheon.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Gamcheon Culture Village">
+          <span class="cbody"><span class="kick"><span data-rn="busan">Busan</span></span>
+          <b data-in="gamcheon">Gamcheon Culture Village</b> <span class="ko" lang="ko">감천문화마을</span>
+          <span class="cline qf" lang="en">Free entry, open all year.</span></span></a></li>
+        <li><a class="card" href="places/seongsan.html" data-guide="places/seongsan.html" style="--c:#46b37a" data-track="place_guide_click" data-key="seongsan">
+          <img src="og/seongsan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: Seongsan Ilchulbong">
+          <span class="cbody"><span class="kick"><span data-rn="jeju">Jeju</span> · <span data-i18n="unesco">UNESCO</span></span>
+          <b data-in="seongsan">Seongsan Ilchulbong</b> <span class="ko" lang="ko">성산일출봉</span>
+          <span class="cline qf" lang="en">Adults 5,000 won.</span></span></a></li>
+      </ul>
+      <p class="more"><a href="places/" data-guide="places/"><span data-i18n="browse_all" data-n="52">Browse all 52 places</span> <span aria-hidden="true">→</span></a></p>
     </section>
+
+    <section id="food" class="sec" aria-labelledby="food-h">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="food_kicker">What to eat</p>
+        <h2 id="food-h" data-i18n="food_title">Eat like a local</h2>
+      </div>
+      <ul class="cards four">
+        <li><a class="card" href="food/seoul.html" hreflang="en" style="--c:#e04b3c" data-track="food_guide_click" data-key="seoul">
+          <img src="og/food-seoul.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: What to eat in Seoul">
+          <span class="cbody"><b data-i18n="food_in" data-r="seoul">What to eat in Seoul</b>
+          <span class="cline">Bindaetteok · Mayak Gimbap · Samgyetang</span>
+          <small data-i18n="n_dishes" data-n="5">5 dishes, with a card in Korean for ordering</small></span></a></li>
+        <li><a class="card" href="food/gyeongju.html" hreflang="en" style="--c:#e8b23a" data-track="food_guide_click" data-key="gyeongju">
+          <img src="og/food-gyeongju.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: What to eat in Gyeongju">
+          <span class="cbody"><b data-i18n="food_in" data-r="gyeongju">What to eat in Gyeongju</b>
+          <span class="cline">Hwangnam Bread · Chalbori-ppang · Ssambap</span>
+          <small data-i18n="n_dishes" data-n="5">5 dishes, with a card in Korean for ordering</small></span></a></li>
+        <li><a class="card" href="food/jeju.html" hreflang="en" style="--c:#46b37a" data-track="food_guide_click" data-key="jeju">
+          <img src="og/food-jeju.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: What to eat in Jeju">
+          <span class="cbody"><b data-i18n="food_in" data-r="jeju">What to eat in Jeju</b>
+          <span class="cline">Jeju Black Pork · Gogi Guksu · Jeonbok-juk</span>
+          <small data-i18n="n_dishes" data-n="5">5 dishes, with a card in Korean for ordering</small></span></a></li>
+        <li><a class="card" href="food/busan.html" hreflang="en" style="--c:#3f8fd8" data-track="food_guide_click" data-key="busan">
+          <img src="og/food-busan.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="3D ASCII art: What to eat in Busan">
+          <span class="cbody"><b data-i18n="food_in" data-r="busan">What to eat in Busan</b>
+          <span class="cline">Dwaeji Gukbap · Milmyeon · Busan Eomuk</span>
+          <small data-i18n="n_dishes" data-n="5">5 dishes, with a card in Korean for ordering</small></span></a></li>
+      </ul>
+      <p class="more"><a href="food/" hreflang="en"><span data-i18n="food_all">All food guides</span> <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section id="tools" class="sec tools" aria-labelledby="tools-h">
+      <h2 id="tools-h" class="eyebrow" data-i18n="tools_kicker">Before you go</h2>
+      <div class="tool-row">
+        <a class="tool" href="hangul.html" data-track="hangul_lesson_click"><span class="tglyph" lang="ko" aria-hidden="true">한글</span><span><b data-i18n="hangul_title">Learn to read Hangul</b><span data-i18n="hangul_body" data-n="4">4 short lessons. Each one ends with you reading a landmark's name.</span></span></a>
+        <a class="tool" href="postcard.html" data-track="postcard_cta_click"><span class="tglyph" aria-hidden="true">[✉]</span><span><b data-i18n="postcard_title">Your name in Korean</b><span data-i18n="postcard_body">Make a free postcard with your name in Hangul and a 3D landmark.</span></span></a>
+        <p class="tool share"><button type="button" class="btn" data-share><span data-i18n="share_btn">Share this guide</span> <span aria-hidden="true">↗</span></button> <span class="share-status" role="status"></span></p>
+      </div>
+      <p class="trust" data-i18n="trust" data-n="217">Checked, with dates: 217 visitor facts (hours, fees, transport) are compared with official sources such as the Korea Heritage Service and VisitKorea. Anything we could not confirm is marked “to verify”.</p>
+    </section>
+    <!-- home:end -->
   </main>
 
   <footer class="foot">
+    <!-- foot:start (stamped by scripts/build-pages.js: edit homeFooter() there) -->
     <div class="dancheong" aria-hidden="true"></div>
-    <!-- newsletter:start (stamped by scripts/build-pages.js: edit newsletterBlock there) -->
-    <section class="news" aria-labelledby="news-h">
-      <h2 id="news-h">Get the seasonal Korea guide by email</h2>
-      <p>A short note as each season starts: where it shines and the typical timing, from the same guides as this site.</p>
-      <form class="newsletter" data-newsletter novalidate>
-        <label for="nl-email">Email address</label>
-        <div class="nl-row"><input id="nl-email" type="email" autocomplete="email" inputmode="email" required>
-        <button class="btn primary" type="submit">Sign up</button></div>
-        <label class="nl-consent"><input id="nl-consent" type="checkbox" required> I agree to receive the seasonal Korea guide by email. I can unsubscribe at any time, and my address is used for nothing else.</label>
-        <p class="nl-status" role="status" aria-live="polite"></p>
-      </form>
-      <p class="disclose" data-nl-soon>Sign-up opens soon: until then this form sends nothing.<span data-sponsor-only hidden> <code>NEWSLETTER_ENDPOINT_TODO</code> · <code>PRIVACY_NOTICE_TODO</code></span></p>
-      <script src="site-config.js"></script>
-      <script src="newsletter.js"></script>
-    </section>
-    <!-- newsletter:end -->
-    <p><b>KOREA/ASCII</b> · <a href="heritage.html" data-i18n="nav_atlas">Atlas</a> · <a href="places/" data-guide="places/" data-i18n="nav_guide">Guide</a> · <a href="seasons/" data-i18n="nav_seasons">Seasons</a> · <a href="postcard.html" data-i18n="nav_postcard">Postcard</a> · <a href="hangul.html" data-i18n="nav_hangul">Learn Hangul</a> · <a href="gallery.html">Gallery</a> · <a href="press.html">Press</a></p>
-    <p class="small" data-i18n="foot_data"></p>
+    <div class="fcols">
+      <nav aria-labelledby="f-regions"><h2 id="f-regions" data-i18n="foot_regions">Regions</h2>
+        <ul>
+          <li><a href="regions/seoul.html" data-guide="regions/seoul.html" data-rn="seoul">Seoul</a></li>
+          <li><a href="regions/suwon.html" data-guide="regions/suwon.html" data-rn="suwon">Suwon</a></li>
+          <li><a href="regions/jeonju.html" data-guide="regions/jeonju.html" data-rn="jeonju">Jeonju</a></li>
+          <li><a href="regions/andong.html" data-guide="regions/andong.html" data-rn="andong">Andong</a></li>
+          <li><a href="regions/gyeongju.html" data-guide="regions/gyeongju.html" data-rn="gyeongju">Gyeongju</a></li>
+          <li><a href="regions/jeju.html" data-guide="regions/jeju.html" data-rn="jeju">Jeju</a></li>
+          <li><a href="regions/busan.html" data-guide="regions/busan.html" data-rn="busan">Busan</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-plan"><h2 id="f-plan" data-i18n="foot_plan">Plan your trip</h2>
+        <ul>
+          <li><a href="places/" data-guide="places/"><span data-i18n="foot_all" data-n="52">All 52 places</span></a></li>
+          <li><a href="seasons/"><span data-i18n="nav_seasons">Seasons</span></a></li>
+          <li><a href="food/" hreflang="en"><span data-i18n="nav_food">Food</span></a></li>
+          <li><a href="heritage.html"><span data-i18n="nav_atlas">3D map</span></a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-tools"><h2 id="f-tools" data-i18n="foot_tools">Tools</h2>
+        <ul>
+          <li><a href="hangul.html"><span data-i18n="nav_hangul">Learn Hangul</span></a></li>
+          <li><a href="postcard.html"><span data-i18n="nav_postcard">Postcard</span></a></li>
+          <li><a href="gallery.html"><span data-i18n="foot_gallery">Gallery</span></a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-about"><h2 id="f-about" data-i18n="foot_about">About</h2>
+        <ul>
+          <li><a href="press.html"><span data-i18n="foot_press">Press &amp; creator kit</span></a></li>
+          <li><a href="partners/kiosk.html"><span data-i18n="foot_partners">Kiosk for partners</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="small"><b>KOREA/ASCII</b> · <span data-i18n="foot_data">Visitor facts change: check the official page before you go, or call the 1330 Korea Travel Hotline. Models are artistic interpretations, not surveys.</span></p>
+    <!-- foot:end -->
   </footer>
 
   <script src="data/heritage.js" defer></script>
