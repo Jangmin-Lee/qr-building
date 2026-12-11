@@ -502,7 +502,7 @@ ${seasonBlock(it, r, L)}
         <p class="sub" lang="ko">${esc(ro(taxiKo))} 가 주세요 <span lang="${L.hreflang}">· ${esc(t(L, 'taxi_please', { name: taxiN }))}</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-track="text_copy" data-copy="${esc(taxiKo)}" data-copied="${esc(t(L, 'copied'))}">${esc(t(L, 'copy_ko'))}</button>
+        <button type="button" class="btn" data-track="text_copy" data-slot="taxi:${it.key}" data-copy="${esc(taxiKo)}" data-copied="${esc(t(L, 'copied'))}">${esc(t(L, 'copy_ko'))}</button>
         <a class="btn" href="https://map.naver.com/p/search/${ko}" target="_blank" rel="noopener">${esc(t(L, 'naver'))} ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=${ko}" target="_blank" rel="noopener">${esc(t(L, 'kakao'))} ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(taxiName(EN, it) + ' ' + r.nameEn)}" target="_blank" rel="noopener">${esc(t(L, 'google'))} ↗</a>
@@ -1099,7 +1099,7 @@ function dishBlock(d, i) {
           <p class="big" lang="ko" style="--n:${[...say].length}">${esc(say)}</p>
           <p class="sub"><span lang="en">“${esc(en)}, please.”</span></p>
         </div>
-        <div class="maps"><button type="button" class="btn" data-track="text_copy" data-copy="${esc(say)}">Copy Korean</button></div>
+        <div class="maps"><button type="button" class="btn" data-track="text_copy" data-slot="order:${d.key}" data-copy="${esc(say)}">Copy Korean</button></div>
       </div>
     </article>`;
 }
@@ -1757,17 +1757,26 @@ assert.deepStrictEqual([...DOC_EVENTS].filter((e) => !USED_EVENTS.has(e)), [], '
 {
   const awin = {};
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'analytics.js'), 'utf8'), { window: awin });
-  const { CONV, parseAb, pick, isPlace } = awin.KIA;
+  const { CONV, parseAb, pick, assign, lowerCta, isPlace } = awin.KIA;
   assert.deepStrictEqual(Object.keys(CONV).filter((e) => !DOC_EVENTS.has(e)), [], 'analytics.js: conversion event not documented');
   assert(CONV.text_copy && !CONV.press_text_copy && !CONV.print_click, 'analytics.js: taxi/order copies convert, press copies and print previews do not');
-  assert.deepStrictEqual({ ...parseAb('hero:b,x:1,BAD:a,cta:z', { cta: ['a', 'b'] }) }, { hero: 'b', x: '1' }, 'parseAb: names, declared variants');
+  assert.deepStrictEqual({ ...parseAb('hero:b,x:1,BAD:a,cta:z,cta:b,cta', { cta: ['a', 'b'] }) }, { cta: 'b' }, 'parseAb: only declared experiments and their declared variants');
+  assert.deepStrictEqual({ ...parseAb('x:1,constructor:a,__proto__:a,toString:b', {}) }, {}, 'parseAb: nothing declared, nothing stored');
   assert.deepStrictEqual({ ...parseAb(null, {}) }, {});
+  const EXP = { cta: ['a', 'b'] };
+  assert.deepStrictEqual({ ...assign(EXP, { cta: 'b', old: 'x' }, {}, 0) }, { cta: 'b' }, 'assign: stored kept, undeclared stored dropped');
+  assert.deepStrictEqual({ ...assign(EXP, { cta: 'z' }, {}, 0.99) }, { cta: 'b' }, 'assign: undeclared stored variant re-drawn');
+  assert.deepStrictEqual({ ...assign(EXP, { cta: 'a' }, parseAb('cta:b,evil:1', EXP), 0) }, { cta: 'b' }, 'assign: ?ab override wins');
+  assert.deepStrictEqual({ ...assign({}, 'junk', {}, 0) }, {}, 'assign: no experiments, nothing stored');
+  assert(lowerCta('affiliate_click', 'place:bulguksa:tours') && lowerCta('text_copy', 'taxi:bulguksa') && lowerCta('text_copy', 'order:bibimbap'), 'lowerCta: plan-the-trip, taxi and order cards count');
+  assert(!lowerCta('affiliate_click', 'hero:tours') && !lowerCta('affiliate_click', 'region-hero:busan') && !lowerCta('affiliate_click', 'food-hero:jeju') && !lowerCta('page_share', '') && !lowerCta('press_text_copy', 'x:y'), 'lowerCta: hero CTAs, share button (no slot) and non-conversions do not');
   assert.strictEqual(pick(['a', 'b'], 'b', 0), 'b', 'pick: stored variant is kept');
   assert.strictEqual(pick(['a', 'b'], 'gone', 0.99), 'b', 'pick: unknown stored variant is re-drawn');
   assert.strictEqual(pick(['a', 'b'], undefined, 0.2), 'a');
   assert(isPlace('/places/bulguksa.html') && isPlace('/ja/places/bulguksa.html') && !isPlace('/places/index.html') && !isPlace('/places/') && !isPlace('/regions/busan.html'), 'isPlace');
   const CTA = /<(?:a|button)\b[^>]*?(?:data-(?:affiliate|share|copy)\b|id="(?:download|share|copy|card-share|card-dl|card-copy)")[^>]*>/g;
   let ctas = 0;
+  const lowerSlots = new Set();
   for (const f of [...outFiles, ...STATIC]) {
     const html = fs.readFileSync(path.join(ROOT, f), 'utf8'), headHtml = html.slice(0, html.indexOf('</head>'));
     const first = (headHtml.match(/<script src="([^"]+)"/) || [])[1];
@@ -1777,9 +1786,13 @@ assert.deepStrictEqual([...DOC_EVENTS].filter((e) => !USED_EVENTS.has(e)), [], '
       ctas++;
       const ev = (tag.match(/data-track="([a-z_]+)"/) || [])[1];
       assert(ev && (CONV[ev] || ev === 'press_text_copy'), `${f}: CTA without a conversion data-track: ${tag}`);
+      const slot = (tag.match(/data-slot="([^"]+)"/) || [])[1];
+      if (lowerCta(ev, slot)) lowerSlots.add(slot.split(':')[0]);
+      if (ev === 'text_copy' && /^(places|food)\//.test(f.replace(/^[a-z-]+\/(?=places\/)/, ''))) assert(lowerCta(ev, slot), `${f}: taxi / order copy button needs a taxi:/order: data-slot for cta_view: ${tag}`);
     }
   }
   assert(ctas > outFiles.length, `conversion CTAs: only ${ctas} found, scanner broken?`);
+  assert(lowerSlots.has('taxi') && lowerSlots.has('order') && lowerSlots.has('place') && !lowerSlots.has('hero'), `cta_view slots: ${[...lowerSlots]}`);
 }
 // press kit: 8 renders in both backgrounds, every region represented, counts from data, embed only once embed.js exists
 {

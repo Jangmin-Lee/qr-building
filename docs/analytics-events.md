@@ -64,7 +64,7 @@ or if a name breaks the naming rule.
 | `hangul_link_copy` | hangul.html | Challenge link copied / 도전 링크 복사 | key |
 | `hangul_card_download` | hangul.html | "I can read …" card PNG saved / 한글 카드 PNG 저장 | key |
 | `page_view` | every page (analytics.js) | Page loaded / 페이지 로드 | page, ref (referrer host only) |
-| `cta_view` | every page with a conversion CTA (analytics.js) | First conversion CTA at least half on screen, once per page / 전환 CTA가 처음 화면에 절반 이상 보임(페이지당 1회) | cta (its data-track), slot, page |
+| `cta_view` | every page with a conversion CTA (analytics.js) | A lower conversion CTA (taxi copy, Plan-the-trip cards, order cards; not hero CTAs or the top share button) at least half on screen, once per slot per page / 아래쪽 전환 CTA가 화면에 절반 이상 보임(슬롯별 페이지당 1회, 히어로·위쪽 공유 버튼 제외) | cta (its data-track), slot, page |
 | `session_convert` | every page (analytics.js) | First conversion of the session, once per session / 세션의 첫 전환(세션당 1회) | type (`affiliate`/`share`/`download`/`copy`), source (event), page |
 | `experiment_view` | every page, only while an A/B test runs (analytics.js) | Visitor's variant for each running test / 진행 중인 실험의 변형 | exp, variant, page |
 

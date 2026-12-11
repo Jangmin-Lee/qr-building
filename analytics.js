@@ -13,20 +13,24 @@
   };
   // A/B tests: name -> variants (first = control). None running yet; add one here, then style html[data-ab-<name>="b"].
   const EXPERIMENTS = {};
-  const NAME = /^[a-z0-9_-]{1,32}$/;
   const isPlace = (path) => /\/places\/(?!index\.html)[a-z0-9-]+\.html$/.test(path);
-  // ?ab=exp:variant,exp2:variant -> {exp: variant}; a declared experiment only takes one of its own variants
+  // ?ab=exp:variant,exp2:variant -> {exp: variant}; only declared experiments and their declared variants, the rest is ignored
   function parseAb(q, exps) {
     const o = {};
     for (const pair of (q || '').split(',')) {
       const [e, v] = pair.split(':');
-      if (NAME.test(e || '') && NAME.test(v || '') && (!exps[e] || exps[e].includes(v))) o[e] = v;
+      if (Object.hasOwn(exps, e) && exps[e].includes(v)) o[e] = v;
     }
     return o;
   }
   // stored choice wins (stable per visitor) unless overridden; rand in [0,1)
   const pick = (variants, stored, rand) => (variants.includes(stored) ? stored : variants[Math.floor(rand * variants.length)]);
-  const api = { CONV, parseAb, pick, isPlace };
+  // one variant per declared experiment: ?ab= override, else stored, else drawn; stale or unknown stored entries are dropped
+  const assign = (exps, stored, forced, rand) =>
+    Object.fromEntries(Object.entries(exps).map(([e, vs]) => [e, pick(vs, forced[e] || (stored || {})[e], rand)]));
+  // CTAs counted by cta_view: conversion CTAs below the fold, i.e. with a slot that is not a hero (hero:*, region-hero:*, ...)
+  const lowerCta = (track, slot) => !!(CONV[track] && slot && !/(^|-)hero:/.test(slot));
+  const api = { CONV, parseAb, pick, assign, lowerCta, isPlace };
   window.KIA = api;
   if (typeof document === 'undefined' || !document.documentElement) return; // build-time self-check (vm) stops here
 
@@ -40,8 +44,7 @@
   const qs = new URLSearchParams(location.search);
 
   // A/B: assignment per visitor in localStorage, ?ab= override is stored too so it survives navigation
-  const ab = Object.assign(get(ls, 'kia_ab') || {}, parseAb(qs.get('ab'), EXPERIMENTS));
-  for (const [e, vs] of Object.entries(EXPERIMENTS)) ab[e] = pick(vs, ab[e], Math.random());
+  const ab = assign(EXPERIMENTS, get(ls, 'kia_ab'), parseAb(qs.get('ab'), EXPERIMENTS), Math.random());
   put(ls, 'kia_ab', ab);
   for (const [e, v] of Object.entries(ab)) document.documentElement.setAttribute(`data-ab-${e}`, v);
   const abStr = Object.entries(ab).map(([e, v]) => `${e}:${v}`).join(',');
@@ -51,6 +54,7 @@
   const funnel = get(ss, 'kia_funnel') || {};
   const step = (k, v) => { if (!funnel[k]) { funnel[k] = v || { at: Date.now(), page: location.pathname }; put(ss, 'kia_funnel', funnel); } };
   const log = [];
+  const ctaSeen = []; // slots that sent cta_view on this page
   let panel = null;
 
   const dl = window.dataLayer = window.dataLayer || [];
@@ -70,7 +74,7 @@
     }
     if (it.event === 'page_view') step('landed');
     if (it.event === 'page_view' && isPlace(location.pathname)) step('place');
-    if (it.event === 'cta_view') step('cta');
+    if (it.event === 'cta_view') { ctaSeen.push(it.slot); step('cta', { at: Date.now(), page: location.pathname, type: it.cta, source: it.slot }); }
     if (panel) draw();
   }
 
@@ -81,14 +85,17 @@
   if (qs.has('debug')) put(ss, 'kia_debug', qs.get('debug') === 'funnel');
 
   document.addEventListener('DOMContentLoaded', () => {
-    // "saw a CTA": the first conversion CTA at least half on screen, once per page
-    const ctas = [...document.querySelectorAll('[data-track]')].filter((el) => CONV[el.dataset.track]);
+    // "reached a CTA": a lower conversion CTA (not a hero button, not the top share button) at least half on screen,
+    // once per slot per page, so "viewed a place but never reached a CTA" is measurable
+    const ctas = [...document.querySelectorAll('[data-track][data-slot]')].filter((el) => lowerCta(el.dataset.track, el.dataset.slot));
     if (ctas.length && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver((es) => {
-        const e = es.find((x) => x.isIntersecting && x.target.getClientRects().length);
-        if (!e) return;
-        io.disconnect();
-        dl.push({ event: 'cta_view', cta: e.target.dataset.track, slot: e.target.dataset.slot || '', page: location.pathname });
+        for (const e of es) {
+          if (!e.isIntersecting || !e.target.getClientRects().length) continue;
+          io.unobserve(e.target);
+          const slot = e.target.dataset.slot;
+          if (!ctaSeen.includes(slot)) dl.push({ event: 'cta_view', cta: e.target.dataset.track, slot, page: location.pathname });
+        }
       }, { threshold: 0.5 });
       ctas.forEach((el) => io.observe(el));
     }
@@ -120,7 +127,8 @@
     };
     const focused = panel.contains(document.activeElement);
     panel.innerHTML = `<button type="button" data-close aria-label="Close funnel panel">✕</button><h2>Funnel · this session</h2>
-      <ol>${row('landed', 'landed')}${row('place', 'viewed a place')}${row('cta', 'saw a CTA')}${row('convert', 'converted')}</ol>
+      <ol>${row('landed', 'landed')}${row('place', 'viewed a place')}${row('cta', 'reached a CTA')}${row('convert', 'converted')}</ol>
+      <small>CTA slots seen here: ${esc(ctaSeen.join(', ') || 'none')}</small><br>
       <small>sid ${esc(sid.slice(0, 8))} · ab ${esc(abStr || 'none')}</small>
       <ol aria-label="Events on this page">${log.slice(-6).reverse().map((it) => `<li><small>${esc(it.event)}</small></li>`).join('')}</ol>`;
     if (focused) panel.querySelector('[data-close]').focus();

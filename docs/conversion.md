@@ -23,13 +23,18 @@
 | --- | --- | --- |
 | 1. landed | `page_view` (세션 첫 번째) | 어느 페이지든 들어옴 |
 | 2. viewed place | `page_view`, page가 `/places/<key>.html` (언어 폴더 포함, 목록 페이지 제외) | 장소 가이드를 봄 |
-| 3. saw CTA | `cta_view` | 전환 CTA(`data-track`이 전환 이벤트인 요소)가 화면에 50% 이상 보임. IntersectionObserver, 페이지당 1회 |
+| 3. reached CTA | `cta_view` | 아래쪽 전환 CTA가 화면에 50% 이상 보임. IntersectionObserver, **슬롯별로 페이지당 1회** (`slot`에 슬롯 이름) |
 | 4. converted | `session_convert` | 위 전환 정의 |
+
+`cta_view` 대상은 `data-slot`이 있고 전환 `data-track`을 가진 아래쪽 CTA뿐입니다: 택시 카드 복사(`taxi:<장소>`),
+"Plan the trip" 제휴 카드(`place:`/`region:`/`season:`/`food:<키>:<상품>`), 음식 주문 카드 복사(`order:<음식>`).
+첫 화면의 히어로 CTA(`hero:*`, `region-hero:*`, `season-hero:*`, `food-hero:*`)와 위쪽 공유 버튼(슬롯 없음), 엽서·한글 도구 버튼은
+제외합니다. 그래서 "장소를 봤지만 CTA까지 내려가지 않음" = 2단계는 있고 3단계는 없는 세션입니다. 판정은 `analytics.js`의 `lowerCta`.
 
 단계는 순서를 강제하지 않습니다(장소를 안 보고 엽서만 내려받아도 전환). 퍼널 표에서는 "그 단계에 한 번이라도 도달한 세션 수"로 셉니다.
 
 개발용 패널: 아무 페이지에 `?debug=funnel`을 붙이면 이 탭의 퍼널(각 단계 시각·페이지, 전환 type)과 최근 이벤트가
-오른쪽 아래에 보입니다. 같은 탭에서 이동해도 유지되고, ✕ 버튼이나 `?debug=0`으로 끕니다.
+오른쪽 아래에 보입니다. "reached a CTA" 줄에는 처음 본 CTA(data-track·슬롯), 그 아래에는 이 페이지에서 `cta_view`를 보낸 슬롯 목록이 나옵니다. 같은 탭에서 이동해도 유지되고, ✕ 버튼이나 `?debug=0`으로 끕니다.
 
 ## 3. 세션·개인정보
 
@@ -45,6 +50,7 @@
 - 방문자별 배정은 localStorage `kia_ab`에 저장되어 다시 와도 같습니다. `<html data-ab-name="b">`로 노출되므로 CSS만으로 변형을 만들 수 있습니다.
   JS에서는 `KIA.variant('name')`.
 - 강제 지정: `?ab=name:b` (여러 개는 `?ab=x:a,y:b`). 저장되므로 이후 페이지에서도 유지됩니다.
+  `EXPERIMENTS`에 선언된 실험과 그 변형만 받습니다. 그 밖의 값은 무시하고, localStorage에 남은 선언되지 않은 실험도 지웁니다.
 - 진행 중 실험마다 페이지 로드 때 `experiment_view {exp, variant}`가 나가고, 모든 이벤트에 `ab: "name:b"`가 붙습니다.
 - analytics.js는 `<head>`의 첫 스크립트(defer 없음)라서 첫 화면이 그려지기 전에 `data-ab-*`가 붙습니다(깜빡임 없음).
 
