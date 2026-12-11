@@ -51,8 +51,12 @@ or if a name breaks the naming rule.
 | `food_guide_click` | korea.html, places/*, regions/* | "What to eat in …" link / 먹거리 가이드 링크 | page |
 | `text_copy` | places/*, food/* | Copy the Korean taxi card or order phrase (conversion) / 택시 카드·주문 문구 복사(전환) | text, page |
 | `press_text_copy` | press.html | Copy the press paragraph (not a conversion) / 보도 문단 복사(전환 아님) | text, page |
-| `affiliate_click` | guide pages, postcard.html | Partner placeholder (goes nowhere yet) / 제휴 자리표시자 클릭 | partner, slot or key |
+| `affiliate_click` | guide pages, postcard.html | Partner placeholder (goes nowhere yet) / 제휴 자리표시자 클릭. Place-page slots: `hero:tours`, `place:<key>:<kind>` (cards after the facts), `dock:tours` (phone action bar) | partner, slot or key |
 | `page_share` | korea.html, places/*, food/*, seasons/*, press.html (share.js) | Share button finished: native sheet or link copied / 공유 완료(네이티브 또는 링크 복사) | channel (`native`/`copy`), page |
+| `visit_status_view` | places/* (visit.js) | Page loaded; the "Plan your visit" strip worked out today's status, or could not / 장소 페이지 로드 시 오늘 운영 상태 계산 결과 | status (`today_open`, `today_later`, `today_done`, `today_24h`, `today_closed`, `today_closed_nth`, `check_hours`), page |
+| `visit_summary_click` | places/* | A "Plan your visit" strip item (today / entry / nearest station) → full facts / 요약 띠 항목 클릭 → 방문 정보 | page |
+| `action_bar_view` | places/* (visit.js) | Phone action bar shown for the first time on this page view / 모바일 하단 액션 바 첫 노출 | page |
+| `taxi_card_open` | places/* | "Show taxi card" in the action bar / 액션 바의 "택시 카드 보기" | page |
 | `newsletter_submit` | seasons/*, food/index.html (korea.html once NEWSLETTER_ENDPOINT is set) | Email form submitted / 이메일 폼 제출 | status (`coming_soon`/`sent`/`error`), page |
 | `postcard_quickstart_submit` | postcard.html | Name typed in the top quick form / 상단 빠른 입력 | (none) |
 | `postcard_download` | postcard.html | PNG downloaded / PNG 저장 | key, theme, fmt, source |

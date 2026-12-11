@@ -996,3 +996,61 @@
 - `cta_view`는 아래쪽 CTA(택시 카드, Plan the trip 카드, 주문 카드)만 슬롯별로 페이지당 1회 기록합니다. 히어로 CTA와 위쪽 공유 버튼은 첫 화면에 늘 보이므로 제외합니다.
 - 동의 배너: 지금은 아무것도 보내지 않아 필요 없지만, 분석 도구를 연결하는 순간 지역(EU 등)에 따라 동의 절차가 필요할 수 있습니다.
 - 공유는 Web Share 시트를 연 뒤 실제로 보냈는지 브라우저가 알려 주지 않습니다(완료 콜백 기준). 복사 기반 전환(`text_copy`, 링크 복사)은 실제 사용 여부와 다를 수 있습니다.
+
+## 장소 페이지 전환 (direction/conv-place)
+
+전환 정의: 세션 안에서 제휴·예약 CTA 클릭(`data-affiliate`), 장소·계획 저장/공유, 엽서·카드 다운로드, 한국어 택시·주문 카드 복사 중 하나라도 하면 전환. 목표는 세션의 20%입니다. 아직 실제 트래픽이 없으므로 아래 효과는 모두 **가설**이고, 숫자는 측정해야 압니다.
+
+### 가설
+검색으로 장소 페이지에 들어온 여행자는 "오늘 열었나, 얼마인가, 어떻게 가나"를 먼저 알고 싶어 하고, 답을 얻은 직후에 다음 행동(예약, 택시 카드)을 할 준비가 됩니다. 그래서 답을 첫 화면에 두고, 다음 행동을 손가락 닿는 곳(모바일 하단)과 관심이 가장 높은 곳(방문 정보 바로 뒤)에 두면 전환이 오를 것입니다(가설).
+
+### 바꾼 것
+1. **"Plan your visit" 요약 띠** (제목 아래, 390×844 첫 화면 안): 오늘 상태 · 입장료 · 가장 가까운 역. 각 항목은 전체 방문 정보(`#visit-h`)로 연결됩니다.
+   - 오늘 상태는 **검증된(checked) 운영시간·휴무일 데이터에서만** 계산합니다(`hoursRules`, `closedRule` in `scripts/build-pages.js`). 월별 시간, 매주 휴무, "매월 첫째 월요일" 휴무, 마지막 입장 시간을 읽습니다. 출처끼리 어긋나거나(`disagree`), 요일별로 다르거나, "check before you go"가 붙었거나, 연도가 박힌 문장은 읽지 않고 "Check hours"로 둡니다. 판정은 브라우저에서 한국 시간 기준(`visit.js`의 `todayStatus`).
+   - 결과: 52곳 중 12곳은 "Open today until 17:00 · last entry 16:00"처럼 오늘 상태를 말하고, 휴무 요일만 검증된 곳(예: 창덕궁 월요일)은 그 요일에만 "Closed today"를 말합니다. 나머지는 "Check hours".
+   - 공휴일에 휴무일이 바뀌는 곳은 "Public holidays can change this"를 함께 보여 줍니다(공휴일 달력은 넣지 않았습니다).
+   - 입장료는 검증된 "Adults N won" / "Free"만, 역은 검증된 경로 문장에 "to X Station, exit N"이 있고 그 뒤에 버스·택시가 없을 때만 보여 줍니다.
+   - 모바일 히어로 모델 높이를 줄였습니다(44vh → 30vh, 장소 페이지만). 띠가 첫 화면에 들어가게 하려는 것이고, 모델의 '와우'가 줄어드는 대가가 있습니다.
+2. **모바일 하단 액션 바** (699px 이하): 히어로를 지나면 나타나고 푸터가 보이면 숨습니다. "Tickets & tours"(제휴 자리표시자, `data-slot="dock:tours"`)와 "Show taxi card"(`#taxi`로 이동, 카드에 포커스·윤곽선). 버튼 48px, safe-area 여백, 본문에 하단 패딩을 줘서 내용을 가리지 않고, reduced motion이면 애니메이션 없음. 숨은 상태에서는 `visibility:hidden`이라 탭 순서에 끼지 않습니다.
+3. **제휴 카드 위치와 문구**: "Plan the trip" 블록을 방문 정보 바로 뒤로 옮겼습니다(전: 엽서 CTA 뒤). 카드마다 상품 종류에 맞는 사실만 담은 장점 한 줄(✓)을 넣었습니다. 예: 투어 "Price and start time fixed before you go.", KTX "Your seat is reserved before you reach the station." 가격·할인·남은 수량·후기는 넣지 않았습니다. 지역·계절 페이지의 같은 카드에도 같은 줄이 붙습니다.
+4. **Nearby 카드의 "N min walk"**: 데이터(`place-content.json`의 `near_times`, 자체 출처가 있고 의심 목록에 없을 때)에 있을 때만 표시합니다. **현재 데이터에는 장소 간 이동 시간이 하나도 없어서 지금은 아무 카드에도 표시되지 않습니다.** 장치와 테스트만 넣었습니다.
+
+| 경복궁 1440 | 경복궁 390 (첫 화면) |
+|---|---|
+| ![](screens/cv-place-gyeongbokgung-desktop.png) | ![](screens/cv-place-gyeongbokgung-mobile.png) |
+| 경복궁 390 (액션 바 + 장점 줄) | 성산일출봉 390 (첫째 월요일 휴무일) |
+| ![](screens/cv-place-gyeongbokgung-mobile-bar.png) | ![](screens/cv-place-seongsan-mobile.png) |
+| 성산일출봉 390 (액션 바, reduced motion) | |
+| ![](screens/cv-place-seongsan-mobile-bar.png) | |
+
+스크린샷의 "오늘"은 Playwright 시계를 고정해 찍었습니다: 경복궁 2026-12-11 11:00 KST, 성산 첫 화면 2026-12-07(첫째 월요일) 11:00 KST.
+
+### 측정 방법 (이벤트 이름, `docs/analytics-events.md`)
+- 전환 이벤트(기존): `affiliate_click`(slot으로 위치 구분: `hero:tours`, `place:<key>:<kind>`, `dock:tours`), `text_copy`(택시 카드 복사), `page_share`, `postcard_cta_click` → `postcard_download`.
+- 새 이벤트:
+  - `visit_status_view` (status = `today_open` / `today_later` / `today_done` / `today_24h` / `today_closed` / `today_closed_nth` / `check_hours`): 오늘 상태를 말할 수 있는 페이지와 못 하는 페이지의 전환율 비교용.
+  - `visit_summary_click`: 요약 띠 → 방문 정보.
+  - `action_bar_view`: 액션 바가 실제로 보인 페이지뷰(모바일에서 히어로를 지나 스크롤한 세션). `dock:tours` 클릭률의 분모.
+  - `taxi_card_open`: 액션 바의 "Show taxi card". 이어지는 `text_copy`와 묶어 보면 택시 카드 경로의 전환을 볼 수 있습니다.
+- 읽는 법: 장소 페이지 세션 중 전환 이벤트가 1개 이상인 비율(목표 20%). 위치 효과는 `affiliate_click`의 slot 비율로, 액션 바 효과는 `action_bar_view` 대비 `dock:tours` + `taxi_card_open`으로 봅니다. 이전 버전과의 비교 데이터는 없으므로 A/B가 필요하면 분석 도구를 연결한 뒤 이 브랜치 전/후를 나눠 배포해야 합니다.
+
+### 예상 효과 (가정)
+- 모바일 장소 페이지 세션의 제휴 클릭률이 오를 것으로 봅니다. 하단 바는 스크롤 위치와 상관없이 항상 한 번의 탭 거리라서입니다(가정, 크기 미정).
+- 방문 정보 직후의 카드는 엽서 CTA 뒤였을 때보다 더 많이 보일 것입니다(스크롤 깊이 감소, 가정).
+- 오늘 상태를 말해 주는 12곳은 "Check hours" 페이지보다 이탈이 적고 전환이 높을 것입니다(가정, `visit_status_view`로 검증).
+- 20% 목표에 이번 변경이 얼마나 기여하는지는 데이터가 없어 말할 수 없습니다.
+
+### 리스크
+- **틀린 "오늘" 상태**: 공휴일 대체 휴무, 임시 휴관, 계절 경계는 데이터에 없습니다. 공휴일 문구로 완화했지만, 예를 들어 화요일이 공휴일인 날 경복궁은 "Closed today"로 잘못 나옵니다. 운영시간 데이터가 바뀌면 파서가 "Check hours"로 물러나도록 보수적으로 만들었습니다(빌드 assert 포함).
+- 빌드 날짜가 아닌 방문자 시계를 씁니다. 기기 시계가 틀리면 상태도 틀립니다.
+- 제휴 링크는 여전히 자리표시자(`PARTNER_ID_TODO`)라 클릭해도 아무 데도 가지 않습니다. 실제 클릭률은 링크가 생긴 뒤에야 의미가 있습니다.
+- 모바일 히어로 모델이 작아졌습니다. '와우'가 공유·엽서 전환에 기여했다면 그쪽이 떨어질 수 있습니다.
+- 하단 바가 본문 위에 떠 있어 일부 사용자에게 방해가 될 수 있습니다(푸터 근처에서는 숨김).
+- 새 ui 문구 25개(ja / zh-hant / th)는 제가 번역했습니다. 원어민 검수가 필요합니다.
+- "N min walk"는 데이터가 없어 화면에 아무것도 바뀌지 않았습니다. 장소 간 이동 시간을 출처와 함께 조사해야 합니다.
+
+### 사람이 확인할 일
+- [ ] 새 ui 문구(`glance_*`, `today_*`, `bar_*`, `book_*_why`)의 ja/zh-hant/th 원어민 검수.
+- [ ] 장점 줄 6개가 실제 제휴 상품 조건과 맞는지, 계약 후 확인.
+- [ ] `near_times`(장소 간 도보·차량 시간)를 출처와 함께 채울지 결정.
+- [ ] 실기기(노치·홈 인디케이터)에서 하단 바 safe-area 확인.
