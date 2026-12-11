@@ -20,7 +20,7 @@ or if a name breaks the naming rule.
 ## How events are sent / 전송 방식
 
 - `data-track="<event>"` on a link or button: `site.js` (guide pages) and `korea.js` (home) push
-  `{ event, page }` / `{ event, key, lang }` on click.
+  `{ event, page }` (+ `key` when the element has `data-key`) / `{ event, key, lang }` (+ `rank` with `data-rank`) on click.
   링크·버튼의 `data-track`: 클릭 시 `site.js`(가이드 페이지), `korea.js`(홈)가 푸시합니다.
 - Direct pushes / 직접 푸시: `track('<event>', {...})` in `korea.js`, `postcard.js`, `hangul.js`, `share.js`,
   and `{ event: '<event>' }` in `site.js`, `newsletter.js`.
@@ -45,6 +45,11 @@ or if a name breaks the naming rule.
 | `region_guide_click` | korea.html | Region card → region guide / 지역 카드 → 지역 가이드 | key (region), lang |
 | `region_atlas_click` | korea.html | "Every region on the 3D map" card / 3D 지도 카드 | key, lang |
 | `place_guide_click` | korea.html | Must-see card or the hero model name → place guide / 꼭 가볼 곳 카드·히어로 모델 이름 → 장소 가이드 | key (place), lang |
+| `trip_finder_switch` | korea.html (korea.js) | Trip finder region or month changed (results re-ranked) / 여행 찾기 지역·월 변경 | region, month, lang |
+| `trip_pick_click` | korea.html | Trip finder result → place guide / 여행 찾기 추천 카드 → 장소 가이드 | key (place), rank (1–4), lang |
+| `trip_guide_click` | korea.html | "See the full … guide" under the finder / 여행 찾기 아래 지역 가이드 전체 보기 | key (region), lang |
+| `recent_place_click` | korea.html, regions/* | "Recently viewed" row (this device's localStorage) / 최근 본 곳 | key (place), lang or page |
+| `start_here_click` | regions/* | "Start here" top-3 strip on a region guide / 지역 가이드 상단 "여기서 시작" 3곳 | key (place), page |
 | `postcard_cta_click` | korea.html, places/* | "Make your postcard" links / 엽서 만들기 링크 | page or key, lang |
 | `lang_switch` | korea.html (korea.js) | Language switch / 언어 전환 | lang |
 | `hangul_lesson_click` | korea.html, places/* | "Learn to read …" Hangul lesson link / 한글 레슨 링크 | page |
@@ -71,6 +76,19 @@ or if a name breaks the naming rule.
 | `cta_view` | every page with a conversion CTA (analytics.js) | A lower conversion CTA (taxi copy, Plan-the-trip cards, order cards; not hero CTAs or the top share button) at least half on screen, once per slot per page / 아래쪽 전환 CTA가 화면에 절반 이상 보임(슬롯별 페이지당 1회, 히어로·위쪽 공유 버튼 제외) | cta (its data-track), slot, page |
 | `session_convert` | every page (analytics.js) | First conversion of the session, once per session / 세션의 첫 전환(세션당 1회) | type (`affiliate`/`share`/`download`/`copy`), source (event), page |
 | `experiment_view` | every page, only while an A/B test runs (analytics.js) | Visitor's variant for each running test / 진행 중인 실험의 변형 | exp, variant, page |
+
+## Conversion and the home → place funnel / 전환과 홈 → 장소 퍼널
+
+A session converts if it sends at least one of: `affiliate_click`, `page_share`, `postcard_share`,
+`hangul_card_share`, `postcard_link_copy`, `hangul_link_copy`, `postcard_download`, `text_copy`.
+Target: 20% of sessions (no traffic yet, nothing measured).
+세션 전환 = 위 이벤트 중 하나 이상. 목표 20%(아직 트래픽 없음, 측정 전).
+
+Funnel to compare (direction/conv-funnel) / 비교할 퍼널:
+1. home sessions (`page` = /korea.html) → 2. `trip_finder_switch` or `trip_pick_click` or `recent_place_click`
+→ 3. a place page view → 4. a conversion event in the same session.
+Compare step-4 rate for sessions with vs without step 2. Rank of the clicked pick: `trip_pick_click.rank`.
+Region pages: `start_here_click` vs clicks into the full list (page views of places/* with the region page as referrer).
 
 ## Share links and UTM / 공유 링크와 UTM
 

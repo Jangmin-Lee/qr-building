@@ -46,7 +46,8 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/heritage.js'), 'utf8'),
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/hangul.js'), 'utf8'), { window: win });
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/seasons.js'), 'utf8'), { window: win });
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/food.js'), 'utf8'), { window: win });
-const { REGIONS, HERITAGE: ITEMS, HANGUL, SEASONS, MONTHS, FOOD, FOOD_REGIONS, FOOD_CHECKED } = win;
+const { REGIONS, HERITAGE: ITEMS, HANGUL, SEASONS, MONTHS, FOOD, FOOD_REGIONS, FOOD_CHECKED, hasSeasonPicks } = win;
+const tripPicks = (...a) => [...win.tripPicks(...a)]; // spread: vm arrays have another realm's prototype (deepStrictEqual)
 // place key -> Hangul lesson that ends by reading its name (hangul.html#lesson-<n>)
 const LESSON = Object.fromEntries(HANGUL.LESSONS.map((l) => [l.key, l.n]));
 const models = fs.readFileSync(path.join(ROOT, 'heritage3d.js'), 'utf8');
@@ -634,6 +635,13 @@ ${eatNearby(it, r, L)}
 ${footer(L)}`;
 }
 
+// places this device visited (localStorage, written and filled in by site.js); hidden until there is one
+const recentRow = (L) => `
+    <section class="nearby recent" id="recent" aria-labelledby="recent-h" hidden>
+      <h2 id="recent-h" class="kicker">${esc(t(L, 'recent_title'))}</h2>
+      <ul></ul>
+      <p class="recent-note"><small>${esc(t(L, 'recent_note'))}</small> <button type="button" class="recent-clear">${esc(t(L, 'recent_clear'))}</button></p>
+    </section>`;
 function regionPage(r, L = EN) {
   const list = itemsIn(r.key), rel = `regions/${r.key}.html`, url = regionUrl(r, L), rr = R(L, r);
   const title = t(L, 'region_title', { region: rr.name, n: list.length });
@@ -667,6 +675,15 @@ function regionPage(r, L = EN) {
           <a class="btn" href="#list">${esc(t(L, 'region_see', { n: list.length }))} ↓</a>
         </div>
       </div>
+    </section>
+${recentRow(L)}
+    <section class="nearby starthere" aria-labelledby="start-h">
+      <p class="kicker">${esc(t(L, 'start_kicker'))}</p>
+      <h2 id="start-h">${esc(t(L, 'start_title', { n: 3, region: rr.name }))}</h2>
+      <ol class="grid">
+        ${tripPicks(ITEMS, SEASONS, r.key, null, 3).map((p, i) => card(L, p.it, i, false, `<span class="go">${esc(t(L, 'open_guide'))} <span aria-hidden="true">→</span></span>`)
+    .replace('<a href=', `<a data-track="start_here_click" data-key="${p.it.key}" href=`)).join('\n        ')}
+      </ol>
     </section>
 
     <section class="guide rintro" aria-labelledby="intro-h">
@@ -762,36 +779,84 @@ const secHead = (id, kicker, title, lead) => `<div class="sec-head">
         ${tr('p', kicker, null, ' class="eyebrow"')}
         ${tr('h2', title, null, ` id="${id}-h"`)}${lead ? `\n        ${tr('p', lead, null, ' class="lead"')}` : ''}
       </div>`;
+// every home card ends in an explicit action label
+const goLabel = (k = 'open_guide') => `<span class="go">${tr('span', k)} <span aria-hidden="true">→</span></span>`;
+// trip finder result card; korea.js (pickCard) renders the same markup when the visitor changes region / month
+const pickCard = ({ it, why }, i) => `<li><a class="card pick" href="places/${it.key}.html" data-guide="places/${it.key}.html" data-track="trip_pick_click" data-key="${it.key}" data-rank="${i + 1}">
+          ${homeImg(`og/${it.key}.jpg`, it.nameEn)}
+          <span class="cbody">${why ? `<span class="kick">${esc(homeUi(why === 'season' ? 'why_season' : 'unesco'))}</span>` : ''}<b data-in="${it.key}">${esc(it.nameEn)}</b> <span class="ko" lang="ko">${it.nameKo}</span>
+          <span class="go">${esc(homeUi('open_guide'))} <span aria-hidden="true">→</span></span></span></a></li>`;
+const FINDER_DEFAULT = 'seoul';
+const monthName = (m) => new Date(2000, m - 1, 1).toLocaleString('en', { month: 'long' });
+// "I'm visiting [region] in [month]": a plain GET form to the places hub without JS (a static form cannot pick a
+// per-region URL), the region links in <noscript>; korea.js re-ranks on change and opens regions/<key>.html on submit
+function finderSection() {
+  const m = new Date().getMonth() + 1, r = REGIONS.find((x) => x.key === FINDER_DEFAULT);
+  return `<section id="finder" class="sec finder" aria-labelledby="finder-h">
+      ${tr('h2', 'finder_kicker', null, ' id="finder-h" class="eyebrow"')}
+      <form class="finder-form" action="places/" method="get">
+        <label for="f-region">${tr('span', 'finder_visiting')}</label>
+        <select id="f-region" name="region">
+          ${REGIONS.map((x) => `<option value="${x.key}" data-rn="${x.key}"${x === r ? ' selected' : ''}>${esc(x.nameEn)}</option>`).join('\n          ')}
+        </select>
+        <label for="f-month">${tr('span', 'finder_in')}</label>
+        <select id="f-month" name="month">
+          ${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${i + 1 === m ? ' selected' : ''}>${monthName(i + 1)}</option>`).join('\n          ')}
+        </select>
+        <a class="finder-allyear" href="seasons/">${tr('span', 'finder_allyear')}</a>
+        <button type="submit" class="btn" id="f-go">${tr('span', 'finder_go')}</button>
+      </form>
+      <div class="finder-out" id="finder-out" style="--c:${COLOR[r.key]}">
+        <ul class="cards picks" aria-live="polite">
+        ${tripPicks(ITEMS, SEASONS, r.key, m).map(pickCard).join('\n        ')}
+        </ul>
+        <p class="more"><a id="f-full" href="regions/${r.key}.html" data-guide="regions/${r.key}.html" data-track="trip_guide_click" data-key="${r.key}"><span data-i18n="finder_full" data-r="${r.key}">${esc(homeUi('finder_full', { region: r.nameEn }))}</span> <span aria-hidden="true">→</span></a></p>
+      </div>
+      <noscript><p class="more">${REGIONS.map((x) => `<a href="regions/${x.key}.html">${esc(x.nameEn)}</a>`).join(' ')}</p></noscript>
+      <div class="recent" id="recent" hidden>
+        ${tr('h3', 'recent_title', null, ' class="eyebrow"')}
+        <ul></ul>
+        <p class="recent-note">${tr('small', 'recent_note')} <button type="button" class="recent-clear">${tr('span', 'recent_clear')}</button></p>
+      </div>
+    </section>`;
+}
 function homeSections() {
   const now = seasonOfMonth(new Date().getMonth() + 1);
   const regionCard = (r) => `<li><a class="card" href="regions/${r.key}.html" data-guide="regions/${r.key}.html" style="--c:${COLOR[r.key]}" data-track="region_guide_click" data-key="${r.key}">
           ${homeImg(`og/region-${r.key}.jpg`, r.nameEn)}
           <span class="cbody"><b data-rn="${r.key}">${esc(r.nameEn)}</b> <span class="ko" lang="ko">${r.nameKo}</span>
           <span class="cline" data-rt="${r.key}">${esc(i18n.I18N.regions[r.key].en.tag)}</span>
-          ${tr('small', 'n_places', itemsIn(r.key).length)}</span></a></li>`;
+          ${tr('small', 'n_places', itemsIn(r.key).length)}
+          ${goLabel()}</span></a></li>`;
   const seasonCard = (s) => `<li><a class="card${s === now ? ' now' : ''}" href="seasons/${s.key}.html" style="--c:${s.color}" data-track="season_card_click" data-key="${s.key}" data-season="${s.key}">
           ${homeImg(`og/season-${s.key}.jpg`, s.banner.en[0])}
           <span class="cbody">${tr('em', 'season_now', null, ' class="nowtag"')}<b data-sn="${s.key}">${esc(s.banner.en[0])}</b>
           <small class="when" data-months="${s.months.join(',')}">${esc(monthSpan(s))}</small>
-          <span class="cline" data-sl="${s.key}">${esc(s.banner.en[1])}</span></span></a></li>`;
+          <span class="cline" data-sl="${s.key}">${esc(s.banner.en[1])}</span>
+          ${goLabel()}</span></a></li>`;
   const placeCard = (it) => `<li><a class="card" href="places/${it.key}.html" data-guide="places/${it.key}.html" style="--c:${COLOR[it.region]}" data-track="place_guide_click" data-key="${it.key}">
           ${homeImg(`og/${it.key}.jpg`, it.nameEn)}
           <span class="cbody"><span class="kick"><span data-rn="${it.region}">${esc(regionOf(it).nameEn)}</span>${it.unesco ? ` · ${tr('span', 'unesco')}` : ''}</span>
           <b data-in="${it.key}">${esc(it.nameEn)}</b> <span class="ko" lang="ko">${it.nameKo}</span>${quickFacts(it) ? `
-          <span class="cline qf" lang="en">${esc(quickFacts(it).trim())}</span>` : ''}</span></a></li>`;
+          <span class="cline qf" lang="en">${esc(quickFacts(it).trim())}</span>` : ''}
+          ${goLabel()}</span></a></li>`;
   const foodCard = (r) => `<li><a class="card" href="food/${r.key}.html" hreflang="en" style="--c:${COLOR[r.key]}" data-track="food_guide_click" data-key="${r.key}">
           ${homeImg(`og/food-${r.key}.jpg`, `What to eat in ${r.nameEn}`)}
           <span class="cbody"><b data-i18n="food_in" data-r="${r.key}">${esc(homeUi('food_in', { region: r.nameEn }))}</b>
           <span class="cline">${dishesIn(r.key).slice(0, 3).map((d) => esc(d.nameEn)).join(' · ')}</span>
-          ${tr('small', 'n_dishes', dishesIn(r.key).length)}</span></a></li>`;
-  return `<section id="regions" class="sec" aria-labelledby="regions-h">
+          ${tr('small', 'n_dishes', dishesIn(r.key).length)}
+          ${goLabel()}</span></a></li>`;
+  return `${finderSection()}
+
+    <section id="regions" class="sec" aria-labelledby="regions-h">
       ${secHead('regions', 'regions_kicker', 'regions_title', 'regions_lead')}
       <ul class="cards">
         ${REGIONS.map(regionCard).join('\n        ')}
         <li><a class="card map" href="heritage.html" data-track="region_atlas_click">
           ${homeImg('og/page-map.jpg', '3D map of Korea')}
           <span class="cbody">${tr('b', 'map_card')}
-          ${tr('span', 'map_card_sub', null, ' class="cline"')}</span></a></li>
+          ${tr('span', 'map_card_sub', null, ' class="cline"')}
+          ${goLabel('hero_cta2')}</span></a></li>
       </ul>
     </section>
 
@@ -1663,6 +1728,25 @@ assert.deepStrictEqual(nums('09:00-17:00 3,000 won, exit 5'), ['09:00', '17:00',
 assert.strictEqual(width('景福宮 Seoul'), 12); assert.strictEqual(width('พระราชวัง'), 8);
 assert.strictEqual(clip('あいうえおかきくけこ、さしすせそ', 24), 'あいうえおかきくけこ…'); assert.strictEqual(clip('あいうえおかきくけこ', 9), 'あいうえ…');
 
+// tripPicks (data/seasons.js): n distinct places of that region for every region x month, this season's picks
+// first in pick order, no 'season' reason without a month; "Start here" on region pages
+for (const r of REGIONS) for (const m of [null, ...Array.from({ length: 12 }, (_, i) => i + 1)]) {
+  const ps = tripPicks(ITEMS, SEASONS, r.key, m), s = m && seasonOfMonth(m);
+  const want = s ? Array.from(s.picks, (p) => p[0]).filter((k) => ITEMS.find((x) => x.key === k).region === r.key) : [];
+  assert(ps.length === Math.min(4, itemsIn(r.key).length) && new Set(ps.map((p) => p.it.key)).size === ps.length && ps.every((p) => p.it.region === r.key), `tripPicks ${r.key}/${m}: count / region`);
+  assert.deepStrictEqual(ps.filter((p) => p.why === 'season').map((p) => p.it.key), want.slice(0, 4), `tripPicks ${r.key}/${m}: season picks first`);
+  assert(ps.every((p) => p.why !== 'unesco' || p.it.unesco), `tripPicks ${r.key}/${m}: unesco reason`);
+}
+assert.deepStrictEqual(tripPicks(ITEMS, SEASONS, 'jeju', 7).map((p) => [p.it.key, p.why])[0], ['seongsan', 'season']);
+assert.deepStrictEqual(tripPicks(ITEMS, SEASONS, 'seoul', null, 3).map((p) => p.it.key), ['gyeongbokgung', 'changdeokgung', 'pensive']);
+{
+  const html = regionPage(REGIONS.find((r) => r.key === 'gyeongju'));
+  assert.strictEqual((html.match(/data-track="start_here_click"/g) || []).length, 3, 'region page: Start here top 3');
+  assert(html.indexOf('class="nearby starthere"') < html.indexOf('id="list"') && /<section class="nearby recent" id="recent" aria-labelledby="recent-h" hidden>/.test(html), 'region page: Start here above the list, recent row hidden');
+  // phones: the odd-last-card rule made the 3rd Start here card full width and laid out differently; all 3 share it
+  assert(/\.starthere \.grid > \.card a \{ display: grid;/.test(fs.readFileSync(path.join(ROOT, 'site.css'), 'utf8')), 'site.css: Start here cards one layout on phones');
+}
+
 // The whole site in one indexing mode: generated pages + sitemap.xml
 const STATIC_LOCS = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html'];
 const RELS = ['places/', ...REGIONS.map((r) => `regions/${r.key}.html`), ...ITEMS.map((it) => `places/${it.key}.html`)];
@@ -1824,7 +1908,7 @@ for (const f of [...out.map(([L, rel]) => fileOf(L, rel)), 'index.html', ...STAT
 {
   const html = fs.readFileSync(path.join(ROOT, 'korea.html'), 'utf8');
   const main = html.slice(html.indexOf('<main'), html.indexOf('</footer>'));
-  assert.deepStrictEqual([...main.matchAll(/<section id="(\w+)"/g)].map((m) => m[1]), ['regions', 'seasons', 'places', 'food', 'tools'], 'korea.html: home sections / order');
+  assert.deepStrictEqual([...main.matchAll(/<section id="(\w+)"/g)].map((m) => m[1]), ['finder', 'regions', 'seasons', 'places', 'food', 'tools'], 'korea.html: home sections / order');
   assert(html.includes('<a class="skip" href="#main"') && html.includes('<main id="main"'), 'korea.html: skip link to #main');
   assert(!/id="(story|collection|steps|grid|live-count)"|href="#(story|collection)"|data-sponsor|class="share"|Live render/.test(html), 'korea.html: a removed long-scroll piece is back');
   assert.strictEqual(/<form class="newsletter"/.test(html), !!cfg.NEWSLETTER_ENDPOINT, 'korea.html: newsletter form only once NEWSLETTER_ENDPOINT is set');
@@ -1832,7 +1916,22 @@ for (const f of [...out.map(([L, rel]) => fileOf(L, rel)), 'index.html', ...STAT
   for (const h of hrefs) assert(fs.existsSync(path.join(ROOT, h.endsWith('/') ? `${h}index.html` : h)), `korea.html: link to missing ${h}`);
   for (const [, g] of html.matchAll(/data-guide="([^"]+)"/g)) for (const l of i18n.I18N.guideLangs) assert(fs.existsSync(path.join(ROOT, l, g.endsWith('/') ? `${g}index.html` : g)), `korea.html: no ${l}/${g} for data-guide`);
   const imgs = [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
-  assert.strictEqual(imgs.length, REGIONS.length + 1 + SEASONS.length + HOME_PICKS.length + FOOD_RS.length, 'korea.html: card image count');
+  assert.strictEqual(imgs.length, 4 + REGIONS.length + 1 + SEASONS.length + HOME_PICKS.length + FOOD_RS.length, 'korea.html: card image count');
+  // every card ends in an action label; the trip finder: plain GET form (no JS), all regions x 12 months, Seoul +
+  // build-month picks stamped, a full-guide link, region links for no JS, recently-viewed row hidden until korea.js fills it
+  for (const [c] of html.matchAll(/<a class="card[\s\S]*?<\/a>/g)) assert(c.includes('class="go"'), `korea.html: card without an action label: ${c.slice(0, 80)}`);
+  const fin = html.slice(html.indexOf('<section id="finder"'), html.indexOf('<section id="regions"'));
+  assert(fin.includes('<form class="finder-form" action="places/" method="get">') && fin.includes('<noscript>') && fin.includes('<div class="recent" id="recent" hidden>'), 'korea.html: finder form / noscript / recent row');
+  assert.deepStrictEqual([...fin.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]), [...REGIONS.map((r) => r.key), ...Array.from({ length: 12 }, (_, i) => String(i + 1))], 'korea.html: finder options');
+  assert.deepStrictEqual([...fin.matchAll(/data-track="trip_pick_click" data-key="(\w+)" data-rank="(\d)"/g)].map((m) => m[1] + m[2]), tripPicks(ITEMS, SEASONS, FINDER_DEFAULT, new Date().getMonth() + 1).map((p, i) => p.it.key + (i + 1)), 'korea.html: finder picks');
+  assert(fin.includes(`href="regions/${FINDER_DEFAULT}.html" data-guide="regions/${FINDER_DEFAULT}.html" data-track="trip_guide_click"`), 'korea.html: finder full-guide link');
+  // the month select is hidden (korea.js, .allyear) exactly for the regions where the month changes no pick
+  for (const r of REGIONS) {
+    const byMonth = new Set(Array.from({ length: 12 }, (_, i) => JSON.stringify(tripPicks(ITEMS, SEASONS, r.key, i + 1))));
+    assert.strictEqual(hasSeasonPicks(ITEMS, SEASONS, r.key), byMonth.size > 1, `finder: hasSeasonPicks(${r.key}) disagrees with tripPicks`);
+  }
+  assert(fin.includes('<a class="finder-allyear" href="seasons/"><span data-i18n="finder_allyear">') && /\.finder-form\.allyear #f-month/.test(fs.readFileSync(path.join(ROOT, 'korea.css'), 'utf8')), 'korea.html: all-year note for regions without season picks');
+  assert(/\.bar\.solid \{ background: var\(--bg\);/.test(fs.readFileSync(path.join(ROOT, 'korea.css'), 'utf8')), 'korea.css: scrolled top bar must be opaque (hero text showed through the logo)');
   for (const im of imgs) {
     const src = im.match(/src="([^"]+)"/)[1];
     assert(fs.existsSync(path.join(ROOT, src)) && /width="1200" height="630" loading="lazy"/.test(im) && /alt="[^"]{8,}"/.test(im), `korea.html: ${src} missing, or no size / lazy / alt`);

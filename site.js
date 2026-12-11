@@ -102,6 +102,31 @@
   const m = document.querySelector(`.cal [data-month="${new Date().getMonth() + 1}"]`);
   if (m) { m.classList.add('now'); m.setAttribute('aria-current', 'date'); }
 
+  // Recently viewed: place pages remember themselves on this device only (korea.js shows the same list on the home);
+  // pages with #recent (region guides) list them. Entries are { k: place key, n: name as shown on that page }.
+  const RECENT = 'recentPlaces';
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem(RECENT)) || []; } catch { /* private mode / bad JSON */ }
+  recent = Array.isArray(recent) ? recent.filter((r) => r && /^[a-z0-9]+$/.test(r.k) && typeof r.n === 'string') : [];
+  const here = location.pathname.match(/\/places\/([a-z0-9]+)\.html$/), h1 = document.querySelector('h1');
+  if (here && h1) {
+    recent = [{ k: here[1], n: h1.textContent.trim() }, ...recent.filter((r) => r.k !== here[1])].slice(0, 8);
+    try { localStorage.setItem(RECENT, JSON.stringify(recent)); } catch { /* private mode */ }
+  }
+  const recentEl = document.getElementById('recent');
+  if (recentEl && recent.length) {
+    recentEl.querySelector('ul').replaceChildren(...recent.slice(0, 6).map((r) => {
+      const li = document.createElement('li'), a = li.appendChild(document.createElement('a'));
+      a.href = `../places/${r.k}.html`; a.dataset.track = 'recent_place_click'; a.dataset.key = r.k; a.textContent = `${r.n} →`;
+      return li;
+    }));
+    recentEl.hidden = false;
+    recentEl.querySelector('.recent-clear').addEventListener('click', () => {
+      try { localStorage.removeItem(RECENT); } catch { /* private mode */ }
+      recentEl.hidden = true;
+    });
+  }
+
   // Copy the Korean name for taxi / map apps, or the order phrase on food pages
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-copy]');
@@ -116,9 +141,9 @@
     // data-share buttons only label their event here: share.js sends page_share once the share is done
     const t = e.target.closest('[data-track]:not([data-share])');
     if (!t) return;
-    // affiliate placeholders (data-track="affiliate_click"): record the click, go nowhere until partner links exist
+    // one push per click; affiliate placeholders (data-track="affiliate_click") go nowhere until partner links exist
     const a = t.dataset.affiliate ? { partner: t.dataset.affiliate, slot: t.dataset.slot } : {};
-    (window.dataLayer = window.dataLayer || []).push({ event: t.dataset.track, page: location.pathname, ...a });
+    (window.dataLayer = window.dataLayer || []).push({ event: t.dataset.track, page: location.pathname, ...(t.dataset.key && { key: t.dataset.key }), ...a });
     if (t.dataset.affiliate && t.getAttribute('href') === '#') e.preventDefault();
   });
 })();

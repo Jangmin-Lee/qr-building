@@ -75,7 +75,7 @@ main:focus { outline: none; }
   height: 64px; padding: 3px var(--pad) 0;
   transition: background 0.3s;
 }
-.bar.solid { background: rgba(5, 6, 10, 0.92); border-bottom: 1px solid var(--line); }
+.bar.solid { background: var(--bg); /* opaque: a translucent bar let the hero buttons show through the logo */ border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; min-height: 44px; font: 700 14px/1 var(--mono); letter-spacing: 0.12em; text-decoration: none; white-space: nowrap; }
 .brand i { font-style: normal; color: var(--yellow); }
 .brand-mark { color: var(--red); margin-right: 4px; }
@@ -107,7 +107,7 @@ main:focus { outline: none; }
   /* languages stay in the bar; the links drop down as one row under it */
   .bar-nav {
     position: absolute; top: 100%; left: 0; right: 0; flex-wrap: wrap; gap: 0 28px;
-    padding: 4px var(--pad) 10px; background: rgba(5, 6, 10, 0.97); border-bottom: 1px solid var(--line);
+    padding: 4px var(--pad) 10px; background: var(--bg); border-bottom: 1px solid var(--line);
   }
   .menu-btn:not([hidden])[aria-expanded="false"] + .bar-menu .bar-nav { display: none; }
 }
@@ -117,7 +117,7 @@ main:focus { outline: none; }
   .menu-btn:not([hidden])[aria-expanded="false"] + .bar-menu { display: none; }
   .bar-menu {
     position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 12px;
-    padding: 4px var(--pad) 18px; background: rgba(5, 6, 10, 0.97); border-bottom: 1px solid var(--line);
+    padding: 4px var(--pad) 18px; background: var(--bg); border-bottom: 1px solid var(--line);
   }
   .bar-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; width: 100%; }
   .lang button { font-size: 13px; }
@@ -193,6 +193,31 @@ html:not([lang="en"]) .qf, html[lang="ko"] .cbody .ko { display: none; }
 .more { margin: 16px 0 0; }
 .more a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 13px/1.4 var(--mono); text-decoration: none; border-bottom: 1px solid var(--yellow); }
 .more a:hover { color: var(--yellow); }
+
+/* Every card ends in its action */
+.go { margin-top: 6px; font: 600 12px/1.4 var(--mono); letter-spacing: 0.04em; color: var(--c); }
+.card:hover .go, .card:focus-visible .go { text-decoration: underline; }
+
+/* Trip finder (right under the hero) + recently viewed */
+.finder { padding-top: clamp(28px, 5vh, 48px); }
+.finder-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 18px; font: 400 clamp(22px, 2.4vw, 32px)/1.2 var(--serif); }
+.finder-form select {
+  min-height: 48px; padding: 0 40px 0 14px; border: 1px solid var(--line); border-bottom: 2px solid var(--yellow); border-radius: 8px;
+  background: #0a0b10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e8b23a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: var(--ink); font: inherit; font-size: 0.8em; appearance: none; cursor: pointer;
+}
+.finder-form select:hover { border-color: var(--yellow); }
+.finder-form .btn { font-family: var(--mono); }
+/* region with no season picks (korea.js sets .allyear): the month changes nothing, so a note replaces it; no JS: month stays */
+.finder-allyear { font: 500 14px/1.4 var(--mono); color: var(--muted); }
+.finder-form:not(.allyear) .finder-allyear, .finder-form.allyear [for="f-month"], .finder-form.allyear #f-month { display: none; }
+@media (min-width: 900px) { .picks .card { min-height: 112px; grid-template-columns: 112px 1fr; } .picks .card img { width: 112px; height: 112px; } }
+.recent { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.recent ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.recent a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 14px; background: #0a0b10; }
+.recent a:hover, .recent a:focus-visible { border-color: var(--yellow); }
+.recent-note { margin: 8px 0 0; color: var(--dim); font-size: 12px; }
+.recent-clear { min-height: 44px; padding: 0 10px; background: none; border: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
 
 /* Tools + trust */
 .tools .eyebrow { font-family: var(--mono); }

@@ -147,12 +147,22 @@ code { font: 12px var(--mono); color: var(--muted); }
   .wide .card a { grid-template-columns: 1fr; }
   .wide .thumb { grid-row: auto; aspect-ratio: 16 / 9; margin-bottom: 2px; }
   .wide .num { margin-top: 4px; }
-  /* two-column card grids: an odd last card takes the full row (thumbnail beside the text) instead of leaving a hole */
-  .grid:not(.wide) > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .grid:not(.wide) > .card:last-child:nth-child(odd) a { display: grid; grid-template-columns: 46% 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 14px; align-content: start; }
-  .grid:not(.wide) > .card:last-child:nth-child(odd) .thumb { grid-row: 1 / 5; margin: 0; align-self: center; }
-  .grid:not(.wide) > .card:last-child:nth-child(odd) .num { margin-top: 10px; }
+  /* two-column card grids: an odd last card takes the full row (thumbnail beside the text) instead of leaving a hole;
+     "Start here" puts all 3 cards in that layout so the 3rd does not look different */
+  .grid:not(.wide) > .card:last-child:nth-child(odd), .starthere .grid > .card { grid-column: 1 / -1; }
+  .grid:not(.wide) > .card:last-child:nth-child(odd) a, .starthere .grid > .card a { display: grid; grid-template-columns: 46% 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 14px; align-content: start; }
+  .grid:not(.wide) > .card:last-child:nth-child(odd) .thumb, .starthere .card .thumb { grid-row: 1 / 5; margin: 0; align-self: center; }
+  .grid:not(.wide) > .card:last-child:nth-child(odd) .num, .starthere .card .num { margin-top: 10px; }
 }
+/* Region guides: "Start here" top 3 + recently viewed (site.js) */
+.go { margin-top: auto; padding-top: 8px; font: 700 12px/1.4 var(--mono); color: var(--c); }
+.card a:hover .go, .card a:focus-visible .go { text-decoration: underline; }
+@media (min-width: 700px) { .starthere .grid { grid-template-columns: repeat(3, 1fr); } }
+.recent ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.recent ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); text-decoration: none; font-size: 14px; }
+.recent ul a:hover, .recent ul a:focus-visible { border-color: var(--c); }
+.recent-note { margin: 8px 0 0; color: var(--dim); }
+.recent-clear { min-height: 44px; padding: 0 10px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
 .more { display: inline-block; margin-top: 18px; font: 700 13px/1.4 var(--mono); letter-spacing: 0.08em; color: var(--c); }
 
 .regions { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
