@@ -47,6 +47,7 @@
       <a href="../../hangul.html">學韓文字母</a>
       <a class="pc" href="../../postcard.html">明信片 ✉</a>
     </nav>
+    <a class="mylist-link" href="../../mylist.html"><span aria-hidden="true">♡</span> 我的清單 <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="語言">
       <a href="../../places/bulguksa.html" hreflang="en" lang="en">EN</a>
       <a href="../../ja/places/bulguksa.html" hreflang="ja" lang="ja">日本語</a>
@@ -74,7 +75,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">門票與行程 →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94395" target="_blank" rel="noopener">官方資訊 · VisitKorea（英文） ↗</a>
+          <button type="button" class="btn save" data-save="bulguksa" aria-pressed="false" data-on="已收藏到我的清單（只存在這個瀏覽器）。" data-off="已從我的清單移除。" hidden><span aria-hidden="true">♡</span> 收藏</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -174,7 +177,7 @@
       <p class="kicker">順道一遊</p>
       <h2 id="near-h">慶州的其他景點</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="seokguram" aria-pressed="false" aria-label="將石窟庵收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/seokguram.html">
             <canvas class="thumb" data-model="seokguram" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">02 · 世界遺產</span>
@@ -183,7 +186,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="cheomseongdae" aria-pressed="false" aria-label="將瞻星臺收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/cheomseongdae.html">
             <canvas class="thumb" data-model="cheomseongdae" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03</span>
@@ -192,7 +195,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="daereungwon" aria-pressed="false" aria-label="將大陵苑收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/daereungwon.html">
             <canvas class="thumb" data-model="daereungwon" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04 · 世界遺產</span>
@@ -201,7 +204,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="wolji" aria-pressed="false" aria-label="將東宮與月池收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/wolji.html">
             <canvas class="thumb" data-model="wolji" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">05 · 世界遺產</span>
@@ -210,7 +213,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="bunhwangsa" aria-pressed="false" aria-label="將芬皇寺 模塼石塔收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/bunhwangsa.html">
             <canvas class="thumb" data-model="bunhwangsa" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">06 · 世界遺產</span>
@@ -219,7 +222,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="crown" aria-pressed="false" aria-label="將新羅金冠收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/crown.html">
             <canvas class="thumb" data-model="crown" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">07</span>
@@ -228,7 +231,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="bell" aria-pressed="false" aria-label="將聖德大王神鐘收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/bell.html">
             <canvas class="thumb" data-model="bell" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">08</span>
@@ -237,7 +240,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="woljeonggyo" aria-pressed="false" aria-label="將月精橋收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/woljeonggyo.html">
             <canvas class="thumb" data-model="woljeonggyo" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">09</span>
@@ -246,7 +249,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="yangdong" aria-pressed="false" aria-label="將慶州良洞村收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/yangdong.html">
             <canvas class="thumb" data-model="yangdong" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">10 · 世界遺產</span>
@@ -302,5 +305,6 @@
   <script src="../../site.js" defer></script>
   <script src="../../share.js" defer></script>
   <script src="../../menu.js" defer></script>
+  <script src="../../mylist.js" defer></script>
 </body>
 </html>

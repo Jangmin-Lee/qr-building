@@ -962,3 +962,47 @@
 - [ ] 공유 후 상태 문구("Link copied.")와 뉴스레터 폼은 모든 언어에서 영어입니다. 번역할지 결정.
 - [ ] 이벤트 이름 변경(i18n 쪽 8개)을 분석 도구 설정에 반영. `docs/analytics-events.md`가 기준입니다.
 - [ ] 실기기 확인은 아직 하지 않았습니다(성능 단계 내려감, Web Share, 태국어 키오스크 줄바꿈).
+
+## 전환 실험: 저장 & 공유 루프 (`direction/conv-save`)
+
+전환 정의(이번 작업 공통): 세션 안에서 제휴/예약 CTA 클릭(`affiliate_click`), 장소·계획 저장 또는 공유, 엽서·카드 다운로드, 한국어 택시/주문 카드 복사 중 하나라도 하면 전환. 목표 20%. 실제 트래픽이 아직 없으므로 아래 효과는 모두 **가설**이고, 측정할 수 있게 이벤트만 심었습니다.
+
+### 가설
+여행자는 출발 며칠~몇 주 전에 노트북으로 조사하고, 여행 중에는 휴대폰을 씁니다. 계정 없이 ♡ 한 번으로 쌓이는 "My Korea list"가 있으면 둘러보기가 "저장된 계획"(전환)이 되고, QR로 휴대폰에 옮긴 리스트가 여행 당일 다시 사이트로 데려옵니다(재방문). 리스트 페이지에 그 지역의 예약 카드와 먹거리 가이드를 붙이면 계획 단계의 방문자가 제휴 CTA를 만나는 지점이 하나 더 생깁니다.
+
+### 바꾼 것
+1. **♡ Save 버튼**: 모든 장소 페이지 히어로(4개 언어)와 모든 장소 카드(지역·허브·장소 하단·계절 페이지, korea.html "Places to start with")에 토글 버튼. `aria-pressed`, 44px, 키보드 조작, 저장 시 "Saved to My list, in this browser only." 상태 문구. 저장소는 `localStorage`의 `mylist` 키뿐입니다. JS나 저장소가 막혀 있으면 버튼이 아예 나타나지 않습니다(죽은 버튼 없음).
+2. **헤더 배지**: 모든 가이드 페이지와 korea.html 상단에 "♡ My list (n)" 링크.
+3. **mylist.html** (noindex, 사이트맵 제외): 저장한 장소를 지역별로 묶어 영업시간·휴무·요금(검증 안 된 값은 "to verify" 표시), 택시용 한국어 이름과 복사 버튼, ↑/↓ 순서 변경, 삭제. 지역마다 해당 지역 제휴 카드(자리표시자, `data-slot="mylist:<region>:<kind>"`)와 먹거리 가이드 링크(서울·경주·부산·제주).
+4. **"Send to my phone"**: `vendor/qrcode.js`로 `mylist.html#list=key,key` 링크의 QR을 `<dialog>`에 표시(Esc로 닫힘), 링크 복사, 지원 기기에서는 Web Share. 링크 자체에 리스트가 들어 있어 서버로 아무것도 보내지 않습니다.
+5. **공유 링크로 들어오면**: 알 수 있는 장소 키만 골라(나머지는 버림) "Someone shared 3 places with you → Add these 3 places to my list / No thanks"를 묻습니다. 묻지 않고 추가하지 않습니다.
+
+![](screens/cv-save-place.png)
+![](screens/cv-mylist-desktop.png)
+![](screens/cv-mylist-mobile.png)
+![](screens/cv-qr-dialog.png)
+![](screens/cv-import.png)
+
+### 측정 방법 (이벤트 이름, `docs/analytics-events.md`)
+| 이벤트 | 언제 | 값 |
+|---|---|---|
+| `place_save` | ♡ 저장 (히어로·카드) | key, n(저장 후 개수), page |
+| `place_unsave` | ♡ 해제 또는 리스트에서 Remove | key, n, page |
+| `list_view` | mylist.html 열람 | n, shared(공유 링크의 장소 수) |
+| `list_share` | QR 열기 / 링크 복사 / 웹 공유 완료 | channel(`qr`/`copy`/`native`), n |
+| `list_import` | 공유 링크의 장소 추가 수락 | n |
+
+- 전환율 = (`place_save`, `list_share`, `list_import`, `affiliate_click`, `text_copy`, `page_share`, `postcard_download`, `postcard_share` 중 하나라도 보낸 세션) / 전체 세션.
+- 루프 지표: 저장 세션 중 `list_share` 비율, `utm_medium=qr` 유입 세션 수(휴대폰으로 옮긴 리스트의 재방문), `list_view` 이후 `affiliate_click`(slot이 `mylist:`로 시작) 비율.
+- 이벤트에 리스트 내용이나 개인정보는 담지 않습니다.
+
+### 예상 효과 (가정, 검증 전)
+- 장소 페이지 방문 세션의 일부가 ♡를 누르면 그 자체가 전환이므로, 저장 버튼이 전환율 20% 목표에 가장 크게 기여할 것으로 봅니다. 구체적인 수치는 트래픽이 생긴 뒤 위 이벤트로 확인해야 합니다.
+- QR로 옮긴 리스트는 여행 중 재방문을 만들고, 그때 택시 카드 복사(`text_copy`)가 다시 일어날 것으로 예상합니다.
+
+### 리스크
+- `localStorage`는 기기·브라우저마다 따로라서 브라우저 데이터를 지우면 리스트가 사라집니다(페이지에 명시). 계정·동기화는 일부러 넣지 않았습니다.
+- 저장은 쉬운 전환이라 "의도가 약한 클릭"이 전환율을 부풀릴 수 있습니다. `place_save`만으로 된 전환과 `list_share`·`affiliate_click` 전환을 따로 봐야 합니다.
+- 공유 링크는 리스트를 URL에 그대로 담습니다(장소 키만, 개인정보 없음). 장소 수가 많으면 QR이 촘촘해집니다(52곳 전부도 버전 상한 안이지만 작은 화면에서 인식률 확인 필요).
+- korea.html 카드의 저장 버튼 aria-label은 언어를 바꿔도 영어로 남습니다(`shortcut:` 주석). mylist.html은 영어 전용입니다.
+- 공유 링크 QR은 `SITE_URL`(canonical) 기준이라 실제 도메인 확정 전에는 예시 도메인을 가리킵니다.

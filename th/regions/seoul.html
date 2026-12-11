@@ -47,6 +47,7 @@
       <a href="../../hangul.html">เรียนอักษรฮันกึล</a>
       <a class="pc" href="../../postcard.html">โปสการ์ด ✉</a>
     </nav>
+    <a class="mylist-link" href="../../mylist.html"><span aria-hidden="true">♡</span> รายการของฉัน <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="ภาษา">
       <a href="../../regions/seoul.html" hreflang="en" lang="en">EN</a>
       <a href="../../ja/regions/seoul.html" hreflang="ja" lang="ja">日本語</a>
@@ -87,7 +88,7 @@
       <p class="kicker">ท็อป 10</p>
       <h2 id="list-h">มรดกทางวัฒนธรรม 10 แห่งในโซล</h2>
       <ol class="grid wide">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="gyeongbokgung" aria-pressed="false" aria-label="บันทึก พระราชวังคย็องบกกุง ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/gyeongbokgung.html">
             <canvas class="thumb" data-model="gyeongbokgung" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01</span>
@@ -96,7 +97,7 @@
             <span class="cdesc">พระราชวังหลักของราชวงศ์โชซ็อน ท้องพระโรงคึนจ็องจ็อนคือที่ที่กษัตริย์ประกอบพระราชพิธีสำคัญของแผ่นดิน</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="changdeokgung" aria-pressed="false" aria-label="บันทึก พระราชวังชังด็อกกุง ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/changdeokgung.html">
             <canvas class="thumb" data-model="changdeokgung" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">02 · ยูเนสโก</span>
@@ -105,7 +106,7 @@
             <span class="cdesc">พระราชวังที่สร้างให้กลมกลืนกับภูมิประเทศ พร้อมสวนลับด้านหลัง เป็นแหล่งมรดกโลกของยูเนสโก</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="jongmyo" aria-pressed="false" aria-label="บันทึก ศาลเจ้าจงเมียว ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/jongmyo.html">
             <canvas class="thumb" data-model="jongmyo" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03 · ยูเนสโก</span>
@@ -114,7 +115,7 @@
             <span class="cdesc">ศาลบรรพชนของราชวงศ์โชซ็อน ที่ยังคงประกอบพิธีบวงสรวงกษัตริย์และพระมเหสีจนถึงทุกวันนี้ เป็นแหล่งมรดกโลกของยูเนสโก</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="sungnyemun" aria-pressed="false" aria-label="บันทึก ประตูซุงนเยมุน (นัมแดมุน) ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/sungnyemun.html">
             <canvas class="thumb" data-model="sungnyemun" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04</span>
@@ -123,7 +124,7 @@
             <span class="cdesc">ประตูทิศใต้ของกำแพงเมืองเก่าโซล หรือที่เรียกว่านัมแดมุน บูรณะเสร็จในปี 2013 หลังเกิดไฟไหม้ในปี 2008</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="pensive" aria-pressed="false" aria-label="บันทึก พระโพธิสัตว์ครุ่นคิด สำริดปิดทอง ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/pensive.html">
             <canvas class="thumb" data-model="pensive" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">05</span>
@@ -132,7 +133,7 @@
             <span class="cdesc">พระโพธิสัตว์ที่กำลังครุ่นคิดพร้อมรอยยิ้มบางๆ สมบัติของชาติสององค์จัดแสดงคู่กันใน &quot;ห้องแห่งการใคร่ครวญอันสงบ&quot; ของพิพิธภัณฑ์</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="celadon" aria-pressed="false" aria-label="บันทึก กระถางธูปเซลาดอนลายฉลุ ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/celadon.html">
             <canvas class="thumb" data-model="celadon" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">06</span>
@@ -141,7 +142,7 @@
             <span class="cdesc">เครื่องเคลือบเซลาดอนสมัยโครยอ ขึ้นชื่อเรื่องเคลือบสีเขียวหยก ทรงกลมฉลุลายวางอยู่บนดอกบัวที่มีกระต่ายน้อยสามตัวค้ำไว้</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="moonjar" aria-pressed="false" aria-label="บันทึก โถพระจันทร์กระเบื้องขาว ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/moonjar.html">
             <canvas class="thumb" data-model="moonjar" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">07</span>
@@ -150,7 +151,7 @@
             <span class="cdesc">โถกระเบื้องขาวใบใหญ่ ทรงไม่สมมาตรเล็กน้อย ได้ชื่อเพราะคล้ายพระจันทร์เต็มดวง เป็นสัญลักษณ์ความเรียบง่ายแบบโชซ็อน</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="hunminjeongeum" aria-pressed="false" aria-label="บันทึก ฮุนมินจ็องอึม แฮรเย ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/hunminjeongeum.html">
             <canvas class="thumb" data-model="hunminjeongeum" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">08</span>
@@ -159,7 +160,7 @@
             <span class="cdesc">หนังสือที่พระเจ้าเซจงทรงใช้ประกาศและอธิบายฮันกึล อักษรเกาหลี ขึ้นทะเบียนเป็นมรดกความทรงจำแห่งโลกของยูเนสโก</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="inwang" aria-pressed="false" aria-label="บันทึก ภาพอินวังเจแซ็กโด ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/inwang.html">
             <canvas class="thumb" data-model="inwang" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">09</span>
@@ -168,7 +169,7 @@
             <span class="cdesc">ภาพภูเขาอินวังยามฟ้าเปิดหลังฝน วาดโดยช็องซ็อน ปรมาจารย์ภาพทิวทัศน์ &quot;ชินกย็อง&quot; ที่วาดจากทิวทัศน์จริงของเกาหลี</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="ssireum" aria-pressed="false" aria-label="บันทึก ภาพซีรึม (มวยปล้ำเกาหลี) ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/ssireum.html">
             <canvas class="thumb" data-model="ssireum" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">10</span>
@@ -262,5 +263,6 @@
   <script src="../../site.js" defer></script>
   <script src="../../share.js" defer></script>
   <script src="../../menu.js" defer></script>
+  <script src="../../mylist.js" defer></script>
 </body>
 </html>

@@ -47,6 +47,7 @@
       <a href="../../hangul.html">ハングルを学ぶ</a>
       <a class="pc" href="../../postcard.html">ポストカード ✉</a>
     </nav>
+    <a class="mylist-link" href="../../mylist.html"><span aria-hidden="true">♡</span> マイリスト <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="言語">
       <a href="../../places/jeongbang.html" hreflang="en" lang="en">EN</a>
       <a href="../../ja/places/jeongbang.html" hreflang="ja" lang="ja" aria-current="true">日本語</a>
@@ -74,7 +75,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">チケット・ツアー →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110885" target="_blank" rel="noopener">公式情報 · VisitKorea（英語） ↗</a>
+          <button type="button" class="btn save" data-save="jeongbang" aria-pressed="false" data-on="マイリストに保存しました（このブラウザ内のみ）。" data-off="マイリストから削除しました。" hidden><span aria-hidden="true">♡</span> 保存</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>このガイドを共有 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -174,7 +177,7 @@
       <p class="kicker">同じ旅で</p>
       <h2 id="near-h">済州島のほかの見どころ</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="hallasan" aria-pressed="false" aria-label="漢拏山をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/hallasan.html">
             <canvas class="thumb" data-model="hallasan" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01 · ユネスコ</span>
@@ -183,7 +186,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="seongsan" aria-pressed="false" aria-label="城山日出峰をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/seongsan.html">
             <canvas class="thumb" data-model="seongsan" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">02 · ユネスコ</span>
@@ -192,7 +195,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="manjanggul" aria-pressed="false" aria-label="万丈窟をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/manjanggul.html">
             <canvas class="thumb" data-model="manjanggul" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03 · ユネスコ</span>
@@ -201,7 +204,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="jusangjeolli" aria-pressed="false" aria-label="大浦柱状節理をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/jusangjeolli.html">
             <canvas class="thumb" data-model="jusangjeolli" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04</span>
@@ -210,7 +213,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="yongduam" aria-pressed="false" aria-label="龍頭岩をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/yongduam.html">
             <canvas class="thumb" data-model="yongduam" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">06</span>
@@ -219,7 +222,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="dolhareubang" aria-pressed="false" aria-label="トルハルバンをマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/dolhareubang.html">
             <canvas class="thumb" data-model="dolhareubang" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">07</span>
@@ -228,7 +231,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="seongeup" aria-pressed="false" aria-label="城邑民俗村をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/seongeup.html">
             <canvas class="thumb" data-model="seongeup" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">08</span>
@@ -237,7 +240,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="mokgwana" aria-pressed="false" aria-label="済州牧官衙 観徳亭をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/mokgwana.html">
             <canvas class="thumb" data-model="mokgwana" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">09</span>
@@ -246,7 +249,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="haenyeo" aria-pressed="false" aria-label="済州の海女をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/haenyeo.html">
             <canvas class="thumb" data-model="haenyeo" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">10</span>
@@ -301,5 +304,6 @@
   <script src="../../site.js" defer></script>
   <script src="../../share.js" defer></script>
   <script src="../../menu.js" defer></script>
+  <script src="../../mylist.js" defer></script>
 </body>
 </html>

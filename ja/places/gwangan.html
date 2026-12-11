@@ -47,6 +47,7 @@
       <a href="../../hangul.html">ハングルを学ぶ</a>
       <a class="pc" href="../../postcard.html">ポストカード ✉</a>
     </nav>
+    <a class="mylist-link" href="../../mylist.html"><span aria-hidden="true">♡</span> マイリスト <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="言語">
       <a href="../../places/gwangan.html" hreflang="en" lang="en">EN</a>
       <a href="../../ja/places/gwangan.html" hreflang="ja" lang="ja" aria-current="true">日本語</a>
@@ -74,7 +75,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">チケット・ツアー →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91002" target="_blank" rel="noopener">公式情報 · VisitKorea（英語） ↗</a>
+          <button type="button" class="btn save" data-save="gwangan" aria-pressed="false" data-on="マイリストに保存しました（このブラウザ内のみ）。" data-off="マイリストから削除しました。" hidden><span aria-hidden="true">♡</span> 保存</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>このガイドを共有 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -173,7 +176,7 @@
       <p class="kicker">同じ旅で</p>
       <h2 id="near-h">釜山のほかの見どころ</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="yonggungsa" aria-pressed="false" aria-label="海東龍宮寺をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/yonggungsa.html">
             <canvas class="thumb" data-model="yonggungsa" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01</span>
@@ -182,7 +185,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="beomeosa" aria-pressed="false" aria-label="梵魚寺 一柱門をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/beomeosa.html">
             <canvas class="thumb" data-model="beomeosa" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">02</span>
@@ -191,7 +194,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="dongnae" aria-pressed="false" aria-label="東莱邑城をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/dongnae.html">
             <canvas class="thumb" data-model="dongnae" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03</span>
@@ -200,7 +203,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="busantower" aria-pressed="false" aria-label="釜山タワーをマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/busantower.html">
             <canvas class="thumb" data-model="busantower" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04</span>
@@ -209,7 +212,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="jagalchi" aria-pressed="false" aria-label="チャガルチ市場をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/jagalchi.html">
             <canvas class="thumb" data-model="jagalchi" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">05</span>
@@ -218,7 +221,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="yeongdo" aria-pressed="false" aria-label="影島大橋をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/yeongdo.html">
             <canvas class="thumb" data-model="yeongdo" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">06</span>
@@ -227,7 +230,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="gamcheon" aria-pressed="false" aria-label="甘川文化村をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/gamcheon.html">
             <canvas class="thumb" data-model="gamcheon" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">07</span>
@@ -236,7 +239,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="unmemorial" aria-pressed="false" aria-label="在韓国連記念公園をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/unmemorial.html">
             <canvas class="thumb" data-model="unmemorial" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">08</span>
@@ -245,7 +248,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="taejongdae" aria-pressed="false" aria-label="太宗台をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/taejongdae.html">
             <canvas class="thumb" data-model="taejongdae" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">09</span>
@@ -299,5 +302,6 @@
   <script src="../../site.js" defer></script>
   <script src="../../share.js" defer></script>
   <script src="../../menu.js" defer></script>
+  <script src="../../mylist.js" defer></script>
 </body>
 </html>

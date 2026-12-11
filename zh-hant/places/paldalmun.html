@@ -47,6 +47,7 @@
       <a href="../../hangul.html">學韓文字母</a>
       <a class="pc" href="../../postcard.html">明信片 ✉</a>
     </nav>
+    <a class="mylist-link" href="../../mylist.html"><span aria-hidden="true">♡</span> 我的清單 <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="語言">
       <a href="../../places/paldalmun.html" hreflang="en" lang="en">EN</a>
       <a href="../../ja/places/paldalmun.html" hreflang="ja" lang="ja">日本語</a>
@@ -74,7 +75,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">門票與行程 →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108767" target="_blank" rel="noopener">官方資訊 · VisitKorea（英文） ↗</a>
+          <button type="button" class="btn save" data-save="paldalmun" aria-pressed="false" data-on="已收藏到我的清單（只存在這個瀏覽器）。" data-off="已從我的清單移除。" hidden><span aria-hidden="true">♡</span> 收藏</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -172,7 +175,7 @@
       <p class="kicker">順道一遊</p>
       <h2 id="near-h">水原的其他景點</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="hwaseong" aria-pressed="false" aria-label="將水原華城收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/hwaseong.html">
             <canvas class="thumb" data-model="hwaseong" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01 · 世界遺產</span>
@@ -181,7 +184,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="haenggung" aria-pressed="false" aria-label="將華城行宮收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/haenggung.html">
             <canvas class="thumb" data-model="haenggung" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">02</span>
@@ -190,7 +193,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="banghwa" aria-pressed="false" aria-label="將訪花隨柳亭收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/banghwa.html">
             <canvas class="thumb" data-model="banghwa" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04 · 世界遺產</span>
@@ -245,5 +248,6 @@
   <script src="../../site.js" defer></script>
   <script src="../../share.js" defer></script>
   <script src="../../menu.js" defer></script>
+  <script src="../../mylist.js" defer></script>
 </body>
 </html>

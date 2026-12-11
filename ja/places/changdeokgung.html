@@ -47,6 +47,7 @@
       <a href="../../hangul.html">ハングルを学ぶ</a>
       <a class="pc" href="../../postcard.html">ポストカード ✉</a>
     </nav>
+    <a class="mylist-link" href="../../mylist.html"><span aria-hidden="true">♡</span> マイリスト <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="言語">
       <a href="../../places/changdeokgung.html" hreflang="en" lang="en">EN</a>
       <a href="../../ja/places/changdeokgung.html" hreflang="ja" lang="ja" aria-current="true">日本語</a>
@@ -74,7 +75,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">チケット・ツアー →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94399" target="_blank" rel="noopener">公式情報 · VisitKorea（英語） ↗</a>
+          <button type="button" class="btn save" data-save="changdeokgung" aria-pressed="false" data-on="マイリストに保存しました（このブラウザ内のみ）。" data-off="マイリストから削除しました。" hidden><span aria-hidden="true">♡</span> 保存</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>このガイドを共有 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -177,7 +180,7 @@
       <p class="kicker">同じ旅で</p>
       <h2 id="near-h">ソウルのほかの見どころ</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="gyeongbokgung" aria-pressed="false" aria-label="景福宮をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/gyeongbokgung.html">
             <canvas class="thumb" data-model="gyeongbokgung" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01</span>
@@ -186,7 +189,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="jongmyo" aria-pressed="false" aria-label="宗廟をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/jongmyo.html">
             <canvas class="thumb" data-model="jongmyo" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03 · ユネスコ</span>
@@ -195,7 +198,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="sungnyemun" aria-pressed="false" aria-label="崇礼門（南大門）をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/sungnyemun.html">
             <canvas class="thumb" data-model="sungnyemun" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04</span>
@@ -204,7 +207,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="pensive" aria-pressed="false" aria-label="金銅半跏思惟像をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/pensive.html">
             <canvas class="thumb" data-model="pensive" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">05</span>
@@ -213,7 +216,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="celadon" aria-pressed="false" aria-label="青磁透刻七宝文香炉をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/celadon.html">
             <canvas class="thumb" data-model="celadon" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">06</span>
@@ -222,7 +225,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="moonjar" aria-pressed="false" aria-label="白磁の月壺をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/moonjar.html">
             <canvas class="thumb" data-model="moonjar" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">07</span>
@@ -231,7 +234,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="hunminjeongeum" aria-pressed="false" aria-label="訓民正音 解例本をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/hunminjeongeum.html">
             <canvas class="thumb" data-model="hunminjeongeum" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">08</span>
@@ -240,7 +243,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="inwang" aria-pressed="false" aria-label="仁王霽色図をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/inwang.html">
             <canvas class="thumb" data-model="inwang" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">09</span>
@@ -249,7 +252,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="ssireum" aria-pressed="false" aria-label="シルム（韓国相撲）をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/ssireum.html">
             <canvas class="thumb" data-model="ssireum" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">10</span>
@@ -305,5 +308,6 @@
   <script src="../../site.js" defer></script>
   <script src="../../share.js" defer></script>
   <script src="../../menu.js" defer></script>
+  <script src="../../mylist.js" defer></script>
 </body>
 </html>

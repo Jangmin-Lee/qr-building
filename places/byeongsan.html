@@ -48,6 +48,7 @@
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
+    <a class="mylist-link" href="../mylist.html"><span aria-hidden="true">♡</span> My list <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="Language">
       <a href="../places/byeongsan.html" hreflang="en" lang="en" aria-current="true">EN</a>
       <a href="../ja/places/byeongsan.html" hreflang="ja" lang="ja">日本語</a>
@@ -75,7 +76,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=107434" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
+          <button type="button" class="btn save" data-save="byeongsan" aria-pressed="false" data-on="Saved to My list, in this browser only." data-off="Removed from My list." hidden><span aria-hidden="true">♡</span> Save</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -173,7 +176,7 @@
       <p class="kicker">Same trip</p>
       <h2 id="near-h">More to see in Andong</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="hahoe" aria-pressed="false" aria-label="Save Andong Hahoe Village to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/hahoe.html">
             <canvas class="thumb" data-model="hahoe" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01 · UNESCO</span>
@@ -182,7 +185,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="dosan" aria-pressed="false" aria-label="Save Dosan Seowon to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/dosan.html">
             <canvas class="thumb" data-model="dosan" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03 · UNESCO</span>
@@ -191,7 +194,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="bongjeongsa" aria-pressed="false" aria-label="Save Bongjeongsa Temple to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/bongjeongsa.html">
             <canvas class="thumb" data-model="bongjeongsa" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04 · UNESCO</span>
@@ -246,5 +249,6 @@
   <script src="../site.js" defer></script>
   <script src="../share.js" defer></script>
   <script src="../menu.js" defer></script>
+  <script src="../mylist.js" defer></script>
 </body>
 </html>

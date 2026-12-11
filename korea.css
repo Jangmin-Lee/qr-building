@@ -283,3 +283,13 @@ html[lang="th"] .hero h1 { line-height: 1.25; }
 .foot .newsletter[data-state="sent"] .nl-status { color: var(--green); }
 .foot .newsletter[data-state="error"] .nl-status, .foot .newsletter[data-state="invalid"] .nl-status { color: #ff8a7a; }
 .foot .news .disclose { margin: 12px 0 0; font: 500 12px/1.5 var(--mono); color: var(--dim); }
+
+/* My list link and save toggles (mylist.js) */
+.mylist-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.mylist-link:hover { border-color: var(--red); }
+.mylist-link .count { min-width: 20px; padding: 3px 6px; border-radius: 999px; background: var(--red); color: #fff; text-align: center; font-size: 11px; letter-spacing: 0; }
+.has-save { position: relative; }
+.save-mini { position: absolute; top: 6px; left: 6px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: rgba(5, 6, 10, 0.78); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.save-mini:hover { border-color: var(--red); }
+.save-mini[aria-pressed="true"] { color: #ff7a6e; border-color: var(--red); }
+@media (max-width: 899px) { .mylist-link { padding: 0 10px; } }

@@ -48,6 +48,7 @@
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
+    <a class="mylist-link" href="../mylist.html"><span aria-hidden="true">♡</span> My list <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="Language">
       <a href="../places/beomeosa.html" hreflang="en" lang="en" aria-current="true">EN</a>
       <a href="../ja/places/beomeosa.html" hreflang="ja" lang="ja">日本語</a>
@@ -75,7 +76,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111223" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
+          <button type="button" class="btn save" data-save="beomeosa" aria-pressed="false" data-on="Saved to My list, in this browser only." data-off="Removed from My list." hidden><span aria-hidden="true">♡</span> Save</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -178,7 +181,7 @@
       <p class="kicker">Same trip</p>
       <h2 id="near-h">More to see in Busan</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="yonggungsa" aria-pressed="false" aria-label="Save Haedong Yonggungsa Temple to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/yonggungsa.html">
             <canvas class="thumb" data-model="yonggungsa" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01</span>
@@ -187,7 +190,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="dongnae" aria-pressed="false" aria-label="Save Dongnae Eupseong Fortress to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/dongnae.html">
             <canvas class="thumb" data-model="dongnae" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03</span>
@@ -196,7 +199,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="busantower" aria-pressed="false" aria-label="Save Busan Tower to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/busantower.html">
             <canvas class="thumb" data-model="busantower" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04</span>
@@ -205,7 +208,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="jagalchi" aria-pressed="false" aria-label="Save Jagalchi Market to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/jagalchi.html">
             <canvas class="thumb" data-model="jagalchi" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">05</span>
@@ -214,7 +217,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="yeongdo" aria-pressed="false" aria-label="Save Yeongdo Bridge to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/yeongdo.html">
             <canvas class="thumb" data-model="yeongdo" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">06</span>
@@ -223,7 +226,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="gamcheon" aria-pressed="false" aria-label="Save Gamcheon Culture Village to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/gamcheon.html">
             <canvas class="thumb" data-model="gamcheon" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">07</span>
@@ -232,7 +235,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="unmemorial" aria-pressed="false" aria-label="Save UN Memorial Cemetery in Korea to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/unmemorial.html">
             <canvas class="thumb" data-model="unmemorial" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">08</span>
@@ -241,7 +244,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="taejongdae" aria-pressed="false" aria-label="Save Taejongdae to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/taejongdae.html">
             <canvas class="thumb" data-model="taejongdae" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">09</span>
@@ -250,7 +253,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="gwangan" aria-pressed="false" aria-label="Save Gwangan Bridge to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/gwangan.html">
             <canvas class="thumb" data-model="gwangan" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">10</span>
@@ -307,5 +310,6 @@
   <script src="../site.js" defer></script>
   <script src="../share.js" defer></script>
   <script src="../menu.js" defer></script>
+  <script src="../mylist.js" defer></script>
 </body>
 </html>

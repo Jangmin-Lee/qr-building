@@ -13,7 +13,8 @@ or if a name breaks the naming rule.
 
 - `snake_case`, `object_action`: the thing first, then what happened.
   `snake_case`, `대상_동작` 순서: 무엇을 → 어떻게.
-- Allowed actions / 허용 동작: `click`, `copy`, `share`, `submit`, `download`, `open`, `view`, `switch`.
+- Allowed actions / 허용 동작: `click`, `copy`, `share`, `submit`, `download`, `open`, `view`, `switch`,
+  `save`, `unsave`, `import` (My list / 내 리스트).
 - Never put personal data in an event (the newsletter event carries only the outcome, never the address).
   이벤트에 개인정보를 넣지 않습니다(뉴스레터 이벤트는 결과만 보내고 이메일 주소는 보내지 않음).
 
@@ -22,7 +23,7 @@ or if a name breaks the naming rule.
 - `data-track="<event>"` on a link or button: `site.js` (guide pages) and `korea.js` (home) push
   `{ event, page }` / `{ event, key, lang }` on click.
   링크·버튼의 `data-track`: 클릭 시 `site.js`(가이드 페이지), `korea.js`(홈)가 푸시합니다.
-- Direct pushes / 직접 푸시: `track('<event>', {...})` in `korea.js`, `postcard.js`, `hangul.js`, `share.js`,
+- Direct pushes / 직접 푸시: `track('<event>', {...})` in `korea.js`, `postcard.js`, `hangul.js`, `share.js`, `mylist.js`,
   and `{ event: '<event>' }` in `site.js`, `newsletter.js`.
 
 ## Events / 이벤트
@@ -52,6 +53,21 @@ or if a name breaks the naming rule.
 | `print_click` | postcard.html | Print upsell placeholder / 인쇄 상품 자리표시자 | product, key |
 | `hangul_card_share` | hangul.html | "I can read …" card shared / 한글 카드 공유 | key |
 | `hangul_link_copy` | hangul.html | Challenge link copied / 도전 링크 복사 | key |
+| `place_save` | guide pages, korea.html (mylist.js) | ♡ Save on a place hero or place card / 장소 저장 | key, n (list size after), page |
+| `place_unsave` | guide pages, korea.html, mylist.html (mylist.js) | ♡ toggled off, or Remove on My list / 저장 취소·리스트에서 삭제 | key, n, page |
+| `list_view` | mylist.html | My list opened / 내 리스트 열람 | n (saved places), shared (places in a `#list=` link, 0 if none), page |
+| `list_share` | mylist.html | QR dialog opened, link copied, or Web Share finished / QR 열기·링크 복사·웹 공유 완료 | channel (`qr`/`copy`/`native`), n, page |
+| `list_import` | mylist.html | "Add these N places" accepted from a shared link / 공유 링크의 장소 추가 | n (places added), page |
+
+## Conversion / 전환
+
+A session converts if it sends at least one of: `affiliate_click`, `place_save`, `list_share`, `list_import`,
+`page_share`, `postcard_download`, `postcard_share`, `text_copy`. Rate = converting sessions / sessions (needs the
+analytics tool's session id; nothing here identifies a person). My list lives in `localStorage` key `mylist` only;
+no event carries the list itself.
+
+전환 세션: 위 이벤트 중 하나라도 보낸 세션. 전환율 = 전환 세션 / 전체 세션. 내 리스트는 브라우저 `localStorage`의
+`mylist` 키에만 저장되며, 리스트 내용 자체를 보내는 이벤트는 없습니다.
 
 ## Share links and UTM / 공유 링크와 UTM
 
@@ -65,7 +81,8 @@ own query (`?n=`, `?read=`, `?lang=`) and `#hash`, removes any incoming `utm_*`,
 | Channel / 채널 | Used by / 사용처 |
 | --- | --- |
 | native | Web Share sheet (mobile) on guide pages, korea.html, postcard.html, hangul.html |
-| copy | Copy-link fallbacks and copy buttons on the same pages |
+| copy | Copy-link fallbacks and copy buttons on the same pages, mylist.html "Copy link" |
+| qr | mylist.html "Send to my phone" QR code (the link carries `#list=key,key`) |
 
 The kiosk QR codes use `utm_source=kiosk&utm_medium=qr` (kiosk.js), unchanged.
 키오스크 QR은 기존대로 `utm_source=kiosk&utm_medium=qr`(kiosk.js)입니다.

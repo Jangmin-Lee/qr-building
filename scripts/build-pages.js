@@ -292,7 +292,8 @@ function topbar(L, active, rel) {
       <a href="${root(L)}heritage.html">${esc(t(L, 'map3d'))}</a>
       <a href="${root(L)}hangul.html">${esc(t(L, 'learn_hangul'))}</a>
       <a class="pc" href="${root(L)}postcard.html">${esc(t(L, 'postcard'))}</a>
-    </nav>${rel ? `
+    </nav>
+    <a class="mylist-link" href="${root(L)}mylist.html"${active === 'mylist' ? ' aria-current="page"' : ''}><span aria-hidden="true">♡</span> ${esc(t(L, 'my_list'))} <span class="count" data-list-count hidden></span></a>${rel ? `
     <nav class="langs" aria-label="${esc(t(L, 'language'))}">
       ${LOCALES.map((l) => `<a href="${root(L)}${l.dir}${rel}" hreflang="${l.hreflang}" lang="${l.hreflang}"${l === L ? ' aria-current="true"' : ''}>${esc(l.label)}</a>`).join('\n      ')}
     </nav>` : ''}
@@ -349,9 +350,11 @@ function newsletterBlock(prefix = '../') {
     </section>`;
 }
 
+// place cards get a ♡ save toggle (mylist.js); it sits beside the link because a button cannot live inside <a>
+const saveMini = (L, it) => `<button type="button" class="save-mini" data-save="${it.key}" aria-pressed="false" aria-label="${esc(t(L, 'save_aria', { name: P(L, it).name }))}" hidden><span aria-hidden="true">♡</span></button>`;
 function card(L, it, i, withDesc, extra = '', href = `../places/${it.key}.html`) {
   const p = P(L, it);
-  return `<li class="card">
+  return `<li class="card">${ITEMS.includes(it) ? saveMini(L, it) : ''}
           <a href="${href}">
             <canvas class="thumb" data-model="${it.key}" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">${String(i + 1).padStart(2, '0')}${it.unesco ? ` · ${esc(t(L, 'unesco'))}` : ''}</span>
@@ -385,6 +388,7 @@ function footer(L) {
   <script src="${root(L)}site.js" defer></script>
   <script src="${root(L)}share.js" defer></script>
   <script src="${root(L)}menu.js" defer></script>
+  <script src="${root(L)}mylist.js" defer></script>
 </body>
 </html>
 `;
@@ -468,7 +472,9 @@ function placePage(it, L = EN) {
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">${esc(t(L, kind === 'object' ? 'cta_museum_tours' : 'cta_tours'))} →</a>
           <a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(t(L, 'official'))} ↗</a>
+          <button type="button" class="btn save" data-save="${it.key}" aria-pressed="false" data-on="${esc(t(L, 'saved_note'))}" data-off="${esc(t(L, 'unsaved_note'))}" hidden><span aria-hidden="true">♡</span> ${esc(t(L, 'save'))}</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         ${shareBar(t(L, 'share_guide'))}
       </div>
     </section>
@@ -683,7 +689,8 @@ function homeSections() {
           <span class="cbody">${tr('em', 'season_now', null, ' class="nowtag"')}<b data-sn="${s.key}">${esc(s.banner.en[0])}</b>
           <small class="when" data-months="${s.months.join(',')}">${esc(monthSpan(s))}</small>
           <span class="cline" data-sl="${s.key}">${esc(s.banner.en[1])}</span></span></a></li>`;
-  const placeCard = (it) => `<li><a class="card" href="places/${it.key}.html" data-guide="places/${it.key}.html" style="--c:${COLOR[it.region]}" data-track="place_guide_click" data-key="${it.key}">
+  // shortcut: the home save button's aria-label stays English when korea.js switches language; translate it if ?lang= traffic on the home matters
+  const placeCard = (it) => `<li class="has-save">${saveMini(EN, it)}<a class="card" href="places/${it.key}.html" data-guide="places/${it.key}.html" style="--c:${COLOR[it.region]}" data-track="place_guide_click" data-key="${it.key}">
           ${homeImg(`og/${it.key}.jpg`, it.nameEn)}
           <span class="cbody"><span class="kick"><span data-rn="${it.region}">${esc(regionOf(it).nameEn)}</span>${it.unesco ? ` · ${tr('span', 'unesco')}` : ''}</span>
           <b data-in="${it.key}">${esc(it.nameEn)}</b> <span class="ko" lang="ko">${it.nameKo}</span>${quickFacts(it) ? `
@@ -1291,6 +1298,70 @@ function pressPage() {
   </main>
 ${footer(EN)}`;
 }
+// mylist.html: the visitor's saved places (mylist.js). Every place is in the HTML, hidden; the script shows the saved
+// ones in the saved order, grouped by region with that region's booking placeholders and food guide. noindex, not in the sitemap.
+function myListPage() {
+  const facts = (it) => ['hours', 'closed', 'admission'].filter((f) => CONTENT[it.key][f] != null).map((f) => `<div><dt>${esc(t(EN, `f_${f}`))}${doubted(CONTENT[it.key], f) ? ` <span class="verify">${esc(t(EN, 'verify'))}</span>` : ''}</dt><dd>${esc(CONTENT[it.key][f])}</dd></div>`).join('');
+  const item = (it) => {
+    const taxiKo = TAXI[it.key] ? TAXI[it.key][0] : it.nameKo, name = P(EN, it).name;
+    return `<li class="ml-item" data-item="${it.key}" hidden>
+          <img src="og/${it.key}.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="">
+          <div class="ml-body">
+            <h3><a href="places/${it.key}.html">${esc(name)}</a> <span class="ko" lang="ko">${esc(it.nameKo)}</span></h3>
+            <dl class="ml-facts">${facts(it)}</dl>
+            <p class="ml-taxi"><span lang="ko">${esc(taxiKo)}</span> <button type="button" class="btn" data-copy="${esc(taxiKo)}">Copy Korean name</button></p>
+            <p class="ml-ctrl">
+              <button type="button" class="btn" data-move="-1" aria-label="Move ${esc(name)} up">↑</button>
+              <button type="button" class="btn" data-move="1" aria-label="Move ${esc(name)} down">↓</button>
+              <button type="button" class="btn" data-remove aria-label="Remove ${esc(name)}">Remove</button>
+            </p>
+          </div>
+        </li>`;
+  };
+  const food = (r) => (FOOD_REGIONS[r.key] ? `
+      <p><a class="more" href="food/${r.key}.html" data-track="food_guide_click">What to eat in ${esc(r.nameEn)}: ${dishesIn(r.key).length} local dishes →</a></p>` : '');
+  const html = `${head(EN, { rel: 'mylist.html', title: `My Korea list | ${BRAND}`, desc: 'The places you saved, kept in this browser only.', image: `${SITE}/og/page-places.jpg`, has: [EN] })}
+  ${topbar(EN, 'mylist', null)}
+  <main id="main" class="mylist">
+    <section class="hubhead">
+      <p class="kicker">Saved on this device</p>
+      <h1 tabindex="-1">My Korea list</h1>
+      <p class="sr" role="status" data-ml-status></p>
+      <p class="lede">The places you saved with ♡, with the facts you need on the day. The list lives in this browser only: there is no account and nothing is sent anywhere. To take it to your phone, use the QR code or a link; the link itself carries the list.</p>
+    </section>
+    <section class="ml-import" aria-labelledby="ml-import-h" hidden>
+      <h2 id="ml-import-h" tabindex="-1">Someone shared <span data-import-n></span> with you</h2>
+      <p data-import-names></p>
+      <p class="cta"><button type="button" class="btn primary" data-import-add>Add these places to my list</button> <button type="button" class="btn" data-import-no>No thanks</button></p>
+    </section>
+    <p class="ml-empty">Nothing saved yet. Tap ♡ on any place to keep it here. <a class="more" href="places/">Browse all ${ITEMS.length} places →</a></p>
+    <noscript><p>My list needs JavaScript: it is stored in your browser.</p></noscript>
+    <section class="ml-send" aria-label="Send my list" hidden>
+      <p class="cta"><button type="button" class="btn primary" data-send-qr>Send to my phone (QR)</button> <button type="button" class="btn" data-send-link>Copy link</button></p>
+      <p class="share-status" role="status" data-send-status></p>
+    </section>
+    ${REGIONS.map((r) => `
+    <section class="nearby ml-region" data-region="${r.key}" style="--c:${COLOR[r.key]}" aria-labelledby="ml-${r.key}" hidden>
+      <p class="kicker" lang="ko">${r.nameKo}</p>
+      <h2 id="ml-${r.key}"><a href="regions/${r.key}.html">${esc(r.nameEn)} →</a></h2>
+      <ol class="ml-items">
+        ${itemsIn(r.key).map(item).join('\n        ')}
+      </ol>${food(r)}
+${bookBlock(EN, { name: r.nameEn, near: r.nameEn, region: r.nameEn }, BOOK_BY_REGION[r.key], `mylist:${r.key}`).replace(/book-h/g, `book-h-${r.key}`)}
+    </section>`).join('')}
+    <dialog class="ml-qr" aria-labelledby="ml-qr-h">
+      <h2 id="ml-qr-h">Send to my phone</h2>
+      <p>Scan with your phone camera to open this list there. The list is inside the link: nothing is uploaded.</p>
+      <div class="qr" data-qr></div>
+      <p class="ml-url"><code data-qr-url></code></p>
+      <p class="cta"><button type="button" class="btn" data-send-native hidden>Share…</button> <button type="button" class="btn" data-send-link>Copy link</button> <button type="button" class="btn primary" data-qr-close>Close</button></p>
+      <p class="share-status" role="status" data-send-status></p>
+    </dialog>
+  </main>
+  <script src="vendor/qrcode.js" defer></script>
+${footer(EN)}`;
+  return atRoot(html).replace('<meta name="description"', '<meta name="robots" content="noindex">\n  <meta name="description"');
+}
 // press.html lives at the root, the shared parts link one level up
 const atRoot = (html) => html.replace(/(href|src)="\.\.\//g, '$1="');
 
@@ -1634,6 +1705,23 @@ for (const [L, rel, html] of out) {
   fs.writeFileSync(f, html);
 }
 fs.writeFileSync(path.join(ROOT, 'index.html'), rootPage());
+fs.writeFileSync(path.join(ROOT, 'mylist.html'), myListPage());
+// save loop: every place hero and place card has a save toggle, dish cards none; mylist.html lists every place under
+// its region with booking cards and the food guide where one exists; its share-hash parser keeps known keys only
+{
+  const gb = ITEMS.find((x) => x.key === 'gyeongbokgung'), ml = myListPage();
+  for (const L of LOCALES) assert(placePage(gb, L).includes('class="btn save" data-save="gyeongbokgung"') && placePage(gb, L).includes(`href="${root(L)}mylist.html"`), `${L.code}: place hero save button / My list link`);
+  assert.strictEqual((regionPage(REGIONS[0]).match(/class="save-mini"/g) || []).length, itemsIn(REGIONS[0].key).length, 'region page: one save button per place card');
+  assert(!foodPage(FOOD_RS[0]).includes('class="save-mini"'), 'dish cards must not get a save button');
+  assert(ITEMS.every((it) => ml.includes(`data-item="${it.key}"`)) && REGIONS.every((r) => ml.includes(`data-region="${r.key}"`) && ml.includes(`data-slot="mylist:${r.key}:`)), 'mylist.html: every place / region / booking card');
+  assert(FOOD_RS.every((r) => ml.includes(`href="food/${r.key}.html"`)) && ml.includes('<meta name="robots" content="noindex">') && !sitemap.includes('mylist.html'), 'mylist.html: food links, noindex, out of the sitemap');
+  assert(!/(href|src)="\.\.\//.test(ml) && !/id="book-h"/.test(ml), 'mylist.html: root-relative paths, unique ids');
+  const { parseList } = require('../mylist.js'), known = new Set(['bulguksa', 'hallasan', 'gamcheon']);
+  assert.deepStrictEqual(parseList('#list=bulguksa,nope,hallasan,bulguksa', known), ['bulguksa', 'hallasan']);
+  assert.deepStrictEqual(parseList('#list=%3Cscript%3E,gamcheon', known), ['gamcheon']);
+  assert.deepStrictEqual(parseList('#guide-h', known), []);
+  assert.deepStrictEqual(parseList('', known), []);
+}
 const locs = [...STATIC_LOCS, 'places/', ...SEASON_RELS, ...EN_ONLY_RELS, ...RELS, 'partners/kiosk.html', 'press.html'];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *
@@ -1747,7 +1835,7 @@ const USED_EVENTS = new Map();
 for (const f of EVENT_FILES) for (const m of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/data-track="([^"$]+)"|\btrack\('([^']+)'|\bevent: '([^']+)'/g)) USED_EVENTS.set(m[1] || m[2] || m[3], f);
 assert(USED_EVENTS.size >= 20, `analytics: only ${USED_EVENTS.size} events found, scanner broken?`);
 for (const [e, f] of USED_EVENTS) {
-  assert(/^[a-z]+(_[a-z]+)*_(click|copy|share|submit|download|open|view|switch)$/.test(e), `${f}: event "${e}" is not snake_case object_action`);
+  assert(/^[a-z]+(_[a-z]+)*_(click|copy|share|submit|download|open|view|switch|save|unsave|import)$/.test(e), `${f}: event "${e}" is not snake_case object_action`);
   assert(DOC_EVENTS.has(e), `${f}: event "${e}" is not documented in docs/analytics-events.md`);
 }
 assert.deepStrictEqual([...DOC_EVENTS].filter((e) => !USED_EVENTS.has(e)), [], 'docs/analytics-events.md lists events no code sends');

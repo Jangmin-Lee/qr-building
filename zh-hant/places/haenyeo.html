@@ -47,6 +47,7 @@
       <a href="../../hangul.html">學韓文字母</a>
       <a class="pc" href="../../postcard.html">明信片 ✉</a>
     </nav>
+    <a class="mylist-link" href="../../mylist.html"><span aria-hidden="true">♡</span> 我的清單 <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="語言">
       <a href="../../places/haenyeo.html" hreflang="en" lang="en">EN</a>
       <a href="../../ja/places/haenyeo.html" hreflang="ja" lang="ja">日本語</a>
@@ -74,7 +75,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">門票與行程 →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=103315" target="_blank" rel="noopener">官方資訊 · VisitKorea（英文） ↗</a>
+          <button type="button" class="btn save" data-save="haenyeo" aria-pressed="false" data-on="已收藏到我的清單（只存在這個瀏覽器）。" data-off="已從我的清單移除。" hidden><span aria-hidden="true">♡</span> 收藏</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -174,7 +177,7 @@
       <p class="kicker">順道一遊</p>
       <h2 id="near-h">濟州的其他景點</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="hallasan" aria-pressed="false" aria-label="將漢拏山收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/hallasan.html">
             <canvas class="thumb" data-model="hallasan" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01 · 世界遺產</span>
@@ -183,7 +186,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="seongsan" aria-pressed="false" aria-label="將城山日出峰收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/seongsan.html">
             <canvas class="thumb" data-model="seongsan" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">02 · 世界遺產</span>
@@ -192,7 +195,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="manjanggul" aria-pressed="false" aria-label="將萬丈窟收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/manjanggul.html">
             <canvas class="thumb" data-model="manjanggul" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03 · 世界遺產</span>
@@ -201,7 +204,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="jusangjeolli" aria-pressed="false" aria-label="將大浦柱狀節理帶收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/jusangjeolli.html">
             <canvas class="thumb" data-model="jusangjeolli" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04</span>
@@ -210,7 +213,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="jeongbang" aria-pressed="false" aria-label="將正房瀑布收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/jeongbang.html">
             <canvas class="thumb" data-model="jeongbang" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">05</span>
@@ -219,7 +222,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="yongduam" aria-pressed="false" aria-label="將龍頭岩收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/yongduam.html">
             <canvas class="thumb" data-model="yongduam" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">06</span>
@@ -228,7 +231,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="dolhareubang" aria-pressed="false" aria-label="將石頭爺爺（Dol Hareubang）收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/dolhareubang.html">
             <canvas class="thumb" data-model="dolhareubang" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">07</span>
@@ -237,7 +240,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="seongeup" aria-pressed="false" aria-label="將城邑民俗村收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/seongeup.html">
             <canvas class="thumb" data-model="seongeup" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">08</span>
@@ -246,7 +249,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="mokgwana" aria-pressed="false" aria-label="將濟州牧官衙 觀德亭收藏到我的清單" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/mokgwana.html">
             <canvas class="thumb" data-model="mokgwana" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">09</span>
@@ -302,5 +305,6 @@
   <script src="../../site.js" defer></script>
   <script src="../../share.js" defer></script>
   <script src="../../menu.js" defer></script>
+  <script src="../../mylist.js" defer></script>
 </body>
 </html>

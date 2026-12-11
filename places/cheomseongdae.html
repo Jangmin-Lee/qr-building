@@ -48,6 +48,7 @@
       <a href="../hangul.html">Learn Hangul</a>
       <a class="pc" href="../postcard.html">Postcard ✉</a>
     </nav>
+    <a class="mylist-link" href="../mylist.html"><span aria-hidden="true">♡</span> My list <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="Language">
       <a href="../places/cheomseongdae.html" hreflang="en" lang="en" aria-current="true">EN</a>
       <a href="../ja/places/cheomseongdae.html" hreflang="ja" lang="ja">日本語</a>
@@ -75,7 +76,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94442" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
+          <button type="button" class="btn save" data-save="cheomseongdae" aria-pressed="false" data-on="Saved to My list, in this browser only." data-off="Removed from My list." hidden><span aria-hidden="true">♡</span> Save</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -202,7 +205,7 @@
       <p class="kicker">Same trip</p>
       <h2 id="near-h">More to see in Gyeongju</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="bulguksa" aria-pressed="false" aria-label="Save Dabotap Pagoda, Bulguksa Temple to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/bulguksa.html">
             <canvas class="thumb" data-model="bulguksa" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01 · UNESCO</span>
@@ -211,7 +214,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="seokguram" aria-pressed="false" aria-label="Save Seokguram Grotto to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/seokguram.html">
             <canvas class="thumb" data-model="seokguram" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">02 · UNESCO</span>
@@ -220,7 +223,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="daereungwon" aria-pressed="false" aria-label="Save Daereungwon Tomb Complex to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/daereungwon.html">
             <canvas class="thumb" data-model="daereungwon" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04 · UNESCO</span>
@@ -229,7 +232,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="wolji" aria-pressed="false" aria-label="Save Donggung Palace and Wolji Pond to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/wolji.html">
             <canvas class="thumb" data-model="wolji" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">05 · UNESCO</span>
@@ -238,7 +241,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="bunhwangsa" aria-pressed="false" aria-label="Save Stone Brick Pagoda, Bunhwangsa Temple to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/bunhwangsa.html">
             <canvas class="thumb" data-model="bunhwangsa" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">06 · UNESCO</span>
@@ -247,7 +250,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="crown" aria-pressed="false" aria-label="Save Gold Crown of Silla to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/crown.html">
             <canvas class="thumb" data-model="crown" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">07</span>
@@ -256,7 +259,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="bell" aria-pressed="false" aria-label="Save Sacred Bell of King Seongdeok to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/bell.html">
             <canvas class="thumb" data-model="bell" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">08</span>
@@ -265,7 +268,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="woljeonggyo" aria-pressed="false" aria-label="Save Woljeonggyo Bridge to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/woljeonggyo.html">
             <canvas class="thumb" data-model="woljeonggyo" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">09</span>
@@ -274,7 +277,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="yangdong" aria-pressed="false" aria-label="Save Gyeongju Yangdong Village to My list" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/yangdong.html">
             <canvas class="thumb" data-model="yangdong" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">10 · UNESCO</span>
@@ -331,5 +334,6 @@
   <script src="../site.js" defer></script>
   <script src="../share.js" defer></script>
   <script src="../menu.js" defer></script>
+  <script src="../mylist.js" defer></script>
 </body>
 </html>

@@ -47,6 +47,7 @@
       <a href="../../hangul.html">เรียนอักษรฮันกึล</a>
       <a class="pc" href="../../postcard.html">โปสการ์ด ✉</a>
     </nav>
+    <a class="mylist-link" href="../../mylist.html"><span aria-hidden="true">♡</span> รายการของฉัน <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="ภาษา">
       <a href="../../places/haenggung.html" hreflang="en" lang="en">EN</a>
       <a href="../../ja/places/haenggung.html" hreflang="ja" lang="ja">日本語</a>
@@ -74,7 +75,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=109307" target="_blank" rel="noopener">ข้อมูลทางการ · VisitKorea (ภาษาอังกฤษ) ↗</a>
+          <button type="button" class="btn save" data-save="haenggung" aria-pressed="false" data-on="บันทึกลงในรายการของฉันแล้ว (เก็บไว้ในเบราว์เซอร์นี้เท่านั้น)" data-off="นำออกจากรายการของฉันแล้ว" hidden><span aria-hidden="true">♡</span> บันทึก</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -174,7 +177,7 @@
       <p class="kicker">ทริปเดียวกัน</p>
       <h2 id="near-h">ที่เที่ยวอื่นในซูวอน</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="hwaseong" aria-pressed="false" aria-label="บันทึก ป้อมฮวาซอง ซูวอน ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/hwaseong.html">
             <canvas class="thumb" data-model="hwaseong" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01 · ยูเนสโก</span>
@@ -183,7 +186,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="paldalmun" aria-pressed="false" aria-label="บันทึก ประตูพัลดัลมุน ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/paldalmun.html">
             <canvas class="thumb" data-model="paldalmun" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03 · ยูเนสโก</span>
@@ -192,7 +195,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="banghwa" aria-pressed="false" aria-label="บันทึก ศาลาพังฮวาซูรยูจ็อง ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/banghwa.html">
             <canvas class="thumb" data-model="banghwa" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04 · ยูเนสโก</span>
@@ -247,5 +250,6 @@
   <script src="../../site.js" defer></script>
   <script src="../../share.js" defer></script>
   <script src="../../menu.js" defer></script>
+  <script src="../../mylist.js" defer></script>
 </body>
 </html>

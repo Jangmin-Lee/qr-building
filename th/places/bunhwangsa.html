@@ -47,6 +47,7 @@
       <a href="../../hangul.html">เรียนอักษรฮันกึล</a>
       <a class="pc" href="../../postcard.html">โปสการ์ด ✉</a>
     </nav>
+    <a class="mylist-link" href="../../mylist.html"><span aria-hidden="true">♡</span> รายการของฉัน <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="ภาษา">
       <a href="../../places/bunhwangsa.html" hreflang="en" lang="en">EN</a>
       <a href="../../ja/places/bunhwangsa.html" hreflang="ja" lang="ja">日本語</a>
@@ -74,7 +75,9 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87449" target="_blank" rel="noopener">ข้อมูลทางการ · VisitKorea (ภาษาอังกฤษ) ↗</a>
+          <button type="button" class="btn save" data-save="bunhwangsa" aria-pressed="false" data-on="บันทึกลงในรายการของฉันแล้ว (เก็บไว้ในเบราว์เซอร์นี้เท่านั้น)" data-off="นำออกจากรายการของฉันแล้ว" hidden><span aria-hidden="true">♡</span> บันทึก</button>
         </div>
+        <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
@@ -174,7 +177,7 @@
       <p class="kicker">ทริปเดียวกัน</p>
       <h2 id="near-h">ที่เที่ยวอื่นในคย็องจู</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="bulguksa" aria-pressed="false" aria-label="บันทึก เจดีย์ทาโบทับ วัดพุลกุกซา ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/bulguksa.html">
             <canvas class="thumb" data-model="bulguksa" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01 · ยูเนสโก</span>
@@ -183,7 +186,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="seokguram" aria-pressed="false" aria-label="บันทึก ถ้ำซ็อกกุรัม ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/seokguram.html">
             <canvas class="thumb" data-model="seokguram" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">02 · ยูเนสโก</span>
@@ -192,7 +195,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="cheomseongdae" aria-pressed="false" aria-label="บันทึก หอดูดาวช็อมซ็องแด ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/cheomseongdae.html">
             <canvas class="thumb" data-model="cheomseongdae" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03</span>
@@ -201,7 +204,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="daereungwon" aria-pressed="false" aria-label="บันทึก สุสานหลวงแทรึงวอน ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/daereungwon.html">
             <canvas class="thumb" data-model="daereungwon" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04 · ยูเนสโก</span>
@@ -210,7 +213,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="wolji" aria-pressed="false" aria-label="บันทึก พระราชวังทงกุงและสระว็อลจี ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/wolji.html">
             <canvas class="thumb" data-model="wolji" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">05 · ยูเนสโก</span>
@@ -219,7 +222,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="crown" aria-pressed="false" aria-label="บันทึก มงกุฎทองคำชิลลา ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/crown.html">
             <canvas class="thumb" data-model="crown" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">07</span>
@@ -228,7 +231,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="bell" aria-pressed="false" aria-label="บันทึก ระฆังศักดิ์สิทธิ์ของพระเจ้าซ็องด็อก ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/bell.html">
             <canvas class="thumb" data-model="bell" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">08</span>
@@ -237,7 +240,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="woljeonggyo" aria-pressed="false" aria-label="บันทึก สะพานว็อลจ็องกโย ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/woljeonggyo.html">
             <canvas class="thumb" data-model="woljeonggyo" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">09</span>
@@ -246,7 +249,7 @@
             
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="yangdong" aria-pressed="false" aria-label="บันทึก หมู่บ้านยังดง คย็องจู ลงในรายการของฉัน" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/yangdong.html">
             <canvas class="thumb" data-model="yangdong" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">10 · ยูเนสโก</span>
@@ -302,5 +305,6 @@
   <script src="../../site.js" defer></script>
   <script src="../../share.js" defer></script>
   <script src="../../menu.js" defer></script>
+  <script src="../../mylist.js" defer></script>
 </body>
 </html>
