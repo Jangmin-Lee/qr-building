@@ -37,9 +37,9 @@
   // line. Once per tab. Events: share_landing_view / _click / _dismiss.
   // shortcut: English only (the three landing pages are English-only today); translate if they get locales
   const WELCOME = {
-    'mylist.html': ['A friend sent you their Korea list. Korea in ASCII is a free travel guide to Korea: no account, and your list stays on this device.', '', '[data-import-add]'],
-    'postcard.html': ['A friend made this postcard of their name in Korean with Korea in ASCII, a free travel guide to Korea. Yours takes a minute, no sign-up.', 'Make your own postcard', '#make', '#shared'],
-    // the Hangul page keeps its own "A friend can read 경복궁. Can you?" challenge line, so this one only says what the site is
+    'mylist.html': ['Someone shared a Korea list with you. Korea in ASCII is a free travel guide to Korea: no account, and your list stays on this device.', '', '[data-import-add]'],
+    'postcard.html': ['Someone made this postcard in Korean with Korea in ASCII, a free travel guide to Korea. Yours takes a minute, no sign-up.', 'Make your own postcard', '#make', '#shared'],
+    // the Hangul page keeps its own "Someone who shared this can read 경복궁. Can you?" challenge line, so this one only says what the site is
     'hangul.html': ['New here? Korea in ASCII is a free travel guide to Korea. Four short lessons and you can read Korean signs.', 'Start lesson 1', '#lesson-1'],
   };
   document.addEventListener('DOMContentLoaded', () => {

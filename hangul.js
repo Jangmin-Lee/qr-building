@@ -457,7 +457,7 @@
   const invite = new URLSearchParams(location.search).get('read');
   if (invite && Object.hasOwn(H.READ, invite)) {
     const el = $('invite');
-    el.innerHTML = `A friend can read <b lang="ko">${ITEMS[invite].nameKo}</b>. Can you? Four short lessons and you will. <a href="#lesson-1">Start →</a>`;
+    el.innerHTML = `Someone who shared this can read <b lang="ko">${ITEMS[invite].nameKo}</b>. Can you? Four short lessons and you will. <a href="#lesson-1">Start →</a>`;
     el.hidden = false;
   }
   renderChip();
