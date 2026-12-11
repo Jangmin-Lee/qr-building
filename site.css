@@ -402,3 +402,34 @@ h2 a:hover { text-decoration: underline; }
 .palette code { font-size: 12.5px; color: var(--muted); }
 .prules { max-width: 70ch; padding-left: 20px; }
 .prules li { margin: 6px 0; }
+
+/* Place pages: "Plan your visit" strip under the title (visit.js fills in today) */
+.glance { display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0 0 20px; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.glance a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-height: 44px; box-sizing: border-box; padding: 8px 14px; background: var(--bg); color: var(--text); text-decoration: none; }
+.glance a:hover { background: var(--card); }
+.glance small { flex: 0 0 auto; min-width: 9.5em; font: 700 11px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.glance b { font-weight: 650; font-size: 15px; }
+.glance b[data-state="today_open"], .glance b[data-state="today_later"], .glance b[data-state="today_24h"] { color: #7fd49b; }
+.glance b[data-state^="today_closed"], .glance b[data-state="today_done"] { color: #f08a7e; }
+.glance i { flex-basis: 100%; font: 400 12.5px/1.4 ui-sans-serif, system-ui, sans-serif; color: var(--dim); }
+@media (min-width: 1000px) { .glance i { padding-left: calc(9.5em + 10px); } }
+.bcard span.why { color: var(--text); font-weight: 600; }
+.taxi:target { outline: 3px solid var(--c); outline-offset: 4px; }
+.taxi { scroll-margin-top: 16px; }
+
+/* Phone action bar: after the hero, hidden near the footer; never covers content (body padding below) */
+.dock { display: none; }
+@media (max-width: 699px) {
+  body:has(.dock) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .dock {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; margin: 0;
+    padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background: rgba(5, 6, 10, 0.94); border-top: 1px solid var(--line);
+    transform: translateY(110%); visibility: hidden; transition: transform 0.25s ease, visibility 0s 0.25s;
+  }
+  .dock.on { transform: none; visibility: visible; transition: transform 0.25s ease; }
+  .dock .btn { justify-content: center; min-height: 48px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .dock, .dock.on { transition: none; } }
+/* phones: a shorter model on place pages so the strip fits on the first screen (390x844) */
+@media (max-width: 699px) { .hero:has(.glance) .art { height: min(30vh, 260px); } }

@@ -75,7 +75,7 @@ const LABEL = Object.fromEntries(FIELDS.map((f) => [f, EN.ui[`f_${f}`]])); // En
 const DOUBT = {
   hours: /\bhours\b|last entry|pedestrian/, closed: /^closed\b/, admission: /admission|fares/,
   getting_there: /getting_there|walking time from|bus (travel time|route)/, time_needed: /time_needed/,
-  best_time: /best_time|seasons|festival|lighting/, tips: /\btips\b|cancellation|loop/,
+  best_time: /best_time|seasons|festival|lighting/, tips: /\btips\b|cancellation|loop/, near_times: /near_times|walking time between/,
 };
 const ownSources = (c, f) => (c.field_sources || {})[f] || [];
 const doubted = (c, f) => !ownSources(c, f).length || c.unverified.some((n) => DOUBT[f].test(n.split(' (')[0]));
@@ -233,6 +233,74 @@ function quickFacts(it) {
   }
   return out.length ? out.join(', ').replace(/^./, (ch) => ch.toUpperCase()) + '. ' : '';
 }
+// "Plan your visit" strip on place pages. Only checked facts, and only text simple enough to read without
+// guessing; anything else returns null and the page says "Check hours" / leaves the item out.
+const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+const MONTH = String.raw`(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*`;
+// hours -> [[months (1-12) or null for all year, open, close], ...] or ['24h']
+function hoursRules(c) {
+  if (!c.hours || doubted(c, 'hours')) return null;
+  // brackets go, except "(last entry 16:00)" / "(tickets until 17:00)", kept as [last 16:00] for that segment
+  const h = c.hours.replace(/\(([^)]*)\)/g, (m, x) => { const e = x.match(/^(?:last entry|last admission|tickets until) (\d\d:\d\d)$/i); return e ? ` [last ${e[1]}]` : ''; });
+  if (/^open 24 hours\.?$/i.test(h.trim())) return ['24h'];
+  if (/check before|disagree|differ|\b20\d\d\b|\b(mon|tue|wed|thu|fri|sat|sun)|week|summer|winter/i.test(h)) return null;
+  const rules = [];
+  for (let seg of h.split(/[;,]|\.(?:\s|$)/).map((s) => s.trim()).filter(Boolean)) {
+    if (/^(daily|year-round|hours can be shortened at short notice|last (entry|ticket|admission)\b.*|tickets? (sold|until)\b.*)$/i.test(seg)) continue;
+    const tm = seg.match(/(\d\d:\d\d)\s*(?:-|–|to)\s*(\d\d:\d\d)/);
+    if (!tm) return null;
+    const last = seg.match(/\[last (\d\d:\d\d)\]/);
+    seg = seg.replace(tm[0], '').replace(/\[last [\d:]+\]/, '');
+    let months = [];
+    seg = seg.replace(new RegExp(`${MONTH}\\s*(?:-|–|to)\\s*${MONTH}`, 'gi'), (m, a, b) => {
+      for (let i = MON.indexOf(a.toLowerCase()); ; i = (i + 1) % 12) { months.push(i + 1); if (i === MON.indexOf(b.toLowerCase())) break; }
+      return '';
+    }).replace(new RegExp(MONTH, 'gi'), (m, a) => { months.push(MON.indexOf(a.toLowerCase()) + 1); return ''; });
+    if (seg.replace(/\b(daily|and|year-round)\b|[\s:]/gi, '')) return null; // words we do not understand
+    rules.push([months.length ? months : null, tm[1], tm[2], ...(last ? [last[1]] : [])]);
+  }
+  // every month covered exactly once, or it is not simple
+  const cover = Array.from({ length: 12 }, (_, i) => rules.filter((r) => !r[0] || r[0].includes(i + 1)).length);
+  return rules.length && cover.every((n) => n === 1) ? rules : null;
+}
+// closed -> { day: 0-6 (weekly, or the nth in the month), nth, exc: holiday exceptions apply } | {} (open all year) | null
+function closedRule(c) {
+  if (!c.closed || doubted(c, 'closed')) return null;
+  const exc = /holiday|seollal|chuseok|january|weather|warning/i.test(c.closed.replace(/\([^)]*\)/g, '')); // a bracket can be about another building
+  if (/^open all year\b/i.test(c.closed)) return { exc };
+  const m = c.closed.match(/^(?:[^:.]*:\s*)?(?:every\s+|(first)\s+)?(sun|mon|tues|wednes|thurs|fri|satur)day(s?)\b( of every month)?/i);
+  if (!m || (m[1] ? !m[4] : m[4])) return null;
+  return { day: DAYS.findIndex((d) => d.startsWith(m[2].toLowerCase())), nth: m[1] ? 1 : 0, exc };
+}
+const feeShort = (c, L = EN) => {
+  if (!c.admission || doubted(c, 'admission')) return '';
+  const m = c.admission.match(/^Adults?\b[^.;]*?([\d,]+) won/);
+  return /^free\b/i.test(c.admission) ? t(L, 'glance_free') : m ? t(L, 'glance_adults', { n: m[1] }) : '';
+};
+// "Gyeongbokgung Station, exit 5 · 2 min walk": only a subway stop you walk from (no bus after it)
+function stationShort(c, L = EN) {
+  if (!c.getting_there || doubted(c, 'getting_there')) return '';
+  const s = c.getting_there.split(/\.\s/)[0];
+  const m = s.match(/\bto ([A-Z][\w'-]*(?: [A-Z0-9][\w'-]*)*) Station,? [Ee]xits? (\d+)/);
+  if (!m || /\bbus|shuttle|taxi/i.test(s.slice(m.index))) return '';
+  const w = s.slice(m.index).match(/about (\d+) minutes on foot|about an? (\d+)-minute walk/);
+  const name = esc(`${m[1]} Station`); // HTML: the romanized station name stays English on every locale, as on the signs
+  return `${L === EN ? name : `<span lang="en">${name}</span>`}, ${esc(t(L, 'glance_exit', { n: m[2] }))}${w ? ` · ${esc(t(L, 'glance_walk', { n: w[1] || w[2] }))}` : ''}`;
+}
+// the strip under the title: today (filled in by visit.js), fee, nearest station; each links to the full facts
+function glance(L, c) {
+  const h = hoursRules(c), cl = closedRule(c);
+  const tpl = Object.fromEntries(Object.keys(EN.ui).filter((k) => k.startsWith('today_')).map((k) => [k, t(L, k)]));
+  const item = (label, value, attrs = '', extra = '') => `<li><a href="#visit-h" data-track="visit_summary_click"><small>${esc(t(L, label))}</small> <b${attrs}>${value}</b>${extra}</a></li>`;
+  const fee = feeShort(c, L), st = stationShort(c, L);
+  return `        <ul class="glance" aria-label="${esc(t(L, 'glance_aria'))}">
+          ${[item('glance_today', esc(t(L, 'glance_check')), ` data-today="${esc(JSON.stringify({ h, c: cl }))}" data-t="${esc(JSON.stringify(tpl))}"`, cl && cl.exc ? `<i>${esc(t(L, 'glance_exc'))}</i>` : ''),
+    fee && item('glance_fee', esc(fee)), st && item('glance_station', st)].filter(Boolean).join('\n          ')}
+        </ul>`;
+}
+// "5 min walk" on a Nearby card: only from a checked near_times entry in data/place-content.json (English only)
+const nearTime = (L, c, k) => (L === EN && c.near_times && c.near_times[k] && !doubted(c, 'near_times') ? `<span class="when">${esc(c.near_times[k])}</span>` : '');
 function descFor(it, L = EN) {
   const intro = L === EN ? quickFacts(it) + it.en.replace(/ A UNESCO World Heritage Site\.$/, it.unesco ? ' UNESCO World Heritage.' : '') : P(L, it).intro;
   return clip(t(L, kindOf(it.key) === 'object' ? 'desc_object' : 'desc_site', { intro, region: R(L, regionOf(it)).name }), 158);
@@ -315,7 +383,8 @@ function bookBlock(L, vars, keys, where) {
         ${keys.map((k) => `<a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="${BOOK[k].partner}" data-partner-id="PARTNER_ID_TODO" data-slot="${where}:${k}">
           <span class="bicon" aria-hidden="true">${esc(BOOK[k].icon)}</span>
           <b>${esc(t(L, `book_${k}_title`, vars))}</b>
-          <span>${esc(t(L, `book_${k}_text`, vars))}</span>
+          <span>${esc(t(L, `book_${k}_text`, vars))}</span>${L.ui[`book_${k}_why`] ? `
+          <span class="why"><span aria-hidden="true">✓ </span>${esc(t(L, `book_${k}_why`, vars))}</span>` : ''}
           <em>${esc(t(L, 'book_more'))}</em>
         </a>`).join('\n        ')}
       </div>
@@ -429,6 +498,7 @@ function placePage(it, L = EN) {
   const taxiKo = TAXI[it.key] ? TAXI[it.key][0] : it.nameKo, taxiN = taxiName(L, it);
   const ko = encodeURIComponent(taxiKo);
   const others = list.filter((x) => x !== it);
+  const tours = t(L, kind === 'object' ? 'cta_museum_tours' : 'cta_tours');
   if (kind !== 'object' && ok('admission') && /^free\b/i.test(c.admission)) entity.isAccessibleForFree = true;
   // FAQ answers use the researched values; English says when one is still being checked, other locales only use checked ones
   const has = (f) => c[f] != null && (L === EN || ok(f));
@@ -462,11 +532,12 @@ function placePage(it, L = EN) {
         <h1>${esc(p.name)}</h1>
         <p class="nameko" lang="ko">${esc(it.nameKo)}</p>
         <p class="meta">${esc(p.era)} · ${esc(p.place)} · <a href="#visit-h">${esc(t(L, 'meta_checked', { date: c.checked }))}</a></p>
+${glance(L, c)}
         <p class="lede">${esc(p.intro)}</p>
         <p class="lede ko" lang="ko">${esc(it.ko)}</p>
         ${p.note ? `<p class="note">${esc(p.note)} <span lang="ko">${esc(it.noteKo || '')}</span></p>` : ''}
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">${esc(t(L, kind === 'object' ? 'cta_museum_tours' : 'cta_tours'))} →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">${esc(tours)} →</a>
           <a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(t(L, 'official'))} ↗</a>
         </div>
         ${shareBar(t(L, 'share_guide'))}
@@ -484,6 +555,7 @@ function placePage(it, L = EN) {
         ${tips.length ? `<div class="tips"><h3>${esc(t(L, 'f_tips'))}${tag(ok('tips'))}${L === EN ? '' : ` <small>${esc(t(L, 'in_english'))}</small>`}</h3><ul${langAttr(L === EN ? '' : 'en')}>${tips.map((tip) => `<li>${esc(tip)}</li>`).join('')}</ul>${ok('tips') ? checked('tips') : ''}</div>` : ''}
       </div>
     </section>
+${bookBlock(L, { name: p.name, near: taxiN, region: rn }, BOOK_BY_REGION[r.key], `place:${it.key}`)}
 ${seasonBlock(it, r, L)}
 
     <article class="guide" aria-labelledby="guide-h">
@@ -493,7 +565,7 @@ ${seasonBlock(it, r, L)}
       ${L === EN && notes.length ? `<details class="gnotes"><summary>Still being checked (${notes.length})</summary><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}
     </article>
 
-    <section class="taxi" aria-labelledby="taxi-h">
+    <section class="taxi" id="taxi" tabindex="-1" aria-labelledby="taxi-h">
       <div>
         <p class="kicker">${esc(t(L, 'taxi_kicker'))}</p>
         <h2 id="taxi-h" class="sr">${esc(t(L, 'taxi_title'))}</h2>
@@ -518,14 +590,13 @@ ${LESSON[it.key] ? `
       </div>
       <a class="btn primary" href="${root(L)}postcard.html?m=${it.key}#make" data-track="postcard_cta_click">${esc(t(L, 'pc_btn'))}</a>
     </section>
-${bookBlock(L, { name: p.name, near: taxiN, region: rn }, BOOK_BY_REGION[r.key], `place:${it.key}`)}
 ${adSlot(L, `place-mid-${it.key}`)}
 ${eatNearby(it, r, L)}
     <section class="nearby" aria-labelledby="near-h">
       <p class="kicker">${esc(t(L, 'same_trip'))}</p>
       <h2 id="near-h">${esc(t(L, 'more_in', { region: rn }))}</h2>
       <ol class="grid">
-        ${others.map((x) => card(L, x, list.indexOf(x), false)).join('\n        ')}
+        ${others.map((x) => card(L, x, list.indexOf(x), false, nearTime(L, c, x.key))).join('\n        ')}
       </ol>
       <p><a class="more" href="../regions/${r.key}.html">${esc(t(L, 'all_in', { n: list.length, region: rn }))}</a></p>
     </section>
@@ -539,6 +610,11 @@ ${eatNearby(it, r, L)}
     <section class="to3d">
       <a href="${root(L)}heritage.html"><span aria-hidden="true">▸</span> ${esc(t(L, 'to3d', { r: REGIONS.length, n: ITEMS.length }))}</a>
     </section>
+    <nav class="dock" aria-label="${esc(t(L, 'bar_aria'))}" data-dock>
+      <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="dock:tours">${esc(tours)}</a>
+      <a class="btn" href="#taxi" data-track="taxi_card_open">${esc(t(L, 'bar_taxi'))}</a>
+    </nav>
+    <script src="${root(L)}visit.js" defer></script>
   </main>
 ${footer(L)}`;
 }
@@ -1355,6 +1431,45 @@ assert(placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes('<dd>Tue
 assert.strictEqual(quickFacts(ITEMS.find((x) => x.key === 'gyeongbokgung')), 'Adults 3,000 won, closed Tuesdays. ');
 assert.strictEqual(quickFacts(ITEMS.find((x) => x.key === 'busantower')), 'Open all year. ');
 assert.strictEqual(quickFacts(ITEMS.find((x) => x.key === 'hallasan')), 'Free entry. '); // "open all year, but trails close..." is not shortened
+// "Plan your visit" strip: parsed only from checked, simple facts; today's status in Korea time (visit.js)
+{
+  const C = (k) => CONTENT[k], gb = C('gyeongbokgung');
+  assert.deepStrictEqual(hoursRules(gb), [[[1, 2, 11, 12], '09:00', '17:00', '16:00'], [[3, 4, 5, 9, 10], '09:00', '18:00', '17:00'], [[6, 7, 8], '09:00', '18:30', '17:30']]);
+  assert.deepStrictEqual(hoursRules(C('gamcheon')), [[[3, 4, 5, 6, 7, 8, 9, 10], '09:00', '18:00'], [[11, 12, 1, 2], '09:00', '17:00']]);
+  assert.deepStrictEqual(closedRule(gb), { day: 2, nth: 0, exc: true });
+  assert.deepStrictEqual(closedRule(C('seongsan')), { day: 1, nth: 1, exc: true });
+  assert.deepStrictEqual(hoursRules(C('banghwa')), ['24h']);
+  assert(hoursRules(C('busantower')) === null && hoursRules(C('bulguksa')) === null && hoursRules(C('pensive')) === null, 'strip: doubted / per-year / per-weekday hours must not be parsed');
+  assert(closedRule(C('jagalchi')) === null && closedRule(C('pensive')) === null, 'strip: doubted / irregular closing days must not be parsed');
+  assert.strictEqual(stationShort(gb), 'Gyeongbokgung Station, exit 5 · 2 min walk');
+  assert.strictEqual(stationShort(C('woljeonggyo')), ''); // doubted getting_there
+  assert.strictEqual(feeShort(gb), 'Adults 3,000 won'); assert.strictEqual(feeShort(C('bulguksa')), 'Free entry'); assert.strictEqual(feeShort(C('busantower')), '');
+  const w = {};
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'visit.js'), 'utf8'), { window: w });
+  const at = (iso) => Date.parse(iso), S = (k) => ({ h: hoursRules(C(k)), c: closedRule(C(k)) }), st = (k, iso) => (w.todayStatus(S(k), at(iso)) || ['null'])[0];
+  assert.strictEqual(st('gyeongbokgung', '2026-12-08T03:00:00+09:00'), 'today_closed'); // a Tuesday
+  assert.strictEqual(JSON.stringify(w.todayStatus(S('gyeongbokgung'), at('2026-12-09T10:00:00+09:00'))), '["today_open",{"open":"09:00","close":"17:00","last":"16:00"}]');
+  assert.strictEqual(st('gyeongbokgung', '2026-12-09T16:10:00+09:00'), 'today_done'); // open, but past last entry
+  assert.strictEqual(st('gyeongbokgung', '2026-12-08T15:30:00Z'), 'today_later'); // 00:30 Wednesday in Seoul, still Tuesday in UTC
+  assert.strictEqual(st('gyeongbokgung', '2026-07-09T17:15:00+09:00'), 'today_open'); // summer: last entry 17:30
+  assert.strictEqual(st('gyeongbokgung', '2026-12-09T17:00:00+09:00'), 'today_done');
+  assert.strictEqual(st('seongsan', '2026-12-07T12:00:00+09:00'), 'today_closed_nth'); // first Monday
+  assert.strictEqual(st('seongsan', '2026-12-14T12:00:00+09:00'), 'today_open');
+  assert.strictEqual(st('changdeokgung', '2026-12-14T12:00:00+09:00'), 'today_closed'); // no parsable hours, but Mondays are checked
+  assert.strictEqual(st('changdeokgung', '2026-12-15T12:00:00+09:00'), 'null');
+  assert.strictEqual(st('jagalchi', '2026-12-15T12:00:00+09:00'), 'null'); // hours known, closing days not checked
+  assert.strictEqual(st('banghwa', '2026-12-15T03:00:00+09:00'), 'today_24h');
+  const html = placePage(ITEMS.find((x) => x.key === 'gyeongbokgung'));
+  assert(/class="glance"[\s\S]*data-today="[^"]+"[\s\S]*Adults 3,000 won[\s\S]*Gyeongbokgung Station, exit 5/.test(html) && html.includes('Public holidays can change this'), 'place page: strip');
+  assert(html.indexOf('id="visit-h"') < html.indexOf('id="book-h"') && html.indexOf('id="book-h"') < html.indexOf('id="bs-h"') && html.indexOf('id="book-h"') < html.indexOf('id="taxi"'), 'place page: partner cards right after the facts');
+  assert(html.includes('class="why"') && /class="dock"[\s\S]*data-affiliate="klook"[^>]*data-slot="dock:tours"[\s\S]*href="#taxi" data-track="taxi_card_open"/.test(html), 'place page: benefit lines / action bar');
+  assert(!/class="glance"[\s\S]*?<\/ul>/.exec(placePage(ITEMS.find((x) => x.key === 'busantower')))[0].includes('<small>Entry</small>') && html.includes('<small>Entry</small>'), 'strip: unchecked fee shown');
+  assert(!html.split('id="near-h"')[1].split('</section>')[0].includes('class="when"'), 'Nearby: no walk times without data');
+  gb.near_times = { changdeokgung: '20 min walk' }; gb.field_sources.near_times = [gb.sources[0]];
+  assert(placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes('<span class="when">20 min walk</span>'), 'Nearby: checked walk time not shown');
+  gb.unverified.push('near_times'); assert(!placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes('20 min walk'), 'Nearby: doubted walk time shown');
+  gb.unverified.pop(); delete gb.near_times; delete gb.field_sources.near_times;
+}
 assert.strictEqual(ro('경복궁'), '경복궁으로'); assert.strictEqual(ro('부산타워'), '부산타워로'); assert.strictEqual(ro('한라산'), '한라산으로');
 assert.strictEqual(clip('one two three', 8), 'one two…');
 assert(placePage(ITEMS[0]).includes(`href="../postcard.html?m=${ITEMS[0].key}#make"`), 'place page: postcard CTA missing');
@@ -1571,7 +1686,7 @@ for (const indexable of [true, false]) {
     assert(width(title) <= 70 || EN_ONLY_RELS.includes(rel) || rel.startsWith('partners/'), `${url}: title too wide (${width(title)}): ${title}`);
     assert(width(desc) <= 160, `${url}: description too wide (${width(desc)}): ${desc}`);
     assert(html.includes(`<html lang="${L.hreflang}">`) && html.includes(`<link rel="canonical" href="${url}">`), `${url}: lang / canonical`);
-    assert(!/\{\w+\}/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), `${url}: unfilled placeholder`);
+    assert(!/\{\w+\}/.test(html.replace(/<script[\s\S]*?<\/script>| data-t="[^"]*"/g, '')), `${url}: unfilled placeholder`);
     for (const u of Object.values(a)) {
       assert(pages.has(u), `${mode} ${url}: hreflang to missing page ${u}`);
       if (u !== url) assert.strictEqual(alts(pages.get(u))[L.hreflang], url, `${mode} ${u} does not link back to ${url}`);
