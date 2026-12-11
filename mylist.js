@@ -27,9 +27,10 @@
   const listUrl = new URL('mylist.html', document.currentScript ? document.currentScript.src : location.href).href;
   window.myListSync = () => sync(); // korea.js re-renders the finder cards
 
-  // first save in this tab: a small "Saved to your list · View list" note; it never blocks the page and hides itself
+  // first save in this tab: a small "Saved to your list · Send list to your phone" note; it never blocks the page and
+  // hides itself after 6 s, paused while hovered or focused (WCAG 2.2.1)
   // shortcut: English only (like the rest of mylist.js); translate when non-English pages get real traffic
-  function toast() {
+  function toast(from) {
     try { if (sessionStorage.getItem('kia_toast')) return; sessionStorage.setItem('kia_toast', '1'); } catch (e) { /* show it anyway */ }
     const el = document.createElement('div');
     el.className = 'save-toast';
@@ -43,8 +44,20 @@
     el.setAttribute('aria-live', 'polite');
     document.body.appendChild(el);
     // filled after insertion so screen readers announce it
-    requestAnimationFrame(() => { el.innerHTML = `Saved to your list · <a href="${listUrl}" data-track="toast_list_click" style="color:#ffd27a">View list</a>`; el.style.opacity = '1'; });
-    setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 400); }, 6000);
+    // #send: mylist.html focuses its copy-link / share button
+    requestAnimationFrame(() => { el.innerHTML = `Saved to your list · <a href="${listUrl}#send" data-track="toast_send_click" style="color:#ffd27a">Send list to your phone</a>`; el.style.opacity = '1'; });
+    let left = 6000, since = Date.now(), timer = 0;
+    const close = () => {
+      // focus inside a node that disappears would drop to <body>: hand it to the header My list link (or the ♡ pressed)
+      if (el.contains(document.activeElement)) (document.querySelector('.mylist-link') || from).focus();
+      el.style.opacity = '0'; setTimeout(() => el.remove(), 400);
+    };
+    const run = () => { since = Date.now(); timer = setTimeout(close, left); };
+    const hold = () => { if (timer) { clearTimeout(timer); timer = 0; left = Math.max(1500, left - (Date.now() - since)); } };
+    const resume = () => { if (!timer && !el.matches(':hover') && !el.contains(document.activeElement)) run(); };
+    el.addEventListener('mouseenter', hold); el.addEventListener('focusin', hold);
+    el.addEventListener('mouseleave', resume); el.addEventListener('focusout', () => setTimeout(resume));
+    run();
   }
   const plural = (n) => `${n} place${n === 1 ? '' : 's'}`;
 
@@ -68,7 +81,7 @@
     list = on ? [...list, k] : list.filter((x) => x !== k);
     write();
     if (on) track('place_save', { key: k, n: list.length }); else track('place_unsave', { key: k, n: list.length });
-    if (on && !page) toast();
+    if (on && !page) toast(b);
     const st = document.querySelector('[data-save-status]');
     if (st && b.dataset.on) st.textContent = on ? b.dataset.on : b.dataset.off;
     sync();
@@ -152,12 +165,15 @@
       track('list_share', { channel: 'copy', n: shown().length });
     });
   }
-  const nat = $('[data-send-native]', dlg);
-  if (navigator.share) {
-    nat.hidden = false;
-    nat.addEventListener('click', async () => {
-      try { await navigator.share({ title: 'My Korea list', url: shareUrl('native') }); track('list_share', { channel: 'native', n: shown().length }); } catch (err) { /* dismissed */ }
-    });
+  // native share sheet on touch devices (same rule as share.js); then it is the primary action and Copy link the second
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    for (const nat of page.querySelectorAll('[data-send-native]')) {
+      nat.hidden = false;
+      nat.addEventListener('click', async () => {
+        try { await navigator.share({ title: 'My Korea list', url: shareUrl('native') }); track('list_share', { channel: 'native', n: shown().length }); } catch (err) { /* dismissed */ }
+      });
+    }
+    $('.ml-send [data-send-link]').classList.remove('primary');
   }
 
   // ---- opened from a shared link: offer to add, never add silently ----
@@ -185,5 +201,8 @@
     done();
     say(`The ${plural(shared.length)} in that link ${shared.length === 1 ? 'is' : 'are'} already in your list.`);
   }
+  // from the toast's "Send list to your phone": straight to the first visible send action. #send is no element id on
+  // purpose: Chrome resets focus when it scrolls to a fragment target that is not focusable
+  if (location.hash === '#send' && shown().length) $('.ml-send .cta .btn:not([hidden])').focus();
   track('list_view', { n: shown().length, shared: shared.length });
 })();

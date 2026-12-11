@@ -133,7 +133,7 @@
     if (b) {
       b.dataset.label ||= b.textContent; // button text is localized by the page
       // data-track: text_copy (taxi / order card) or press_text_copy (press kit), so press copies are not conversions
-      (window.dataLayer = window.dataLayer || []).push({ event: b.dataset.track, text: b.dataset.copy, page: location.pathname });
+      (window.dataLayer = window.dataLayer || []).push({ event: b.dataset.track, text: b.dataset.copy, page: location.pathname, ...(b.dataset.slot && { slot: b.dataset.slot }) });
       try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = b.dataset.copied || 'Copied ✓'; } catch { b.textContent = b.dataset.copy; }
       setTimeout(() => { b.textContent = b.dataset.label; }, 1800);
       return;
@@ -142,7 +142,7 @@
     const t = e.target.closest('[data-track]:not([data-share])');
     if (!t) return;
     // one push per click; affiliate placeholders (data-track="affiliate_click") go nowhere until partner links exist
-    const a = t.dataset.affiliate ? { partner: t.dataset.affiliate, slot: t.dataset.slot } : {};
+    const a = { ...(t.dataset.slot && { slot: t.dataset.slot }), ...(t.dataset.affiliate && { partner: t.dataset.affiliate }) };
     (window.dataLayer = window.dataLayer || []).push({ event: t.dataset.track, page: location.pathname, ...(t.dataset.key && { key: t.dataset.key }), ...a });
     if (t.dataset.affiliate && t.getAttribute('href') === '#') e.preventDefault();
     if (t.dataset.cardPng) saveCard(t);
@@ -158,7 +158,9 @@
     const font = (w, px, fam) => { g.font = `${w} ${px}px ${fam}`; };
     const KO = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","WenQuanYi Zen Hei",sans-serif';
     const fit = (text, w, max, fam) => { let px = max; do { font(w, px, fam); px -= 4; } while (g.measureText(text).width > W - 120 && px > 24); };
-    g.fillStyle = '#111'; fit(b.dataset.ko, 800, 180, KO); g.fillText(b.dataset.ko, W / 2, H * 0.42);
+    g.fillStyle = '#111'; fit(b.dataset.ko, 800, 180, KO); g.fillText(b.dataset.ko, W / 2, H * (b.dataset.say ? 0.36 : 0.42));
+    // taxi cards: the whole request in Korean ("경복궁으로 가 주세요"), as on the page, so the driver can read it off the phone
+    if (b.dataset.say) { g.fillStyle = '#c8102e'; fit(b.dataset.say, 700, 84, KO); g.fillText(b.dataset.say, W / 2, H * 0.50); }
     g.fillStyle = '#333'; fit(b.dataset.line, 500, 52, 'system-ui,sans-serif'); g.fillText(b.dataset.line, W / 2, H * 0.62);
     g.fillStyle = '#666'; fit(b.dataset.place, 500, 40, 'system-ui,sans-serif'); g.fillText(b.dataset.place, W / 2, H * 0.70);
     font(400, 28, 'ui-monospace,monospace'); g.fillText('Korea in ASCII', W / 2, H - 60);

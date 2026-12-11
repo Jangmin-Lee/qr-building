@@ -1,13 +1,13 @@
 // Scripted visitor journeys: does each realistic path convert exactly once, with the right type, or not at all?
 // Usage (docs/conversion.md §7):
-//   python3 -m http.server 8961 &            # from the repo root
+//   python3 -m http.server 8971 &            # from the repo root
 //   PW=/path/to/node_modules/playwright-core CHROME=/path/to/chrome node scripts/journeys.js [shots-dir]
 // Per path and viewport (390x844, 1440x900) it asserts: one session_convert of the expected type (or none for
 // bounce paths), no console errors, no request that leaves localhost. Prints a table; exit code 1 on any failure.
 'use strict';
 const PW = process.env.PW || '/tmp/shot/node_modules/playwright-core';
 const CHROME = process.env.CHROME || `${process.env.HOME}/.cache/ms-playwright/chromium-1223/chrome-linux/chrome`;
-const BASE = process.env.BASE || 'http://localhost:8961';
+const BASE = process.env.BASE || 'http://localhost:8971';
 const SHOTS = process.argv[2] || '';
 const { chromium } = require(PW);
 
@@ -15,7 +15,8 @@ const phone = (vp) => vp.width < 700;
 const scrollTo = async (p, sel) => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.waitForTimeout(300); };
 const shot = async (p, vp, name) => { if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-${vp.width}.png` }); };
 
-// [name, expected session_convert type or null, steps(page, viewport), events that must also have been sent]
+// [name, expected session_convert type or null, steps(page, viewport), events that must also have been sent
+//  ("event@slot" also checks the slot)]. "null" means no net conversion: session_convert then session_unconvert is fine.
 const PATHS = [
   ['search → place → copy taxi card', 'copy', async (p) => {
     await p.goto(`${BASE}/places/gyeongbokgung.html`);
@@ -107,6 +108,65 @@ const PATHS = [
     const types = await p.evaluate(() => JSON.parse(sessionStorage.getItem('kia_funnel')).types.join(','));
     if (types !== 'copy,affiliate,save') throw new Error(`per-type record ${types}`);
   }, ['text_copy', 'affiliate_click', 'place_save']],
+  // conv-all levers 5-8
+  ['search → place → strip: Copy Korean', 'copy', async (p, vp) => {
+    await p.goto(`${BASE}/places/gyeongbokgung.html`);
+    await shot(p, vp, 'strip');
+    await p.click('.glance [data-slot="strip:taxi"][data-copy]');
+    if (await p.evaluate(() => navigator.clipboard.readText()) !== '경복궁') throw new Error('clipboard');
+  }, ['text_copy@strip:taxi']],
+  ['search → place → strip: Save for offline', 'download', async (p, vp) => {
+    await p.goto(`${BASE}/places/seongsan.html`);
+    const [dl] = await Promise.all([p.waitForEvent('download'), p.click('.glance [data-slot="strip:taxi"][data-card-png]')]);
+    if (dl.suggestedFilename() !== 'korea-taxi-seongsan.png') throw new Error(`download name ${dl.suggestedFilename()}`);
+    if (SHOTS) await dl.saveAs(`${SHOTS}/strip-png-${vp.width}.png`);
+  }, ['card_download@strip:taxi']],
+  ['place ♡ save → toast → send to phone → copy link', 'save', async (p, vp) => {
+    await p.goto(`${BASE}/places/bulguksa.html`);
+    await p.click('.hero [data-save]');
+    await p.waitForSelector('.save-toast a');
+    await p.hover('.save-toast');
+    await p.waitForTimeout(6800); // auto-hide is 6 s: hovering pauses it (WCAG 2.2.1)
+    if (!(await p.$('.save-toast'))) throw new Error('toast hid while hovered');
+    await shot(p, vp, 'toast-send');
+    await p.click('.save-toast a');
+    await p.waitForLoadState('load');
+    await p.waitForTimeout(300);
+    if (!(await p.evaluate(() => !!document.activeElement.closest('.ml-send')))) throw new Error('#send did not focus the send action');
+    await shot(p, vp, 'send');
+    await p.keyboard.press('Enter'); // the focused primary action: Copy link (or Share on a touch device with Web Share)
+  }, ['place_save', 'toast_send_click', 'list_share']],
+  ['shared list (utm_source=share) → welcome → add', 'save', async (p, vp) => {
+    await p.goto(`${BASE}/mylist.html?utm_source=share&utm_medium=copy#list=bulguksa,hallasan,gamcheon`);
+    await p.waitForSelector('.share-welcome');
+    await shot(p, vp, 'welcome-list');
+    await p.click('.ml-import [data-import-add]'); // the welcome line sits in the import box; its Add button is the action
+    if (await p.isVisible('.share-welcome')) throw new Error('welcome stayed');
+  }, ['share_landing_view', 'share_landing_click', 'list_import']],
+  ['shared postcard → welcome → make your own', null, async (p, vp) => {
+    await p.goto(`${BASE}/postcard.html?n=Mina&m=bulguksa&s=neon&f=story&utm_source=share&utm_medium=copy`);
+    await p.waitForSelector('.share-welcome');
+    await shot(p, vp, 'welcome-postcard');
+    await p.click('.share-welcome a');
+    await p.waitForTimeout(300);
+    if (!(await p.evaluate(() => location.hash === '#make'))) throw new Error('CTA did not go to #make');
+  }, ['share_landing_view', 'share_landing_click']],
+  ['shared Hangul challenge → welcome → start lesson', null, async (p) => {
+    await p.goto(`${BASE}/hangul.html?read=gyeongbokgung&utm_source=share&utm_medium=copy`);
+    await p.waitForSelector('.share-welcome');
+    await p.click('.share-welcome a');
+    await p.waitForTimeout(300);
+    if (!(await p.evaluate(() => location.hash === '#lesson-1'))) throw new Error('CTA did not go to #lesson-1');
+  }, ['share_landing_view', 'share_landing_click']],
+  ['place ♡ save then unsave = no save conversion', null, async (p) => {
+    await p.goto(`${BASE}/places/hwaseong.html`);
+    await p.click('.hero [data-save]');
+    await p.waitForTimeout(200);
+    await p.click('.hero [data-save]');
+    await p.waitForTimeout(200);
+    const f = await p.evaluate(() => JSON.parse(sessionStorage.getItem('kia_funnel')));
+    if (f.convert || (f.types || []).length) throw new Error(`funnel still converted ${JSON.stringify(f)}`);
+  }, ['place_save', 'place_unsave', 'session_unconvert']],
   ['bounce: land on a place and leave', null, async (p) => {
     await p.goto(`${BASE}/places/hwaseong.html`);
     await p.waitForTimeout(500);
@@ -151,11 +211,11 @@ const PATHS = [
       let fail = '';
       try { await steps(p, vp); await p.waitForTimeout(400); } catch (e) { fail = String(e.message || e).split('\n')[0]; }
       await ctx.close();
-      const conv = events.filter((e) => e.event === 'session_convert');
-      const got = conv.map((e) => e.type).join('+') || '-';
-      const missing = also.filter((ev) => !events.some((e) => e.event === ev));
+      const conv = events.filter((e) => e.event === 'session_convert'), un = events.filter((e) => e.event === 'session_unconvert').length;
+      const got = conv.map((e) => e.type).join('+') + (un ? `-${un}` : '') || '-';
+      const missing = also.filter((ev) => { const [n, slot] = ev.split('@'); return !events.some((e) => e.event === n && (!slot || e.slot === slot)); });
       if (missing.length && !fail) fail = `missing ${missing}`;
-      const ok = !fail && !errors.length && !external.length && (want ? conv.length === 1 && conv[0].type === want : conv.length === 0);
+      const ok = !fail && !errors.length && !external.length && (want ? conv.length === 1 && !un && conv[0].type === want : conv.length === un);
       rows.push({ vp: `${vp.width}`, name, want: want || '-', got, src: conv.map((e) => e.source).join('+') || '-', n: events.length, err: errors.length, ext: external.length, ok, fail: fail || errors[0] || external[0] || '' });
     }
   }

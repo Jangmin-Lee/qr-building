@@ -33,8 +33,12 @@
   const assign = (exps, stored, forced, rand) =>
     Object.fromEntries(Object.entries(exps).map(([e, vs]) => [e, pick(vs, forced[e] || (stored || {})[e], rand)]));
   // CTAs counted by cta_view: conversion CTAs below the fold, i.e. with a slot that is not a hero (hero:*, region-hero:*, ...)
-  const lowerCta = (track, slot) => !!(CONV[track] && slot && !/(^|-)hero:/.test(slot));
-  const api = { CONV, TYPES, parseAb, pick, assign, lowerCta, isPlace };
+  // or the first-screen strip (strip:*)
+  const lowerCta = (track, slot) => !!(CONV[track] && slot && !/(^|-)hero:|^strip:/.test(slot));
+  // genuine saves: keys saved in this session minus those unsaved again in it (place_unsave of an older save does not count).
+  // Returns the new list; empty (and no list_import) means the session has no save conversion.
+  const netSaves = (saved, ev, key) => (ev === 'place_save' ? [...new Set([...saved, key])] : ev === 'place_unsave' ? saved.filter((k) => k !== key) : saved);
+  const api = { CONV, TYPES, parseAb, pick, assign, lowerCta, isPlace, netSaves };
   window.KIA = api;
   if (typeof document === 'undefined' || !document.documentElement) return; // build-time self-check (vm) stops here
 
@@ -71,16 +75,33 @@
   };
   function seen(it) {
     log.push(it);
+    if (it.event === 'place_save' || it.event === 'place_unsave') unsave(it);
     const type = CONV[it.event];
     if (type && !(funnel.types || []).includes(type)) { funnel.types = [...(funnel.types || []), type]; put(ss, 'kia_funnel', funnel); }
     if (type && !funnel.convert) {
       step('convert', { at: Date.now(), page: location.pathname, type, source: it.event });
       dl.push({ event: 'session_convert', type, source: it.event, page: location.pathname });
     }
+    if (it.event === 'list_import' && !funnel.imported) { funnel.imported = true; put(ss, 'kia_funnel', funnel); }
     if (it.event === 'page_view') step('landed');
     if (it.event === 'page_view' && isPlace(location.pathname)) step('place');
     if (it.event === 'cta_view') { ctaSeen.push(it.slot); step('cta', { at: Date.now(), page: location.pathname, type: it.cta, source: it.slot }); }
     if (panel) draw();
+  }
+
+  // a save undone in the same session is not a save conversion: drop 'save' from the types and, when that was the
+  // session's only conversion, send session_unconvert (the events stay in the history; counting: docs/conversion.md §1)
+  function unsave(it) {
+    funnel.saved = netSaves(funnel.saved || [], it.event, it.key);
+    put(ss, 'kia_funnel', funnel);
+    if (it.event !== 'place_unsave' || funnel.saved.length || funnel.imported || !(funnel.types || []).includes('save')) return;
+    funnel.types = funnel.types.filter((x) => x !== 'save');
+    if (!funnel.types.length && funnel.convert) {
+      const was = funnel.convert;
+      delete funnel.convert;
+      dl.push({ event: 'session_unconvert', type: was.type, source: it.event, page: location.pathname });
+    }
+    put(ss, 'kia_funnel', funnel);
   }
 
   dl.push({ event: 'page_view', page: location.pathname, ref: document.referrer ? new URL(document.referrer).host : '' });

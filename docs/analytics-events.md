@@ -55,7 +55,7 @@ or if a name breaks the naming rule.
 | `lang_switch` | korea.html (korea.js) | Language switch / 언어 전환 | lang |
 | `hangul_lesson_click` | korea.html, places/* | "Learn to read …" Hangul lesson link / 한글 레슨 링크 | page |
 | `food_guide_click` | korea.html, places/*, regions/* | "What to eat in …" link / 먹거리 가이드 링크 | page |
-| `text_copy` | places/*, food/* | Copy the Korean taxi card or order phrase (conversion) / 택시 카드·주문 문구 복사(전환) | text, page |
+| `text_copy` | places/*, food/* | Copy the Korean taxi card or order phrase (conversion) / 택시 카드·주문 문구 복사(전환) | text, page, slot (`taxi:<place>` card, `strip:taxi` first-screen strip, `order:<dish>`) |
 | `press_text_copy` | press.html | Copy the press paragraph (not a conversion) / 보도 문단 복사(전환 아님) | text, page |
 | `affiliate_click` | guide pages, postcard.html | Partner placeholder (goes nowhere yet) / 제휴 자리표시자 클릭. Place-page slots: `hero:tours`, `place:<key>:<kind>` (cards after the facts), `dock:tours` (phone action bar) | partner, slot or key |
 | `page_share` | korea.html, places/*, food/*, seasons/*, press.html (share.js) | Share button finished: native sheet or link copied / 공유 완료(네이티브 또는 링크 복사) | channel (`native`/`copy`), page |
@@ -63,9 +63,12 @@ or if a name breaks the naming rule.
 | `visit_summary_click` | places/* | A "Plan your visit" strip item (today / entry / nearest station) → full facts / 요약 띠 항목 클릭 → 방문 정보 | page |
 | `action_bar_view` | places/* (visit.js) | Phone action bar shown for the first time on this page view / 모바일 하단 액션 바 첫 노출 | page |
 | `taxi_card_open` | places/* | "Show taxi card" in the "Plan your visit" strip (the phone bar now carries ♡ Save) / 요약 띠의 "택시 카드 보기" | page |
-| `card_download` | places/*, food/* | "Save card for offline": taxi or order card saved as a PNG drawn on the device (conversion) / 택시·주문 카드 PNG 저장(전환) | page, key (none) — slot is `card:taxi-<place>` / `card:order-<dish>` on the button |
+| `card_download` | places/*, food/* | "Save card for offline": taxi or order card saved as a PNG drawn on the device (conversion) / 택시·주문 카드 PNG 저장(전환) | page, slot: `card:taxi-<place>` / `card:order-<dish>` / `strip:taxi` (first-screen strip) |
 | `mylist_link_click` | places/* | "Open My list" in the desktop "Save & send to phone" box / 데스크톱 "저장 후 폰으로 보내기" 상자의 내 리스트 링크 | page |
-| `toast_list_click` | guide pages, korea.html (mylist.js) | "View list" in the toast after the first save of the session / 세션 첫 저장 후 토스트의 "View list" | page |
+| `toast_send_click` | guide pages, korea.html (mylist.js) | "Send list to your phone" in the toast after the first save of the session (opens mylist.html#send) / 세션 첫 저장 후 토스트의 "Send list to your phone" | page |
+| `share_landing_view` | mylist.html, postcard.html, hangul.html (share.js) | Welcome line shown on arrival from a shared link (`utm_source=share`), once per tab / 공유 링크로 들어왔을 때 환영 한 줄 표시 | page, medium |
+| `share_landing_click` | mylist.html, postcard.html, hangul.html (share.js) | Its one action: add the shared list, make your own postcard, start lesson 1 / 환영 줄의 버튼 | page |
+| `share_landing_dismiss` | mylist.html, postcard.html, hangul.html (share.js) | Welcome line closed with ✕ / 환영 줄 닫기 | page |
 | `newsletter_submit` | seasons/*, food/index.html (korea.html once NEWSLETTER_ENDPOINT is set) | Email form submitted / 이메일 폼 제출 | status (`coming_soon`/`sent`/`error`), page |
 | `postcard_quickstart_submit` | postcard.html | Name typed in the top quick form / 상단 빠른 입력 | (none) |
 | `postcard_download` | postcard.html | PNG downloaded / PNG 저장 | key, theme, fmt, source |
@@ -79,6 +82,7 @@ or if a name breaks the naming rule.
 | `page_view` | every page (analytics.js) | Page loaded / 페이지 로드 | page, ref (referrer host only) |
 | `cta_view` | every page with a conversion CTA (analytics.js) | A lower conversion CTA (taxi copy, Plan-the-trip cards, order cards; not hero CTAs or the top share button) at least half on screen, once per slot per page / 아래쪽 전환 CTA가 화면에 절반 이상 보임(슬롯별 페이지당 1회, 히어로·위쪽 공유 버튼 제외) | cta (its data-track), slot, page |
 | `session_convert` | every page (analytics.js) | First conversion of the session, once per session / 세션의 첫 전환(세션당 1회) | type (`affiliate`/`save`/`share`/`download`/`copy`), source (event), page |
+| `session_unconvert` | every page (analytics.js) | The session's only conversion was a save and every place saved in it was unsaved again (no `list_import`): not a conversion any more. A later conversion sends `session_convert` again / 같은 세션에서 저장을 모두 취소해 전환이 아니게 됨 | type (`save`), source (`place_unsave`), page |
 | `experiment_view` | every page, only while an A/B test runs (analytics.js) | Visitor's variant for each running test / 진행 중인 실험의 변형 | exp, variant, page |
 | `place_save` | guide pages, korea.html (mylist.js) | ♡ Save on a place hero or place card / 장소 저장 | key, n (list size after), page |
 | `place_unsave` | guide pages, korea.html, mylist.html (mylist.js) | ♡ toggled off, or Remove on My list / 저장 취소·리스트에서 삭제 | key, n, page |

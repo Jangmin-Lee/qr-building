@@ -423,6 +423,10 @@ h2 a:hover { text-decoration: underline; }
 .glance b[data-state^="today_closed"], .glance b[data-state="today_done"] { color: #f08a7e; }
 .glance i { flex-basis: 100%; font: 400 12.5px/1.4 ui-sans-serif, system-ui, sans-serif; color: var(--dim); }
 @media (min-width: 1000px) { .glance i { padding-left: calc(9.5em + 10px); } }
+.glance .gl-taxi { display: flex; flex-wrap: wrap; align-items: center; background: var(--bg); }
+.gl-taxi a { flex: 1 1 auto; }
+.gl-acts { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 14px 8px; }
+.gl-acts .btn { padding: 6px 12px; font-size: 13px; }
 .bcard span.why { color: var(--text); font-weight: 600; }
 .taxi:target { outline: 3px solid var(--c); outline-offset: 4px; }
 .taxi { scroll-margin-top: 16px; }
@@ -431,6 +435,7 @@ h2 a:hover { text-decoration: underline; }
 .dock { display: none; }
 @media (max-width: 699px) {
   body:has(.dock) { padding-bottom: calc(100px + env(safe-area-inset-bottom)); } /* dock: 69px, ~80px when a label wraps (320px wide) */
+  html:has(.dock) { scroll-padding-bottom: calc(100px + env(safe-area-inset-bottom)); } /* keyboard focus scrolls clear of the dock (WCAG 2.4.11) */
   .dock {
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; margin: 0;
     padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));

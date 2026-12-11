@@ -304,16 +304,18 @@ function stationShort(c, L = EN) {
   const name = esc(`${m[1]} Station`); // HTML: the romanized station name stays English on every locale, as on the signs
   return `${L === EN ? name : `<span lang="en">${name}</span>`}, ${esc(t(L, 'glance_exit', { n: m[2] }))}${w ? ` · ${esc(t(L, 'glance_walk', { n: w[1] || w[2] }))}` : ''}`;
 }
-// the strip under the title: today (filled in by visit.js), fee, nearest station; each links to the full facts
-function glance(L, c) {
+// the strip under the title: today (filled in by visit.js), fee, nearest station; each links to the full facts.
+// The taxi row also carries the two one-tap actions (copy / offline card) so they work from the first screen.
+function glance(L, c, taxiActs) {
   const h = hoursRules(c), cl = closedRule(c);
   const tpl = Object.fromEntries(Object.keys(EN.ui).filter((k) => k.startsWith('today_')).map((k) => [k, t(L, k)]));
   const item = (label, value, attrs = '', extra = '') => `<li><a href="#visit-h" data-track="visit_summary_click"><small>${esc(t(L, label))}</small> <b${attrs}>${value}</b>${extra}</a></li>`;
   const fee = feeShort(c, L), st = stationShort(c, L);
   return `        <ul class="glance" aria-label="${esc(t(L, 'glance_aria'))}">
           ${[item('glance_today', esc(t(L, 'glance_check')), ` data-today="${esc(JSON.stringify({ h, c: cl }))}" data-t="${esc(JSON.stringify(tpl))}"`, cl && cl.exc ? `<i>${esc(t(L, 'glance_exc'))}</i>` : ''),
-    fee && item('glance_fee', esc(fee)), st && item('glance_station', st),
-    `<li><a href="#taxi" data-track="taxi_card_open"><small>${esc(t(L, 'glance_taxi'))}</small> <b>${esc(t(L, 'bar_taxi'))} →</b></a></li>`].filter(Boolean).join('\n          ')}
+    // taxi second: on a 390x844 phone the rows after it fall below the first screen
+    `<li class="gl-taxi"><a href="#taxi" data-track="taxi_card_open"><small>${esc(t(L, 'glance_taxi'))}</small> <b>${esc(t(L, 'bar_taxi'))} →</b></a><span class="gl-acts">${taxiActs}</span></li>`,
+    fee && item('glance_fee', esc(fee)), st && item('glance_station', st)].filter(Boolean).join('\n          ')}
         </ul>`;
 }
 // "5 min walk" on a Nearby card: only from a checked near_times entry in data/place-content.json (English only)
@@ -443,7 +445,8 @@ const saveMini = (L, it) => `<button type="button" class="save-mini" data-save="
 // ♡ Save with a visible label that mylist.js swaps to "Saved" (phone bar, desktop send box)
 const saveBtn = (L, it) => `<button type="button" class="btn save" data-save="${it.key}" aria-pressed="false" data-label-on="${esc(t(L, 'saved'))}" data-label-off="${esc(t(L, 'save'))}" hidden><span aria-hidden="true">♡</span> <span class="lbl">${esc(t(L, 'save'))}</span></button>`;
 // "Save card for offline": site.js draws ko / line / place on a canvas and downloads a PNG (card_download, a conversion)
-const cardPng = (file, ko, line, place, label, done) => `<button type="button" class="btn" data-track="card_download" data-slot="card:${file}" data-card-png="${esc(file)}" data-ko="${esc(ko)}" data-line="${esc(line)}" data-place="${esc(place)}" data-done="${esc(done)}">${esc(label)}</button>`;
+// say: the Korean request sentence drawn under the name (taxi cards), so the PNG alone is enough for the driver
+const cardPng = (file, ko, line, place, label, done, slot = `card:${file}`, say = '') => `<button type="button" class="btn" data-track="card_download" data-slot="${slot}" data-card-png="${esc(file)}" data-ko="${esc(ko)}"${say ? ` data-say="${esc(say)}"` : ''} data-line="${esc(line)}" data-place="${esc(place)}" data-done="${esc(done)}">${esc(label)}</button>`;
 function card(L, it, i, withDesc, extra = '', href = `../places/${it.key}.html`) {
   const p = P(L, it);
   return `<li class="card">${ITEMS.includes(it) ? saveMini(L, it) : ''}
@@ -523,6 +526,7 @@ function placePage(it, L = EN) {
   const notes = notesFor(c);
   const paras = c.copy_en.split(/\n\n+/);
   const taxiKo = TAXI[it.key] ? TAXI[it.key][0] : it.nameKo, taxiN = taxiName(L, it);
+  const taxiPng = (label, slot) => cardPng(`taxi-${it.key}`, taxiKo, t(EN, 'taxi_please', { name: taxiName(EN, it) }), `${P(EN, it).name} · ${r.nameEn}`, label, t(L, 'card_saved'), slot, `${ro(taxiKo)} 가 주세요`);
   const ko = encodeURIComponent(taxiKo);
   const others = list.filter((x) => x !== it);
   const tours = t(L, kind === 'object' ? 'cta_museum_tours' : 'cta_tours');
@@ -559,7 +563,7 @@ function placePage(it, L = EN) {
         <h1>${esc(p.name)}</h1>
         <p class="nameko" lang="ko">${esc(it.nameKo)}</p>
         <p class="meta">${esc(p.era)} · ${esc(p.place)} · <a href="#visit-h">${esc(t(L, 'meta_checked', { date: c.checked }))}</a></p>
-${glance(L, c)}
+${glance(L, c, `<button type="button" class="btn" data-track="text_copy" data-slot="strip:taxi" data-copy="${esc(taxiKo)}" data-copied="${esc(t(L, 'copied'))}">${esc(t(L, 'strip_copy'))}</button>${taxiPng(t(L, 'strip_save'), 'strip:taxi')}`)}
         <p class="lede">${esc(p.intro)}</p>
         <p class="lede ko" lang="ko">${esc(it.ko)}</p>
         ${p.note ? `<p class="note">${esc(p.note)} <span lang="ko">${esc(it.noteKo || '')}</span></p>` : ''}
@@ -578,7 +582,7 @@ ${glance(L, c)}
       <h2 id="visit-h">${esc(t(L, 'visit_title'))}</h2>
       <aside class="sendbox" aria-labelledby="send-h">
         <h3 id="send-h">${esc(t(L, 'send_title'))}</h3>
-        <p>${esc(t(L, 'send_text'))}</p>
+        <p>${esc(t(L, SITE_LIVE ? 'send_text' : 'send_text_link'))}</p>
         ${saveBtn(L, it)}
         <a class="btn" href="${root(L)}mylist.html" data-track="mylist_link_click">${esc(t(L, 'send_link'))} →</a>
       </aside>
@@ -609,7 +613,7 @@ ${seasonBlock(it, r, L)}
       </div>
       <div class="maps">
         <button type="button" class="btn" data-track="text_copy" data-slot="taxi:${it.key}" data-copy="${esc(taxiKo)}" data-copied="${esc(t(L, 'copied'))}">${esc(t(L, 'copy_ko'))}</button>
-        ${cardPng(`taxi-${it.key}`, taxiKo, t(EN, 'taxi_please', { name: taxiName(EN, it) }), `${P(EN, it).name} · ${r.nameEn}`, t(L, 'card_save'), t(L, 'card_saved'))}
+        ${taxiPng(t(L, 'card_save'))}
         <a class="btn" href="https://map.naver.com/p/search/${ko}" target="_blank" rel="noopener">${esc(t(L, 'naver'))} ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=${ko}" target="_blank" rel="noopener">${esc(t(L, 'kakao'))} ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(taxiName(EN, it) + ' ' + r.nameEn)}" target="_blank" rel="noopener">${esc(t(L, 'google'))} ↗</a>
@@ -1507,8 +1511,10 @@ function myListPage() {
     </section>
     <p class="ml-empty">Nothing saved yet. Tap ♡ on any place to keep it here. <a class="more" href="places/">Browse all ${ITEMS.length} places →</a></p>
     <noscript><p>My list needs JavaScript: it is stored in your browser.</p></noscript>
-    <section class="ml-send" aria-label="Send my list" hidden>
-      <p class="cta">${SITE_LIVE ? '<button type="button" class="btn primary" data-send-qr>Send to my phone (QR)</button> ' : ''}<button type="button" class="btn${SITE_LIVE ? '' : ' primary'}" data-send-link>Copy link</button></p>
+    <section class="ml-send" aria-labelledby="ml-send-h" hidden>
+      <h2 id="ml-send-h">Send this list to your phone</h2>
+      <p>Copy the link and open it on your phone, for example by messaging it to yourself. The list travels inside the link, not on our servers, and opening it asks before adding anything.</p>
+      <p class="cta"><button type="button" class="btn primary" data-send-native hidden>Share to my phone…</button> <button type="button" class="btn primary" data-send-link>Copy link</button>${SITE_LIVE ? ' <button type="button" class="btn" data-send-qr>Show QR code</button>' : ''}</p>
       <p class="share-status" role="status" data-send-status></p>
     </section>
     ${REGIONS.map((r) => `
@@ -1639,6 +1645,8 @@ assert.strictEqual(quickFacts(ITEMS.find((x) => x.key === 'hallasan')), 'Free en
   assert.strictEqual(st('wolji', '2026-12-11T21:45:00+09:00'), 'today_done'); // past the 21:30 last entry
   const pad = fs.readFileSync(path.join(ROOT, 'site.css'), 'utf8').match(/body:has\(\.dock\) \{ padding-bottom: calc\((\d+)px \+ env\(safe-area-inset-bottom\)\)/);
   assert(pad && +pad[1] >= 90, 'site.css: the phone action bar (69-80px) must not cover the end of the page');
+  const spad = fs.readFileSync(path.join(ROOT, 'site.css'), 'utf8').match(/html:has\(\.dock\) \{ scroll-padding-bottom: calc\((\d+)px \+ env\(safe-area-inset-bottom\)\)/);
+  assert(spad && +spad[1] >= +pad[1], 'site.css: keyboard focus must scroll clear of the phone action bar (scroll-padding-bottom, WCAG 2.4.11)');
   assert.strictEqual(st('dongnae', '2026-07-06T11:00:00+09:00'), 'null'); // a Monday: facilities closed, walls open
   const html = placePage(ITEMS.find((x) => x.key === 'gyeongbokgung'));
   assert(/class="glance"[\s\S]*data-today="[^"]+"[\s\S]*Adults 3,000 won[\s\S]*Gyeongbokgung Station, exit 5/.test(html) && html.includes('Public holidays can change this'), 'place page: strip');
@@ -1647,7 +1655,9 @@ assert.strictEqual(quickFacts(ITEMS.find((x) => x.key === 'hallasan')), 'Free en
   // conv-all levers: taxi card stays one tap away (strip), Save & send box beside the facts, offline card PNG on taxi + order cards
   assert(/class="glance"[\s\S]*?href="#taxi" data-track="taxi_card_open"[\s\S]*?<\/ul>/.test(html), 'strip: Show taxi card');
   assert(/id="visit-h"[\s\S]*class="sendbox"[\s\S]*data-save="gyeongbokgung"[\s\S]*href="\.\.\/mylist\.html" data-track="mylist_link_click"[\s\S]*class="facts"/.test(html), 'place page: Save & send to phone box before the facts');
-  assert(/<section class="taxi"[\s\S]*data-track="card_download" data-slot="card:taxi-gyeongbokgung" data-card-png="taxi-gyeongbokgung" data-ko="경복궁"[^>]*data-line="[^"]*Please take me to/.test(html), 'taxi card: offline PNG button');
+  assert(/<section class="taxi"[\s\S]*data-track="card_download" data-slot="card:taxi-gyeongbokgung" data-card-png="taxi-gyeongbokgung" data-ko="경복궁" data-say="경복궁으로 가 주세요" data-line="[^"]*Please take me to/.test(html), 'taxi card: offline PNG button with the Korean request sentence');
+  assert(/class="gl-taxi"><a href="#taxi" data-track="taxi_card_open">[\s\S]*?<\/a><span class="gl-acts"><button type="button" class="btn" data-track="text_copy" data-slot="strip:taxi" data-copy="경복궁"[^>]*>Copy Korean<\/button><button type="button" class="btn" data-track="card_download" data-slot="strip:taxi" data-card-png="taxi-gyeongbokgung" data-ko="경복궁" data-say="경복궁으로 가 주세요"[^>]*>Save for offline<\/button><\/span><\/li>/.test(html), 'strip: Taxi row with Copy Korean + Save for offline');
+  for (const L of LOCALES) assert(placePage(ITEMS[0], L).includes(esc(t(L, SITE_LIVE ? 'send_text' : 'send_text_link'))) && (SITE_LIVE || !/QR|ＱＲ|คิวอาร์/.test(t(L, 'send_text_link'))), `${L.code}: Save & send box must not promise a QR code before SITE_LIVE`);
   assert(/data-track="card_download" data-slot="card:order-[a-z0-9]+" data-card-png="order-/.test(foodPage(FOOD_RS[0])), 'order card: offline PNG button');
   assert(/<li class="has-save"><button type="button" class="save-mini" data-save="\w+"[^>]*><span aria-hidden="true">♡<\/span><\/button><a class="card pick"/.test(fs.readFileSync(path.join(ROOT, 'korea.js'), 'utf8').replace(/\$\{it\.key\}/g, 'x').replace(/\$\{esc\([^}]*\)\}\)?/g, '')), 'korea.js: finder cards get ♡');
   assert(!/class="glance"[\s\S]*?<\/ul>/.exec(placePage(ITEMS.find((x) => x.key === 'busantower')))[0].includes('<small>Entry</small>') && html.includes('<small>Entry</small>'), 'strip: unchecked fee shown');
@@ -2108,7 +2118,7 @@ const USED_EVENTS = new Map();
 for (const f of EVENT_FILES) for (const m of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/data-track="([^"$]+)"|\btrack\('([^']+)'|\bevent: '([^']+)'/g)) USED_EVENTS.set(m[1] || m[2] || m[3], f);
 assert(USED_EVENTS.size >= 20, `analytics: only ${USED_EVENTS.size} events found, scanner broken?`);
 for (const [e, f] of USED_EVENTS) {
-  assert(/^[a-z]+(_[a-z]+)*_(click|copy|share|submit|download|open|view|switch|convert|save|unsave|import)$/.test(e), `${f}: event "${e}" is not snake_case object_action`);
+  assert(/^[a-z]+(_[a-z]+)*_(click|copy|share|submit|download|open|view|switch|convert|unconvert|dismiss|save|unsave|import)$/.test(e), `${f}: event "${e}" is not snake_case object_action`);
   assert(DOC_EVENTS.has(e), `${f}: event "${e}" is not documented in docs/analytics-events.md`);
 }
 assert.deepStrictEqual([...DOC_EVENTS].filter((e) => !USED_EVENTS.has(e)), [], 'docs/analytics-events.md lists events no code sends');
@@ -2117,7 +2127,11 @@ assert.deepStrictEqual([...DOC_EVENTS].filter((e) => !USED_EVENTS.has(e)), [], '
 {
   const awin = {};
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'analytics.js'), 'utf8'), { window: awin });
-  const { CONV, parseAb, pick, assign, lowerCta, isPlace } = awin.KIA;
+  const { CONV, parseAb, pick, assign, lowerCta, isPlace, netSaves } = awin.KIA;
+  assert(!lowerCta('text_copy', 'strip:taxi') && !lowerCta('card_download', 'strip:taxi'), 'lowerCta: the first-screen strip is not a lower CTA');
+  assert.strictEqual(String(netSaves(netSaves(netSaves([], 'place_save', 'a'), 'place_save', 'b'), 'place_unsave', 'a')), String(['b']), 'netSaves: unsave removes');
+  assert.strictEqual(String(netSaves(['a'], 'place_unsave', 'x')), String(['a']), 'netSaves: unsaving an older save keeps this session\'s');
+  assert.strictEqual(String(netSaves(netSaves([], 'place_save', 'a'), 'place_unsave', 'a')), String([]), 'netSaves: save + unsave = no genuine save');
   assert.deepStrictEqual(Object.keys(CONV).filter((e) => !DOC_EVENTS.has(e)), [], 'analytics.js: conversion event not documented');
   assert(CONV.text_copy && !CONV.press_text_copy && !CONV.print_click, 'analytics.js: taxi/order copies convert, press copies and print previews do not');
   assert.deepStrictEqual([CONV.place_save, CONV.list_import, CONV.list_share, CONV.card_download, CONV.place_unsave, CONV.list_view], ['save', 'save', 'share', 'download', undefined, undefined], 'analytics.js: My list and offline card conversions (unsave / view are not)');
@@ -2150,7 +2164,7 @@ assert.deepStrictEqual([...DOC_EVENTS].filter((e) => !USED_EVENTS.has(e)), [], '
       assert(ev && (CONV[ev] || ev === 'press_text_copy'), `${f}: CTA without a conversion data-track: ${tag}`);
       const slot = (tag.match(/data-slot="([^"]+)"/) || [])[1];
       if (lowerCta(ev, slot)) lowerSlots.add(slot.split(':')[0]);
-      if (ev === 'text_copy' && /^(places|food)\//.test(f.replace(/^[a-z-]+\/(?=places\/)/, ''))) assert(lowerCta(ev, slot), `${f}: taxi / order copy button needs a taxi:/order: data-slot for cta_view: ${tag}`);
+      if (ev === 'text_copy' && slot !== 'strip:taxi' && /^(places|food)\//.test(f.replace(/^[a-z-]+\/(?=places\/)/, ''))) assert(lowerCta(ev, slot), `${f}: taxi / order copy button needs a taxi:/order: data-slot for cta_view: ${tag}`);
     }
   }
   assert(ctas > outFiles.length, `conversion CTAs: only ${ctas} found, scanner broken?`);
