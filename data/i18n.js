@@ -14,7 +14,7 @@ window.I18N = {
     en: {
       title: 'Korea Travel Guide: 52 Sights, Food & Seasons | Korea in ASCII',
       skip: 'Skip to main content',
-      nav_guide: 'Destinations', nav_seasons: 'Seasons', nav_food: 'Food', nav_atlas: '3D map', nav_hangul: 'Learn Hangul', nav_postcard: 'Postcard', nav_menu: 'Menu', nav_site: 'Site', lang_label: 'Language',
+      nav_guide: 'Destinations', nav_seasons: 'Seasons', nav_food: 'Food', nav_atlas: '3D map', nav_hangul: 'Learn Hangul', nav_postcard: 'Postcard', nav_mylist: 'My list', nav_menu: 'Menu', nav_site: 'Site', lang_label: 'Language',
       season_cta: 'Season guide', unesco: 'UNESCO',
       hero_eyebrow: 'Korea travel guide · 7 regions · 52 sights',
       hero_title: 'See Korea<br><em>before you go.</em>',
@@ -36,7 +36,7 @@ window.I18N = {
     ja: {
       title: '韓国旅行ガイド：見どころ52か所・グルメ・季節 | Korea in ASCII',
       skip: 'メインコンテンツへ移動',
-      nav_guide: '旅先', nav_seasons: '季節', nav_food: 'グルメ', nav_atlas: '3Dマップ', nav_hangul: 'ハングルを学ぶ', nav_postcard: 'ポストカード', nav_menu: 'メニュー', nav_site: 'サイト', lang_label: '言語',
+      nav_guide: '旅先', nav_seasons: '季節', nav_food: 'グルメ', nav_atlas: '3Dマップ', nav_hangul: 'ハングルを学ぶ', nav_postcard: 'ポストカード', nav_mylist: 'マイリスト', nav_menu: 'メニュー', nav_site: 'サイト', lang_label: '言語',
       season_cta: '季節ガイド', unesco: 'ユネスコ',
       hero_eyebrow: '韓国旅行ガイド · 7地域 · 見どころ52か所',
       hero_title: '旅の前に、<br><em>韓国を見る。</em>',
@@ -58,7 +58,7 @@ window.I18N = {
     zh: {
       title: '韩国旅游指南：52处景点、美食与季节 | Korea in ASCII',
       skip: '跳到主要内容',
-      nav_guide: '目的地', nav_seasons: '季节', nav_food: '美食', nav_atlas: '3D地图', nav_hangul: '学韩文', nav_postcard: '明信片', nav_menu: '菜单', nav_site: '网站', lang_label: '语言',
+      nav_guide: '目的地', nav_seasons: '季节', nav_food: '美食', nav_atlas: '3D地图', nav_hangul: '学韩文', nav_postcard: '明信片', nav_mylist: '我的清单', nav_menu: '菜单', nav_site: '网站', lang_label: '语言',
       season_cta: '季节指南', unesco: '世界遗产',
       hero_eyebrow: '韩国旅游指南 · 7个地区 · 52处景点',
       hero_title: '出发之前，<br><em>先看韩国。</em>',
@@ -80,7 +80,7 @@ window.I18N = {
     'zh-hant': {
       title: '韓國旅遊指南：52處景點、美食與季節 | Korea in ASCII',
       skip: '跳到主要內容',
-      nav_guide: '目的地', nav_seasons: '季節', nav_food: '美食', nav_atlas: '3D地圖', nav_hangul: '學韓文', nav_postcard: '明信片', nav_menu: '選單', nav_site: '網站', lang_label: '語言',
+      nav_guide: '目的地', nav_seasons: '季節', nav_food: '美食', nav_atlas: '3D地圖', nav_hangul: '學韓文', nav_postcard: '明信片', nav_mylist: '我的清單', nav_menu: '選單', nav_site: '網站', lang_label: '語言',
       season_cta: '季節指南', unesco: '世界遺產',
       hero_eyebrow: '韓國旅遊指南 · 7個地區 · 52處景點',
       hero_title: '出發之前，<br><em>先看韓國。</em>',
@@ -102,7 +102,7 @@ window.I18N = {
     th: {
       title: 'คู่มือเที่ยวเกาหลี: 52 สถานที่ อาหาร และฤดูกาล | Korea in ASCII',
       skip: 'ข้ามไปยังเนื้อหาหลัก',
-      nav_guide: 'จุดหมาย', nav_seasons: 'ฤดูกาล', nav_food: 'อาหาร', nav_atlas: 'แผนที่ 3D', nav_hangul: 'เรียนอักษรฮันกึล', nav_postcard: 'โปสการ์ด', nav_menu: 'เมนู', nav_site: 'เว็บไซต์', lang_label: 'ภาษา',
+      nav_guide: 'จุดหมาย', nav_seasons: 'ฤดูกาล', nav_food: 'อาหาร', nav_atlas: 'แผนที่ 3D', nav_hangul: 'เรียนอักษรฮันกึล', nav_postcard: 'โปสการ์ด', nav_mylist: 'รายการของฉัน', nav_menu: 'เมนู', nav_site: 'เว็บไซต์', lang_label: 'ภาษา',
       season_cta: 'คู่มือตามฤดูกาล', unesco: 'ยูเนสโก',
       hero_eyebrow: 'คู่มือเที่ยวเกาหลี · 7 ภูมิภาค · 52 สถานที่',
       hero_title: 'ดูเกาหลี<br><em>ก่อนออกเดินทาง</em>',
@@ -124,7 +124,7 @@ window.I18N = {
     ko: {
       title: '한국 여행 가이드: 명소 52곳·음식·계절 | Korea in ASCII',
       skip: '본문으로 건너뛰기',
-      nav_guide: '여행지', nav_seasons: '계절', nav_food: '음식', nav_atlas: '3D 지도', nav_hangul: '한글 배우기', nav_postcard: '엽서', nav_menu: '메뉴', nav_site: '사이트', lang_label: '언어',
+      nav_guide: '여행지', nav_seasons: '계절', nav_food: '음식', nav_atlas: '3D 지도', nav_hangul: '한글 배우기', nav_postcard: '엽서', nav_mylist: '내 리스트', nav_menu: '메뉴', nav_site: '사이트', lang_label: '언어',
       season_cta: '계절 가이드', unesco: '유네스코',
       hero_eyebrow: '한국 여행 가이드 · 7개 지역 · 명소 52곳',
       hero_title: '떠나기 전에,<br><em>한국을 미리 보다.</em>',

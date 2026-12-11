@@ -13,7 +13,8 @@ or if a name breaks the naming rule.
 
 - `snake_case`, `object_action`: the thing first, then what happened.
   `snake_case`, `대상_동작` 순서: 무엇을 → 어떻게.
-- Allowed actions / 허용 동작: `click`, `copy`, `share`, `submit`, `download`, `open`, `view`, `switch`, `convert`.
+- Allowed actions / 허용 동작: `click`, `copy`, `share`, `submit`, `download`, `open`, `view`, `switch`, `convert`,
+  `save`, `unsave`, `import` (My list / 내 리스트).
 - Never put personal data in an event (the newsletter event carries only the outcome, never the address).
   이벤트에 개인정보를 넣지 않습니다(뉴스레터 이벤트는 결과만 보내고 이메일 주소는 보내지 않음).
 
@@ -22,7 +23,7 @@ or if a name breaks the naming rule.
 - `data-track="<event>"` on a link or button: `site.js` (guide pages) and `korea.js` (home) push
   `{ event, page }` (+ `key` when the element has `data-key`) / `{ event, key, lang }` (+ `rank` with `data-rank`) on click.
   링크·버튼의 `data-track`: 클릭 시 `site.js`(가이드 페이지), `korea.js`(홈)가 푸시합니다.
-- Direct pushes / 직접 푸시: `track('<event>', {...})` in `korea.js`, `postcard.js`, `hangul.js`, `share.js`,
+- Direct pushes / 직접 푸시: `track('<event>', {...})` in `korea.js`, `postcard.js`, `hangul.js`, `share.js`, `mylist.js`,
   and `{ event: '<event>' }` in `site.js`, `newsletter.js`.
 
 - `analytics.js` (first script in every page head) wraps `dataLayer.push`: every event gets `sid` (random id for
@@ -76,13 +77,21 @@ or if a name breaks the naming rule.
 | `cta_view` | every page with a conversion CTA (analytics.js) | A lower conversion CTA (taxi copy, Plan-the-trip cards, order cards; not hero CTAs or the top share button) at least half on screen, once per slot per page / 아래쪽 전환 CTA가 화면에 절반 이상 보임(슬롯별 페이지당 1회, 히어로·위쪽 공유 버튼 제외) | cta (its data-track), slot, page |
 | `session_convert` | every page (analytics.js) | First conversion of the session, once per session / 세션의 첫 전환(세션당 1회) | type (`affiliate`/`share`/`download`/`copy`), source (event), page |
 | `experiment_view` | every page, only while an A/B test runs (analytics.js) | Visitor's variant for each running test / 진행 중인 실험의 변형 | exp, variant, page |
+| `place_save` | guide pages, korea.html (mylist.js) | ♡ Save on a place hero or place card / 장소 저장 | key, n (list size after), page |
+| `place_unsave` | guide pages, korea.html, mylist.html (mylist.js) | ♡ toggled off, or Remove on My list / 저장 취소·리스트에서 삭제 | key, n, page |
+| `list_view` | mylist.html | My list opened / 내 리스트 열람 | n (saved places), shared (places in a `#list=` link, 0 if none), page |
+| `list_share` | mylist.html | QR dialog opened, link copied, or Web Share finished / QR 열기·링크 복사·웹 공유 완료 | channel (`qr`/`copy`/`native`), n, page |
+| `list_import` | mylist.html | "Add these N places" accepted from a shared link / 공유 링크의 장소 추가 | n (places added), page |
 
-## Conversion and the home → place funnel / 전환과 홈 → 장소 퍼널
+## Conversion / 전환
 
-A session converts if it sends at least one of: `affiliate_click`, `page_share`, `postcard_share`,
-`hangul_card_share`, `postcard_link_copy`, `hangul_link_copy`, `postcard_download`, `text_copy`.
-Target: 20% of sessions (no traffic yet, nothing measured).
-세션 전환 = 위 이벤트 중 하나 이상. 목표 20%(아직 트래픽 없음, 측정 전).
+A session converts if it sends at least one of the events in `CONV` in `analytics.js` (full table by type:
+[conversion.md](conversion.md)): `affiliate_click`; `place_save`, `list_import`; `page_share`, `postcard_share`,
+`hangul_card_share`, `postcard_link_copy`, `hangul_link_copy`, `list_share`; `postcard_download`,
+`hangul_card_download`, `card_download`; `text_copy`. Target: 20% of sessions (no traffic yet, nothing measured).
+My list lives in `localStorage` key `mylist` only; no event carries the list itself.
+세션 전환 = 위 이벤트 중 하나 이상. 목표 20%(아직 트래픽 없음, 측정 전). 내 리스트는 브라우저 `localStorage`의
+`mylist` 키에만 저장되며, 리스트 내용 자체를 보내는 이벤트는 없습니다.
 
 Funnel to compare (direction/conv-funnel) / 비교할 퍼널:
 1. home sessions (`page` = /korea.html) → 2. `trip_finder_switch` or `trip_pick_click` or `recent_place_click`
@@ -102,7 +111,8 @@ own query (`?n=`, `?read=`, `?lang=`) and `#hash`, removes any incoming `utm_*`,
 | Channel / 채널 | Used by / 사용처 |
 | --- | --- |
 | native | Web Share sheet (mobile) on guide pages, korea.html, postcard.html, hangul.html |
-| copy | Copy-link fallbacks and copy buttons on the same pages |
+| copy | Copy-link fallbacks and copy buttons on the same pages, mylist.html "Copy link" |
+| qr | mylist.html "Send to my phone" QR code (the link carries `#list=key,key`) |
 
 The kiosk QR codes use `utm_source=kiosk&utm_medium=qr` (kiosk.js), unchanged.
 키오스크 QR은 기존대로 `utm_source=kiosk&utm_medium=qr`(kiosk.js)입니다.

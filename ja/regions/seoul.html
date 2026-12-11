@@ -48,6 +48,7 @@
       <a href="../../hangul.html">ハングルを学ぶ</a>
       <a class="pc" href="../../postcard.html">ポストカード ✉</a>
     </nav>
+    <a class="mylist-link" href="../../mylist.html"><span aria-hidden="true">♡</span> マイリスト <span class="count" data-list-count hidden></span></a>
     <nav class="langs" aria-label="言語">
       <a href="../../regions/seoul.html" hreflang="en" lang="en">EN</a>
       <a href="../../ja/regions/seoul.html" hreflang="ja" lang="ja" aria-current="true">日本語</a>
@@ -86,7 +87,7 @@
       <p class="kicker">まずはここから</p>
       <h2 id="start-h">ソウルで3か所だけ見るなら</h2>
       <ol class="grid">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="gyeongbokgung" aria-pressed="false" aria-label="景福宮をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a data-track="start_here_click" data-key="gyeongbokgung" href="../places/gyeongbokgung.html">
             <canvas class="thumb" data-model="gyeongbokgung" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01</span>
@@ -95,7 +96,7 @@
             <span class="go">ガイドを開く <span aria-hidden="true">→</span></span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="changdeokgung" aria-pressed="false" aria-label="昌徳宮をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a data-track="start_here_click" data-key="changdeokgung" href="../places/changdeokgung.html">
             <canvas class="thumb" data-model="changdeokgung" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">02 · ユネスコ</span>
@@ -104,7 +105,7 @@
             <span class="go">ガイドを開く <span aria-hidden="true">→</span></span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="pensive" aria-pressed="false" aria-label="金銅半跏思惟像をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a data-track="start_here_click" data-key="pensive" href="../places/pensive.html">
             <canvas class="thumb" data-model="pensive" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03</span>
@@ -127,7 +128,7 @@
       <p class="kicker">トップ10</p>
       <h2 id="list-h">ソウルの文化遺産10選</h2>
       <ol class="grid wide">
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="gyeongbokgung" aria-pressed="false" aria-label="景福宮をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/gyeongbokgung.html">
             <canvas class="thumb" data-model="gyeongbokgung" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">01</span>
@@ -136,7 +137,7 @@
             <span class="cdesc">朝鮮王朝の正宮。玉座のある勤政殿で、王は国家の儀式を執り行いました。</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="changdeokgung" aria-pressed="false" aria-label="昌徳宮をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/changdeokgung.html">
             <canvas class="thumb" data-model="changdeokgung" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">02 · ユネスコ</span>
@@ -145,7 +146,7 @@
             <span class="cdesc">地形に沿って建てられた宮殿で、奥には秘密の庭園「後苑」が広がります。ユネスコ世界遺産。</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="jongmyo" aria-pressed="false" aria-label="宗廟をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/jongmyo.html">
             <canvas class="thumb" data-model="jongmyo" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">03 · ユネスコ</span>
@@ -154,7 +155,7 @@
             <span class="cdesc">朝鮮王朝の王と王妃を祀る霊廟で、今も祭礼が行われています。ユネスコ世界遺産。</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="sungnyemun" aria-pressed="false" aria-label="崇礼門（南大門）をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/sungnyemun.html">
             <canvas class="thumb" data-model="sungnyemun" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">04</span>
@@ -163,7 +164,7 @@
             <span class="cdesc">ソウルの旧城壁の南門で、南大門とも呼ばれます。2008年の火災の後、2013年に復元されました。</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="pensive" aria-pressed="false" aria-label="金銅半跏思惟像をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/pensive.html">
             <canvas class="thumb" data-model="pensive" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">05</span>
@@ -172,7 +173,7 @@
             <span class="cdesc">かすかに微笑みながら物思いにふける菩薩像。国宝2体が博物館の「思惟の部屋」に並んで展示されています。</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="celadon" aria-pressed="false" aria-label="青磁透刻七宝文香炉をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/celadon.html">
             <canvas class="thumb" data-model="celadon" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">06</span>
@@ -181,7 +182,7 @@
             <span class="cdesc">翡翠色の釉薬で名高い高麗青磁。透かし彫りの球体が蓮の上に載り、それを3匹の小さなウサギが支えています。</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="moonjar" aria-pressed="false" aria-label="白磁の月壺をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/moonjar.html">
             <canvas class="thumb" data-model="moonjar" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">07</span>
@@ -190,7 +191,7 @@
             <span class="cdesc">満月に似た、ふくよかでわずかに歪んだ白磁の大壺。朝鮮の素朴な美の象徴です。</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="hunminjeongeum" aria-pressed="false" aria-label="訓民正音 解例本をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/hunminjeongeum.html">
             <canvas class="thumb" data-model="hunminjeongeum" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">08</span>
@@ -199,7 +200,7 @@
             <span class="cdesc">世宗大王が韓国の文字ハングルを公布し、その仕組みを解説した書物。ユネスコ「世界の記憶」。</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="inwang" aria-pressed="false" aria-label="仁王霽色図をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/inwang.html">
             <canvas class="thumb" data-model="inwang" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">09</span>
@@ -208,7 +209,7 @@
             <span class="cdesc">雨上がりの仁王山を描いた鄭敾の作品。鄭敾は韓国の実際の風景を描く「真景山水画」の巨匠です。</span>
           </a>
         </li>
-        <li class="card">
+        <li class="card"><button type="button" class="save-mini" data-save="ssireum" aria-pressed="false" aria-label="シルム（韓国相撲）をマイリストに保存" hidden><span aria-hidden="true">♡</span></button>
           <a href="../places/ssireum.html">
             <canvas class="thumb" data-model="ssireum" width="320" height="240" aria-hidden="true"></canvas>
             <span class="num">10</span>
@@ -229,7 +230,7 @@
         <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region:seoul:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>チケット・ガイドツアー</b>
-          <span>ソウルを含む優先入場、ガイド付き散策、日帰りツアー。</span>
+          <span>ソウルの優先入場、ガイド付き散策、日帰りツアー。</span>
           <span class="why"><span aria-hidden="true">✓ </span>料金と開始時間が出発前に決まります。</span>
           <em>プランを見る →</em>
         </a>
@@ -243,7 +244,7 @@
         <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="region:seoul:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>ソウル周辺のホテル</b>
-          <span>このスポットへ行きやすいソウルの宿泊先。</span>
+          <span>ソウルの主な見どころへ行きやすい宿泊先。</span>
           <span class="why"><span aria-hidden="true">✓ </span>近くに泊まれば開門時間に合わせて着けます。</span>
           <em>プランを見る →</em>
         </a>
@@ -305,5 +306,6 @@
   <script src="../../site.js" defer></script>
   <script src="../../share.js" defer></script>
   <script src="../../menu.js" defer></script>
+  <script src="../../mylist.js" defer></script>
 </body>
 </html>
