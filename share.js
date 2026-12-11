@@ -35,6 +35,7 @@
   // with one action. A shared list already gets its own "Add these places" box (mylist.js): the line goes in there and
   // its Add button is the action. Elsewhere it is a dismissible banner that replaces the page's own "a friend sent you"
   // line. Once per tab. Events: share_landing_view / _click / _dismiss.
+  // shortcut: English only (the three landing pages are English-only today); translate if they get locales
   const WELCOME = {
     'mylist.html': ['A friend sent you their Korea list. Korea in ASCII is a free travel guide to Korea: no account, and your list stays on this device.', '', '[data-import-add]'],
     'postcard.html': ['A friend made this postcard of their name in Korean with Korea in ASCII, a free travel guide to Korea. Yours takes a minute, no sign-up.', 'Make your own postcard', '#make', '#shared'],

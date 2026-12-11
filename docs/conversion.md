@@ -16,7 +16,14 @@
 | `copy` | `text_copy` | 택시 카드(장소 페이지), 주문 문구(음식 페이지) 복사 |
 
 전환이 아닌 것: `press_text_copy`(보도 문단 복사), `print_click`(인쇄 상품 미리보기), 뉴스레터(엔드포인트 없음).
-`place_unsave`, `list_view`, 토스트·"Open My list" 링크 클릭도 전환이 아닙니다. 타입 목록은 `analytics.js`의 `TYPES`(빌드에서 `CONV`와 일치 검사).
+`place_unsave`, `list_view`, 토스트·"Open My list" 링크 클릭, 공유 링크 환영 줄(`share_landing_*`)도 전환이 아닙니다.
+
+**진짜 저장만 셉니다.** 같은 세션에서 저장한 장소를 모두 다시 취소하면(`place_unsave`, 가져오기 `list_import` 없음) 그 세션의 save는 전환이 아닙니다.
+`analytics.js`가 이 세션에 저장한 키 목록(`kia_funnel.saved`, `KIA.netSaves`)을 들고 있다가 비면 `types`에서 `save`를 빼고,
+save가 그 세션의 유일한 전환이었으면 `session_unconvert`를 보냅니다. 이벤트 기록(`place_save`·`place_unsave`·`session_convert`)은 지우지 않습니다.
+이전 세션에 저장한 장소를 지우는 것은 이 세션의 저장에 영향이 없습니다. 원시 dataLayer로 셀 때는
+`session_convert`가 있고 그 뒤에 `session_unconvert`가 없는 세션을 셉니다(뒤에 다른 전환이 오면 `session_convert`가 다시 나감).
+타입별 save 비율도 "`place_save` 세션 − 저장을 모두 취소한 세션"으로 셉니다. 타입 목록은 `analytics.js`의 `TYPES`(빌드에서 `CONV`와 일치 검사).
 
 ## 2. 퍼널
 
@@ -29,7 +36,7 @@
 
 `cta_view` 대상은 `data-slot`이 있고 전환 `data-track`을 가진 아래쪽 CTA뿐입니다: 택시 카드 복사(`taxi:<장소>`),
 "Plan the trip" 제휴 카드(`place:`/`region:`/`season:`/`food:<키>:<상품>`), 음식 주문 카드 복사(`order:<음식>`).
-첫 화면의 히어로 CTA(`hero:*`, `region-hero:*`, `season-hero:*`, `food-hero:*`)와 위쪽 공유 버튼(슬롯 없음), 엽서·한글 도구 버튼은
+첫 화면의 히어로 CTA(`hero:*`, `region-hero:*`, `season-hero:*`, `food-hero:*`), 첫 화면 요약 띠의 택시 버튼(`strip:taxi`)과 위쪽 공유 버튼(슬롯 없음), 엽서·한글 도구 버튼은
 제외합니다. 그래서 "장소를 봤지만 CTA까지 내려가지 않음" = 2단계는 있고 3단계는 없는 세션입니다. 판정은 `analytics.js`의 `lowerCta`.
 
 단계는 순서를 강제하지 않습니다(장소를 안 보고 엽서만 내려받아도 전환). 퍼널 표에서는 "그 단계에 한 번이라도 도달한 세션 수"로 셉니다.
@@ -114,13 +121,15 @@
 실제 방문자처럼 페이지를 눌러 보고 경로마다 "전환이 정확히 한 번, 맞는 타입으로 나가는가(또는 안 나가야 하는 경로에서 안 나가는가)"를 확인합니다.
 
 ```
-python3 -m http.server 8961 &      # 저장소 루트에서
+python3 -m http.server 8971 &      # 저장소 루트에서
 PW=/tmp/shot/node_modules/playwright-core node scripts/journeys.js [스크린샷 폴더]
 ```
 
-- `PW`: playwright-core 경로(설치하지 않고 경로로 넘김), `CHROME`: 크롬 실행 파일(기본 `~/.cache/ms-playwright/chromium-1223/chrome-linux/chrome`), `BASE`: 기본 `http://localhost:8961`.
-- 390x844(모바일)와 1440x900에서 15개 경로: 택시 카드 복사, 택시 카드 오프라인 저장, 예약 CTA, 홈 파인더 → 장소 → 저장, 파인더 카드 ♡,
+- `PW`: playwright-core 경로(설치하지 않고 경로로 넘김), `CHROME`: 크롬 실행 파일(기본 `~/.cache/ms-playwright/chromium-1223/chrome-linux/chrome`), `BASE`: 기본 `http://localhost:8971`.
+- 390x844(모바일)와 1440x900에서 22개 경로: 택시 카드 복사, 택시 카드 오프라인 저장, 예약 CTA, 홈 파인더 → 장소 → 저장, 파인더 카드 ♡,
   지역 Start here ♡ → 내 리스트 → 링크 복사, 공유 리스트 가져오기, 하단 바(모바일)/Save & send 상자(데스크톱) ♡, 음식 주문 카드 복사·오프라인 저장,
-  엽서 만들기 → 다운로드, 한 세션에 전환 3번(그래도 `session_convert`는 1번, 타입 기록은 3개), 전환이 없어야 하는 이탈 경로 3개(들어왔다 나감, 방문 정보만 읽음, 둘러보기 + 택시 카드 보기만).
+  엽서 만들기 → 다운로드, 한 세션에 전환 3번(그래도 `session_convert`는 1번, 타입 기록은 3개), 전환이 없어야 하는 이탈 경로 3개(들어왔다 나감, 방문 정보만 읽음, 둘러보기 + 택시 카드 보기만),
+  첫 화면 요약 띠의 Copy Korean / Save for offline(`strip:taxi`), ♡ 저장 → 토스트 "Send list to your phone" → mylist.html#send → 링크 복사(`list_share`),
+  공유 링크 환영 줄 3개(리스트 → 가져오기, 엽서 → 내 엽서 만들기, 한글 → 레슨 1), 저장 후 취소 = 순 전환 없음(`session_unconvert`).
 - 경로마다 검사: `session_convert` 개수와 타입, 콘솔 오류 0, localhost 밖으로 나가는 요청 0(모두 차단하고 기록), 경로별 필수 이벤트(예: `list_share`).
   결과 표를 출력하고 하나라도 실패하면 종료 코드 1.

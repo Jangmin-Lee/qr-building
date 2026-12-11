@@ -151,9 +151,10 @@ const PATHS = [
     await p.waitForTimeout(300);
     if (!(await p.evaluate(() => location.hash === '#make'))) throw new Error('CTA did not go to #make');
   }, ['share_landing_view', 'share_landing_click']],
-  ['shared Hangul challenge → welcome → start lesson', null, async (p) => {
+  ['shared Hangul challenge → welcome → start lesson', null, async (p, vp) => {
     await p.goto(`${BASE}/hangul.html?read=gyeongbokgung&utm_source=share&utm_medium=copy`);
     await p.waitForSelector('.share-welcome');
+    await shot(p, vp, 'welcome-hangul');
     await p.click('.share-welcome a');
     await p.waitForTimeout(300);
     if (!(await p.evaluate(() => location.hash === '#lesson-1'))) throw new Error('CTA did not go to #lesson-1');

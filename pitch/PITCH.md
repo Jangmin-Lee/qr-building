@@ -1178,19 +1178,52 @@ conv-measure → conv-place → conv-funnel → conv-save를 이 순서로 합�
 |---|---|---|
 | ![](screens/cva-sendbox-1440.png) | ![](screens/cva-finder-save-390.png) | ![](screens/cva-debug-types-390.png) |
 
+### 2차 (검증 지적 수정 + 레버 4개)
+퍼널 모델(가정치, 트래픽 없음): 기본 시나리오 세션 전환율 약 13%(save 제외 7.8%), 목표 20%. 가장 큰 레버는 트래픽의 약 75%인
+검색 유입 → 장소 페이지에서 한국어 택시 카드를 복사·저장하는 것, 그다음 저장 → 폰으로 보내기(share), 그다음 공유 링크로 들어온 방문자입니다.
+
+수정(검증 지적):
+- "Save & send to phone" 상자: QR 버튼은 `SITE_LIVE` 전에는 숨겨져 있으므로, 그 전에는 "링크를 복사해 폰에서 열기"만 말합니다(en/ja/zh-hant/th, 빌드 assert).
+- 390x844에서 키보드 포커스가 하단 바 밑에 숨지 않도록 `scroll-padding-bottom`(빌드 assert). 경복궁·성산일출봉을 Tab으로 끝까지 돌며 확인: 포커스 95개·88개 중 가려진 것 0개.
+- 토스트: 마우스를 올리거나 포커스가 있으면 자동 숨김 타이머를 멈춤(WCAG 2.2.1). 포커스가 안에 있을 때 닫히면 헤더의 My list 링크로 포커스를 옮김.
+- 오프라인 택시 PNG에 페이지와 같은 한국어 요청 문장("…으로 가 주세요")을 이름 아래에 넣음.
+
+레버:
+- **첫 화면 요약 띠의 Taxi 줄**에 버튼 두 개: "Copy Korean"(`text_copy`), "Save for offline"(`card_download`), 둘 다 slot `strip:taxi`. Taxi 줄을 두 번째로 올려 390x844 첫 화면 안에 들어옵니다. 아래의 전체 택시 카드는 그대로입니다. `strip:*`는 `cta_view` 대상이 아닙니다(첫 화면이므로).
+- **저장 → 보내기**: 첫 저장 토스트가 "Send list to your phone"(`toast_send_click`) → `mylist.html#send`가 보내기 버튼에 포커스. 내 리스트의 "Send this list to your phone" 영역은 "Copy link"(터치 기기에서 Web Share가 있으면 "Share to my phone…")가 주 버튼이고, 리스트는 링크 안에만 들어 있으며 열면 추가 전에 묻는다고 설명합니다(`list_share`).
+- **공유 링크 착지**(`utm_source=share`): 리스트·엽서·한글 링크로 들어오면 짧은 환영 한 줄(무엇인지 + 버튼 하나: 리스트 추가 / 내 엽서 만들기 / 레슨 1 시작). ✕로 닫을 수 있고 탭당 한 번. `share_landing_view`·`share_landing_click`·`share_landing_dismiss`.
+- **진짜 저장만**: 같은 세션에서 저장했다 모두 취소하면 save 전환이 아님(`session_unconvert`, 이벤트 기록은 유지). conversion.md §1.
+- `scripts/journeys.js` 22개 경로 × 390/1440 = **44/44 통과**(띠 복사, 띠 오프라인 저장, 저장 → 토스트 → 보내기 → `list_share`, 공유 리스트 → 환영 → 추가, 공유 엽서·한글 → 환영 → CTA, 저장 + 취소 = 순 전환 없음).
+
+| 요약 띠 Taxi 버튼 (390, 첫 화면) | 요약 띠 (1440) | 띠에서 저장한 PNG |
+|---|---|---|
+| ![](screens/cvb-strip-390.png) | ![](screens/cvb-strip-1440.png) | ![](screens/cvb-strip-offline-card.png) |
+
+| 토스트 "Send list to your phone" (390) | 토스트 (1440) | mylist.html#send (390) |
+|---|---|---|
+| ![](screens/cvb-toast-send-390.png) | ![](screens/cvb-toast-send-1440.png) | ![](screens/cvb-send-390.png) |
+
+| 공유 리스트 환영 (390) | 공유 엽서 환영 (390) | 공유 엽서 환영 (1440) | 공유 한글 환영 (390) |
+|---|---|---|---|
+| ![](screens/cvb-welcome-list-390.png) | ![](screens/cvb-welcome-postcard-390.png) | ![](screens/cvb-welcome-postcard-1440.png) | ![](screens/cvb-welcome-hangul-390.png) |
+
 ### 측정 방법 (이벤트 이름)
 - 전체 전환율 = `session_convert`가 있는 세션 ÷ `page_view` 세션(세션당 1번, 첫 타입).
 - 타입별: affiliate=`affiliate_click`, save=`place_save`·`list_import`, share=`page_share`·`list_share`·엽서/한글 공유, download=`card_download`·`postcard_download`·`hangul_card_download`, copy=`text_copy` — 각 이벤트가 있는 세션 ÷ 전체 세션.
-- 새 장치별: `card_download`(slot `card:taxi-<장소>` / `card:order-<음식>`), 하단 바 저장은 `place_save` + `action_bar_view`, `mylist_link_click`, `toast_list_click`.
+- 새 장치별: `card_download`(slot `card:taxi-<장소>` / `card:order-<음식>`), 하단 바 저장은 `place_save` + `action_bar_view`, `mylist_link_click`, `toast_send_click`, 띠 버튼은 slot `strip:taxi`, 공유 착지는 `share_landing_view` → `share_landing_click`.
+- 진짜 저장: `session_convert` 뒤에 `session_unconvert`가 없는 세션만 셉니다.
 
 ### 예상 효과 (가정, 트래픽 없음)
 - 실제 측정값은 없습니다. 가정: 장소 페이지 세션의 일부가 택시 카드를 저장/복사하고, 하단 바 ♡가 저장을 늘립니다.
+- 퍼널 모델 기본 시나리오 13%(save 제외 7.8%)는 2차 레버 전 추정입니다. 띠 버튼·보내기 루프·공유 착지가 각각 얼마나 올리는지는 측정 전이며, 20% 도달은 보장하지 않습니다.
   save는 약한 전환이므로 판정은 save 제외 전환율로 합니다(전체율은 참고).
 
 ### 리스크
 - PNG 한글은 기기 폰트로 그립니다(Noto Sans KR → Apple SD Gothic Neo → Malgun Gothic). 한글 폰트가 없는 기기에서는 네모로 나올 수 있습니다(대부분 휴대폰에는 있음). 실기기 확인 전.
 - 토스트 문구와 홈 카드의 ♡ aria-label, 음식 페이지 버튼은 영어만(코드에 `shortcut:` 표시). 장소 페이지 문구(Save card for offline, Saved, Save & send to phone)는 ja/zh-hant/th 번역을 넣었지만 원어민 검수 전.
 - 하단 바에서 "택시 카드 보기"가 빠졌습니다. 요약 띠에서 한 번에 갈 수 있지만, 하단 바 클릭 수는 conv-place 기준과 직접 비교할 수 없습니다.
+- 요약 띠가 모바일 첫 화면에서 한 줄(약 50px) 길어졌습니다. 띠 버튼 클릭이 아래 택시 카드 클릭을 대체만 하는지(잠식) 새로 늘리는지는 slot별로 봐야 합니다.
+- 토스트·내 리스트 보내기·공유 환영 문구는 영어만(`shortcut:`). 이미 휴대폰에서 보는 사람에게 "Send list to your phone"은 어색할 수 있습니다(터치 기기에서는 Share가 주 버튼).
 - 한 세션에 여러 타입이 있어도 `session_convert`는 첫 타입 하나만 갖습니다. 타입별 비율은 원래 이벤트로 계산해야 합니다(conversion.md §7).
 
 ### 사람이 확인할 일
