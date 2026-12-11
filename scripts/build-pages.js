@@ -241,13 +241,23 @@ const MONTH = String.raw`(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*
 // hours -> [[months (1-12) or null for all year, open, close], ...] or ['24h']
 function hoursRules(c) {
   if (!c.hours || doubted(c, 'hours')) return null;
-  // brackets go, except "(last entry 16:00)" / "(tickets until 17:00)", kept as [last 16:00] for that segment
-  const h = c.hours.replace(/\(([^)]*)\)/g, (m, x) => { const e = x.match(/^(?:last entry|last admission|tickets until) (\d\d:\d\d)$/i); return e ? ` [last ${e[1]}]` : ''; });
+  // tested on the raw text: a bracket can hold the exception ("until 17:00 in winter") or narrow the scope ("visitor facilities")
+  if (/check before|disagree|differ|facilit|\b20\d\d\b|\b(mon|tue|wed|thu|fri|sat|sun)|week|summer|winter/i.test(c.hours)) return null;
+  // "(last entry 16:00)" / "(tickets until 17:00)" is kept as [last 16:00] for that segment, "(VisitKorea)" goes; any other bracket is not simple
+  let other = false;
+  const h = c.hours.replace(/\(([^)]*)\)/g, (m, x) => { const e = x.match(/^(?:last entry|last admission|tickets until) (\d\d:\d\d)$/i); other = other || (!e && !/^Visit\w+$/.test(x)); return e ? ` [last ${e[1]}]` : ''; });
+  if (other) return null;
   if (/^open 24 hours\.?$/i.test(h.trim())) return ['24h'];
-  if (/check before|disagree|differ|\b20\d\d\b|\b(mon|tue|wed|thu|fri|sat|sun)|week|summer|winter/i.test(h)) return null;
   const rules = [];
   for (let seg of h.split(/[;,]|\.(?:\s|$)/).map((s) => s.trim()).filter(Boolean)) {
-    if (/^(daily|year-round|hours can be shortened at short notice|last (entry|ticket|admission)\b.*|tickets? (sold|until)\b.*)$/i.test(seg)) continue;
+    if (/^(daily|year-round|hours can be shortened at short notice)$/i.test(seg)) continue;
+    // "last ticket and entry 21:30" / "tickets sold 09:00 to 17:00": the last entry of the segment before; without a time, not simple
+    if (/^(last (entry|ticket|admission)|tickets? (sold|until))\b/i.test(seg)) {
+      const tt = seg.match(/\d\d:\d\d/g), prev = rules[rules.length - 1];
+      if (!tt || !prev || prev[3] || seg.replace(/\d\d:\d\d/g, '').replace(/^(last|entry|ticket|admission|tickets|sold|until|and|to|-|–|\s)+$/i, '')) return null;
+      prev.push(tt[tt.length - 1]);
+      continue;
+    }
     const tm = seg.match(/(\d\d:\d\d)\s*(?:-|–|to)\s*(\d\d:\d\d)/);
     if (!tm) return null;
     const last = seg.match(/\[last (\d\d:\d\d)\]/);
@@ -266,24 +276,27 @@ function hoursRules(c) {
 }
 // closed -> { day: 0-6 (weekly, or the nth in the month), nth, exc: holiday exceptions apply } | {} (open all year) | null
 function closedRule(c) {
-  if (!c.closed || doubted(c, 'closed')) return null;
+  if (!c.closed || doubted(c, 'closed') || /facilit/i.test(c.closed)) return null; // "Mondays (facilities)": the site itself may be open
   const exc = /holiday|seollal|chuseok|january|weather|warning/i.test(c.closed.replace(/\([^)]*\)/g, '')); // a bracket can be about another building
   if (/^open all year\b/i.test(c.closed)) return { exc };
   const m = c.closed.match(/^(?:[^:.]*:\s*)?(?:every\s+|(first)\s+)?(sun|mon|tues|wednes|thurs|fri|satur)day(s?)\b( of every month)?/i);
   if (!m || (m[1] ? !m[4] : m[4])) return null;
   return { day: DAYS.findIndex((d) => d.startsWith(m[2].toLowerCase())), nth: m[1] ? 1 : 0, exc };
 }
+// no opening time to arrive for: open 24 hours, an open-air site, viewable at any time (any hours text, checked or not)
+const alwaysOpen = (c) => /24 hours|at all times|any hour|always open|no fixed hours|open-air/i.test(c.hours || '');
 const feeShort = (c, L = EN) => {
   if (!c.admission || doubted(c, 'admission')) return '';
   const m = c.admission.match(/^Adults?\b[^.;]*?([\d,]+) won/);
   return /^free\b/i.test(c.admission) ? t(L, 'glance_free') : m ? t(L, 'glance_adults', { n: m[1] }) : '';
 };
-// "Gyeongbokgung Station, exit 5 · 2 min walk": only a subway stop you walk from (no bus after it)
+// "Gyeongbokgung Station, exit 5 · 2 min walk": only a subway stop the same sentence says you walk from
+// (no bus, taxi or km after it: "exit 6. The museum is about 1 km away, a walk or short bus ride" is not a nearest station)
 function stationShort(c, L = EN) {
   if (!c.getting_there || doubted(c, 'getting_there')) return '';
   const s = c.getting_there.split(/\.\s/)[0];
   const m = s.match(/\bto ([A-Z][\w'-]*(?: [A-Z0-9][\w'-]*)*) Station,? [Ee]xits? (\d+)/);
-  if (!m || /\bbus|shuttle|taxi/i.test(s.slice(m.index))) return '';
+  if (!m || /\bbus|shuttle|taxi|\bkm\b/i.test(s.slice(m.index)) || !/\bwalk|on foot/i.test(s.slice(m.index))) return '';
   const w = s.slice(m.index).match(/about (\d+) minutes on foot|about an? (\d+)-minute walk/);
   const name = esc(`${m[1]} Station`); // HTML: the romanized station name stays English on every locale, as on the signs
   return `${L === EN ? name : `<span lang="en">${name}</span>`}, ${esc(t(L, 'glance_exit', { n: m[2] }))}${w ? ` · ${esc(t(L, 'glance_walk', { n: w[1] || w[2] }))}` : ''}`;
@@ -374,7 +387,8 @@ function crumbs(L, list) {
 }
 
 // vars: name (what the tours include), near (hotels near), region
-function bookBlock(L, vars, keys, where) {
+// noWhy: cards whose benefit line would be false here (hotels: "at the gate when it opens" on a site with no gate)
+function bookBlock(L, vars, keys, where, noWhy = []) {
   return `
     <section class="book" aria-labelledby="book-h">
       <p class="kicker">${esc(t(L, 'book_kicker'))}</p>
@@ -383,7 +397,7 @@ function bookBlock(L, vars, keys, where) {
         ${keys.map((k) => `<a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="${BOOK[k].partner}" data-partner-id="PARTNER_ID_TODO" data-slot="${where}:${k}">
           <span class="bicon" aria-hidden="true">${esc(BOOK[k].icon)}</span>
           <b>${esc(t(L, `book_${k}_title`, vars))}</b>
-          <span>${esc(t(L, `book_${k}_text`, vars))}</span>${L.ui[`book_${k}_why`] ? `
+          <span>${esc(t(L, `book_${k}_text`, vars))}</span>${L.ui[`book_${k}_why`] && !noWhy.includes(k) ? `
           <span class="why"><span aria-hidden="true">✓ </span>${esc(t(L, `book_${k}_why`, vars))}</span>` : ''}
           <em>${esc(t(L, 'book_more'))}</em>
         </a>`).join('\n        ')}
@@ -555,7 +569,7 @@ ${glance(L, c)}
         ${tips.length ? `<div class="tips"><h3>${esc(t(L, 'f_tips'))}${tag(ok('tips'))}${L === EN ? '' : ` <small>${esc(t(L, 'in_english'))}</small>`}</h3><ul${langAttr(L === EN ? '' : 'en')}>${tips.map((tip) => `<li>${esc(tip)}</li>`).join('')}</ul>${ok('tips') ? checked('tips') : ''}</div>` : ''}
       </div>
     </section>
-${bookBlock(L, { name: p.name, near: taxiN, region: rn }, BOOK_BY_REGION[r.key], `place:${it.key}`)}
+${bookBlock(L, { name: p.name, near: taxiN, region: rn }, BOOK_BY_REGION[r.key], `place:${it.key}`, alwaysOpen(c) ? ['hotels'] : [])}
 ${seasonBlock(it, r, L)}
 
     <article class="guide" aria-labelledby="guide-h">
@@ -1435,10 +1449,21 @@ assert.strictEqual(quickFacts(ITEMS.find((x) => x.key === 'hallasan')), 'Free en
 {
   const C = (k) => CONTENT[k], gb = C('gyeongbokgung');
   assert.deepStrictEqual(hoursRules(gb), [[[1, 2, 11, 12], '09:00', '17:00', '16:00'], [[3, 4, 5, 9, 10], '09:00', '18:00', '17:00'], [[6, 7, 8], '09:00', '18:30', '17:30']]);
-  assert.deepStrictEqual(hoursRules(C('gamcheon')), [[[3, 4, 5, 6, 7, 8, 9, 10], '09:00', '18:00'], [[11, 12, 1, 2], '09:00', '17:00']]);
+  assert.deepStrictEqual(hoursRules({ hours: 'Daily; March-October 09:00-18:00, November-February 09:00-17:00', field_sources: { hours: C('gamcheon').field_sources.hours }, sources: C('gamcheon').sources, unverified: [] }), [[[3, 4, 5, 6, 7, 8, 9, 10], '09:00', '18:00'], [[11, 12, 1, 2], '09:00', '17:00']]);
   assert.deepStrictEqual(closedRule(gb), { day: 2, nth: 0, exc: true });
   assert.deepStrictEqual(closedRule(C('seongsan')), { day: 1, nth: 1, exc: true });
   assert.deepStrictEqual(hoursRules(C('banghwa')), ['24h']);
+  // the strip never says something false: a bracketed season, a facilities-only time or closing day, a last entry
+  assert.strictEqual(hoursRules(C('bunhwangsa')), null, 'bunhwangsa: "(until 17:00 in winter)" must not read as 18:00 all year');
+  assert.deepStrictEqual(hoursRules(C('seongeup')), [[null, '10:00', '17:00']]); // "(VisitKorea)" is only the source
+  assert.strictEqual(hoursRules(C('gamcheon')), null, 'gamcheon: hours of the "visitor facilities", not the village');
+  assert.deepStrictEqual(hoursRules(C('wolji')), [[null, '09:00', '22:00', '21:30']]);
+  assert.deepStrictEqual(hoursRules(C('manjanggul')), [[null, '09:00', '18:00', '17:00']]);
+  assert.strictEqual(hoursRules({ ...C('wolji'), hours: '09:00–18:00; last admission 1 hour before closing' }), null);
+  assert.strictEqual(closedRule(C('dongnae')), null, 'dongnae: "Mondays (facilities)" must not close the walls');
+  assert.strictEqual(stationShort(C('hunminjeongeum')), '', 'hunminjeongeum: a station 1 km away by bus or walk is not a nearest station');
+  for (const k of ['banghwa', 'gwangan', 'yongduam', 'hwaseong', 'yeongdo', 'dongnae']) assert(alwaysOpen(C(k)) && !placePage(ITEMS.find((x) => x.key === k)).includes('when it opens'), `${k}: hotel card says "at the gate when it opens" on a site with no gate`);
+  assert(placePage(ITEMS.find((x) => x.key === 'gyeongbokgung')).includes('at the gate when it opens'), 'hotel card: benefit line missing');
   assert(hoursRules(C('busantower')) === null && hoursRules(C('bulguksa')) === null && hoursRules(C('pensive')) === null, 'strip: doubted / per-year / per-weekday hours must not be parsed');
   assert(closedRule(C('jagalchi')) === null && closedRule(C('pensive')) === null, 'strip: doubted / irregular closing days must not be parsed');
   assert.strictEqual(stationShort(gb), 'Gyeongbokgung Station, exit 5 · 2 min walk');
@@ -1459,6 +1484,10 @@ assert.strictEqual(quickFacts(ITEMS.find((x) => x.key === 'hallasan')), 'Free en
   assert.strictEqual(st('changdeokgung', '2026-12-15T12:00:00+09:00'), 'null');
   assert.strictEqual(st('jagalchi', '2026-12-15T12:00:00+09:00'), 'null'); // hours known, closing days not checked
   assert.strictEqual(st('banghwa', '2026-12-15T03:00:00+09:00'), 'today_24h');
+  assert.strictEqual(st('wolji', '2026-12-11T21:45:00+09:00'), 'today_done'); // past the 21:30 last entry
+  const pad = fs.readFileSync(path.join(ROOT, 'site.css'), 'utf8').match(/body:has\(\.dock\) \{ padding-bottom: calc\((\d+)px \+ env\(safe-area-inset-bottom\)\)/);
+  assert(pad && +pad[1] >= 90, 'site.css: the phone action bar (69-80px) must not cover the end of the page');
+  assert.strictEqual(st('dongnae', '2026-07-06T11:00:00+09:00'), 'null'); // a Monday: facilities closed, walls open
   const html = placePage(ITEMS.find((x) => x.key === 'gyeongbokgung'));
   assert(/class="glance"[\s\S]*data-today="[^"]+"[\s\S]*Adults 3,000 won[\s\S]*Gyeongbokgung Station, exit 5/.test(html) && html.includes('Public holidays can change this'), 'place page: strip');
   assert(html.indexOf('id="visit-h"') < html.indexOf('id="book-h"') && html.indexOf('id="book-h"') < html.indexOf('id="bs-h"') && html.indexOf('id="book-h"') < html.indexOf('id="taxi"'), 'place page: partner cards right after the facts');

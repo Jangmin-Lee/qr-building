@@ -420,7 +420,7 @@ h2 a:hover { text-decoration: underline; }
 /* Phone action bar: after the hero, hidden near the footer; never covers content (body padding below) */
 .dock { display: none; }
 @media (max-width: 699px) {
-  body:has(.dock) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body:has(.dock) { padding-bottom: calc(100px + env(safe-area-inset-bottom)); } /* dock: 69px, ~80px when a label wraps (320px wide) */
   .dock {
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; margin: 0;
     padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
