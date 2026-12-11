@@ -84,10 +84,52 @@
     // card images: alt text names what the card names
     for (const img of document.querySelectorAll('.card img')) img.alt = ui('img_alt').replace('{name}', img.parentNode.querySelector('b').textContent);
     for (const b of langEl.children) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    for (const o of fMonth.options) o.textContent = new Intl.DateTimeFormat(htmlLang(lang), { month: 'long' }).format(new Date(2000, o.value - 1, 1));
+    buildFinder();
+    buildRecent();
     buildSeason();
     hero.name = '';
     hero.last = 0;
   }
+
+  // ---------------------------------------------------------------------------
+  // Trip finder: "I'm visiting [region] in [month]" -> window.tripPicks (data/seasons.js), the same ranking the
+  // build stamps for Seoul + the build month. Markup matches pickCard() in scripts/build-pages.js.
+  // ---------------------------------------------------------------------------
+  const fForm = document.querySelector('.finder-form'), fRegion = $('f-region'), fMonth = $('f-month'), fFull = $('f-full');
+  const fOut = $('finder-out'), COLORS = Object.fromEntries([...document.querySelectorAll('.card[data-track="region_guide_click"]')].map((a) => [a.dataset.key, a.style.getPropertyValue('--c')]));
+  // a fresh visit starts at this month; a month the browser restored (back button) is kept
+  if (fMonth.selectedOptions[0].defaultSelected) fMonth.value = String(new Date().getMonth() + 1);
+  $('f-go').hidden = true; // results update on change; the full-guide link replaces the no-JS submit (a form of selects has no implicit submit)
+  const pickCard = ({ it, why }, i) => `<li><a class="card pick" href="${guide(`places/${it.key}.html`)}" data-guide="places/${it.key}.html" data-track="trip_pick_click" data-key="${it.key}" data-rank="${i + 1}">
+          <img src="og/${it.key}.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="${esc(ui('img_alt').replace('{name}', itemName(it)))}">
+          <span class="cbody">${why ? `<span class="kick">${esc(ui(why === 'season' ? 'why_season' : 'unesco'))}</span>` : ''}<b data-in="${it.key}">${esc(itemName(it))}</b> <span class="ko" lang="ko">${esc(it.nameKo)}</span>
+          <span class="go">${esc(ui('open_guide'))} <span aria-hidden="true">→</span></span></span></a></li>`;
+  function buildFinder() {
+    const r = fRegion.value;
+    fOut.style.setProperty('--c', COLORS[r]);
+    fOut.querySelector('ul').innerHTML = window.tripPicks(ITEMS, window.SEASONS, r, +fMonth.value).map(pickCard).join('');
+    fFull.dataset.guide = `regions/${r}.html`;
+    fFull.href = guide(fFull.dataset.guide);
+    fFull.dataset.key = r;
+    fFull.firstElementChild.textContent = ui('finder_full').replace('{region}', regionText(r).name);
+  }
+  fForm.addEventListener('change', () => { buildFinder(); track('trip_finder_switch', { region: fRegion.value, month: +fMonth.value, lang }); });
+
+  // Recently viewed (written by site.js on place pages, this device only)
+  const recentEl = $('recent');
+  function buildRecent() {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem('recentPlaces')) || []; } catch (e) { /* private mode / bad JSON */ }
+    list = (Array.isArray(list) ? list : []).filter((r) => r && byKey[r.k]).slice(0, 6);
+    recentEl.querySelector('ul').innerHTML = list.map((r) => `<li><a href="${guide(`places/${r.k}.html`)}" data-guide="places/${r.k}.html" data-track="recent_place_click" data-key="${r.k}">${esc(itemName(byKey[r.k]))} <span aria-hidden="true">→</span></a></li>`).join('');
+    recentEl.hidden = !list.length;
+  }
+  recentEl.querySelector('.recent-clear').addEventListener('click', () => {
+    try { localStorage.removeItem('recentPlaces'); } catch (e) { /* private mode */ }
+    buildRecent();
+    fRegion.focus(); // the row is gone: keep keyboard focus nearby
+  });
 
   function buildSeason() {
     const el = $('season-now'), [name, line] = SEASON.banner[lang] || SEASON.banner.en;
@@ -187,7 +229,7 @@
   // ---------------------------------------------------------------------------
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-track]');
-    if (a) track(a.dataset.track, { key: a.dataset.key, lang });
+    if (a) track(a.dataset.track, { key: a.dataset.key, lang, ...(a.dataset.rank && { rank: +a.dataset.rank }) });
   });
   const bar = document.querySelector('.bar');
   addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > 40), { passive: true });

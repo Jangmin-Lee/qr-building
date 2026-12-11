@@ -167,3 +167,13 @@ window.MONTHS = [
   ['Nov', 'Foliage peaks in Seoul and Gyeongju; Jeju tangerine season begins.'],
   ['Dec', 'Cold sets in; first snow; winter lights in the cities.'],
 ];
+// Trip finder (korea.html, korea.js) and "Start here" (region pages, scripts/build-pages.js): up to n places in a
+// region, ranked: this month's season picks first (pick order), then places picked in more seasons, then UNESCO
+// sites, then data order. month null: no season ("Start here"). why: 'season' | 'unesco' | ''.
+window.tripPicks = (items, seasons, region, month, n = 4) => {
+  const s = month && seasons.find((x) => x.months.includes(month));
+  const picked = s ? s.picks.map((p) => p[0]) : [];
+  const score = (it) => (picked.includes(it.key) ? picked.indexOf(it.key) : 100 - 10 * seasons.filter((x) => x.picks.some((p) => p[0] === it.key)).length + (it.unesco ? 0 : 5));
+  return items.map((it, i) => [it, score(it) * 1000 + i]).filter(([it]) => it.region === region).sort((a, b) => a[1] - b[1]).slice(0, n)
+    .map(([it]) => ({ it, why: picked.includes(it.key) ? 'season' : it.unesco ? 'unesco' : '' }));
+};

@@ -9,7 +9,7 @@ window.I18N = {
   guideLangs: ['ja', 'zh-hant', 'th'],
 
   // Home page UI (korea.html). Numbers in a string ({n}) come from the data via data-n in the HTML.
-  // shortcut: the ja / zh / zh-hant / th / ko home strings (rewritten for the travel-guide home) are machine-assisted, needs native review; have a native editor check before launch.
+  // shortcut: the ja / zh / zh-hant / th / ko home strings (rewritten for the travel-guide home; finder_* / why_season / open_guide / recent_* added in direction/conv-funnel) are machine-assisted, needs native review; have a native editor check before launch.
   ui: {
     en: {
       title: 'Korea Travel Guide: 52 Sights, Food & Seasons | Korea in ASCII',
@@ -31,6 +31,7 @@ window.I18N = {
       foot_regions: 'Regions', foot_plan: 'Plan your trip', foot_tools: 'Tools', foot_about: 'About', foot_all: 'All {n} places', foot_gallery: 'Gallery', foot_press: 'Press & creator kit', foot_partners: 'Kiosk for partners',
       foot_data: 'Visitor facts change: check the official page before you go, or call the 1330 Korea Travel Hotline. Models are artistic interpretations, not surveys.',
       img_alt: '3D ASCII art: {name}',
+      finder_kicker: 'Find your first stops', finder_visiting: "I'm visiting", finder_in: 'in', finder_go: 'Show the guide', finder_full: 'See the full {region} guide', why_season: 'In season', open_guide: 'Open guide', recent_title: 'Recently viewed', recent_note: 'Saved on this device only.', recent_clear: 'Clear',
     },
     ja: {
       title: '韓国旅行ガイド：見どころ52か所・グルメ・季節 | Korea in ASCII',
@@ -52,6 +53,7 @@ window.I18N = {
       foot_regions: '地域', foot_plan: '旅の計画', foot_tools: 'ツール', foot_about: 'このサイトについて', foot_all: '全{n}か所', foot_gallery: 'ギャラリー', foot_press: 'プレス・クリエイター向け', foot_partners: 'パートナー向けキオスク',
       foot_data: '観光情報は変わることがあります。お出かけ前に公式ページを確認するか、1330観光案内電話にお問い合わせください。モデルは芸術的な解釈であり、実測ではありません。',
       img_alt: '文字で描いた3Dアート：{name}',
+      finder_kicker: '最初の行き先を探す', finder_visiting: '旅先', finder_in: '時期', finder_go: 'ガイドを見る', finder_full: '{region}のガイドをすべて見る', why_season: '季節のおすすめ', open_guide: 'ガイドを開く', recent_title: '最近見た場所', recent_note: 'この端末にのみ保存されます。', recent_clear: '消去',
     },
     zh: {
       title: '韩国旅游指南：52处景点、美食与季节 | Korea in ASCII',
@@ -73,6 +75,7 @@ window.I18N = {
       foot_regions: '地区', foot_plan: '规划行程', foot_tools: '工具', foot_about: '关于', foot_all: '全部{n}处', foot_gallery: '画廊', foot_press: '媒体与创作者资料', foot_partners: '合作伙伴自助终端',
       foot_data: '游览信息可能变动：出发前请查看官方页面，或拨打1330旅游咨询热线。模型为艺术诠释，并非实测。',
       img_alt: '字符3D艺术：{name}',
+      finder_kicker: '找到你的第一站', finder_visiting: '我要去', finder_in: '时间', finder_go: '查看指南', finder_full: '查看完整的{region}指南', why_season: '当季推荐', open_guide: '打开指南', recent_title: '最近浏览', recent_note: '仅保存在此设备上。', recent_clear: '清除',
     },
     'zh-hant': {
       title: '韓國旅遊指南：52處景點、美食與季節 | Korea in ASCII',
@@ -94,6 +97,7 @@ window.I18N = {
       foot_regions: '地區', foot_plan: '規劃行程', foot_tools: '工具', foot_about: '關於', foot_all: '全部{n}處', foot_gallery: '藝廊', foot_press: '媒體與創作者資料', foot_partners: '合作夥伴資訊站',
       foot_data: '旅遊資訊可能變動：出發前請查看官方頁面，或撥打1330觀光諮詢熱線。模型為藝術詮釋，並非實際測量。',
       img_alt: '字元3D藝術：{name}',
+      finder_kicker: '找到你的第一站', finder_visiting: '我要去', finder_in: '時間', finder_go: '查看指南', finder_full: '查看完整的{region}指南', why_season: '當季推薦', open_guide: '打開指南', recent_title: '最近瀏覽', recent_note: '只儲存在這台裝置上。', recent_clear: '清除',
     },
     th: {
       title: 'คู่มือเที่ยวเกาหลี: 52 สถานที่ อาหาร และฤดูกาล | Korea in ASCII',
@@ -115,6 +119,7 @@ window.I18N = {
       foot_regions: 'ภูมิภาค', foot_plan: 'วางแผนการเที่ยว', foot_tools: 'เครื่องมือ', foot_about: 'เกี่ยวกับเรา', foot_all: 'สถานที่ทั้งหมด {n} แห่ง', foot_gallery: 'แกลเลอรี', foot_press: 'ข้อมูลสำหรับสื่อและครีเอเตอร์', foot_partners: 'คีออสก์สำหรับพาร์ทเนอร์',
       foot_data: 'ข้อมูลการเที่ยวอาจเปลี่ยนแปลง โปรดตรวจสอบหน้าเว็บทางการก่อนไป หรือโทรสายด่วนท่องเที่ยว 1330 โมเดลเป็นการตีความเชิงศิลปะ ไม่ใช่การรังวัดจริง',
       img_alt: 'ศิลปะ 3D จากตัวอักษร: {name}',
+      finder_kicker: 'หาจุดแรกที่ควรไป', finder_visiting: 'ฉันจะไป', finder_in: 'ช่วง', finder_go: 'ดูคู่มือ', finder_full: 'ดูคู่มือ{region}ทั้งหมด', why_season: 'เหมาะกับฤดูนี้', open_guide: 'เปิดคู่มือ', recent_title: 'ดูล่าสุด', recent_note: 'บันทึกไว้ในอุปกรณ์นี้เท่านั้น', recent_clear: 'ล้าง',
     },
     ko: {
       title: '한국 여행 가이드: 명소 52곳·음식·계절 | Korea in ASCII',
@@ -136,6 +141,7 @@ window.I18N = {
       foot_regions: '지역', foot_plan: '여행 계획', foot_tools: '도구', foot_about: '소개', foot_all: '{n}곳 전체', foot_gallery: '갤러리', foot_press: '보도·크리에이터 자료', foot_partners: '파트너용 키오스크',
       foot_data: '방문 정보는 바뀔 수 있습니다. 방문 전 공식 페이지를 확인하거나 1330 관광안내전화에 문의하세요. 모델은 예술적 해석이며 실측이 아닙니다.',
       img_alt: '문자로 그린 3D 아트: {name}',
+      finder_kicker: '첫 목적지 찾기', finder_visiting: '여행지', finder_in: '시기', finder_go: '가이드 보기', finder_full: '{region} 가이드 전체 보기', why_season: '이 계절 추천', open_guide: '가이드 열기', recent_title: '최근 본 곳', recent_note: '이 기기에만 저장됩니다.', recent_clear: '지우기',
     },
   },
 
