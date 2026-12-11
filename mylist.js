@@ -24,6 +24,28 @@
   const write = () => { try { store.setItem(KEY, JSON.stringify(list)); } catch (e) { /* quota full: the page keeps working */ } };
   let list = read();
   const page = document.querySelector('main.mylist');
+  const listUrl = new URL('mylist.html', document.currentScript ? document.currentScript.src : location.href).href;
+  window.myListSync = () => sync(); // korea.js re-renders the finder cards
+
+  // first save in this tab: a small "Saved to your list · View list" note; it never blocks the page and hides itself
+  // shortcut: English only (like the rest of mylist.js); translate when non-English pages get real traffic
+  function toast() {
+    try { if (sessionStorage.getItem('kia_toast')) return; sessionStorage.setItem('kia_toast', '1'); } catch (e) { /* show it anyway */ }
+    const el = document.createElement('div');
+    el.className = 'save-toast';
+    // styled here: the home (korea.css) and guide pages (site.css) share this script but not a stylesheet.
+    // Bottom centre, above the phone action bar; fades only when the visitor allows motion.
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.style.cssText = `position:fixed;z-index:30;left:50%;bottom:calc(${matchMedia('(max-width: 699px)').matches ? 96 : 24}px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);
+      padding:12px 18px;border:1px solid #ff7a6e;border-radius:999px;background:#0b0c10;color:#f2efe6;font:600 14px/1.4 system-ui,sans-serif;
+      box-shadow:0 6px 24px #0008;opacity:0;${still ? '' : 'transition:opacity .3s ease;'}`;
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+    // filled after insertion so screen readers announce it
+    requestAnimationFrame(() => { el.innerHTML = `Saved to your list · <a href="${listUrl}" data-track="toast_list_click" style="color:#ffd27a">View list</a>`; el.style.opacity = '1'; });
+    setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 400); }, 6000);
+  }
   const plural = (n) => `${n} place${n === 1 ? '' : 's'}`;
 
   function sync() {
@@ -32,6 +54,8 @@
       b.hidden = false;
       b.setAttribute('aria-pressed', String(on));
       b.querySelector('[aria-hidden]').textContent = on ? '♥' : '♡';
+      const l = b.querySelector('.lbl');
+      if (l) l.textContent = on ? b.dataset.labelOn : b.dataset.labelOff;
     }
     for (const c of document.querySelectorAll('[data-list-count]')) { c.textContent = list.length; c.hidden = !list.length; }
     if (page) render();
@@ -44,6 +68,7 @@
     list = on ? [...list, k] : list.filter((x) => x !== k);
     write();
     if (on) track('place_save', { key: k, n: list.length }); else track('place_unsave', { key: k, n: list.length });
+    if (on && !page) toast();
     const st = document.querySelector('[data-save-status]');
     if (st && b.dataset.on) st.textContent = on ? b.dataset.on : b.dataset.off;
     sync();

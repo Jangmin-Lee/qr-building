@@ -1148,3 +1148,52 @@
 - 공유 링크는 리스트를 URL에 그대로 담습니다(장소 키만, 개인정보 없음). 장소 수가 많으면 QR이 촘촘해집니다(52곳 전부도 버전 상한 안이지만 작은 화면에서 인식률 확인 필요).
 - korea.html 카드의 저장 버튼 aria-label은 언어를 바꿔도 영어로 남습니다(`shortcut:` 주석). mylist.html은 영어 전용입니다.
 - 공유 링크 QR은 `SITE_URL`(canonical) 기준이라 실제 도메인 확정 전에는 예시 도메인을 가리킵니다.
+
+## 전환 통합 (direction/conv-all)
+
+conv-measure → conv-place → conv-funnel → conv-save를 이 순서로 합치고, 의도가 높은 순간에 쓰는 장치 네 개를 더했습니다.
+전환 = 세션 안에서 제휴·예약 CTA 클릭, 장소·리스트 저장 또는 공유, 카드 다운로드, 한국어 택시·주문 카드 복사.
+
+### 가설
+- 택시 카드와 주문 카드가 가장 필요한 순간은 **데이터가 없을 때**(공항 도착 직후, 지하 상가, 로밍 없음)입니다.
+  "Save card for offline"으로 카드를 PNG로 휴대폰에 남기면 실제로 쓸 수 있고, 그 자체가 강한 전환(download)입니다.
+- 모바일 하단 바의 두 번째 버튼을 "택시 카드 보기"(전환 아님)에서 **♡ Save**(전환)로 바꾸면 스크롤 중 언제든 한 번에 저장할 수 있습니다.
+  택시 카드는 첫 화면 요약 띠의 "Taxi · Show taxi card →"로 한 번에 갈 수 있게 남겼습니다.
+- 저장 직후 "Saved to your list · View list" 알림이 리스트 → 폰으로 보내기(share) 루프를 보여 줍니다.
+
+### 바꾼 것
+- 택시 카드(장소 페이지)와 주문 카드(음식 페이지)에 **Save card for offline**: 기기 안에서 캔버스로 한국어 큰 글씨 + 영어 한 줄 + 장소 이름을 그려 PNG로 저장. 이벤트 `card_download`(type `download`). 아무것도 서버로 보내지 않습니다.
+- 장소 페이지 모바일 하단 바: [예약 CTA] [♡ Save ↔ ♥ Saved]. 요약 띠에 "Taxi" 항목(`taxi_card_open`). 데스크톱: 방문 정보 옆 **Save & send to phone** 상자(♡ Save + mylist.html 링크, `mylist_link_click`).
+- 세션 첫 저장 때 작은 토스트(role=status, aria-live polite, 6초 뒤 사라짐, 화면을 막지 않음, reduced motion이면 페이드 없음).
+- 홈 트립 파인더 결과와 지역 페이지 "Start here" 카드에도 ♡.
+- `analytics.js`: `place_save`·`list_import` → save, `list_share` → share, `card_download` → download. 한 클릭 = dataLayer 푸시 한 번(측정·퍼널 브랜치가 같은 클릭 핸들러를 고쳐서 하나로 합침).
+- `?debug=funnel` 패널과 `docs/conversion.md` §7: **타입별 전환**(affiliate / save / share / download / copy)을 따로 보고, 20% 목표는 save를 뺀 전환율로 판정.
+- `scripts/journeys.js`: 15개 방문 경로 × 390/1440, 경로마다 `session_convert` 정확히 1번(또는 0번)·타입·콘솔 오류·외부 요청을 검사. 현재 30/30 통과.
+
+| 택시 카드 + 오프라인 저장 (390) | 저장된 PNG | 하단 바 ♥ Saved + 토스트 (390) |
+|---|---|---|
+| ![](screens/cva-taxi-card-390.png) | ![](screens/cva-offline-card.png) | ![](screens/cva-dock-saved-390.png) |
+
+| Save & send to phone (1440) | 파인더 카드 ♡ (390) | 디버그 패널 타입별 (390) |
+|---|---|---|
+| ![](screens/cva-sendbox-1440.png) | ![](screens/cva-finder-save-390.png) | ![](screens/cva-debug-types-390.png) |
+
+### 측정 방법 (이벤트 이름)
+- 전체 전환율 = `session_convert`가 있는 세션 ÷ `page_view` 세션(세션당 1번, 첫 타입).
+- 타입별: affiliate=`affiliate_click`, save=`place_save`·`list_import`, share=`page_share`·`list_share`·엽서/한글 공유, download=`card_download`·`postcard_download`·`hangul_card_download`, copy=`text_copy` — 각 이벤트가 있는 세션 ÷ 전체 세션.
+- 새 장치별: `card_download`(slot `card:taxi-<장소>` / `card:order-<음식>`), 하단 바 저장은 `place_save` + `action_bar_view`, `mylist_link_click`, `toast_list_click`.
+
+### 예상 효과 (가정, 트래픽 없음)
+- 실제 측정값은 없습니다. 가정: 장소 페이지 세션의 일부가 택시 카드를 저장/복사하고, 하단 바 ♡가 저장을 늘립니다.
+  save는 약한 전환이므로 판정은 save 제외 전환율로 합니다(전체율은 참고).
+
+### 리스크
+- PNG 한글은 기기 폰트로 그립니다(Noto Sans KR → Apple SD Gothic Neo → Malgun Gothic). 한글 폰트가 없는 기기에서는 네모로 나올 수 있습니다(대부분 휴대폰에는 있음). 실기기 확인 전.
+- 토스트 문구와 홈 카드의 ♡ aria-label, 음식 페이지 버튼은 영어만(코드에 `shortcut:` 표시). 장소 페이지 문구(Save card for offline, Saved, Save & send to phone)는 ja/zh-hant/th 번역을 넣었지만 원어민 검수 전.
+- 하단 바에서 "택시 카드 보기"가 빠졌습니다. 요약 띠에서 한 번에 갈 수 있지만, 하단 바 클릭 수는 conv-place 기준과 직접 비교할 수 없습니다.
+- 한 세션에 여러 타입이 있어도 `session_convert`는 첫 타입 하나만 갖습니다. 타입별 비율은 원래 이벤트로 계산해야 합니다(conversion.md §7).
+
+### 사람이 확인할 일
+- [ ] 실제 휴대폰(iOS Safari, Android Chrome)에서 PNG 저장 위치와 한글 렌더링 확인
+- [ ] ja/zh-hant/th 새 문구 원어민 검수
+- [ ] 분석 도구 연결 시 타입별 주요 이벤트 설정(conversion.md §7)

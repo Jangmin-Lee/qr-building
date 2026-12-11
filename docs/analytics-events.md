@@ -62,7 +62,10 @@ or if a name breaks the naming rule.
 | `visit_status_view` | places/* (visit.js) | Page loaded; the "Plan your visit" strip worked out today's status, or could not / 장소 페이지 로드 시 오늘 운영 상태 계산 결과 | status (`today_open`, `today_later`, `today_done`, `today_24h`, `today_closed`, `today_closed_nth`, `check_hours`), page |
 | `visit_summary_click` | places/* | A "Plan your visit" strip item (today / entry / nearest station) → full facts / 요약 띠 항목 클릭 → 방문 정보 | page |
 | `action_bar_view` | places/* (visit.js) | Phone action bar shown for the first time on this page view / 모바일 하단 액션 바 첫 노출 | page |
-| `taxi_card_open` | places/* | "Show taxi card" in the action bar / 액션 바의 "택시 카드 보기" | page |
+| `taxi_card_open` | places/* | "Show taxi card" in the "Plan your visit" strip (the phone bar now carries ♡ Save) / 요약 띠의 "택시 카드 보기" | page |
+| `card_download` | places/*, food/* | "Save card for offline": taxi or order card saved as a PNG drawn on the device (conversion) / 택시·주문 카드 PNG 저장(전환) | page, key (none) — slot is `card:taxi-<place>` / `card:order-<dish>` on the button |
+| `mylist_link_click` | places/* | "Open My list" in the desktop "Save & send to phone" box / 데스크톱 "저장 후 폰으로 보내기" 상자의 내 리스트 링크 | page |
+| `toast_list_click` | guide pages, korea.html (mylist.js) | "View list" in the toast after the first save of the session / 세션 첫 저장 후 토스트의 "View list" | page |
 | `newsletter_submit` | seasons/*, food/index.html (korea.html once NEWSLETTER_ENDPOINT is set) | Email form submitted / 이메일 폼 제출 | status (`coming_soon`/`sent`/`error`), page |
 | `postcard_quickstart_submit` | postcard.html | Name typed in the top quick form / 상단 빠른 입력 | (none) |
 | `postcard_download` | postcard.html | PNG downloaded / PNG 저장 | key, theme, fmt, source |
@@ -75,7 +78,7 @@ or if a name breaks the naming rule.
 | `hangul_card_download` | hangul.html | "I can read …" card PNG saved / 한글 카드 PNG 저장 | key |
 | `page_view` | every page (analytics.js) | Page loaded / 페이지 로드 | page, ref (referrer host only) |
 | `cta_view` | every page with a conversion CTA (analytics.js) | A lower conversion CTA (taxi copy, Plan-the-trip cards, order cards; not hero CTAs or the top share button) at least half on screen, once per slot per page / 아래쪽 전환 CTA가 화면에 절반 이상 보임(슬롯별 페이지당 1회, 히어로·위쪽 공유 버튼 제외) | cta (its data-track), slot, page |
-| `session_convert` | every page (analytics.js) | First conversion of the session, once per session / 세션의 첫 전환(세션당 1회) | type (`affiliate`/`share`/`download`/`copy`), source (event), page |
+| `session_convert` | every page (analytics.js) | First conversion of the session, once per session / 세션의 첫 전환(세션당 1회) | type (`affiliate`/`save`/`share`/`download`/`copy`), source (event), page |
 | `experiment_view` | every page, only while an A/B test runs (analytics.js) | Visitor's variant for each running test / 진행 중인 실험의 변형 | exp, variant, page |
 | `place_save` | guide pages, korea.html (mylist.js) | ♡ Save on a place hero or place card / 장소 저장 | key, n (list size after), page |
 | `place_unsave` | guide pages, korea.html, mylist.html (mylist.js) | ♡ toggled off, or Remove on My list / 저장 취소·리스트에서 삭제 | key, n, page |
@@ -88,7 +91,7 @@ or if a name breaks the naming rule.
 A session converts if it sends at least one of the events in `CONV` in `analytics.js` (full table by type:
 [conversion.md](conversion.md)): `affiliate_click`; `place_save`, `list_import`; `page_share`, `postcard_share`,
 `hangul_card_share`, `postcard_link_copy`, `hangul_link_copy`, `list_share`; `postcard_download`,
-`hangul_card_download`, `card_download`; `text_copy`. Target: 20% of sessions (no traffic yet, nothing measured).
+`hangul_card_download`, `card_download`; `text_copy`. Report the rate per type, not only the total (conversion.md §6). Target: 20% of sessions (no traffic yet, nothing measured).
 My list lives in `localStorage` key `mylist` only; no event carries the list itself.
 세션 전환 = 위 이벤트 중 하나 이상. 목표 20%(아직 트래픽 없음, 측정 전). 내 리스트는 브라우저 `localStorage`의
 `mylist` 키에만 저장되며, 리스트 내용 자체를 보내는 이벤트는 없습니다.

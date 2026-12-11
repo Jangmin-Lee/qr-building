@@ -74,6 +74,7 @@
         <ul class="glance" aria-label="Plan your visit: summary">
           <li><a href="#visit-h" data-track="visit_summary_click"><small>Today in Korea</small> <b data-today="{&quot;h&quot;:[[null,&quot;08:00&quot;,&quot;17:00&quot;]],&quot;c&quot;:{&quot;exc&quot;:false}}" data-t="{&quot;today_open&quot;:&quot;Open today until {close}&quot;,&quot;today_later&quot;:&quot;Opens today at {open}, until {close}&quot;,&quot;today_done&quot;:&quot;Entry closed for today (hours {open}–{close})&quot;,&quot;today_24h&quot;:&quot;Open 24 hours&quot;,&quot;today_closed&quot;:&quot;Closed today (closed every {day})&quot;,&quot;today_closed_nth&quot;:&quot;Closed today (closed on the first {day} of each month)&quot;,&quot;today_last&quot;:&quot;last entry {time}&quot;}">Check hours</b></a></li>
           <li><a href="#visit-h" data-track="visit_summary_click"><small>Entry</small> <b>Free entry</b></a></li>
+          <li><a href="#taxi" data-track="taxi_card_open"><small>Taxi</small> <b>Show taxi card →</b></a></li>
         </ul>
         <p class="lede">Four stone pillars in a single row hold up one roof: the gate of a temple founded in 678, standing for a single mind.</p>
         <p class="lede ko" lang="ko">네 개의 돌기둥이 한 줄로 지붕 하나를 받치는 일주문. 678년 창건된 범어사의 첫 문으로 한마음을 뜻합니다.</p>
@@ -81,7 +82,7 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111223" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
-          <button type="button" class="btn save" data-save="beomeosa" aria-pressed="false" data-on="Saved to My list, in this browser only." data-off="Removed from My list." hidden><span aria-hidden="true">♡</span> Save</button>
+          <button type="button" class="btn save" data-save="beomeosa" aria-pressed="false" data-label-on="Saved" data-label-off="Save" data-on="Saved to My list, in this browser only." data-off="Removed from My list." hidden><span aria-hidden="true">♡</span> <span class="lbl">Save</span></button>
         </div>
         <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
@@ -91,6 +92,12 @@
     <section class="visit" aria-labelledby="visit-h">
       <p class="kicker">Before you go</p>
       <h2 id="visit-h">Plan your visit</h2>
+      <aside class="sendbox" aria-labelledby="send-h">
+        <h3 id="send-h">Save &amp; send to phone</h3>
+        <p>Keep this place in My list on this device, then open the list to send it to your phone as a link or QR code.</p>
+        <button type="button" class="btn save" data-save="beomeosa" aria-pressed="false" data-label-on="Saved" data-label-off="Save" hidden><span aria-hidden="true">♡</span> <span class="lbl">Save</span></button>
+        <a class="btn" href="../mylist.html" data-track="mylist_link_click">Open My list →</a>
+      </aside>
       <dl class="facts">
         <div><dt>Opening hours</dt><dd>Daily 08:00-17:00<small class="checked">Checked 2026-12-05 · sources <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111223" target="_blank" rel="noopener" title="english.visitkorea.or.kr" aria-label="Source 1: english.visitkorea.or.kr">1</a> <a href="https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&amp;uc_seq=402&amp;lang_cd=en" target="_blank" rel="noopener" title="visitbusan.net" aria-label="Source 2: visitbusan.net">2</a></small></dd></div>
         <div><dt>Closed</dt><dd>Open all year<small class="checked">Checked 2026-12-05 · sources <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111223" target="_blank" rel="noopener" title="english.visitkorea.or.kr" aria-label="Source 1: english.visitkorea.or.kr">1</a> <a href="https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&amp;uc_seq=402&amp;lang_cd=en" target="_blank" rel="noopener" title="visitbusan.net" aria-label="Source 2: visitbusan.net">2</a></small></dd></div>
@@ -168,6 +175,7 @@
       </div>
       <div class="maps">
         <button type="button" class="btn" data-track="text_copy" data-slot="taxi:beomeosa" data-copy="범어사 일주문" data-copied="Copied ✓">Copy Korean name</button>
+        <button type="button" class="btn" data-track="card_download" data-slot="card:taxi-beomeosa" data-card-png="taxi-beomeosa" data-ko="범어사 일주문" data-line="“Please take me to Beomeosa Temple”" data-place="Iljumun Gate, Beomeosa Temple · Busan" data-done="Card saved ✓">Save card for offline</button>
         <a class="btn" href="https://map.naver.com/p/search/%EB%B2%94%EC%96%B4%EC%82%AC%20%EC%9D%BC%EC%A3%BC%EB%AC%B8" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EB%B2%94%EC%96%B4%EC%82%AC%20%EC%9D%BC%EC%A3%BC%EB%AC%B8" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Beomeosa%20Temple%20Busan" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -291,7 +299,7 @@
     </section>
     <nav class="dock" aria-label="Quick actions" data-dock>
       <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="dock:tours">Tickets &amp; tours</a>
-      <a class="btn" href="#taxi" data-track="taxi_card_open">Show taxi card</a>
+      <button type="button" class="btn save" data-save="beomeosa" aria-pressed="false" data-label-on="Saved" data-label-off="Save" hidden><span aria-hidden="true">♡</span> <span class="lbl">Save</span></button>
     </nav>
     <script src="../visit.js" defer></script>
   </main>

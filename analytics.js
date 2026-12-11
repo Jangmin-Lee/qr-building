@@ -8,9 +8,13 @@
   const CONV = {
     affiliate_click: 'affiliate',
     page_share: 'share', postcard_share: 'share', postcard_link_copy: 'share', hangul_card_share: 'share', hangul_link_copy: 'share',
-    postcard_download: 'download', hangul_card_download: 'download',
+    list_share: 'share',
+    place_save: 'save', list_import: 'save',
+    postcard_download: 'download', hangul_card_download: 'download', card_download: 'download',
     text_copy: 'copy',
   };
+  // reported one by one (debug panel, docs/conversion.md): a save is weaker intent than a booking click or a saved taxi card
+  const TYPES = ['affiliate', 'save', 'share', 'download', 'copy'];
   // A/B tests: name -> variants (first = control). None running yet; add one here, then style html[data-ab-<name>="b"].
   const EXPERIMENTS = {};
   const isPlace = (path) => /\/places\/(?!index\.html)[a-z0-9-]+\.html$/.test(path);
@@ -30,7 +34,7 @@
     Object.fromEntries(Object.entries(exps).map(([e, vs]) => [e, pick(vs, forced[e] || (stored || {})[e], rand)]));
   // CTAs counted by cta_view: conversion CTAs below the fold, i.e. with a slot that is not a hero (hero:*, region-hero:*, ...)
   const lowerCta = (track, slot) => !!(CONV[track] && slot && !/(^|-)hero:/.test(slot));
-  const api = { CONV, parseAb, pick, assign, lowerCta, isPlace };
+  const api = { CONV, TYPES, parseAb, pick, assign, lowerCta, isPlace };
   window.KIA = api;
   if (typeof document === 'undefined' || !document.documentElement) return; // build-time self-check (vm) stops here
 
@@ -68,6 +72,7 @@
   function seen(it) {
     log.push(it);
     const type = CONV[it.event];
+    if (type && !(funnel.types || []).includes(type)) { funnel.types = [...(funnel.types || []), type]; put(ss, 'kia_funnel', funnel); }
     if (type && !funnel.convert) {
       step('convert', { at: Date.now(), page: location.pathname, type, source: it.event });
       dl.push({ event: 'session_convert', type, source: it.event, page: location.pathname });
@@ -128,6 +133,7 @@
     const focused = panel.contains(document.activeElement);
     panel.innerHTML = `<button type="button" data-close aria-label="Close funnel panel">✕</button><h2>Funnel · this session</h2>
       <ol>${row('landed', 'landed')}${row('place', 'viewed a place')}${row('cta', 'reached a CTA')}${row('convert', 'converted')}</ol>
+      <small>converted by type: ${TYPES.map((ty) => `<span class="${(funnel.types || []).includes(ty) ? 'y' : 'n'}" data-type="${ty}">${(funnel.types || []).includes(ty) ? '✓' : '·'} ${ty}</span>`).join(' ')}</small><br>
       <small>CTA slots seen here: ${esc(ctaSeen.join(', ') || 'none')}</small><br>
       <small>sid ${esc(sid.slice(0, 8))} · ab ${esc(abStr || 'none')}</small>
       <ol aria-label="Events on this page">${log.slice(-6).reverse().map((it) => `<li><small>${esc(it.event)}</small></li>`).join('')}</ol>`;

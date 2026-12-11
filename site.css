@@ -453,7 +453,7 @@ h2 a:hover { text-decoration: underline; }
 .save-mini { position: absolute; top: 6px; right: 6px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: rgba(5, 6, 10, 0.78); color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; }
 .save-mini:hover { border-color: var(--red); }
 .save-mini[aria-pressed="true"], .btn.save[aria-pressed="true"] { color: #ff7a6e; border-color: var(--red); }
-.btn.save span { margin-right: 6px; font-size: 17px; }
+.btn.save span[aria-hidden] { margin-right: 6px; font-size: 17px; }
 .save-status { min-height: 1.4em; margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
 .ml-items { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .ml-item { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
@@ -485,4 +485,20 @@ h2 a:hover { text-decoration: underline; }
   .ml-item img { width: 150px; height: 150px; }
   .ml-facts div { grid-template-columns: 6.5em 1fr; }
   .ml-facts dt { font-size: inherit; }
+}
+
+/* conv-all: Save in the phone bar and the desktop "Save & send to phone" box beside the facts */
+.btn.save .lbl { margin: 0; font-size: inherit; }
+.sendbox { display: none; }
+@media (min-width: 700px) {
+  .sendbox { display: block; margin: 0 0 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .sendbox h3 { margin: 0 0 6px; font: 700 11.5px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); }
+  .sendbox p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+  .sendbox .btn { margin: 0 8px 8px 0; }
+}
+@media (min-width: 1000px) {
+  .visit:has(.sendbox) { display: grid; grid-template-columns: minmax(0, 1fr) 260px; column-gap: 18px; align-items: start; }
+  .visit:has(.sendbox) > * { grid-column: 1; }
+  .visit .sendbox { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+  .visit:has(.sendbox) .facts { grid-template-columns: repeat(2, 1fr); }
 }

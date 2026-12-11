@@ -73,6 +73,7 @@
         <ul class="glance" aria-label="參觀重點">
           <li><a href="#visit-h" data-track="visit_summary_click"><small>韓國今天</small> <b data-today="{&quot;h&quot;:null,&quot;c&quot;:null}" data-t="{&quot;today_open&quot;:&quot;今天開放至 {close}&quot;,&quot;today_later&quot;:&quot;今天 {open} 至 {close} 開放&quot;,&quot;today_done&quot;:&quot;今天已停止入場（開放 {open}–{close}）&quot;,&quot;today_24h&quot;:&quot;24小時開放&quot;,&quot;today_closed&quot;:&quot;今天休息（每{day}休息）&quot;,&quot;today_closed_nth&quot;:&quot;今天休息（每月第一個{day}休息）&quot;,&quot;today_last&quot;:&quot;最後入場 {time}&quot;}">查看開放時間</b></a></li>
           <li><a href="#visit-h" data-track="visit_summary_click"><small>門票</small> <b>免費入場</b></a></li>
+          <li><a href="#taxi" data-track="taxi_card_open"><small>計程車</small> <b>計程車卡 →</b></a></li>
         </ul>
         <p class="lede">位於港邊、韓國最有名的魚市場，屋頂造型宛如一群海鷗。</p>
         <p class="lede ko" lang="ko">항구 앞의 대표 수산시장. 갈매기 떼를 닮은 지붕이 특징입니다.</p>
@@ -80,7 +81,7 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">門票與行程 →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=69318" target="_blank" rel="noopener">官方資訊 · VisitKorea（英文） ↗</a>
-          <button type="button" class="btn save" data-save="jagalchi" aria-pressed="false" data-on="已收藏到我的清單（只存在這個瀏覽器）。" data-off="已從我的清單移除。" hidden><span aria-hidden="true">♡</span> 收藏</button>
+          <button type="button" class="btn save" data-save="jagalchi" aria-pressed="false" data-label-on="已收藏" data-label-off="收藏" data-on="已收藏到我的清單（只存在這個瀏覽器）。" data-off="已從我的清單移除。" hidden><span aria-hidden="true">♡</span> <span class="lbl">收藏</span></button>
         </div>
         <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
@@ -90,6 +91,12 @@
     <section class="visit" aria-labelledby="visit-h">
       <p class="kicker">出發之前</p>
       <h2 id="visit-h">參觀規劃</h2>
+      <aside class="sendbox" aria-labelledby="send-h">
+        <h3 id="send-h">收藏並傳到手機</h3>
+        <p>把這個地點收藏到這台裝置的我的清單，再打開清單以連結或QR碼傳到手機。</p>
+        <button type="button" class="btn save" data-save="jagalchi" aria-pressed="false" data-label-on="已收藏" data-label-off="收藏" hidden><span aria-hidden="true">♡</span> <span class="lbl">收藏</span></button>
+        <a class="btn" href="../../mylist.html" data-track="mylist_link_click">打開我的清單 →</a>
+      </aside>
       <dl class="facts">
         <div><dt>開放時間</dt><dd>每天05:00–22:00（各攤位和餐廳不同）<small class="checked">2026-12-05查核 · 來源 <a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000301003001000&amp;uc_seq=412&amp;lang_cd=en" target="_blank" rel="noopener" title="visitbusan.net" aria-label="來源1：visitbusan.net">1</a></small></dd></div>
         <div><dt>休館日 <span class="verify">待確認</span></dt><dd lang="en">1st, 3rd and 5th Tuesdays of the month (per VisitBusan); check before you go</dd></div>
@@ -164,6 +171,7 @@
       </div>
       <div class="maps">
         <button type="button" class="btn" data-track="text_copy" data-slot="taxi:jagalchi" data-copy="자갈치시장" data-copied="已複製 ✓">複製韓文名稱</button>
+        <button type="button" class="btn" data-track="card_download" data-slot="card:taxi-jagalchi" data-card-png="taxi-jagalchi" data-ko="자갈치시장" data-line="“Please take me to Jagalchi Market”" data-place="Jagalchi Market · Busan" data-done="卡片已儲存 ✓">儲存卡片（離線可用）</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%9E%90%EA%B0%88%EC%B9%98%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">Naver地圖 ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%9E%90%EA%B0%88%EC%B9%98%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">Kakao地圖 ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jagalchi%20Market%20Busan" target="_blank" rel="noopener">Google地圖 ↗</a>
@@ -287,7 +295,7 @@
     </section>
     <nav class="dock" aria-label="快速操作" data-dock>
       <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="dock:tours">門票與行程</a>
-      <a class="btn" href="#taxi" data-track="taxi_card_open">計程車卡</a>
+      <button type="button" class="btn save" data-save="jagalchi" aria-pressed="false" data-label-on="已收藏" data-label-off="收藏" hidden><span aria-hidden="true">♡</span> <span class="lbl">收藏</span></button>
     </nav>
     <script src="../../visit.js" defer></script>
   </main>

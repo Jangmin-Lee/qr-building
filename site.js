@@ -145,5 +145,32 @@
     const a = t.dataset.affiliate ? { partner: t.dataset.affiliate, slot: t.dataset.slot } : {};
     (window.dataLayer = window.dataLayer || []).push({ event: t.dataset.track, page: location.pathname, ...(t.dataset.key && { key: t.dataset.key }), ...a });
     if (t.dataset.affiliate && t.getAttribute('href') === '#') e.preventDefault();
+    if (t.dataset.cardPng) saveCard(t);
   });
+
+  // "Save card for offline": the taxi / order card as a PNG, drawn here on the device, for when there is no data
+  function saveCard(b) {
+    const W = 1080, H = 1350, c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = W; c.height = H;
+    g.fillStyle = '#fffdf6'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#c8102e'; g.fillRect(0, 0, W, 24);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    const font = (w, px, fam) => { g.font = `${w} ${px}px ${fam}`; };
+    const KO = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","WenQuanYi Zen Hei",sans-serif';
+    const fit = (text, w, max, fam) => { let px = max; do { font(w, px, fam); px -= 4; } while (g.measureText(text).width > W - 120 && px > 24); };
+    g.fillStyle = '#111'; fit(b.dataset.ko, 800, 180, KO); g.fillText(b.dataset.ko, W / 2, H * 0.42);
+    g.fillStyle = '#333'; fit(b.dataset.line, 500, 52, 'system-ui,sans-serif'); g.fillText(b.dataset.line, W / 2, H * 0.62);
+    g.fillStyle = '#666'; fit(b.dataset.place, 500, 40, 'system-ui,sans-serif'); g.fillText(b.dataset.place, W / 2, H * 0.70);
+    font(400, 28, 'ui-monospace,monospace'); g.fillText('Korea in ASCII', W / 2, H - 60);
+    c.toBlob((blob) => {
+      if (!blob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = `korea-${b.dataset.cardPng}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      b.dataset.label ||= b.textContent;
+      b.textContent = b.dataset.done;
+      setTimeout(() => { b.textContent = b.dataset.label; }, 2400);
+    }, 'image/png');
+  }
 })();

@@ -74,6 +74,7 @@
         <ul class="glance" aria-label="Plan your visit: summary">
           <li><a href="#visit-h" data-track="visit_summary_click"><small>Today in Korea</small> <b data-today="{&quot;h&quot;:null,&quot;c&quot;:{&quot;exc&quot;:false}}" data-t="{&quot;today_open&quot;:&quot;Open today until {close}&quot;,&quot;today_later&quot;:&quot;Opens today at {open}, until {close}&quot;,&quot;today_done&quot;:&quot;Entry closed for today (hours {open}–{close})&quot;,&quot;today_24h&quot;:&quot;Open 24 hours&quot;,&quot;today_closed&quot;:&quot;Closed today (closed every {day})&quot;,&quot;today_closed_nth&quot;:&quot;Closed today (closed on the first {day} of each month)&quot;,&quot;today_last&quot;:&quot;last entry {time}&quot;}">Check hours</b></a></li>
           <li><a href="#visit-h" data-track="visit_summary_click"><small>Entry</small> <b>Free entry</b></a></li>
+          <li><a href="#taxi" data-track="taxi_card_open"><small>Taxi</small> <b>Show taxi card →</b></a></li>
         </ul>
         <p class="lede">More than 700 tile-roofed hanok houses in the middle of the city: Korea's largest urban hanok village, full of lanes, guesthouses and food.</p>
         <p class="lede ko" lang="ko">도심 한가운데 기와집 700여 채가 모인 한국 최대의 도심 한옥마을. 골목마다 한옥 숙소와 먹거리가 있습니다.</p>
@@ -81,7 +82,7 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110848" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
-          <button type="button" class="btn save" data-save="jeonjuhanok" aria-pressed="false" data-on="Saved to My list, in this browser only." data-off="Removed from My list." hidden><span aria-hidden="true">♡</span> Save</button>
+          <button type="button" class="btn save" data-save="jeonjuhanok" aria-pressed="false" data-label-on="Saved" data-label-off="Save" data-on="Saved to My list, in this browser only." data-off="Removed from My list." hidden><span aria-hidden="true">♡</span> <span class="lbl">Save</span></button>
         </div>
         <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
@@ -91,6 +92,12 @@
     <section class="visit" aria-labelledby="visit-h">
       <p class="kicker">Before you go</p>
       <h2 id="visit-h">Plan your visit</h2>
+      <aside class="sendbox" aria-labelledby="send-h">
+        <h3 id="send-h">Save &amp; send to phone</h3>
+        <p>Keep this place in My list on this device, then open the list to send it to your phone as a link or QR code.</p>
+        <button type="button" class="btn save" data-save="jeonjuhanok" aria-pressed="false" data-label-on="Saved" data-label-off="Save" hidden><span aria-hidden="true">♡</span> <span class="lbl">Save</span></button>
+        <a class="btn" href="../mylist.html" data-track="mylist_link_click">Open My list →</a>
+      </aside>
       <dl class="facts">
         <div><dt>Closed</dt><dd>Open all year.<small class="checked">Checked 2026-12-05 · source <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110848" target="_blank" rel="noopener" title="english.visitkorea.or.kr" aria-label="Source 1: english.visitkorea.or.kr">1</a></small></dd></div>
         <div><dt>Admission</dt><dd>Free. Museums, shrines and experience halls inside the village charge separately.<small class="checked">Checked 2026-12-05 · source <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110848" target="_blank" rel="noopener" title="english.visitkorea.or.kr" aria-label="Source 1: english.visitkorea.or.kr">1</a></small></dd></div>
@@ -166,6 +173,7 @@
       </div>
       <div class="maps">
         <button type="button" class="btn" data-track="text_copy" data-slot="taxi:jeonjuhanok" data-copy="전주 한옥마을" data-copied="Copied ✓">Copy Korean name</button>
+        <button type="button" class="btn" data-track="card_download" data-slot="card:taxi-jeonjuhanok" data-card-png="taxi-jeonjuhanok" data-ko="전주 한옥마을" data-line="“Please take me to Jeonju Hanok Village”" data-place="Jeonju Hanok Village · Jeonju" data-done="Card saved ✓">Save card for offline</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%20%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%A0%84%EC%A3%BC%20%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jeonju%20Hanok%20Village%20Jeonju" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -234,7 +242,7 @@
     </section>
     <nav class="dock" aria-label="Quick actions" data-dock>
       <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="dock:tours">Tickets &amp; tours</a>
-      <a class="btn" href="#taxi" data-track="taxi_card_open">Show taxi card</a>
+      <button type="button" class="btn save" data-save="jeonjuhanok" aria-pressed="false" data-label-on="Saved" data-label-off="Save" hidden><span aria-hidden="true">♡</span> <span class="lbl">Save</span></button>
     </nav>
     <script src="../visit.js" defer></script>
   </main>

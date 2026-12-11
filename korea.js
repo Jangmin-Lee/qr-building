@@ -101,7 +101,8 @@
   // a fresh visit starts at this month; a month the browser restored (back button) is kept
   if (fMonth.selectedOptions[0].defaultSelected) fMonth.value = String(new Date().getMonth() + 1);
   $('f-go').hidden = true; // results update on change; the full-guide link replaces the no-JS submit (a form of selects has no implicit submit)
-  const pickCard = ({ it, why }, i) => `<li><a class="card pick" href="${guide(`places/${it.key}.html`)}" data-guide="places/${it.key}.html" data-track="trip_pick_click" data-key="${it.key}" data-rank="${i + 1}">
+  // ♡ save: same markup as saveMini() in build-pages.js; mylist.js wires it up (window.myListSync)
+  const pickCard = ({ it, why }, i) => `<li class="has-save"><button type="button" class="save-mini" data-save="${it.key}" aria-pressed="false" aria-label="${esc(`Save ${itemName(it)} to My list`)}" hidden><span aria-hidden="true">♡</span></button><a class="card pick" href="${guide(`places/${it.key}.html`)}" data-guide="places/${it.key}.html" data-track="trip_pick_click" data-key="${it.key}" data-rank="${i + 1}">
           <img src="og/${it.key}.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="${esc(ui('img_alt').replace('{name}', itemName(it)))}">
           <span class="cbody">${why ? `<span class="kick">${esc(ui(why === 'season' ? 'why_season' : 'unesco'))}</span>` : ''}<b data-in="${it.key}">${esc(itemName(it))}</b> <span class="ko" lang="ko">${esc(it.nameKo)}</span>
           <span class="go">${esc(ui('open_guide'))} <span aria-hidden="true">→</span></span></span></a></li>`;
@@ -114,6 +115,7 @@
     fFull.href = guide(fFull.dataset.guide);
     fFull.dataset.key = r;
     fFull.firstElementChild.textContent = ui('finder_full').replace('{region}', regionText(r).name);
+    if (window.myListSync) window.myListSync();
   }
   fForm.addEventListener('change', () => { buildFinder(); track('trip_finder_switch', { region: fRegion.value, month: +fMonth.value, lang }); });
 

@@ -73,6 +73,7 @@
         <ul class="glance" aria-label="參觀重點">
           <li><a href="#visit-h" data-track="visit_summary_click"><small>韓國今天</small> <b data-today="{&quot;h&quot;:null,&quot;c&quot;:null}" data-t="{&quot;today_open&quot;:&quot;今天開放至 {close}&quot;,&quot;today_later&quot;:&quot;今天 {open} 至 {close} 開放&quot;,&quot;today_done&quot;:&quot;今天已停止入場（開放 {open}–{close}）&quot;,&quot;today_24h&quot;:&quot;24小時開放&quot;,&quot;today_closed&quot;:&quot;今天休息（每{day}休息）&quot;,&quot;today_closed_nth&quot;:&quot;今天休息（每月第一個{day}休息）&quot;,&quot;today_last&quot;:&quot;最後入場 {time}&quot;}">查看開放時間</b></a></li>
           <li><a href="#visit-h" data-track="visit_summary_click"><small>門票</small> <b>免費入場</b></a></li>
+          <li><a href="#taxi" data-track="taxi_card_open"><small>計程車</small> <b>計程車卡 →</b></a></li>
         </ul>
         <p class="lede">飾有樹枝與鹿角形立飾和玉飾的金冠，出土於慶州的王陵。</p>
         <p class="lede ko" lang="ko">나뭇가지와 사슴뿔 모양 장식에 곱은옥을 단 금관으로, 경주의 왕릉에서 출토되었습니다.</p>
@@ -80,7 +81,7 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">博物館導覽 →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324" target="_blank" rel="noopener">官方資訊 · VisitKorea（英文） ↗</a>
-          <button type="button" class="btn save" data-save="crown" aria-pressed="false" data-on="已收藏到我的清單（只存在這個瀏覽器）。" data-off="已從我的清單移除。" hidden><span aria-hidden="true">♡</span> 收藏</button>
+          <button type="button" class="btn save" data-save="crown" aria-pressed="false" data-label-on="已收藏" data-label-off="收藏" data-on="已收藏到我的清單（只存在這個瀏覽器）。" data-off="已從我的清單移除。" hidden><span aria-hidden="true">♡</span> <span class="lbl">收藏</span></button>
         </div>
         <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
@@ -90,6 +91,12 @@
     <section class="visit" aria-labelledby="visit-h">
       <p class="kicker">出發之前</p>
       <h2 id="visit-h">參觀規劃</h2>
+      <aside class="sendbox" aria-labelledby="send-h">
+        <h3 id="send-h">收藏並傳到手機</h3>
+        <p>把這個地點收藏到這台裝置的我的清單，再打開清單以連結或QR碼傳到手機。</p>
+        <button type="button" class="btn save" data-save="crown" aria-pressed="false" data-label-on="已收藏" data-label-off="收藏" hidden><span aria-hidden="true">♡</span> <span class="lbl">收藏</span></button>
+        <a class="btn" href="../../mylist.html" data-track="mylist_link_click">打開我的清單 →</a>
+      </aside>
       <dl class="facts">
         <div><dt>開放時間 <span class="verify">待確認</span></dt><dd lang="en">Gyeongju National Museum: weekdays 10:00–18:00; weekends and public holidays 10:00–19:00. Extended to 21:00 on the last Wednesday of each month and (per the museum's General Information page) every Saturday from March to December. A sidebar on the same site says Saturdays until 20:00 from March to October, so check before you go. Last admission is 30 min before closing (VisitKorea).</dd></div>
         <div><dt>休館日 <span class="verify">待確認</span></dt><dd lang="en">1 January, Seollal (Lunar New Year) and Chuseok. VisitKorea also lists the first Monday of March and November.</dd></div>
@@ -164,6 +171,7 @@
       </div>
       <div class="maps">
         <button type="button" class="btn" data-track="text_copy" data-slot="taxi:crown" data-copy="국립경주박물관" data-copied="已複製 ✓">複製韓文名稱</button>
+        <button type="button" class="btn" data-track="card_download" data-slot="card:taxi-crown" data-card-png="taxi-crown" data-ko="국립경주박물관" data-line="“Please take me to Gyeongju National Museum”" data-place="Gold Crown of Silla · Gyeongju" data-done="卡片已儲存 ✓">儲存卡片（離線可用）</button>
         <a class="btn" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EA%B2%BD%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">Naver地圖 ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EA%B2%BD%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">Kakao地圖 ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gyeongju%20National%20Museum%20Gyeongju" target="_blank" rel="noopener">Google地圖 ↗</a>
@@ -285,7 +293,7 @@
     </section>
     <nav class="dock" aria-label="快速操作" data-dock>
       <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="dock:tours">博物館導覽</a>
-      <a class="btn" href="#taxi" data-track="taxi_card_open">計程車卡</a>
+      <button type="button" class="btn save" data-save="crown" aria-pressed="false" data-label-on="已收藏" data-label-off="收藏" hidden><span aria-hidden="true">♡</span> <span class="lbl">收藏</span></button>
     </nav>
     <script src="../../visit.js" defer></script>
   </main>

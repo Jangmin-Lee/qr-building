@@ -10,12 +10,13 @@
 | type | 원래 이벤트 | 화면 |
 | --- | --- | --- |
 | `affiliate` | `affiliate_click` | 제휴·예약 버튼(`data-affiliate`, 지금은 자리표시자라 아무 데도 가지 않음) |
-| `share` | `page_share`, `postcard_share`, `postcard_link_copy`, `hangul_card_share`, `hangul_link_copy` | 장소·계절·음식·홈 공유, 엽서·한글 카드 공유와 링크 복사 |
-| `download` | `postcard_download`, `hangul_card_download` | 엽서 PNG, "I can read …" 카드 PNG 저장 |
+| `save` | `place_save`, `list_import` | ♡ 저장(장소 히어로, 모바일 하단 바, 데스크톱 "Save & send to phone" 상자, 장소·Start here·홈 파인더 카드), 공유받은 리스트 가져오기 |
+| `share` | `page_share`, `postcard_share`, `postcard_link_copy`, `hangul_card_share`, `hangul_link_copy`, `list_share` | 장소·계절·음식·홈 공유, 엽서·한글 카드 공유와 링크 복사, 내 리스트 보내기(QR·링크 복사·웹 공유) |
+| `download` | `postcard_download`, `hangul_card_download`, `card_download` | 엽서 PNG, "I can read …" 카드 PNG, 택시·주문 카드 "Save card for offline" PNG |
 | `copy` | `text_copy` | 택시 카드(장소 페이지), 주문 문구(음식 페이지) 복사 |
 
 전환이 아닌 것: `press_text_copy`(보도 문단 복사), `print_click`(인쇄 상품 미리보기), 뉴스레터(엔드포인트 없음).
-"저장(save)" 기능은 아직 사이트에 없습니다. 생기면 이벤트를 `analytics.js`의 `CONV`에 한 줄 추가합니다.
+`place_unsave`, `list_view`, 토스트·"Open My list" 링크 클릭도 전환이 아닙니다. 타입 목록은 `analytics.js`의 `TYPES`(빌드에서 `CONV`와 일치 검사).
 
 ## 2. 퍼널
 
@@ -94,3 +95,32 @@
 - 15%→20%를 80% 검정력으로 보려면 **그룹당 약 906 세션, A/B 합계 약 1,812 세션**이 필요합니다.
 - A/B 없이 "지금 20%인가"만 볼 때: 전환율 20% 근처에서 95% 신뢰구간 ±2%p에는 약 1,537 세션, ±1%p에는 약 6,147 세션.
 - 실험 기간은 최소 1주(요일 효과)로 잡고, 중간에 결과를 보며 멈추지 않습니다(peeking). 기간은 미리 정합니다.
+
+## 7. 타입별 보고 (save만으로 20%를 채우지 않기)
+
+♡ 저장은 클릭 한 번이라 가장 쉬운 전환입니다. 그래서 전체 전환율 하나만 보지 않고 **타입별로 따로** 봅니다.
+
+- 타입별 전환율 = 그 타입의 원래 이벤트(위 §1 표)가 한 번 이상 있었던 세션 ÷ 전체 세션. 한 세션이 여러 타입에 들어갈 수 있으므로 합은 전체율보다 큽니다.
+  `session_convert.type`은 **첫** 전환 타입이라서 타입별 비율에는 쓰지 않습니다(먼저 저장하고 나중에 예약 버튼을 누른 세션이 save로만 잡힘).
+- 원시 dataLayer: `count(distinct sid where event in CONV[type]) / count(distinct sid where event = 'page_view')`, type마다.
+- GA4: 위 원래 이벤트들(`affiliate_click`, `place_save` …)을 각각 주요 이벤트로 두고, 세션 주요 이벤트 비율을 이벤트별로 봅니다.
+- 판정: 목표 20%는 **save를 뺀 전환율**(affiliate · share · download · copy 중 하나라도 있는 세션)로 봅니다. 전체율(save 포함)과 save만 한 세션 비율은 함께 적되 따로 표시합니다.
+  예: 전체 22%인데 save 제외가 9%라면 "목표 미달, 저장은 많음"으로 보고합니다.
+- 개발용 패널(`?debug=funnel`)에 "converted by type: affiliate / save / share / download / copy"가 이 탭에서 일어난 타입마다 ✓로 표시됩니다
+  (sessionStorage `kia_funnel.types`, 일어난 순서대로).
+
+## 8. 스크립트로 돌리는 방문 경로 (scripts/journeys.js)
+
+실제 방문자처럼 페이지를 눌러 보고 경로마다 "전환이 정확히 한 번, 맞는 타입으로 나가는가(또는 안 나가야 하는 경로에서 안 나가는가)"를 확인합니다.
+
+```
+python3 -m http.server 8961 &      # 저장소 루트에서
+PW=/tmp/shot/node_modules/playwright-core node scripts/journeys.js [스크린샷 폴더]
+```
+
+- `PW`: playwright-core 경로(설치하지 않고 경로로 넘김), `CHROME`: 크롬 실행 파일(기본 `~/.cache/ms-playwright/chromium-1223/chrome-linux/chrome`), `BASE`: 기본 `http://localhost:8961`.
+- 390x844(모바일)와 1440x900에서 15개 경로: 택시 카드 복사, 택시 카드 오프라인 저장, 예약 CTA, 홈 파인더 → 장소 → 저장, 파인더 카드 ♡,
+  지역 Start here ♡ → 내 리스트 → 링크 복사, 공유 리스트 가져오기, 하단 바(모바일)/Save & send 상자(데스크톱) ♡, 음식 주문 카드 복사·오프라인 저장,
+  엽서 만들기 → 다운로드, 한 세션에 전환 3번(그래도 `session_convert`는 1번, 타입 기록은 3개), 전환이 없어야 하는 이탈 경로 3개(들어왔다 나감, 방문 정보만 읽음, 둘러보기 + 택시 카드 보기만).
+- 경로마다 검사: `session_convert` 개수와 타입, 콘솔 오류 0, localhost 밖으로 나가는 요청 0(모두 차단하고 기록), 경로별 필수 이벤트(예: `list_share`).
+  결과 표를 출력하고 하나라도 실패하면 종료 코드 1.

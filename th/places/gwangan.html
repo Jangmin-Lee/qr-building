@@ -73,6 +73,7 @@
         <ul class="glance" aria-label="สรุปการเยี่ยมชม">
           <li><a href="#visit-h" data-track="visit_summary_click"><small>วันนี้ที่เกาหลี</small> <b data-today="{&quot;h&quot;:null,&quot;c&quot;:null}" data-t="{&quot;today_open&quot;:&quot;วันนี้เปิดถึง {close}&quot;,&quot;today_later&quot;:&quot;วันนี้เปิด {open}–{close}&quot;,&quot;today_done&quot;:&quot;วันนี้ปิดรับเข้าชมแล้ว (เปิด {open}–{close})&quot;,&quot;today_24h&quot;:&quot;เปิด 24 ชั่วโมง&quot;,&quot;today_closed&quot;:&quot;วันนี้ปิด (ปิดทุก{day})&quot;,&quot;today_closed_nth&quot;:&quot;วันนี้ปิด (ปิด{day}แรกของทุกเดือน)&quot;,&quot;today_last&quot;:&quot;เข้าชมรอบสุดท้าย {time}&quot;}">ดูเวลาเปิด</b></a></li>
           <li><a href="#visit-h" data-track="visit_summary_click"><small>สถานีใกล้สุด</small> <b><span lang="en">Gwangan Station</span>, ทางออก 5 · เดิน 13 นาที</b></a></li>
+          <li><a href="#taxi" data-track="taxi_card_open"><small>แท็กซี่</small> <b>การ์ดแท็กซี่ →</b></a></li>
         </ul>
         <p class="lede">สะพานแขวนสองชั้นยาว 7.4 กิโลเมตร ทอดข้ามอ่าวควังอัลลี เปิดไฟเปลี่ยนสีในยามค่ำคืน</p>
         <p class="lede ko" lang="ko">광안리 앞바다를 가로지르는 7.4km 복층 현수교. 밤이면 다채로운 조명이 켜집니다.</p>
@@ -80,7 +81,7 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91002" target="_blank" rel="noopener">ข้อมูลทางการ · VisitKorea (ภาษาอังกฤษ) ↗</a>
-          <button type="button" class="btn save" data-save="gwangan" aria-pressed="false" data-on="บันทึกลงในรายการของฉันแล้ว (เก็บไว้ในเบราว์เซอร์นี้เท่านั้น)" data-off="นำออกจากรายการของฉันแล้ว" hidden><span aria-hidden="true">♡</span> บันทึก</button>
+          <button type="button" class="btn save" data-save="gwangan" aria-pressed="false" data-label-on="บันทึกแล้ว" data-label-off="บันทึก" data-on="บันทึกลงในรายการของฉันแล้ว (เก็บไว้ในเบราว์เซอร์นี้เท่านั้น)" data-off="นำออกจากรายการของฉันแล้ว" hidden><span aria-hidden="true">♡</span> <span class="lbl">บันทึก</span></button>
         </div>
         <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
@@ -90,6 +91,12 @@
     <section class="visit" aria-labelledby="visit-h">
       <p class="kicker">ก่อนออกเดินทาง</p>
       <h2 id="visit-h">วางแผนการเยี่ยมชม</h2>
+      <aside class="sendbox" aria-labelledby="send-h">
+        <h3 id="send-h">บันทึกและส่งไปยังโทรศัพท์</h3>
+        <p>บันทึกสถานที่นี้ลงในรายการของฉันบนอุปกรณ์นี้ แล้วเปิดรายการเพื่อส่งไปยังโทรศัพท์เป็นลิงก์หรือคิวอาร์โค้ด</p>
+        <button type="button" class="btn save" data-save="gwangan" aria-pressed="false" data-label-on="บันทึกแล้ว" data-label-off="บันทึก" hidden><span aria-hidden="true">♡</span> <span class="lbl">บันทึก</span></button>
+        <a class="btn" href="../../mylist.html" data-track="mylist_link_click">เปิดรายการของฉัน →</a>
+      </aside>
       <dl class="facts">
         <div><dt>เวลาเปิด <span class="verify">รอตรวจสอบ</span></dt><dd lang="en">Viewable at all times (road bridge with tolls; no pedestrian access except special events)</dd></div>
         <div><dt>ค่าเข้าชม <span class="verify">รอตรวจสอบ</span></dt><dd lang="en">Free to view</dd></div>
@@ -162,6 +169,7 @@
       </div>
       <div class="maps">
         <button type="button" class="btn" data-track="text_copy" data-slot="taxi:gwangan" data-copy="광안대교" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
+        <button type="button" class="btn" data-track="card_download" data-slot="card:taxi-gwangan" data-card-png="taxi-gwangan" data-ko="광안대교" data-line="“Please take me to Gwangan Bridge”" data-place="Gwangan Bridge · Busan" data-done="บันทึกการ์ดแล้ว ✓">บันทึกการ์ดไว้ใช้ออฟไลน์</button>
         <a class="btn" href="https://map.naver.com/p/search/%EA%B4%91%EC%95%88%EB%8C%80%EA%B5%90" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EA%B4%91%EC%95%88%EB%8C%80%EA%B5%90" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gwangan%20Bridge%20Busan" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -282,7 +290,7 @@
     </section>
     <nav class="dock" aria-label="ทางลัด" data-dock>
       <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="dock:tours">ตั๋วและทัวร์</a>
-      <a class="btn" href="#taxi" data-track="taxi_card_open">การ์ดแท็กซี่</a>
+      <button type="button" class="btn save" data-save="gwangan" aria-pressed="false" data-label-on="บันทึกแล้ว" data-label-off="บันทึก" hidden><span aria-hidden="true">♡</span> <span class="lbl">บันทึก</span></button>
     </nav>
     <script src="../../visit.js" defer></script>
   </main>

@@ -73,6 +73,7 @@
         <ul class="glance" aria-label="訪問の要点">
           <li><a href="#visit-h" data-track="visit_summary_click"><small>韓国の今日</small> <b data-today="{&quot;h&quot;:null,&quot;c&quot;:{&quot;exc&quot;:true}}" data-t="{&quot;today_open&quot;:&quot;本日 {close}まで営業&quot;,&quot;today_later&quot;:&quot;本日 {open}〜{close}&quot;,&quot;today_done&quot;:&quot;本日の入場は終了（{open}〜{close}）&quot;,&quot;today_24h&quot;:&quot;24時間開放&quot;,&quot;today_closed&quot;:&quot;本日休み（毎週{day}休み）&quot;,&quot;today_closed_nth&quot;:&quot;本日休み（毎月第1{day}休み）&quot;,&quot;today_last&quot;:&quot;最終入場 {time}&quot;}">営業時間を確認</b><i>祝日は変わることがあります</i></a></li>
           <li><a href="#visit-h" data-track="visit_summary_click"><small>入場料</small> <b>入場無料</b></a></li>
+          <li><a href="#taxi" data-track="taxi_card_open"><small>タクシー</small> <b>タクシー用カード →</b></a></li>
         </ul>
         <p class="lede">韓国最高峰の楯状火山で、山頂には火口湖の白鹿潭があります。ユネスコ世界遺産。</p>
         <p class="lede ko" lang="ko">남한에서 가장 높은 산. 정상 분화구에 백록담이 있는 순상화산입니다. 유네스코 세계유산.</p>
@@ -80,7 +81,7 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">チケット・ツアー →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110937" target="_blank" rel="noopener">公式情報 · VisitKorea（英語） ↗</a>
-          <button type="button" class="btn save" data-save="hallasan" aria-pressed="false" data-on="マイリストに保存しました（このブラウザ内のみ）。" data-off="マイリストから削除しました。" hidden><span aria-hidden="true">♡</span> 保存</button>
+          <button type="button" class="btn save" data-save="hallasan" aria-pressed="false" data-label-on="保存済み" data-label-off="保存" data-on="マイリストに保存しました（このブラウザ内のみ）。" data-off="マイリストから削除しました。" hidden><span aria-hidden="true">♡</span> <span class="lbl">保存</span></button>
         </div>
         <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>このガイドを共有 ↗</button> <span class="share-status" role="status"></span></p>
@@ -90,6 +91,12 @@
     <section class="visit" aria-labelledby="visit-h">
       <p class="kicker">出かける前に</p>
       <h2 id="visit-h">訪問の計画</h2>
+      <aside class="sendbox" aria-labelledby="send-h">
+        <h3 id="send-h">保存してスマホへ送る</h3>
+        <p>この場所をこの端末のマイリストに保存し、リストを開いてリンクまたはQRコードでスマホに送れます。</p>
+        <button type="button" class="btn save" data-save="hallasan" aria-pressed="false" data-label-on="保存済み" data-label-off="保存" hidden><span aria-hidden="true">♡</span> <span class="lbl">保存</span></button>
+        <a class="btn" href="../../mylist.html" data-track="mylist_link_click">マイリストを開く →</a>
+      </aside>
       <dl class="facts">
         <div><dt>営業時間 <span class="verify">要確認</span></dt><dd lang="en">Trails open at 05:00. Winter season (1 Oct 2026 to 31 Mar 2027) trailhead entry cut-offs: Seongpanak and Gwaneumsa 11:30, Yeongsil and Eorimok 12:00, Donnaeko 10:00. On the summit, descent from the Baengnokdam east rim must start by 13:30. Cut-offs change by season, so check before you go.</dd></div>
         <div><dt>休み</dt><dd>通年開放。ただし大雪・台風・大雨の警報時や、濃霧・強風の日は登山道が閉鎖・制限されることがあります。<small class="checked">2026-12-05確認 · 出典 <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110937" target="_blank" rel="noopener" title="english.visitkorea.or.kr" aria-label="出典1：english.visitkorea.or.kr">1</a></small></dd></div>
@@ -164,6 +171,7 @@
       </div>
       <div class="maps">
         <button type="button" class="btn" data-track="text_copy" data-slot="taxi:hallasan" data-copy="한라산" data-copied="コピーしました ✓">韓国語名をコピー</button>
+        <button type="button" class="btn" data-track="card_download" data-slot="card:taxi-hallasan" data-card-png="taxi-hallasan" data-ko="한라산" data-line="“Please take me to Hallasan Mountain”" data-place="Hallasan Mountain · Jeju" data-done="カードを保存しました ✓">カードを保存（オフライン用）</button>
         <a class="btn" href="https://map.naver.com/p/search/%ED%95%9C%EB%9D%BC%EC%82%B0" target="_blank" rel="noopener">NAVERマップ ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%ED%95%9C%EB%9D%BC%EC%82%B0" target="_blank" rel="noopener">カカオマップ ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hallasan%20Mountain%20Jeju" target="_blank" rel="noopener">Googleマップ ↗</a>
@@ -286,7 +294,7 @@
     </section>
     <nav class="dock" aria-label="クイック操作" data-dock>
       <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="dock:tours">チケット・ツアー</a>
-      <a class="btn" href="#taxi" data-track="taxi_card_open">タクシー用カード</a>
+      <button type="button" class="btn save" data-save="hallasan" aria-pressed="false" data-label-on="保存済み" data-label-off="保存" hidden><span aria-hidden="true">♡</span> <span class="lbl">保存</span></button>
     </nav>
     <script src="../../visit.js" defer></script>
   </main>

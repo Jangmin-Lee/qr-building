@@ -74,6 +74,7 @@
         <ul class="glance" aria-label="Plan your visit: summary">
           <li><a href="#visit-h" data-track="visit_summary_click"><small>Today in Korea</small> <b data-today="{&quot;h&quot;:null,&quot;c&quot;:null}" data-t="{&quot;today_open&quot;:&quot;Open today until {close}&quot;,&quot;today_later&quot;:&quot;Opens today at {open}, until {close}&quot;,&quot;today_done&quot;:&quot;Entry closed for today (hours {open}–{close})&quot;,&quot;today_24h&quot;:&quot;Open 24 hours&quot;,&quot;today_closed&quot;:&quot;Closed today (closed every {day})&quot;,&quot;today_closed_nth&quot;:&quot;Closed today (closed on the first {day} of each month)&quot;,&quot;today_last&quot;:&quot;last entry {time}&quot;}">Check hours</b></a></li>
           <li><a href="#visit-h" data-track="visit_summary_click"><small>Entry</small> <b>Free entry</b></a></li>
+          <li><a href="#taxi" data-track="taxi_card_open"><small>Taxi</small> <b>Show taxi card →</b></a></li>
         </ul>
         <p class="lede">The walled town where the first battles of the 1592 invasion were fought. Its rebuilt north gate looks over the city.</p>
         <p class="lede ko" lang="ko">1592년 임진왜란 초기 격전지인 동래의 읍성. 복원된 북문이 도시를 내려다봅니다.</p>
@@ -81,7 +82,7 @@
         <div class="cta">
           <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=59929" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
-          <button type="button" class="btn save" data-save="dongnae" aria-pressed="false" data-on="Saved to My list, in this browser only." data-off="Removed from My list." hidden><span aria-hidden="true">♡</span> Save</button>
+          <button type="button" class="btn save" data-save="dongnae" aria-pressed="false" data-label-on="Saved" data-label-off="Save" data-on="Saved to My list, in this browser only." data-off="Removed from My list." hidden><span aria-hidden="true">♡</span> <span class="lbl">Save</span></button>
         </div>
         <p class="save-status" role="status" data-save-status></p>
         <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
@@ -91,6 +92,12 @@
     <section class="visit" aria-labelledby="visit-h">
       <p class="kicker">Before you go</p>
       <h2 id="visit-h">Plan your visit</h2>
+      <aside class="sendbox" aria-labelledby="send-h">
+        <h3 id="send-h">Save &amp; send to phone</h3>
+        <p>Keep this place in My list on this device, then open the list to send it to your phone as a link or QR code.</p>
+        <button type="button" class="btn save" data-save="dongnae" aria-pressed="false" data-label-on="Saved" data-label-off="Save" hidden><span aria-hidden="true">♡</span> <span class="lbl">Save</span></button>
+        <a class="btn" href="../mylist.html" data-track="mylist_link_click">Open My list →</a>
+      </aside>
       <dl class="facts">
         <div><dt>Opening hours <span class="verify">to verify</span></dt><dd>Facilities listed as Tue-Sun 09:00-18:00. The walls are an open-air site, so walking the path may be possible outside these hours. Check before you go.</dd></div>
         <div><dt>Closed</dt><dd>Mondays (facilities)<small class="checked">Checked 2026-12-05 · sources <a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&amp;uc_seq=409&amp;lang_cd=en" target="_blank" rel="noopener" title="visitbusan.net" aria-label="Source 1: visitbusan.net">1</a> <a href="https://info.koreacharts.com/tour/en/2657503/contents.html" target="_blank" rel="noopener" title="info.koreacharts.com" aria-label="Source 2: info.koreacharts.com">2</a></small></dd></div>
@@ -166,6 +173,7 @@
       </div>
       <div class="maps">
         <button type="button" class="btn" data-track="text_copy" data-slot="taxi:dongnae" data-copy="동래읍성" data-copied="Copied ✓">Copy Korean name</button>
+        <button type="button" class="btn" data-track="card_download" data-slot="card:taxi-dongnae" data-card-png="taxi-dongnae" data-ko="동래읍성" data-line="“Please take me to Dongnae Eupseong Fortress”" data-place="Dongnae Eupseong Fortress · Busan" data-done="Card saved ✓">Save card for offline</button>
         <a class="btn" href="https://map.naver.com/p/search/%EB%8F%99%EB%9E%98%EC%9D%8D%EC%84%B1" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EB%8F%99%EB%9E%98%EC%9D%8D%EC%84%B1" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Dongnae%20Eupseong%20Fortress%20Busan" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -289,7 +297,7 @@
     </section>
     <nav class="dock" aria-label="Quick actions" data-dock>
       <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="dock:tours">Tickets &amp; tours</a>
-      <a class="btn" href="#taxi" data-track="taxi_card_open">Show taxi card</a>
+      <button type="button" class="btn save" data-save="dongnae" aria-pressed="false" data-label-on="Saved" data-label-off="Save" hidden><span aria-hidden="true">♡</span> <span class="lbl">Save</span></button>
     </nav>
     <script src="../visit.js" defer></script>
   </main>
