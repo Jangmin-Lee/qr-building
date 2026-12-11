@@ -1,5 +1,5 @@
 // My list: places saved with ♡ (<button data-save="<key>">), kept in this browser's localStorage only. No account,
-// nothing is sent anywhere. [data-list-count] shows how many are saved.
+// the list is not stored on any server (save / share events do go to window.dataLayer). [data-list-count] shows how many are saved.
 // On mylist.html (main.mylist) it also lists the saved places, lets you reorder / remove them, and sends the list to
 // another device as a link (mylist.html#list=key,key) or a QR code of that link; opening such a link offers to add them.
 (() => {
@@ -102,12 +102,14 @@
   });
 
   // ---- send to another device: the link carries the list ----
+  // the QR (only built once SITE_URL is real) points at the canonical domain; copy / native share use this origin
   const canon = document.querySelector('link[rel="canonical"]').href;
-  const shareUrl = (channel) => window.shareLink(new URL(`mylist.html#list=${shown().join(',')}`, canon).href, channel);
+  const shareUrl = (channel, base = location.href) => window.shareLink(new URL(`mylist.html#list=${shown().join(',')}`, base).href, channel);
   const dlg = $('dialog');
   const sayIn = (el, t) => { const st = $('[data-send-status]', el.closest('section, dialog')); st.textContent = t; setTimeout(() => { st.textContent = ''; }, 2500); };
-  $('[data-send-qr]').addEventListener('click', () => {
-    const url = shareUrl('qr');
+  const qrBtn = $('[data-send-qr]');
+  if (qrBtn) qrBtn.addEventListener('click', () => {
+    const url = shareUrl('qr', canon);
     qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
     const q = qrcode(0, 'M');
     q.addData(url);

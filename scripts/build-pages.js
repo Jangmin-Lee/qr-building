@@ -26,6 +26,8 @@ const cfg = {};
 vm.runInNewContext(fs.readFileSync(CONFIG, 'utf8'), { window: cfg });
 const SITE = (process.env.SITE_URL || cfg.SITE_URL).replace(/\/$/, '');
 if (!/^https?:\/\/[^/\s"]+$/.test(SITE)) throw new Error(`SITE_URL must look like https://domain, got ${SITE}`);
+// a QR of the placeholder domain would not open on a phone: mylist.html leaves the QR button out until SITE_URL is real
+const SITE_LIVE = !SITE.includes('.example');
 if (SITE !== cfg.SITE_URL) fs.writeFileSync(CONFIG, fs.readFileSync(CONFIG, 'utf8').replace(/window\.SITE_URL = '[^']*'/, `window.SITE_URL = '${SITE}'`));
 // hand-written pages whose canonical / hreflang / og:url / og:image get the domain stamped in
 const STATIC = ['korea.html', 'heritage.html', 'postcard.html', 'hangul.html', 'gallery.html', 'studio.html', 'kiosk.html'];
@@ -316,7 +318,7 @@ function bookBlock(L, vars, keys, where) {
         ${keys.map((k) => `<a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="${BOOK[k].partner}" data-partner-id="PARTNER_ID_TODO" data-slot="${where}:${k}">
           <span class="bicon" aria-hidden="true">${esc(BOOK[k].icon)}</span>
           <b>${esc(t(L, `book_${k}_title`, vars))}</b>
-          <span>${esc(t(L, `book_${k}_text`, vars))}</span>
+          <span>${esc(t(L, vars.area && L.ui[`book_${k}_area_text`] ? `book_${k}_area_text` : `book_${k}_text`, vars))}</span>
           <em>${esc(t(L, 'book_more'))}</em>
         </a>`).join('\n        ')}
       </div>
@@ -598,7 +600,7 @@ function regionPage(r, L = EN) {
       </ol>
     </section>
 ${adSlot(L, `region-mid-${r.key}`)}
-${bookBlock(L, { name: rr.name, near: rr.name, region: rr.name }, BOOK_BY_REGION[r.key].concat('esim').filter((k, i, a) => a.indexOf(k) === i).slice(0, 3), `region:${r.key}`)}
+${bookBlock(L, { name: rr.name, near: rr.name, region: rr.name, area: true }, BOOK_BY_REGION[r.key].concat('esim').filter((k, i, a) => a.indexOf(k) === i).slice(0, 3), `region:${r.key}`)}
 ${eatBlock(r, L)}
 ${seasonBlock(null, r, L)}
 
@@ -1327,7 +1329,7 @@ function myListPage() {
       <p class="kicker">Saved on this device</p>
       <h1 tabindex="-1">My Korea list</h1>
       <p class="sr" role="status" data-ml-status></p>
-      <p class="lede">The places you saved with ♡, with the facts you need on the day. The list lives in this browser only: there is no account and nothing is sent anywhere. To take it to your phone, use the QR code or a link; the link itself carries the list.</p>
+      <p class="lede">The places you saved with ♡, with the facts you need on the day. Saved on this device only: there is no account and nothing is stored on our servers. To take it to your phone, ${SITE_LIVE ? 'use the QR code or a link' : 'copy the link and open it there'}; the link itself carries the list.</p>
     </section>
     <section class="ml-import" aria-labelledby="ml-import-h" hidden>
       <h2 id="ml-import-h" tabindex="-1">Someone shared <span data-import-n></span> with you</h2>
@@ -1337,7 +1339,7 @@ function myListPage() {
     <p class="ml-empty">Nothing saved yet. Tap ♡ on any place to keep it here. <a class="more" href="places/">Browse all ${ITEMS.length} places →</a></p>
     <noscript><p>My list needs JavaScript: it is stored in your browser.</p></noscript>
     <section class="ml-send" aria-label="Send my list" hidden>
-      <p class="cta"><button type="button" class="btn primary" data-send-qr>Send to my phone (QR)</button> <button type="button" class="btn" data-send-link>Copy link</button></p>
+      <p class="cta">${SITE_LIVE ? '<button type="button" class="btn primary" data-send-qr>Send to my phone (QR)</button> ' : ''}<button type="button" class="btn${SITE_LIVE ? '' : ' primary'}" data-send-link>Copy link</button></p>
       <p class="share-status" role="status" data-send-status></p>
     </section>
     ${REGIONS.map((r) => `
@@ -1347,11 +1349,11 @@ function myListPage() {
       <ol class="ml-items">
         ${itemsIn(r.key).map(item).join('\n        ')}
       </ol>${food(r)}
-${bookBlock(EN, { name: r.nameEn, near: r.nameEn, region: r.nameEn }, BOOK_BY_REGION[r.key], `mylist:${r.key}`).replace(/book-h/g, `book-h-${r.key}`)}
+${bookBlock(EN, { name: r.nameEn, near: r.nameEn, region: r.nameEn, area: true }, BOOK_BY_REGION[r.key], `mylist:${r.key}`).replace(/book-h/g, `book-h-${r.key}`)}
     </section>`).join('')}
     <dialog class="ml-qr" aria-labelledby="ml-qr-h">
       <h2 id="ml-qr-h">Send to my phone</h2>
-      <p>Scan with your phone camera to open this list there. The list is inside the link: nothing is uploaded.</p>
+      <p>Scan with your phone camera to open this list there. The list is inside the link, not stored on our servers.</p>
       <div class="qr" data-qr></div>
       <p class="ml-url"><code data-qr-url></code></p>
       <p class="cta"><button type="button" class="btn" data-send-native hidden>Share…</button> <button type="button" class="btn" data-send-link>Copy link</button> <button type="button" class="btn primary" data-qr-close>Close</button></p>
@@ -1716,6 +1718,13 @@ fs.writeFileSync(path.join(ROOT, 'mylist.html'), myListPage());
   assert(ITEMS.every((it) => ml.includes(`data-item="${it.key}"`)) && REGIONS.every((r) => ml.includes(`data-region="${r.key}"`) && ml.includes(`data-slot="mylist:${r.key}:`)), 'mylist.html: every place / region / booking card');
   assert(FOOD_RS.every((r) => ml.includes(`href="food/${r.key}.html"`)) && ml.includes('<meta name="robots" content="noindex">') && !sitemap.includes('mylist.html'), 'mylist.html: food links, noindex, out of the sitemap');
   assert(!/(href|src)="\.\.\//.test(ml) && !/id="book-h"/.test(ml), 'mylist.html: root-relative paths, unique ids');
+  assert.strictEqual(ml.includes('data-send-qr'), SITE_LIVE, 'mylist.html: QR button only once SITE_URL is a real domain');
+  assert(!/sent anywhere|nothing is uploaded/.test(ml), 'mylist.html: save events go to dataLayer, do not claim nothing is sent');
+  // phones: the home card heart must sit off the 76px thumbnail; nothing fixed / sticky may cover the place hero's save button
+  const kcss = fs.readFileSync(path.join(ROOT, 'korea.css'), 'utf8'), scss = fs.readFileSync(path.join(ROOT, 'site.css'), 'utf8');
+  assert(/max-width: 899px\) \{[^@]*\.has-save \.save-mini \{[^}]*left: auto; right: 6px/.test(kcss), 'korea.css: home card heart must sit off the thumbnail on phones');
+  assert(!/position:\s*(fixed|sticky)/.test(scss), 'site.css: a fixed / sticky bar would cover the place hero save button on phones; check it first');
+  assert(!ml.includes('this sight') && !regionPage(REGIONS[0]).includes('this sight'), 'list / region booking cards must not say "this sight"');
   const { parseList } = require('../mylist.js'), known = new Set(['bulguksa', 'hallasan', 'gamcheon']);
   assert.deepStrictEqual(parseList('#list=bulguksa,nope,hallasan,bulguksa', known), ['bulguksa', 'hallasan']);
   assert.deepStrictEqual(parseList('#list=%3Cscript%3E,gamcheon', known), ['gamcheon']);

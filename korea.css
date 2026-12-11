@@ -292,4 +292,9 @@ html[lang="th"] .hero h1 { line-height: 1.25; }
 .save-mini { position: absolute; top: 6px; left: 6px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: rgba(5, 6, 10, 0.78); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
 .save-mini:hover { border-color: var(--red); }
 .save-mini[aria-pressed="true"] { color: #ff7a6e; border-color: var(--red); }
-@media (max-width: 899px) { .mylist-link { padding: 0 10px; } }
+@media (max-width: 899px) {
+  .mylist-link { padding: 0 10px; }
+  /* phones: the 76px thumbnail is too small to share with a 44px button, so the heart sits at the card's right end */
+  .has-save .save-mini { top: 50%; left: auto; right: 6px; transform: translateY(-50%); }
+  .has-save .cbody { padding-right: 50px; }
+}

@@ -24,6 +24,8 @@
     "book_tours_text": "Skip-the-line entry, guided walks and day tours that include {name}.",
     "book_hotels_title": "Hotels near {near}",
     "book_hotels_text": "Places to stay in {region} within reach of this sight.",
+    "book_tours_area_text": "Skip-the-line entry, guided walks and day tours around {region}.",
+    "book_hotels_area_text": "Places to stay in {region}, close to its main sights.",
     "book_hanbok_title": "Hanbok rental",
     "book_hanbok_text": "Rent traditional dress for the day and take your photos in the palace courtyards.",
     "book_rail_title": "KTX train tickets",

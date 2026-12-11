@@ -24,6 +24,8 @@
     "book_tours_text": "包含{name}的免排隊入場、導覽散步與一日遊。",
     "book_hotels_title": "{near}附近的飯店",
     "book_hotels_text": "{region}方便前往此景點的住宿。",
+    "book_tours_area_text": "{region}的免排隊入場、導覽散步與一日遊。",
+    "book_hotels_area_text": "{region}方便前往主要景點的住宿。",
     "book_hanbok_title": "韓服租借",
     "book_hanbok_text": "租一天傳統服飾，在宮殿庭院裡拍照留念。",
     "book_rail_title": "KTX高鐵車票",

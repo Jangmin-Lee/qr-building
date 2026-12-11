@@ -24,6 +24,8 @@
     "book_tours_text": "{name}を含む優先入場、ガイド付き散策、日帰りツアー。",
     "book_hotels_title": "{near}周辺のホテル",
     "book_hotels_text": "このスポットへ行きやすい{region}の宿泊先。",
+    "book_tours_area_text": "{region}の優先入場、ガイド付き散策、日帰りツアー。",
+    "book_hotels_area_text": "{region}の主な見どころへ行きやすい宿泊先。",
     "book_hanbok_title": "韓服レンタル",
     "book_hanbok_text": "伝統衣装を1日レンタルして、宮殿の中庭で写真を撮りましょう。",
     "book_rail_title": "KTX乗車券",
