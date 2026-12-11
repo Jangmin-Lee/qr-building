@@ -270,7 +270,8 @@ function head(L, { rel, title, desc, image, type = 'website', color, has = LOCAL
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${image}">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="${root(L)}analytics.js"></script>
   <link rel="stylesheet" href="${root(L)}site.css">
 </head>
 <body style="--c: ${color || '#e8b23a'}">
@@ -312,7 +313,7 @@ function bookBlock(L, vars, keys, where) {
       <p class="kicker">${esc(t(L, 'book_kicker'))}</p>
       <h2 id="book-h">${esc(t(L, 'book_title'))}</h2>
       <div class="cards">
-        ${keys.map((k) => `<a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="${BOOK[k].partner}" data-partner-id="PARTNER_ID_TODO" data-slot="${where}:${k}">
+        ${keys.map((k) => `<a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="${BOOK[k].partner}" data-partner-id="PARTNER_ID_TODO" data-slot="${where}:${k}">
           <span class="bicon" aria-hidden="true">${esc(BOOK[k].icon)}</span>
           <b>${esc(t(L, `book_${k}_title`, vars))}</b>
           <span>${esc(t(L, `book_${k}_text`, vars))}</span>
@@ -327,7 +328,7 @@ const adSlot = (L, id) => `
     <aside class="ad" data-ad-slot="${id}" aria-label="${esc(t(L, 'ad_aria'))}" hidden><span>${esc(t(L, 'ad'))}</span><code>AD_SLOT_TODO · ${id}</code></aside>`;
 
 // share.js: Web Share on touch devices, copy-link elsewhere; the link carries utm_source=share&utm_medium=<native|copy>
-const shareBar = (label) => `<p class="sharebar"><button type="button" class="btn" data-share>${esc(label)}</button> <span class="share-status" role="status"></span></p>`;
+const shareBar = (label) => `<p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>${esc(label)}</button> <span class="share-status" role="status"></span></p>`;
 
 // Email sign-up (newsletter.js). No action and no name attributes, so even without JS a submit sends nothing;
 // newsletter.js posts only when window.NEWSLETTER_ENDPOINT is set.
@@ -466,7 +467,7 @@ function placePage(it, L = EN) {
         <p class="lede ko" lang="ko">${esc(it.ko)}</p>
         ${p.note ? `<p class="note">${esc(p.note)} <span lang="ko">${esc(it.noteKo || '')}</span></p>` : ''}
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">${esc(t(L, kind === 'object' ? 'cta_museum_tours' : 'cta_tours'))} →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">${esc(t(L, kind === 'object' ? 'cta_museum_tours' : 'cta_tours'))} →</a>
           <a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(t(L, 'official'))} ↗</a>
         </div>
         ${shareBar(t(L, 'share_guide'))}
@@ -501,7 +502,7 @@ ${seasonBlock(it, r, L)}
         <p class="sub" lang="ko">${esc(ro(taxiKo))} 가 주세요 <span lang="${L.hreflang}">· ${esc(t(L, 'taxi_please', { name: taxiN }))}</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="${esc(taxiKo)}" data-copied="${esc(t(L, 'copied'))}">${esc(t(L, 'copy_ko'))}</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="${esc(taxiKo)}" data-copied="${esc(t(L, 'copied'))}">${esc(t(L, 'copy_ko'))}</button>
         <a class="btn" href="https://map.naver.com/p/search/${ko}" target="_blank" rel="noopener">${esc(t(L, 'naver'))} ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=${ko}" target="_blank" rel="noopener">${esc(t(L, 'kakao'))} ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(taxiName(EN, it) + ' ' + r.nameEn)}" target="_blank" rel="noopener">${esc(t(L, 'google'))} ↗</a>
@@ -572,7 +573,7 @@ function regionPage(r, L = EN) {
         <p class="lede">${esc(rr.intro)}</p>
         <p class="lede ko" lang="ko">${esc(r.ko)}</p>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:${r.key}">${esc(t(L, 'region_cta', { region: rr.name }))} →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="region-hero:${r.key}">${esc(t(L, 'region_cta', { region: rr.name }))} →</a>
           <a class="btn" href="#list">${esc(t(L, 'region_see', { n: list.length }))} ↓</a>
         </div>
       </div>
@@ -732,7 +733,7 @@ function homeSections() {
       <div class="tool-row">
         <a class="tool" href="hangul.html" data-track="hangul_lesson_click"><span class="tglyph" lang="ko" aria-hidden="true">한글</span><span>${tr('b', 'hangul_title')}${tr('span', 'hangul_body', HANGUL.LESSONS.length)}</span></a>
         <a class="tool" href="postcard.html" data-track="postcard_cta_click"><span class="tglyph" aria-hidden="true">[✉]</span><span>${tr('b', 'postcard_title')}${tr('span', 'postcard_body')}</span></a>
-        <p class="tool share"><button type="button" class="btn" data-share>${tr('span', 'share_btn')} <span aria-hidden="true">↗</span></button> <span class="share-status" role="status"></span></p>
+        <p class="tool share"><button type="button" class="btn" data-track="page_share" data-share>${tr('span', 'share_btn')} <span aria-hidden="true">↗</span></button> <span class="share-status" role="status"></span></p>
       </div>
       ${tr('p', 'trust', checkedFacts(), ' class="trust"')}
     </section>`;
@@ -849,7 +850,7 @@ function seasonPage(s) {
           </dl>
         </div>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="${hero.partner}" data-partner-id="PARTNER_ID_TODO" data-slot="season-hero:${s.key}">${esc(t(EN, `book_${s.book[0]}_title`))} →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="${hero.partner}" data-partner-id="PARTNER_ID_TODO" data-slot="season-hero:${s.key}">${esc(t(EN, `book_${s.book[0]}_title`))} →</a>
           <a class="btn" href="#picks">See the ${picks.length} picks ↓</a>
         </div>
         ${shareBar('Share this season guide ↗')}
@@ -1098,7 +1099,7 @@ function dishBlock(d, i) {
           <p class="big" lang="ko" style="--n:${[...say].length}">${esc(say)}</p>
           <p class="sub"><span lang="en">“${esc(en)}, please.”</span></p>
         </div>
-        <div class="maps"><button type="button" class="btn" data-copy="${esc(say)}">Copy Korean</button></div>
+        <div class="maps"><button type="button" class="btn" data-track="text_copy" data-copy="${esc(say)}">Copy Korean</button></div>
       </div>
     </article>`;
 }
@@ -1131,7 +1132,7 @@ function foodPage(r) {
         <p class="lede">${esc(FOOD_REGIONS[r.key])}</p>
         <ul class="jump" aria-label="Dishes on this page">${list.map((d) => `<li><a href="#${d.key}">${esc(d.nameEn)}</a></li>`).join('')}</ul>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food-hero:${r.key}">${esc(r.nameEn)} food tours →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food-hero:${r.key}">${esc(r.nameEn)} food tours →</a>
           <a class="btn" href="../regions/${r.key}.html">Things to do in ${esc(r.nameEn)}</a>
         </div>
         ${shareBar('Share this food guide ↗')}
@@ -1231,7 +1232,7 @@ function pressPage() {
       <p class="kicker">Boilerplate · English</p>
       <h2 id="about-h">About ${BRAND}</h2>
       <p class="lede boiler">${esc(boiler)}</p>
-      <button type="button" class="btn" data-copy="${esc(boiler)}">Copy paragraph</button>
+      <button type="button" class="btn" data-track="press_text_copy" data-copy="${esc(boiler)}">Copy paragraph</button>
     </section>
 
     <section aria-labelledby="facts-h">
@@ -1747,10 +1748,39 @@ const USED_EVENTS = new Map();
 for (const f of EVENT_FILES) for (const m of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/data-track="([^"$]+)"|\btrack\('([^']+)'|\bevent: '([^']+)'/g)) USED_EVENTS.set(m[1] || m[2] || m[3], f);
 assert(USED_EVENTS.size >= 20, `analytics: only ${USED_EVENTS.size} events found, scanner broken?`);
 for (const [e, f] of USED_EVENTS) {
-  assert(/^[a-z]+(_[a-z]+)*_(click|copy|share|submit|download|open|view|switch)$/.test(e), `${f}: event "${e}" is not snake_case object_action`);
+  assert(/^[a-z]+(_[a-z]+)*_(click|copy|share|submit|download|open|view|switch|convert)$/.test(e), `${f}: event "${e}" is not snake_case object_action`);
   assert(DOC_EVENTS.has(e), `${f}: event "${e}" is not documented in docs/analytics-events.md`);
 }
 assert.deepStrictEqual([...DOC_EVENTS].filter((e) => !USED_EVENTS.has(e)), [], 'docs/analytics-events.md lists events no code sends');
+// conversion layer (analytics.js, docs/conversion.md): every page loads it first, in <head>; every conversion CTA
+// (affiliate, share, copy, postcard / Hangul card buttons) names its event in data-track, and that event is a conversion
+{
+  const awin = {};
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'analytics.js'), 'utf8'), { window: awin });
+  const { CONV, parseAb, pick, isPlace } = awin.KIA;
+  assert.deepStrictEqual(Object.keys(CONV).filter((e) => !DOC_EVENTS.has(e)), [], 'analytics.js: conversion event not documented');
+  assert(CONV.text_copy && !CONV.press_text_copy && !CONV.print_click, 'analytics.js: taxi/order copies convert, press copies and print previews do not');
+  assert.deepStrictEqual({ ...parseAb('hero:b,x:1,BAD:a,cta:z', { cta: ['a', 'b'] }) }, { hero: 'b', x: '1' }, 'parseAb: names, declared variants');
+  assert.deepStrictEqual({ ...parseAb(null, {}) }, {});
+  assert.strictEqual(pick(['a', 'b'], 'b', 0), 'b', 'pick: stored variant is kept');
+  assert.strictEqual(pick(['a', 'b'], 'gone', 0.99), 'b', 'pick: unknown stored variant is re-drawn');
+  assert.strictEqual(pick(['a', 'b'], undefined, 0.2), 'a');
+  assert(isPlace('/places/bulguksa.html') && isPlace('/ja/places/bulguksa.html') && !isPlace('/places/index.html') && !isPlace('/places/') && !isPlace('/regions/busan.html'), 'isPlace');
+  const CTA = /<(?:a|button)\b[^>]*?(?:data-(?:affiliate|share|copy)\b|id="(?:download|share|copy|card-share|card-dl|card-copy)")[^>]*>/g;
+  let ctas = 0;
+  for (const f of [...outFiles, ...STATIC]) {
+    const html = fs.readFileSync(path.join(ROOT, f), 'utf8'), headHtml = html.slice(0, html.indexOf('</head>'));
+    const first = (headHtml.match(/<script src="([^"]+)"/) || [])[1];
+    assert.strictEqual(first, '../'.repeat(f.split('/').length - 1) + 'analytics.js', `${f}: analytics.js must be the first script in <head>, without defer`);
+    assert(!html.includes('analytics.js" defer'), `${f}: analytics.js must not be deferred (it wraps dataLayer.push first)`);
+    for (const [tag] of html.matchAll(CTA)) {
+      ctas++;
+      const ev = (tag.match(/data-track="([a-z_]+)"/) || [])[1];
+      assert(ev && (CONV[ev] || ev === 'press_text_copy'), `${f}: CTA without a conversion data-track: ${tag}`);
+    }
+  }
+  assert(ctas > outFiles.length, `conversion CTAs: only ${ctas} found, scanner broken?`);
+}
 // press kit: 8 renders in both backgrounds, every region represented, counts from data, embed only once embed.js exists
 {
   const html = fs.readFileSync(path.join(ROOT, 'press.html'), 'utf8');

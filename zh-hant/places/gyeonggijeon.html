@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="慶基殿（全州）：開放時間、門票與交通 | Korea in ASCII">
   <meta name="twitter:description" content="1410年為供奉朝鮮開國君主太祖御真而建的祠堂，圍牆內古木參天、竹林環繞。開放時間、門票、交通方式與全州周邊景點。">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/gyeonggijeon.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #e0709a">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">조선을 세운 태조의 어진을 모시려 1410년에 지은 사당. 담장 안에 오래된 나무와 대숲이 있습니다.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">門票與行程 →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">門票與行程 →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108728" target="_blank" rel="noopener">官方資訊 · VisitKorea（英文） ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -126,7 +127,7 @@
         <p class="sub" lang="ko">경기전으로 가 주세요 <span lang="zh-Hant">· 「請載我到慶基殿」</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="경기전" data-copied="已複製 ✓">複製韓文名稱</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="경기전" data-copied="已複製 ✓">複製韓文名稱</button>
         <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EC%A0%84" target="_blank" rel="noopener">Naver地圖 ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EC%A0%84" target="_blank" rel="noopener">Kakao地圖 ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gyeonggijeon%20Shrine%20Jeonju" target="_blank" rel="noopener">Google地圖 ↗</a>
@@ -146,19 +147,19 @@
       <p class="kicker">提前預訂</p>
       <h2 id="book-h">規劃行程</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:hanbok">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:hanbok">
           <span class="bicon" aria-hidden="true">[/\]</span>
           <b>韓服租借</b>
           <span>租一天傳統服飾，在宮殿庭院裡拍照留念。</span>
           <em>查看方案 →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:rail">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:rail">
           <span class="bicon" aria-hidden="true">[==&gt;</span>
           <b>KTX高鐵車票</b>
           <span>首爾往返全州的高速鐵路，可事先預訂。</span>
           <em>查看方案 →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>慶基殿附近的飯店</b>
           <span>全州方便前往此景點的住宿。</span>

@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="ศาลเจ้าจงเมียว โซล: เวลาเปิด ค่าเข้า และการเดินทาง | Korea in ASCII">
   <meta name="twitter:description" content="ศาลบรรพชนของราชวงศ์โชซ็อน ที่ยังคงประกอบพิธีบวงสรวงกษัตริย์และพระมเหสีจนถึงทุกวันนี้ เป็นแหล่งมรดกโลกของยูเนสโก เวลาเปิด ค่าเข้า วิธีเดินทาง และที่เที่ยวใกล้เคียงในโซล">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/jongmyo.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #e04b3c">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">조선 왕과 왕비의 신주를 모신 사당으로, 지금도 종묘제례가 이어집니다. 유네스코 세계유산.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94412" target="_blank" rel="noopener">ข้อมูลทางการ · VisitKorea (ภาษาอังกฤษ) ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -126,7 +127,7 @@
         <p class="sub" lang="ko">종묘로 가 주세요 <span lang="th">· “ช่วยพาไปที่ศาลเจ้าจงเมียวด้วย”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="종묘" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="종묘" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%A2%85%EB%AC%98" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%A2%85%EB%AC%98" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jongmyo%20Shrine%20Seoul" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -146,19 +147,19 @@
       <p class="kicker">จองล่วงหน้า</p>
       <h2 id="book-h">วางแผนการเดินทาง</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:jongmyo:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:jongmyo:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>ตั๋วและทัวร์พร้อมไกด์</b>
           <span>ตั๋วเข้าแบบไม่ต้องต่อคิว เดินชมพร้อมไกด์ และทัวร์รายวันที่แวะศาลเจ้าจงเมียว</span>
           <em>ดูตัวเลือก →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:jongmyo:hanbok">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:jongmyo:hanbok">
           <span class="bicon" aria-hidden="true">[/\]</span>
           <b>เช่าชุดฮันบก</b>
           <span>เช่าชุดแต่งกายดั้งเดิมแบบรายวัน แล้วถ่ายรูปในลานพระราชวัง</span>
           <em>ดูตัวเลือก →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:jongmyo:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:jongmyo:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>โรงแรมใกล้ศาลเจ้าจงเมียว</b>
           <span>ที่พักในโซล ที่เดินทางมาที่นี่ได้สะดวก</span>

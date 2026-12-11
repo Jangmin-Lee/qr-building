@@ -107,17 +107,18 @@
     const b = e.target.closest('[data-copy]');
     if (b) {
       b.dataset.label ||= b.textContent; // button text is localized by the page
-      (window.dataLayer = window.dataLayer || []).push({ event: 'text_copy', text: b.dataset.copy, page: location.pathname });
+      // data-track: text_copy (taxi / order card) or press_text_copy (press kit), so press copies are not conversions
+      (window.dataLayer = window.dataLayer || []).push({ event: b.dataset.track, text: b.dataset.copy, page: location.pathname });
       try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = b.dataset.copied || 'Copied ✓'; } catch { b.textContent = b.dataset.copy; }
       setTimeout(() => { b.textContent = b.dataset.label; }, 1800);
       return;
     }
-    const t = e.target.closest('[data-track]');
-    if (t) (window.dataLayer = window.dataLayer || []).push({ event: t.dataset.track, page: location.pathname });
-    // Affiliate placeholders: record the click for analytics, go nowhere until partner links exist
-    const a = e.target.closest('[data-affiliate]');
-    if (!a) return;
-    (window.dataLayer = window.dataLayer || []).push({ event: 'affiliate_click', partner: a.dataset.affiliate, slot: a.dataset.slot });
-    if (a.getAttribute('href') === '#') e.preventDefault();
+    // data-share buttons only label their event here: share.js sends page_share once the share is done
+    const t = e.target.closest('[data-track]:not([data-share])');
+    if (!t) return;
+    // affiliate placeholders (data-track="affiliate_click"): record the click, go nowhere until partner links exist
+    const a = t.dataset.affiliate ? { partner: t.dataset.affiliate, slot: t.dataset.slot } : {};
+    (window.dataLayer = window.dataLayer || []).push({ event: t.dataset.track, page: location.pathname, ...a });
+    if (t.dataset.affiliate && t.getAttribute('href') === '#') e.preventDefault();
   });
 })();

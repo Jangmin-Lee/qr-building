@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="広安大橋（釜山）：観光ガイドと行き方 | Korea in ASCII">
   <meta name="twitter:description" content="広安里の湾を渡る全長7.4kmの2層吊り橋。夜は色とりどりにライトアップされます。営業時間・料金・行き方と釜山の周辺スポットを紹介。">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/gwangan.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #3f8fd8">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">광안리 앞바다를 가로지르는 7.4km 복층 현수교. 밤이면 다채로운 조명이 켜집니다.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">チケット・ツアー →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">チケット・ツアー →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91002" target="_blank" rel="noopener">公式情報 · VisitKorea（英語） ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>このガイドを共有 ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>このガイドを共有 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -125,7 +126,7 @@
         <p class="sub" lang="ko">광안대교로 가 주세요 <span lang="ja">· 「広安大橋までお願いします」</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="광안대교" data-copied="コピーしました ✓">韓国語名をコピー</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="광안대교" data-copied="コピーしました ✓">韓国語名をコピー</button>
         <a class="btn" href="https://map.naver.com/p/search/%EA%B4%91%EC%95%88%EB%8C%80%EA%B5%90" target="_blank" rel="noopener">NAVERマップ ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EA%B4%91%EC%95%88%EB%8C%80%EA%B5%90" target="_blank" rel="noopener">カカオマップ ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gwangan%20Bridge%20Busan" target="_blank" rel="noopener">Googleマップ ↗</a>
@@ -145,19 +146,19 @@
       <p class="kicker">事前予約</p>
       <h2 id="book-h">旅の手配</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:gwangan:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:gwangan:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>チケット・ガイドツアー</b>
           <span>広安大橋を含む優先入場、ガイド付き散策、日帰りツアー。</span>
           <em>プランを見る →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:gwangan:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:gwangan:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>広安大橋周辺のホテル</b>
           <span>このスポットへ行きやすい釜山の宿泊先。</span>
           <em>プランを見る →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="airalo" data-partner-id="PARTNER_ID_TODO" data-slot="place:gwangan:esim">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="airalo" data-partner-id="PARTNER_ID_TODO" data-slot="place:gwangan:esim">
           <span class="bicon" aria-hidden="true">[((]</span>
           <b>韓国eSIM・データ通信</b>
           <span>到着したその瞬間から、地図・翻訳・配車アプリに使えるモバイルデータ。</span>

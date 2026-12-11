@@ -1,0 +1,128 @@
+// Conversion layer: session id, page_view, session_convert, cta_view, local A/B, ?debug=funnel panel.
+// Everything stays in window.dataLayer and this tab's storage: no cookies, no network, no personal data.
+// Loaded first and without defer in every page head, so it wraps dataLayer.push before any other script pushes
+// and data-ab-* is on <html> before the first paint. Definitions: docs/conversion.md.
+(() => {
+  'use strict';
+  // the events that make a session "converted", by type (docs/conversion.md)
+  const CONV = {
+    affiliate_click: 'affiliate',
+    page_share: 'share', postcard_share: 'share', postcard_link_copy: 'share', hangul_card_share: 'share', hangul_link_copy: 'share',
+    postcard_download: 'download', hangul_card_download: 'download',
+    text_copy: 'copy',
+  };
+  // A/B tests: name -> variants (first = control). None running yet; add one here, then style html[data-ab-<name>="b"].
+  const EXPERIMENTS = {};
+  const NAME = /^[a-z0-9_-]{1,32}$/;
+  const isPlace = (path) => /\/places\/(?!index\.html)[a-z0-9-]+\.html$/.test(path);
+  // ?ab=exp:variant,exp2:variant -> {exp: variant}; a declared experiment only takes one of its own variants
+  function parseAb(q, exps) {
+    const o = {};
+    for (const pair of (q || '').split(',')) {
+      const [e, v] = pair.split(':');
+      if (NAME.test(e || '') && NAME.test(v || '') && (!exps[e] || exps[e].includes(v))) o[e] = v;
+    }
+    return o;
+  }
+  // stored choice wins (stable per visitor) unless overridden; rand in [0,1)
+  const pick = (variants, stored, rand) => (variants.includes(stored) ? stored : variants[Math.floor(rand * variants.length)]);
+  const api = { CONV, parseAb, pick, isPlace };
+  window.KIA = api;
+  if (typeof document === 'undefined' || !document.documentElement) return; // build-time self-check (vm) stops here
+
+  const get = (s, k) => { try { return JSON.parse(s.getItem(k)); } catch { return null; } };
+  const put = (s, k, v) => { try { s.setItem(k, JSON.stringify(v)); } catch { /* storage off: this page only */ } };
+  const ss = window.sessionStorage, ls = window.localStorage;
+  const rid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
+  // shortcut: one tab = one session (sessionStorage); GA4 sessions end after 30 min idle, compare with care
+  let sid = get(ss, 'kia_sid');
+  if (!sid) { sid = rid(); put(ss, 'kia_sid', sid); }
+  const qs = new URLSearchParams(location.search);
+
+  // A/B: assignment per visitor in localStorage, ?ab= override is stored too so it survives navigation
+  const ab = Object.assign(get(ls, 'kia_ab') || {}, parseAb(qs.get('ab'), EXPERIMENTS));
+  for (const [e, vs] of Object.entries(EXPERIMENTS)) ab[e] = pick(vs, ab[e], Math.random());
+  put(ls, 'kia_ab', ab);
+  for (const [e, v] of Object.entries(ab)) document.documentElement.setAttribute(`data-ab-${e}`, v);
+  const abStr = Object.entries(ab).map(([e, v]) => `${e}:${v}`).join(',');
+  api.variant = (e) => ab[e];
+
+  // funnel of this session: landed -> place -> cta -> convert (first time each happened)
+  const funnel = get(ss, 'kia_funnel') || {};
+  const step = (k, v) => { if (!funnel[k]) { funnel[k] = v || { at: Date.now(), page: location.pathname }; put(ss, 'kia_funnel', funnel); } };
+  const log = [];
+  let panel = null;
+
+  const dl = window.dataLayer = window.dataLayer || [];
+  const push = dl.push.bind(dl);
+  dl.push = (...items) => {
+    for (const it of items) if (it && it.event && !it.sid) Object.assign(it, { sid }, abStr && { ab: abStr });
+    const r = push(...items);
+    for (const it of items) if (it && it.event) seen(it);
+    return r;
+  };
+  function seen(it) {
+    log.push(it);
+    const type = CONV[it.event];
+    if (type && !funnel.convert) {
+      step('convert', { at: Date.now(), page: location.pathname, type, source: it.event });
+      dl.push({ event: 'session_convert', type, source: it.event, page: location.pathname });
+    }
+    if (it.event === 'page_view') step('landed');
+    if (it.event === 'page_view' && isPlace(location.pathname)) step('place');
+    if (it.event === 'cta_view') step('cta');
+    if (panel) draw();
+  }
+
+  dl.push({ event: 'page_view', page: location.pathname, ref: document.referrer ? new URL(document.referrer).host : '' });
+  for (const e of Object.keys(EXPERIMENTS)) dl.push({ event: 'experiment_view', exp: e, variant: ab[e], page: location.pathname });
+
+  // ?debug=funnel turns the panel on for this tab, ?debug=0 off
+  if (qs.has('debug')) put(ss, 'kia_debug', qs.get('debug') === 'funnel');
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // "saw a CTA": the first conversion CTA at least half on screen, once per page
+    const ctas = [...document.querySelectorAll('[data-track]')].filter((el) => CONV[el.dataset.track]);
+    if (ctas.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        const e = es.find((x) => x.isIntersecting && x.target.getClientRects().length);
+        if (!e) return;
+        io.disconnect();
+        dl.push({ event: 'cta_view', cta: e.target.dataset.track, slot: e.target.dataset.slot || '', page: location.pathname });
+      }, { threshold: 0.5 });
+      ctas.forEach((el) => io.observe(el));
+    }
+    if (get(ss, 'kia_debug')) openPanel();
+  });
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const time = (t) => new Date(t).toTimeString().slice(0, 8);
+  function openPanel() {
+    const css = document.createElement('style');
+    css.textContent = `.kia-funnel{position:fixed;right:8px;bottom:8px;z-index:2147483647;width:min(340px,calc(100vw - 16px));max-height:70vh;overflow:auto;
+      background:#05060a;color:#f2efe6;border:1px solid #e8b23a;border-radius:8px;padding:10px 12px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;box-shadow:0 6px 24px #000a}
+      .kia-funnel h2{margin:0 0 6px;font-size:13px;color:#e8b23a}.kia-funnel ol{margin:0 0 8px;padding:0;list-style:none}
+      .kia-funnel li{padding:3px 0;border-bottom:1px dashed #333}.kia-funnel .y{color:#3fa36a}.kia-funnel .n{color:#888}
+      .kia-funnel small{color:#aaa}.kia-funnel button{float:right;min-width:44px;min-height:44px;margin:-6px -8px 0 0;background:none;color:#f2efe6;border:1px solid #555;border-radius:6px;font:inherit;cursor:pointer}
+      .kia-funnel button:focus-visible{outline:2px solid #e8b23a;outline-offset:2px}`;
+    panel = document.createElement('aside');
+    panel.className = 'kia-funnel';
+    panel.setAttribute('aria-label', 'Conversion funnel (debug)');
+    document.head.appendChild(css);
+    document.body.appendChild(panel);
+    panel.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) { put(ss, 'kia_debug', false); panel.remove(); panel = null; } });
+    draw();
+  }
+  function draw() {
+    const row = (k, label) => {
+      const s = funnel[k];
+      return `<li class="${s ? 'y' : 'n'}">${s ? '✓' : '·'} ${label}${s ? ` <small>${time(s.at)} ${esc(s.page)}${s.type ? ` · ${esc(s.type)} (${esc(s.source)})` : ''}</small>` : ''}</li>`;
+    };
+    const focused = panel.contains(document.activeElement);
+    panel.innerHTML = `<button type="button" data-close aria-label="Close funnel panel">✕</button><h2>Funnel · this session</h2>
+      <ol>${row('landed', 'landed')}${row('place', 'viewed a place')}${row('cta', 'saw a CTA')}${row('convert', 'converted')}</ol>
+      <small>sid ${esc(sid.slice(0, 8))} · ab ${esc(abStr || 'none')}</small>
+      <ol aria-label="Events on this page">${log.slice(-6).reverse().map((it) => `<li><small>${esc(it.event)}</small></li>`).join('')}</ol>`;
+    if (focused) panel.querySelector('[data-close]').focus();
+  }
+})();

@@ -24,7 +24,8 @@
   <meta name="twitter:title" content="Hallasan Mountain, Jeju: Visitor Guide &amp; How to Get There">
   <meta name="twitter:description" content="Free entry. South Korea's highest peak, a shield volcano with the crater lake Baengnokdam at its summit. UNESCO World Heritage. Opening hours, tickets, how…">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/hallasan.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../analytics.js"></script>
   <link rel="stylesheet" href="../site.css">
 </head>
 <body style="--c: #46b37a">
@@ -73,10 +74,10 @@
         <p class="lede ko" lang="ko">남한에서 가장 높은 산. 정상 분화구에 백록담이 있는 순상화산입니다. 유네스코 세계유산.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110937" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -130,7 +131,7 @@
         <p class="sub" lang="ko">한라산으로 가 주세요 <span lang="en">· “Please take me to Hallasan Mountain”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="한라산" data-copied="Copied ✓">Copy Korean name</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="한라산" data-copied="Copied ✓">Copy Korean name</button>
         <a class="btn" href="https://map.naver.com/p/search/%ED%95%9C%EB%9D%BC%EC%82%B0" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%ED%95%9C%EB%9D%BC%EC%82%B0" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hallasan%20Mountain%20Jeju" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -150,19 +151,19 @@
       <p class="kicker">Book ahead</p>
       <h2 id="book-h">Plan the trip</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:hallasan:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:hallasan:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>Tickets &amp; guided tours</b>
           <span>Skip-the-line entry, guided walks and day tours that include Hallasan Mountain.</span>
           <em>See options →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:hallasan:car">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:hallasan:car">
           <span class="bicon" aria-hidden="true">[o-o]</span>
           <b>Car rental on Jeju</b>
           <span>Most of the island's sights sit far apart; a car makes a loop of them possible.</span>
           <em>See options →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:hallasan:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:hallasan:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>Hotels near Hallasan Mountain</b>
           <span>Places to stay in Jeju within reach of this sight.</span>

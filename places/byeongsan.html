@@ -24,7 +24,8 @@
   <meta name="twitter:title" content="Byeongsan Seowon, Andong: Hours, Tickets &amp; How to Get There">
   <meta name="twitter:description" content="A Confucian academy between a mountain and the river, known for Mandaeru, its long open pavilion. UNESCO World Heritage. Opening hours, tickets, how to get…">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/byeongsan.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../analytics.js"></script>
   <link rel="stylesheet" href="../site.css">
 </head>
 <body style="--c: #4fc3d9">
@@ -73,10 +74,10 @@
         <p class="lede ko" lang="ko">산을 등지고 강을 바라보는 서원. 길게 트인 누각 만대루로 이름났습니다. 유네스코 세계유산.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=107434" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -125,7 +126,7 @@
         <p class="sub" lang="ko">병산서원으로 가 주세요 <span lang="en">· “Please take me to Byeongsan Seowon”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="병산서원" data-copied="Copied ✓">Copy Korean name</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="병산서원" data-copied="Copied ✓">Copy Korean name</button>
         <a class="btn" href="https://map.naver.com/p/search/%EB%B3%91%EC%82%B0%EC%84%9C%EC%9B%90" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EB%B3%91%EC%82%B0%EC%84%9C%EC%9B%90" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Byeongsan%20Seowon%20Andong" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -145,19 +146,19 @@
       <p class="kicker">Book ahead</p>
       <h2 id="book-h">Plan the trip</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:byeongsan:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:byeongsan:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>Tickets &amp; guided tours</b>
           <span>Skip-the-line entry, guided walks and day tours that include Byeongsan Seowon.</span>
           <em>See options →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:byeongsan:rail">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:byeongsan:rail">
           <span class="bicon" aria-hidden="true">[==&gt;</span>
           <b>KTX train tickets</b>
           <span>High-speed rail between Seoul and Andong, booked ahead in English.</span>
           <em>See options →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:byeongsan:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:byeongsan:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>Hotels near Byeongsan Seowon</b>
           <span>Places to stay in Andong within reach of this sight.</span>

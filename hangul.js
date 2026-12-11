@@ -409,6 +409,7 @@
       a.href = $('card-canvas').toDataURL('image/png');
       a.click();
       st.textContent = 'Saved.';
+      track('hangul_card_download', { key: $('card-word').value });
     };
     const copy = async () => {
       try { await navigator.clipboard.writeText(challengeUrl($('card-word').value)); st.textContent = 'Link copied.'; } catch { st.textContent = challengeUrl($('card-word').value); }

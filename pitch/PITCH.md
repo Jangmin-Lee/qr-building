@@ -962,3 +962,37 @@
 - [ ] 공유 후 상태 문구("Link copied.")와 뉴스레터 폼은 모든 언어에서 영어입니다. 번역할지 결정.
 - [ ] 이벤트 이름 변경(i18n 쪽 8개)을 분석 도구 설정에 반영. `docs/analytics-events.md`가 기준입니다.
 - [ ] 실기기 확인은 아직 하지 않았습니다(성능 단계 내려감, Web Share, 태국어 키오스크 줄바꿈).
+
+## 전환 측정 (direction/conv-measure)
+
+### 가설
+- 전환(제휴 CTA 클릭, 장소·계획 공유, 엽서·카드 저장, 택시·주문 카드 복사)을 세션 단위로 재지 못하면 20% 목표에 가까워지는지 알 수 없습니다. 먼저 재는 장치를 만들고, 이후 모든 개선은 이 숫자로 판단합니다.
+- 가설(검증 전): 이탈은 "장소를 봤지만 CTA까지 스크롤하지 않음" 단계에서 가장 클 것입니다. `cta_view` 단계가 이를 확인하거나 반박합니다.
+
+### 바꾼 것
+- `analytics.js`(의존성 0, 네트워크 0): 모든 페이지 `<head>`의 첫 스크립트. 탭 단위 `sid`(sessionStorage), `page_view`, CTA 노출 `cta_view`, 세션의 첫 전환에 한 번만 `session_convert {type}`. 모든 dataLayer 이벤트에 `sid`·`ab`가 붙습니다.
+- 로컬 A/B: localStorage 배정, `?ab=실험:변형` 강제, `<html data-ab-실험>`으로 CSS 변형. 지금 진행 중인 실험은 없습니다.
+- `?debug=funnel` 개발용 패널: landed → viewed place → saw CTA → converted를 이 탭 기준으로 보여 줍니다. 키보드로 닫을 수 있고(44px 버튼) 애니메이션은 없습니다.
+- 빠져 있던 측정 보강: 한글 카드 PNG 저장(`hangul_card_download`) 이벤트 추가. 보도 문단 복사는 `press_text_copy`로 분리해 택시 카드 복사(`text_copy`)와 섞이지 않게 했습니다.
+- 모든 전환 CTA(`data-affiliate`, `data-share`, `data-copy`, 엽서·한글 카드 버튼)에 `data-track`을 달았습니다. 빌드는 모든 페이지가 analytics.js를 head 첫 스크립트로 불러오는지, 모든 전환 CTA의 `data-track`이 전환 이벤트인지, A/B 파서·배정 로직을 검사합니다.
+- `docs/conversion.md`: 퍼널 정의, 이벤트, GA4/Plausible에서 전환율 계산법, 표본 크기 표.
+
+| 장소 페이지, 퍼널 패널 (390, 진입 직후) | 택시 카드 복사 후 전환 (390) | 데스크톱 (1440) |
+|---|---|---|
+| ![](screens/cv-funnel-mobile-landed.png) | ![](screens/cv-funnel-mobile.png) | ![](screens/cv-funnel-desktop.png) |
+
+### 측정 방법 (이벤트 이름)
+- 전환율 = `session_convert`가 있는 세션 ÷ `page_view`가 있는 세션. GA4에서는 `session_convert`를 주요 이벤트로 지정하고 "세션 주요 이벤트 비율"을 봅니다.
+- 퍼널: `page_view` → `page_view`(`/places/`) → `cta_view` → `session_convert`. 전환 유형별로 `session_convert.type`(`affiliate`/`share`/`download`/`copy`), 원래 이벤트는 `source`.
+- A/B: `experiment_view {exp, variant}`와 모든 이벤트의 `ab` 값으로 나눕니다.
+
+### 예상 효과 (가정)
+- 이 작업 자체는 전환율을 바꾸지 않습니다. 효과는 "잴 수 있게 됨"입니다.
+- 가정: 기준 전환율이 15%라면, 20%로 올리는 변경을 80% 검정력(α 0.05)으로 확인하는 데 그룹당 약 906 세션, 합계 약 1,812 세션이 필요합니다. 하루 200 세션이면 약 9~10일, 요일 효과를 고려해 2주로 잡습니다(트래픽 수치도 가정).
+
+### 리스크
+- 탭 단위 세션: 새 탭으로 연 가이드는 다른 `sid`라서, 우리 계산은 GA4(30분 무활동 기준)보다 전환율을 낮게 보일 수 있습니다. 연결 후에는 도구의 세션 정의를 기준으로 씁니다.
+- `dataLayer.push`를 감쌉니다. 나중에 GTM을 붙일 때 GTM이 push를 다시 감싸도 동작은 하지만, 연결 후 이벤트가 두 번 들어가지 않는지 한 번 확인해야 합니다. GA4 향상된 측정의 page_view와 우리 `page_view`는 중복이므로 하나만 씁니다.
+- `cta_view`는 페이지당 첫 CTA 하나만 기록합니다. 어떤 CTA가 가장 많이 보였는지는 알 수 없고, "CTA를 봤는지"만 압니다.
+- 동의 배너: 지금은 아무것도 보내지 않아 필요 없지만, 분석 도구를 연결하는 순간 지역(EU 등)에 따라 동의 절차가 필요할 수 있습니다.
+- 공유는 Web Share 시트를 연 뒤 실제로 보냈는지 브라우저가 알려 주지 않습니다(완료 콜백 기준). 복사 기반 전환(`text_copy`, 링크 복사)은 실제 사용 여부와 다를 수 있습니다.

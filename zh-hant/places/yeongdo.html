@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="影島大橋（釜山）：旅遊指南與交通方式 | Korea in ASCII">
   <meta name="twitter:description" content="韓國第一座開合橋，至今每週六下午仍有一段橋面朝天升起。開放時間、門票、交通方式與釜山周邊景點。">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/yeongdo.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #3f8fd8">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">한국 최초의 도개교. 지금도 매주 토요일 오후 상판이 하늘로 들어 올려집니다.</p>
         <p class="note">連結：龍頭山・札嘎其觀光特區介紹。 <span lang="ko">링크: 용두산·자갈치 관광특구 안내.</span></p>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">門票與行程 →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">門票與行程 →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=74190" target="_blank" rel="noopener">官方資訊 · VisitKorea（英文） ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -125,7 +126,7 @@
         <p class="sub" lang="ko">영도대교로 가 주세요 <span lang="zh-Hant">· 「請載我到影島大橋」</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="영도대교" data-copied="已複製 ✓">複製韓文名稱</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="영도대교" data-copied="已複製 ✓">複製韓文名稱</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%98%81%EB%8F%84%EB%8C%80%EA%B5%90" target="_blank" rel="noopener">Naver地圖 ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%98%81%EB%8F%84%EB%8C%80%EA%B5%90" target="_blank" rel="noopener">Kakao地圖 ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Yeongdo%20Bridge%20Busan" target="_blank" rel="noopener">Google地圖 ↗</a>
@@ -145,19 +146,19 @@
       <p class="kicker">提前預訂</p>
       <h2 id="book-h">規劃行程</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>門票與導覽行程</b>
           <span>包含影島大橋的免排隊入場、導覽散步與一日遊。</span>
           <em>查看方案 →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>影島大橋附近的飯店</b>
           <span>釜山方便前往此景點的住宿。</span>
           <em>查看方案 →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="airalo" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:esim">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="airalo" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:esim">
           <span class="bicon" aria-hidden="true">[((]</span>
           <b>韓國eSIM／上網</b>
           <span>一落地就能用地圖、翻譯和叫車App的行動數據。</span>

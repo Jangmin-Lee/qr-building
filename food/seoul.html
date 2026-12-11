@@ -24,7 +24,8 @@
   <meta name="twitter:title" content="What to Eat in Seoul: 5 Local Dishes &amp; Where to Try Them">
   <meta name="twitter:description" content="Bindaetteok, Mayak Gimbap, Samgyetang, Tteokbokki, Hotteok: what to eat in Seoul, where to try each dish near the sights, and a card in Korean to show when…">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/food-seoul.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../analytics.js"></script>
   <link rel="stylesheet" href="../site.css">
 </head>
 <body style="--c: #e04b3c">
@@ -52,7 +53,7 @@
   <main id="main" class="food">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../places/">Korea</a><span aria-hidden="true">›</span><a href="./">Food</a><span aria-hidden="true">›</span><span aria-current="page">Seoul</span></nav>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Korea","item":"https://korea-in-ascii.example/places/"},{"@type":"ListItem","position":2,"name":"Food","item":"https://korea-in-ascii.example/food/"},{"@type":"ListItem","position":3,"name":"Seoul","item":"https://korea-in-ascii.example/food/seoul.html"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What to Eat in Seoul: 5 Local Dishes & Where to Try Them","description":"Bindaetteok, Mayak Gimbap, Samgyetang, Tteokbokki, Hotteok: what to eat in Seoul, where to try each dish near the sights, and a card in Korean to show when…","url":"https://korea-in-ascii.example/food/seoul.html","mainEntityOfPage":"https://korea-in-ascii.example/food/seoul.html","image":"https://korea-in-ascii.example/og/food-seoul.jpg","inLanguage":"en","dateModified":"2026-12-05","about":{"@type":"Place","name":"Seoul, South Korea"},"author":{"@type":"Organization","name":"Korea in ASCII","url":"https://korea-in-ascii.example/korea.html"},"publisher":{"@type":"Organization","name":"Korea in ASCII","url":"https://korea-in-ascii.example/korea.html"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What to Eat in Seoul: 5 Local Dishes & Where to Try Them","description":"Bindaetteok, Mayak Gimbap, Samgyetang, Tteokbokki, Hotteok: what to eat in Seoul, where to try each dish near the sights, and a card in Korean to show when…","url":"https://korea-in-ascii.example/food/seoul.html","mainEntityOfPage":"https://korea-in-ascii.example/food/seoul.html","image":"https://korea-in-ascii.example/og/food-seoul.jpg","inLanguage":"en","dateModified":"2026-12-11","about":{"@type":"Place","name":"Seoul, South Korea"},"author":{"@type":"Organization","name":"Korea in ASCII","url":"https://korea-in-ascii.example/korea.html"},"publisher":{"@type":"Organization","name":"Korea in ASCII","url":"https://korea-in-ascii.example/korea.html"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"What to eat in Seoul","itemListElement":[{"@type":"ListItem","position":1,"name":"Bindaetteok","url":"https://korea-in-ascii.example/food/seoul.html#bindaetteok"},{"@type":"ListItem","position":2,"name":"Mayak Gimbap","url":"https://korea-in-ascii.example/food/seoul.html#mayakgimbap"},{"@type":"ListItem","position":3,"name":"Samgyetang","url":"https://korea-in-ascii.example/food/seoul.html#samgyetang"},{"@type":"ListItem","position":4,"name":"Tteokbokki","url":"https://korea-in-ascii.example/food/seoul.html#tteokbokki"},{"@type":"ListItem","position":5,"name":"Hotteok","url":"https://korea-in-ascii.example/food/seoul.html#hotteok"}]}</script>
     <section class="hero">
       <div class="art">
@@ -66,10 +67,10 @@
         <p class="lede">Seoul eats in its markets. Gwangjang Market, open since 1905, fries mung bean pancakes to order beside rows of mini gimbap; a ginseng chicken soup specialist sits near Gyeongbokgung; and in Sindang-dong both sides of an alley are lined with tteokbokki restaurants.</p>
         <ul class="jump" aria-label="Dishes on this page"><li><a href="#bindaetteok">Bindaetteok</a></li><li><a href="#mayakgimbap">Mayak Gimbap</a></li><li><a href="#samgyetang">Samgyetang</a></li><li><a href="#tteokbokki">Tteokbokki</a></li><li><a href="#hotteok">Hotteok</a></li></ul>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food-hero:seoul">Seoul food tours →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food-hero:seoul">Seoul food tours →</a>
           <a class="btn" href="../regions/seoul.html">Things to do in Seoul</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>Share this food guide ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>Share this food guide ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -98,7 +99,7 @@
           <p class="big" lang="ko" style="--n:7">빈대떡 주세요</p>
           <p class="sub"><span lang="en">“Bindaetteok, please.”</span></p>
         </div>
-        <div class="maps"><button type="button" class="btn" data-copy="빈대떡 주세요">Copy Korean</button></div>
+        <div class="maps"><button type="button" class="btn" data-track="text_copy" data-copy="빈대떡 주세요">Copy Korean</button></div>
       </div>
     </article>
 
@@ -125,7 +126,7 @@
           <p class="big" lang="ko" style="--n:8">마약김밥 주세요</p>
           <p class="sub"><span lang="en">“Mayak Gimbap, please.”</span></p>
         </div>
-        <div class="maps"><button type="button" class="btn" data-copy="마약김밥 주세요">Copy Korean</button></div>
+        <div class="maps"><button type="button" class="btn" data-track="text_copy" data-copy="마약김밥 주세요">Copy Korean</button></div>
       </div>
     </article>
 
@@ -152,7 +153,7 @@
           <p class="big" lang="ko" style="--n:7">삼계탕 주세요</p>
           <p class="sub"><span lang="en">“Samgyetang, please.”</span></p>
         </div>
-        <div class="maps"><button type="button" class="btn" data-copy="삼계탕 주세요">Copy Korean</button></div>
+        <div class="maps"><button type="button" class="btn" data-track="text_copy" data-copy="삼계탕 주세요">Copy Korean</button></div>
       </div>
     </article>
 
@@ -179,7 +180,7 @@
           <p class="big" lang="ko" style="--n:7">떡볶이 주세요</p>
           <p class="sub"><span lang="en">“Tteokbokki, please.”</span></p>
         </div>
-        <div class="maps"><button type="button" class="btn" data-copy="떡볶이 주세요">Copy Korean</button></div>
+        <div class="maps"><button type="button" class="btn" data-track="text_copy" data-copy="떡볶이 주세요">Copy Korean</button></div>
       </div>
     </article>
 
@@ -206,7 +207,7 @@
           <p class="big" lang="ko" style="--n:6">호떡 주세요</p>
           <p class="sub"><span lang="en">“Hotteok, please.”</span></p>
         </div>
-        <div class="maps"><button type="button" class="btn" data-copy="호떡 주세요">Copy Korean</button></div>
+        <div class="maps"><button type="button" class="btn" data-track="text_copy" data-copy="호떡 주세요">Copy Korean</button></div>
       </div>
     </article>
       <p class="disclose">Dietary notes are general: recipes vary from kitchen to kitchen, so ask about stock and sauces if it matters. The order cards say “… 주세요” (“…, please”).</p>
@@ -216,13 +217,13 @@
       <p class="kicker">Book ahead</p>
       <h2 id="book-h">Plan the trip</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food:seoul:foodtour">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food:seoul:foodtour">
           <span class="bicon" aria-hidden="true">[~o~]</span>
           <b>Seoul food tours</b>
           <span>Market and street-food walks in Seoul with a local guide who orders for you.</span>
           <em>See options →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="food:seoul:cooking">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="food:seoul:cooking">
           <span class="bicon" aria-hidden="true">[_U_]</span>
           <b>Korean cooking classes</b>
           <span>Learn to cook Korean dishes in Seoul and eat what you make.</span>

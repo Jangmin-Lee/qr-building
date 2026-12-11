@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="聖德大王神鐘：在慶州哪裡看得到 | Korea in ASCII">
   <meta name="twitter:description" content="高逾3.6公尺的青銅鐘，以悠長渾厚的鐘聲聞名，又稱「Emille鐘」。展出地點、交通方式與慶州其他景點。">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/bell.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #e8b23a">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">높이 3.6m가 넘는 청동 종으로, 길고 깊은 울림으로 유명합니다. ‘에밀레종’이라고도 불립니다.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">博物館導覽 →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">博物館導覽 →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111324" target="_blank" rel="noopener">官方資訊 · VisitKorea（英文） ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -126,7 +127,7 @@
         <p class="sub" lang="ko">국립경주박물관으로 가 주세요 <span lang="zh-Hant">· 「請載我到國立慶州博物館」</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="국립경주박물관" data-copied="已複製 ✓">複製韓文名稱</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="국립경주박물관" data-copied="已複製 ✓">複製韓文名稱</button>
         <a class="btn" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EA%B2%BD%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">Naver地圖 ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EA%B2%BD%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">Kakao地圖 ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gyeongju%20National%20Museum%20Gyeongju" target="_blank" rel="noopener">Google地圖 ↗</a>
@@ -146,19 +147,19 @@
       <p class="kicker">提前預訂</p>
       <h2 id="book-h">規劃行程</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:bell:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:bell:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>門票與導覽行程</b>
           <span>包含聖德大王神鐘的免排隊入場、導覽散步與一日遊。</span>
           <em>查看方案 →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:bell:rail">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:bell:rail">
           <span class="bicon" aria-hidden="true">[==&gt;</span>
           <b>KTX高鐵車票</b>
           <span>首爾往返慶州的高速鐵路，可事先預訂。</span>
           <em>查看方案 →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:bell:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:bell:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>國立慶州博物館附近的飯店</b>
           <span>慶州方便前往此景點的住宿。</span>

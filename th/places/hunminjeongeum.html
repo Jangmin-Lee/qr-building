@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="ฮุนมินจ็องอึม แฮรเย: ชมได้ที่ไหนในโซล | Korea in ASCII">
   <meta name="twitter:description" content="หนังสือที่พระเจ้าเซจงทรงใช้ประกาศและอธิบายฮันกึล อักษรเกาหลี ขึ้นทะเบียนเป็นมรดกความทรงจำแห่งโลกของยูเนสโก ชมได้ที่ไหน วิธีเดินทาง และที่เที่ยวอื่นๆ ในโซล">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/hunminjeongeum.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #e04b3c">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">세종이 한글을 반포하며 그 원리를 풀이한 책. 유네스코 세계기록유산.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ทัวร์พิพิธภัณฑ์ →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ทัวร์พิพิธภัณฑ์ →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=97542" target="_blank" rel="noopener">ข้อมูลทางการ · VisitKorea (ภาษาอังกฤษ) ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -125,7 +126,7 @@
         <p class="sub" lang="ko">간송미술관으로 가 주세요 <span lang="th">· “ช่วยพาไปที่พิพิธภัณฑ์ศิลปะคันซงด้วย”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="간송미술관" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="간송미술관" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
         <a class="btn" href="https://map.naver.com/p/search/%EA%B0%84%EC%86%A1%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EA%B0%84%EC%86%A1%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kansong%20Art%20Museum%20Seoul" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -145,19 +146,19 @@
       <p class="kicker">จองล่วงหน้า</p>
       <h2 id="book-h">วางแผนการเดินทาง</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>ตั๋วและทัวร์พร้อมไกด์</b>
           <span>ตั๋วเข้าแบบไม่ต้องต่อคิว เดินชมพร้อมไกด์ และทัวร์รายวันที่แวะฮุนมินจ็องอึม แฮรเย</span>
           <em>ดูตัวเลือก →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:hanbok">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:hanbok">
           <span class="bicon" aria-hidden="true">[/\]</span>
           <b>เช่าชุดฮันบก</b>
           <span>เช่าชุดแต่งกายดั้งเดิมแบบรายวัน แล้วถ่ายรูปในลานพระราชวัง</span>
           <em>ดูตัวเลือก →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>โรงแรมใกล้พิพิธภัณฑ์ศิลปะคันซง</b>
           <span>ที่พักในโซล ที่เดินทางมาที่นี่ได้สะดวก</span>

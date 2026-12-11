@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="หมู่บ้านฮันอกช็อนจู: เวลาเปิด ค่าเข้า และการเดินทาง | Korea in ASCII">
   <meta name="twitter:description" content="บ้านฮันอกหลังคากระเบื้องกว่า 700 หลังกลางเมือง เป็นหมู่บ้านฮันอกในเมืองที่ใหญ่ที่สุดของเกาหลี เต็มไปด้วยตรอก เกสต์เฮาส์ และของกิน เวลาเปิด ค่าเข้า วิธีเดินทาง และที่เที่ยวใกล้เคียงในช็อนจู">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/jeonjuhanok.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #e0709a">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">도심 한가운데 기와집 700여 채가 모인 한국 최대의 도심 한옥마을. 골목마다 한옥 숙소와 먹거리가 있습니다.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110848" target="_blank" rel="noopener">ข้อมูลทางการ · VisitKorea (ภาษาอังกฤษ) ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -125,7 +126,7 @@
         <p class="sub" lang="ko">전주 한옥마을로 가 주세요 <span lang="th">· “ช่วยพาไปที่หมู่บ้านฮันอกช็อนจูด้วย”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="전주 한옥마을" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="전주 한옥마을" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%20%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%A0%84%EC%A3%BC%20%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jeonju%20Hanok%20Village%20Jeonju" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -145,19 +146,19 @@
       <p class="kicker">จองล่วงหน้า</p>
       <h2 id="book-h">วางแผนการเดินทาง</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:hanbok">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:hanbok">
           <span class="bicon" aria-hidden="true">[/\]</span>
           <b>เช่าชุดฮันบก</b>
           <span>เช่าชุดแต่งกายดั้งเดิมแบบรายวัน แล้วถ่ายรูปในลานพระราชวัง</span>
           <em>ดูตัวเลือก →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:rail">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:rail">
           <span class="bicon" aria-hidden="true">[==&gt;</span>
           <b>ตั๋วรถไฟ KTX</b>
           <span>รถไฟความเร็วสูงระหว่างโซลกับช็อนจู จองล่วงหน้าได้</span>
           <em>ดูตัวเลือก →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>โรงแรมใกล้หมู่บ้านฮันอกช็อนจู</b>
           <span>ที่พักในช็อนจู ที่เดินทางมาที่นี่ได้สะดวก</span>

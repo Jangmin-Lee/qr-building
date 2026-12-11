@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="analytics.js"></script>
   <link rel="stylesheet" href="postcard.css">
 </head>
 <body>
@@ -96,9 +97,9 @@
         </fieldset>
 
         <div class="cta">
-          <button id="download" type="button" class="btn primary big">Download PNG ↓</button>
-          <button id="share" type="button" class="btn big" hidden>Share…</button>
-          <button id="copy" type="button" class="btn">Copy link</button>
+          <button id="download" data-track="postcard_download" type="button" class="btn primary big">Download PNG ↓</button>
+          <button id="share" data-track="postcard_share" type="button" class="btn big" hidden>Share…</button>
+          <button id="copy" data-track="postcard_link_copy" type="button" class="btn">Copy link</button>
         </div>
         <p id="status" class="status" role="status" aria-live="polite"></p>
         <p class="tagline">Tag <b>#KoreaInASCII</b> so we can repost the best ones.</p>
@@ -115,7 +116,7 @@
       <div class="visit-links">
         <a id="v-link" class="btn" target="_blank" rel="noopener">Visitor info on VisitKorea ↗</a>
         <!-- placeholder: affiliate tour link, no partner connected -->
-        <a class="btn ghost" href="#" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" aria-disabled="true">Tours &amp; tickets <small>(partner link · coming soon)</small></a>
+        <a class="btn ghost" href="#" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" aria-disabled="true">Tours &amp; tickets <small>(partner link · coming soon)</small></a>
         <a class="btn ghost" href="heritage.html">See it in 3D on the map →</a>
       </div>
     </section>

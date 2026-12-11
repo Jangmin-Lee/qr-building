@@ -24,7 +24,8 @@
   <meta name="twitter:title" content="What to Eat in Korea: 20 Regional Dishes in Seoul, Gyeongju, Busan &amp; Jeju">
   <meta name="twitter:description" content="Local dishes worth the trip, from Gwangjang Market pancakes to Busan pork soup and Jeju black pork: where to try each one near the sights, with a card in…">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/food-index.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../analytics.js"></script>
   <link rel="stylesheet" href="../site.css">
 </head>
 <body style="--c: #e8b23a">
@@ -58,7 +59,7 @@
       <p class="kicker">Food guide</p>
       <h1>What to eat in Korea</h1>
       <p class="lede">20 regional dishes, each drawn as a live 3D ASCII model, with where to try it near the sights and a card in Korean to show when you order.</p>
-      <p class="sharebar"><button type="button" class="btn" data-share>Share this food guide ↗</button> <span class="share-status" role="status"></span></p>
+      <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>Share this food guide ↗</button> <span class="share-status" role="status"></span></p>
     </section>
     
     <section class="nearby" style="--c:#e04b3c" aria-labelledby="h-seoul">
@@ -270,13 +271,13 @@
       <p class="kicker">Book ahead</p>
       <h2 id="book-h">Plan the trip</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food:hub:foodtour">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="food:hub:foodtour">
           <span class="bicon" aria-hidden="true">[~o~]</span>
           <b>Korea food tours</b>
           <span>Market and street-food walks in Korea with a local guide who orders for you.</span>
           <em>See options →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="food:hub:cooking">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="food:hub:cooking">
           <span class="bicon" aria-hidden="true">[_U_]</span>
           <b>Korean cooking classes</b>
           <span>Learn to cook Korean dishes in Korea and eat what you make.</span>

@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="全州韓屋村：営業時間・料金・行き方 | Korea in ASCII">
   <meta name="twitter:description" content="街の真ん中に700軒を超える瓦屋根の韓屋が集まる、韓国最大の都市型韓屋村。路地、ゲストハウス、食べ歩きの店が並びます…">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/jeonjuhanok.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #e0709a">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">도심 한가운데 기와집 700여 채가 모인 한국 최대의 도심 한옥마을. 골목마다 한옥 숙소와 먹거리가 있습니다.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">チケット・ツアー →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">チケット・ツアー →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110848" target="_blank" rel="noopener">公式情報 · VisitKorea（英語） ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>このガイドを共有 ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>このガイドを共有 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -125,7 +126,7 @@
         <p class="sub" lang="ko">전주 한옥마을로 가 주세요 <span lang="ja">· 「全州韓屋村までお願いします」</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="전주 한옥마을" data-copied="コピーしました ✓">韓国語名をコピー</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="전주 한옥마을" data-copied="コピーしました ✓">韓国語名をコピー</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%20%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84" target="_blank" rel="noopener">NAVERマップ ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%A0%84%EC%A3%BC%20%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84" target="_blank" rel="noopener">カカオマップ ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jeonju%20Hanok%20Village%20Jeonju" target="_blank" rel="noopener">Googleマップ ↗</a>
@@ -145,19 +146,19 @@
       <p class="kicker">事前予約</p>
       <h2 id="book-h">旅の手配</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:hanbok">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:hanbok">
           <span class="bicon" aria-hidden="true">[/\]</span>
           <b>韓服レンタル</b>
           <span>伝統衣装を1日レンタルして、宮殿の中庭で写真を撮りましょう。</span>
           <em>プランを見る →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:rail">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:rail">
           <span class="bicon" aria-hidden="true">[==&gt;</span>
           <b>KTX乗車券</b>
           <span>ソウルと全州を結ぶ高速鉄道を事前に予約。</span>
           <em>プランを見る →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:jeonjuhanok:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>全州韓屋村周辺のホテル</b>
           <span>このスポットへ行きやすい全州の宿泊先。</span>

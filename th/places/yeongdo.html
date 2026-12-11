@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="สะพานย็องโด ปูซาน: คู่มือเที่ยวและการเดินทาง | Korea in ASCII">
   <meta name="twitter:description" content="สะพานยกแห่งแรกของเกาหลี ทุกบ่ายวันเสาร์ช่วงหนึ่งของสะพานยังคงยกขึ้นสู่ท้องฟ้า เวลาเปิด ค่าเข้า วิธีเดินทาง และที่เที่ยวใกล้เคียงในปูซาน">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/yeongdo.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #3f8fd8">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">한국 최초의 도개교. 지금도 매주 토요일 오후 상판이 하늘로 들어 올려집니다.</p>
         <p class="note">ลิงก์: ข้อมูลเขตท่องเที่ยวพิเศษยงดูซาน–จากัลชี <span lang="ko">링크: 용두산·자갈치 관광특구 안내.</span></p>
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=74190" target="_blank" rel="noopener">ข้อมูลทางการ · VisitKorea (ภาษาอังกฤษ) ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -125,7 +126,7 @@
         <p class="sub" lang="ko">영도대교로 가 주세요 <span lang="th">· “ช่วยพาไปที่สะพานย็องโดด้วย”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="영도대교" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="영도대교" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%98%81%EB%8F%84%EB%8C%80%EA%B5%90" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%98%81%EB%8F%84%EB%8C%80%EA%B5%90" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Yeongdo%20Bridge%20Busan" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -145,19 +146,19 @@
       <p class="kicker">จองล่วงหน้า</p>
       <h2 id="book-h">วางแผนการเดินทาง</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>ตั๋วและทัวร์พร้อมไกด์</b>
           <span>ตั๋วเข้าแบบไม่ต้องต่อคิว เดินชมพร้อมไกด์ และทัวร์รายวันที่แวะสะพานย็องโด</span>
           <em>ดูตัวเลือก →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>โรงแรมใกล้สะพานย็องโด</b>
           <span>ที่พักในปูซาน ที่เดินทางมาที่นี่ได้สะดวก</span>
           <em>ดูตัวเลือก →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="airalo" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:esim">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="airalo" data-partner-id="PARTNER_ID_TODO" data-slot="place:yeongdo:esim">
           <span class="bicon" aria-hidden="true">[((]</span>
           <b>eSIM / เน็ตมือถือเกาหลี</b>
           <span>ดาต้ามือถือสำหรับแผนที่ แปลภาษา และแอปเรียกรถ ตั้งแต่วินาทีที่ลงเครื่อง</span>

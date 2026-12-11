@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="石頭爺爺（Dol Hareubang）：在哪裡看得到與參訪方式 | Korea in ASCII">
   <meta name="twitter:description" content="以多孔玄武岩雕成的「石頭爺爺」，曾守護濟州城門，如今是全島的象徵。開放時間、門票、交通方式與濟州周邊景點。">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/dolhareubang.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #46b37a">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">제주 고을 성문을 지키던 현무암 석상 ‘돌 할아버지’. 지금은 제주의 상징입니다.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">門票與行程 →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">門票與行程 →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=76736" target="_blank" rel="noopener">官方資訊 · VisitKorea（英文） ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -125,7 +126,7 @@
         <p class="sub" lang="ko">제주돌문화공원으로 가 주세요 <span lang="zh-Hant">· 「請載我到濟州石文化公園」</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="제주돌문화공원" data-copied="已複製 ✓">複製韓文名稱</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="제주돌문화공원" data-copied="已複製 ✓">複製韓文名稱</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EB%8F%8C%EB%AC%B8%ED%99%94%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">Naver地圖 ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EB%8F%8C%EB%AC%B8%ED%99%94%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">Kakao地圖 ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jeju%20Stone%20Park%20Jeju" target="_blank" rel="noopener">Google地圖 ↗</a>
@@ -147,19 +148,19 @@
       <p class="kicker">提前預訂</p>
       <h2 id="book-h">規劃行程</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:dolhareubang:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:dolhareubang:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>門票與導覽行程</b>
           <span>包含石頭爺爺（Dol Hareubang）的免排隊入場、導覽散步與一日遊。</span>
           <em>查看方案 →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:dolhareubang:car">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:dolhareubang:car">
           <span class="bicon" aria-hidden="true">[o-o]</span>
           <b>濟州租車</b>
           <span>島上景點相距較遠，開車才方便一路環島。</span>
           <em>查看方案 →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:dolhareubang:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:dolhareubang:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>濟州石文化公園附近的飯店</b>
           <span>濟州方便前往此景點的住宿。</span>

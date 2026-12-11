@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="訓民正音解例本：在首爾哪裡看得到 | Korea in ASCII">
   <meta name="twitter:description" content="世宗大王頒布韓文字母並解說其原理的書籍。聯合國教科文組織世界記憶名錄。展出地點、交通方式與首爾其他景點。">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/hunminjeongeum.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #e04b3c">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">세종이 한글을 반포하며 그 원리를 풀이한 책. 유네스코 세계기록유산.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">博物館導覽 →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">博物館導覽 →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=97542" target="_blank" rel="noopener">官方資訊 · VisitKorea（英文） ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>分享這份指南 ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -125,7 +126,7 @@
         <p class="sub" lang="ko">간송미술관으로 가 주세요 <span lang="zh-Hant">· 「請載我到澗松美術館」</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="간송미술관" data-copied="已複製 ✓">複製韓文名稱</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="간송미술관" data-copied="已複製 ✓">複製韓文名稱</button>
         <a class="btn" href="https://map.naver.com/p/search/%EA%B0%84%EC%86%A1%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">Naver地圖 ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EA%B0%84%EC%86%A1%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener">Kakao地圖 ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kansong%20Art%20Museum%20Seoul" target="_blank" rel="noopener">Google地圖 ↗</a>
@@ -145,19 +146,19 @@
       <p class="kicker">提前預訂</p>
       <h2 id="book-h">規劃行程</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>門票與導覽行程</b>
           <span>包含訓民正音解例本的免排隊入場、導覽散步與一日遊。</span>
           <em>查看方案 →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:hanbok">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:hanbok">
           <span class="bicon" aria-hidden="true">[/\]</span>
           <b>韓服租借</b>
           <span>租一天傳統服飾，在宮殿庭院裡拍照留念。</span>
           <em>查看方案 →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:hunminjeongeum:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>澗松美術館附近的飯店</b>
           <span>首爾方便前往此景點的住宿。</span>

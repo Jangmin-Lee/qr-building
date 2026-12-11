@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="analytics.js"></script>
   <link rel="stylesheet" href="hangul.css">
   <script type="application/ld+json">
   {
@@ -248,9 +249,9 @@
         <div class="card-ctl">
           <label for="card-word">Landmark</label>
           <select id="card-word"></select>
-          <button id="card-share" type="button" class="btn primary">Share</button>
-          <button id="card-dl" type="button" class="btn">Download PNG</button>
-          <button id="card-copy" type="button" class="btn">Copy challenge link</button>
+          <button id="card-share" data-track="hangul_card_share" type="button" class="btn primary">Share</button>
+          <button id="card-dl" data-track="hangul_card_download" type="button" class="btn">Download PNG</button>
+          <button id="card-copy" data-track="hangul_link_copy" type="button" class="btn">Copy challenge link</button>
           <p id="card-status" class="status" aria-live="polite"></p>
         </div>
       </div>

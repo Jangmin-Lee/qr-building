@@ -24,7 +24,8 @@
   <meta name="twitter:title" content="Gyeonggijeon Shrine, Jeonju: Hours, Tickets &amp; How to Get There">
   <meta name="twitter:description" content="Adults 3,000 won, open all year. A shrine built in 1410 for the portrait of King Taejo, founder of the Joseon dynasty, in a walled garden of old trees and…">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/gyeonggijeon.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../analytics.js"></script>
   <link rel="stylesheet" href="../site.css">
 </head>
 <body style="--c: #e0709a">
@@ -73,10 +74,10 @@
         <p class="lede ko" lang="ko">조선을 세운 태조의 어진을 모시려 1410년에 지은 사당. 담장 안에 오래된 나무와 대숲이 있습니다.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">Tickets &amp; tours →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108728" target="_blank" rel="noopener">Official info · VisitKorea ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>Share this guide ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -129,7 +130,7 @@
         <p class="sub" lang="ko">경기전으로 가 주세요 <span lang="en">· “Please take me to Gyeonggijeon Shrine”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="경기전" data-copied="Copied ✓">Copy Korean name</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="경기전" data-copied="Copied ✓">Copy Korean name</button>
         <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EC%A0%84" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EC%A0%84" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gyeonggijeon%20Shrine%20Jeonju" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -149,19 +150,19 @@
       <p class="kicker">Book ahead</p>
       <h2 id="book-h">Plan the trip</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:hanbok">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="kkday" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:hanbok">
           <span class="bicon" aria-hidden="true">[/\]</span>
           <b>Hanbok rental</b>
           <span>Rent traditional dress for the day and take your photos in the palace courtyards.</span>
           <em>See options →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:rail">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:rail">
           <span class="bicon" aria-hidden="true">[==&gt;</span>
           <b>KTX train tickets</b>
           <span>High-speed rail between Seoul and Jeonju, booked ahead in English.</span>
           <em>See options →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:gyeonggijeon:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>Hotels near Gyeonggijeon Shrine</b>
           <span>Places to stay in Jeonju within reach of this sight.</span>

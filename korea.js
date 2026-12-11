@@ -186,7 +186,7 @@
   // Analytics, header
   // ---------------------------------------------------------------------------
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-track]');
+    const a = e.target.closest('[data-track]:not([data-share])'); // share.js sends page_share
     if (a) track(a.dataset.track, { key: a.dataset.key, lang });
   });
   const bar = document.querySelector('.bar');

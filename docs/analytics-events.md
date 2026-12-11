@@ -13,7 +13,7 @@ or if a name breaks the naming rule.
 
 - `snake_case`, `object_action`: the thing first, then what happened.
   `snake_case`, `대상_동작` 순서: 무엇을 → 어떻게.
-- Allowed actions / 허용 동작: `click`, `copy`, `share`, `submit`, `download`, `open`, `view`, `switch`.
+- Allowed actions / 허용 동작: `click`, `copy`, `share`, `submit`, `download`, `open`, `view`, `switch`, `convert`.
 - Never put personal data in an event (the newsletter event carries only the outcome, never the address).
   이벤트에 개인정보를 넣지 않습니다(뉴스레터 이벤트는 결과만 보내고 이메일 주소는 보내지 않음).
 
@@ -24,6 +24,15 @@ or if a name breaks the naming rule.
   링크·버튼의 `data-track`: 클릭 시 `site.js`(가이드 페이지), `korea.js`(홈)가 푸시합니다.
 - Direct pushes / 직접 푸시: `track('<event>', {...})` in `korea.js`, `postcard.js`, `hangul.js`, `share.js`,
   and `{ event: '<event>' }` in `site.js`, `newsletter.js`.
+
+- `analytics.js` (first script in every page head) wraps `dataLayer.push`: every event gets `sid` (random id for
+  this tab, sessionStorage) and `ab` (A/B variants, if any), and it sends `page_view`, `cta_view`, `session_convert`,
+  `experiment_view` itself. Conversion definition and funnel: [conversion.md](conversion.md).
+  `analytics.js`(모든 페이지 head의 첫 스크립트)가 `dataLayer.push`를 감싸 모든 이벤트에 `sid`(탭 단위 임의 ID)와
+  `ab`(실험 변형)를 붙이고, `page_view`·`cta_view`·`session_convert`·`experiment_view`를 직접 보냅니다.
+- Every conversion CTA names its event in `data-track` (build-checked). On `data-share` buttons it is a label only:
+  share.js sends `page_share` once the share has happened.
+  모든 전환 CTA는 `data-track`에 이벤트 이름을 적습니다(빌드 검사). `data-share` 버튼에서는 표시용이고 실제 전송은 공유 완료 후 share.js가 합니다.
 
 ## Events / 이벤트
 
@@ -40,7 +49,8 @@ or if a name breaks the naming rule.
 | `lang_switch` | korea.html (korea.js) | Language switch / 언어 전환 | lang |
 | `hangul_lesson_click` | korea.html, places/* | "Learn to read …" Hangul lesson link / 한글 레슨 링크 | page |
 | `food_guide_click` | korea.html, places/*, regions/* | "What to eat in …" link / 먹거리 가이드 링크 | page |
-| `text_copy` | places/*, food/*, press.html | Copy Korean name, order phrase or press paragraph / 한국어 이름·주문 문구·보도 문단 복사 | text, page |
+| `text_copy` | places/*, food/* | Copy the Korean taxi card or order phrase (conversion) / 택시 카드·주문 문구 복사(전환) | text, page |
+| `press_text_copy` | press.html | Copy the press paragraph (not a conversion) / 보도 문단 복사(전환 아님) | text, page |
 | `affiliate_click` | guide pages, postcard.html | Partner placeholder (goes nowhere yet) / 제휴 자리표시자 클릭 | partner, slot or key |
 | `page_share` | korea.html, places/*, food/*, seasons/*, press.html (share.js) | Share button finished: native sheet or link copied / 공유 완료(네이티브 또는 링크 복사) | channel (`native`/`copy`), page |
 | `newsletter_submit` | seasons/*, food/index.html (korea.html once NEWSLETTER_ENDPOINT is set) | Email form submitted / 이메일 폼 제출 | status (`coming_soon`/`sent`/`error`), page |
@@ -52,6 +62,11 @@ or if a name breaks the naming rule.
 | `print_click` | postcard.html | Print upsell placeholder / 인쇄 상품 자리표시자 | product, key |
 | `hangul_card_share` | hangul.html | "I can read …" card shared / 한글 카드 공유 | key |
 | `hangul_link_copy` | hangul.html | Challenge link copied / 도전 링크 복사 | key |
+| `hangul_card_download` | hangul.html | "I can read …" card PNG saved / 한글 카드 PNG 저장 | key |
+| `page_view` | every page (analytics.js) | Page loaded / 페이지 로드 | page, ref (referrer host only) |
+| `cta_view` | every page with a conversion CTA (analytics.js) | First conversion CTA at least half on screen, once per page / 전환 CTA가 처음 화면에 절반 이상 보임(페이지당 1회) | cta (its data-track), slot, page |
+| `session_convert` | every page (analytics.js) | First conversion of the session, once per session / 세션의 첫 전환(세션당 1회) | type (`affiliate`/`share`/`download`/`copy`), source (event), page |
+| `experiment_view` | every page, only while an A/B test runs (analytics.js) | Visitor's variant for each running test / 진행 중인 실험의 변형 | exp, variant, page |
 
 ## Share links and UTM / 공유 링크와 UTM
 

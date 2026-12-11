@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="สุสานอนุสรณ์สหประชาชาติในเกาหลี ปูซาน: เวลาเปิด ค่าเข้า และการเดินทาง">
   <meta name="twitter:description" content="สุสานของสหประชาชาติแห่งเดียวในโลก ที่พักพิงสุดท้ายของทหารจากหลายชาติที่เสียชีวิตในสงครามเกาหลี เวลาเปิด ค่าเข้า วิธีเดินทาง และที่เที่ยวใกล้เคียงในปูซาน">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/unmemorial.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body style="--c: #3f8fd8">
@@ -72,10 +73,10 @@
         <p class="lede ko" lang="ko">한국전쟁에서 전사한 여러 나라 유엔군 장병이 잠든 세계 유일의 유엔군 묘지입니다.</p>
         
         <div class="cta">
-          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
+          <a class="btn primary" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="hero:tours">ตั๋วและทัวร์ →</a>
           <a class="btn" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108608" target="_blank" rel="noopener">ข้อมูลทางการ · VisitKorea (ภาษาอังกฤษ) ↗</a>
         </div>
-        <p class="sharebar"><button type="button" class="btn" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
+        <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>แชร์คู่มือนี้ ↗</button> <span class="share-status" role="status"></span></p>
       </div>
     </section>
 
@@ -126,7 +127,7 @@
         <p class="sub" lang="ko">재한유엔기념공원으로 가 주세요 <span lang="th">· “ช่วยพาไปที่สุสานอนุสรณ์สหประชาชาติในเกาหลีด้วย”</span></p>
       </div>
       <div class="maps">
-        <button type="button" class="btn" data-copy="재한유엔기념공원" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
+        <button type="button" class="btn" data-track="text_copy" data-copy="재한유엔기념공원" data-copied="คัดลอกแล้ว ✓">คัดลอกชื่อภาษาเกาหลี</button>
         <a class="btn" href="https://map.naver.com/p/search/%EC%9E%AC%ED%95%9C%EC%9C%A0%EC%97%94%EA%B8%B0%EB%85%90%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">Naver Map ↗</a>
         <a class="btn" href="https://map.kakao.com/?q=%EC%9E%AC%ED%95%9C%EC%9C%A0%EC%97%94%EA%B8%B0%EB%85%90%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">Kakao Map ↗</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=UN%20Memorial%20Cemetery%20in%20Korea%20Busan" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -146,19 +147,19 @@
       <p class="kicker">จองล่วงหน้า</p>
       <h2 id="book-h">วางแผนการเดินทาง</h2>
       <div class="cards">
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:unmemorial:tours">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="klook" data-partner-id="PARTNER_ID_TODO" data-slot="place:unmemorial:tours">
           <span class="bicon" aria-hidden="true">[&gt;&gt;]</span>
           <b>ตั๋วและทัวร์พร้อมไกด์</b>
           <span>ตั๋วเข้าแบบไม่ต้องต่อคิว เดินชมพร้อมไกด์ และทัวร์รายวันที่แวะสุสานอนุสรณ์สหประชาชาติในเกาหลี</span>
           <em>ดูตัวเลือก →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:unmemorial:hotels">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="agoda" data-partner-id="PARTNER_ID_TODO" data-slot="place:unmemorial:hotels">
           <span class="bicon" aria-hidden="true">[==]</span>
           <b>โรงแรมใกล้สุสานอนุสรณ์สหประชาชาติในเกาหลี</b>
           <span>ที่พักในปูซาน ที่เดินทางมาที่นี่ได้สะดวก</span>
           <em>ดูตัวเลือก →</em>
         </a>
-        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-affiliate="airalo" data-partner-id="PARTNER_ID_TODO" data-slot="place:unmemorial:esim">
+        <a class="bcard" href="#" rel="sponsored nofollow noopener" data-track="affiliate_click" data-affiliate="airalo" data-partner-id="PARTNER_ID_TODO" data-slot="place:unmemorial:esim">
           <span class="bicon" aria-hidden="true">[((]</span>
           <b>eSIM / เน็ตมือถือเกาหลี</b>
           <span>ดาต้ามือถือสำหรับแผนที่ แปลภาษา และแอปเรียกรถ ตั้งแต่วินาทีที่ลงเครื่อง</span>

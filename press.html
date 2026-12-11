@@ -24,7 +24,8 @@
   <meta name="twitter:title" content="Press &amp; Creator Kit | Korea in ASCII">
   <meta name="twitter:description" content="About Korea in ASCII: a one-paragraph description, key facts, 3D ASCII model renders, the wordmark and colour palette, and how to credit.">
   <meta name="twitter:image" content="https://korea-in-ascii.example/og/page-press.jpg">
-  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; affiliate clicks are pushed to window.dataLayer by site.js -->
+  <!-- ANALYTICS_TODO: privacy-friendly analytics snippet; analytics.js keeps every event in window.dataLayer (docs/conversion.md) -->
+  <script src="analytics.js"></script>
   <link rel="stylesheet" href="site.css">
 </head>
 <body style="--c: #e8b23a">
@@ -57,18 +58,18 @@
       <p class="kicker">Press &amp; creator kit</p>
       <h1>Korea in ASCII</h1>
       <p class="nameko" lang="ko">텍스트로 그린 한국</p>
-      <p class="sharebar"><button type="button" class="btn" data-share>Share this kit ↗</button> <span class="share-status" role="status"></span></p>
+      <p class="sharebar"><button type="button" class="btn" data-track="page_share" data-share>Share this kit ↗</button> <span class="share-status" role="status"></span></p>
     </section>
 
     <section aria-labelledby="about-h">
       <p class="kicker">Boilerplate · English</p>
       <h2 id="about-h">About Korea in ASCII</h2>
       <p class="lede boiler">Korea in ASCII is a free travel guide to South Korea in which every palace, temple, volcano and national treasure is drawn as a rotating 3D model made of text characters. It covers 52 places in 7 regions, from Seoul to Jeju, with visitor facts checked against official sources, the Korean name to show a taxi driver, regional food guides, season guides, a name-in-Hangul postcard maker and 4 short lessons in reading Hangul. It runs in any browser: no app, no sign-in.</p>
-      <button type="button" class="btn" data-copy="Korea in ASCII is a free travel guide to South Korea in which every palace, temple, volcano and national treasure is drawn as a rotating 3D model made of text characters. It covers 52 places in 7 regions, from Seoul to Jeju, with visitor facts checked against official sources, the Korean name to show a taxi driver, regional food guides, season guides, a name-in-Hangul postcard maker and 4 short lessons in reading Hangul. It runs in any browser: no app, no sign-in.">Copy paragraph</button>
+      <button type="button" class="btn" data-track="press_text_copy" data-copy="Korea in ASCII is a free travel guide to South Korea in which every palace, temple, volcano and national treasure is drawn as a rotating 3D model made of text characters. It covers 52 places in 7 regions, from Seoul to Jeju, with visitor facts checked against official sources, the Korean name to show a taxi driver, regional food guides, season guides, a name-in-Hangul postcard maker and 4 short lessons in reading Hangul. It runs in any browser: no app, no sign-in.">Copy paragraph</button>
     </section>
 
     <section aria-labelledby="facts-h">
-      <p class="kicker">Counted from the site data on 2026-12-05</p>
+      <p class="kicker">Counted from the site data on 2026-12-11</p>
       <h2 id="facts-h">Key facts</h2>
       <ul class="pfacts">
         <li><b>52</b> <span>heritage places and treasures, each a rotating 3D ASCII model, across 7 regions (Seoul, Suwon, Jeonju, Andong, Gyeongju, Jeju, Busan)</span></li>
