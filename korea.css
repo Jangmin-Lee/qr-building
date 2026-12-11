@@ -75,7 +75,7 @@ main:focus { outline: none; }
   height: 64px; padding: 3px var(--pad) 0;
   transition: background 0.3s;
 }
-.bar.solid { background: rgba(5, 6, 10, 0.92); border-bottom: 1px solid var(--line); }
+.bar.solid { background: var(--bg); /* opaque: a translucent bar let the hero buttons show through the logo */ border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; min-height: 44px; font: 700 14px/1 var(--mono); letter-spacing: 0.12em; text-decoration: none; white-space: nowrap; }
 .brand i { font-style: normal; color: var(--yellow); }
 .brand-mark { color: var(--red); margin-right: 4px; }
@@ -107,7 +107,7 @@ main:focus { outline: none; }
   /* languages stay in the bar; the links drop down as one row under it */
   .bar-nav {
     position: absolute; top: 100%; left: 0; right: 0; flex-wrap: wrap; gap: 0 28px;
-    padding: 4px var(--pad) 10px; background: rgba(5, 6, 10, 0.97); border-bottom: 1px solid var(--line);
+    padding: 4px var(--pad) 10px; background: var(--bg); border-bottom: 1px solid var(--line);
   }
   .menu-btn:not([hidden])[aria-expanded="false"] + .bar-menu .bar-nav { display: none; }
 }
@@ -117,7 +117,7 @@ main:focus { outline: none; }
   .menu-btn:not([hidden])[aria-expanded="false"] + .bar-menu { display: none; }
   .bar-menu {
     position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 12px;
-    padding: 4px var(--pad) 18px; background: rgba(5, 6, 10, 0.97); border-bottom: 1px solid var(--line);
+    padding: 4px var(--pad) 18px; background: var(--bg); border-bottom: 1px solid var(--line);
   }
   .bar-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; width: 100%; }
   .lang button { font-size: 13px; }
@@ -208,6 +208,9 @@ html:not([lang="en"]) .qf, html[lang="ko"] .cbody .ko { display: none; }
 }
 .finder-form select:hover { border-color: var(--yellow); }
 .finder-form .btn { font-family: var(--mono); }
+/* region with no season picks (korea.js sets .allyear): the month changes nothing, so a note replaces it; no JS: month stays */
+.finder-allyear { font: 500 14px/1.4 var(--mono); color: var(--muted); }
+.finder-form:not(.allyear) .finder-allyear, .finder-form.allyear [for="f-month"], .finder-form.allyear #f-month { display: none; }
 @media (min-width: 900px) { .picks .card { min-height: 112px; grid-template-columns: 112px 1fr; } .picks .card img { width: 112px; height: 112px; } }
 .recent { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 .recent ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }

@@ -46,7 +46,7 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/heritage.js'), 'utf8'),
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/hangul.js'), 'utf8'), { window: win });
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/seasons.js'), 'utf8'), { window: win });
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/food.js'), 'utf8'), { window: win });
-const { REGIONS, HERITAGE: ITEMS, HANGUL, SEASONS, MONTHS, FOOD, FOOD_REGIONS, FOOD_CHECKED } = win;
+const { REGIONS, HERITAGE: ITEMS, HANGUL, SEASONS, MONTHS, FOOD, FOOD_REGIONS, FOOD_CHECKED, hasSeasonPicks } = win;
 const tripPicks = (...a) => [...win.tripPicks(...a)]; // spread: vm arrays have another realm's prototype (deepStrictEqual)
 // place key -> Hangul lesson that ends by reading its name (hangul.html#lesson-<n>)
 const LESSON = Object.fromEntries(HANGUL.LESSONS.map((l) => [l.key, l.n]));
@@ -712,6 +712,7 @@ function finderSection() {
         <select id="f-month" name="month">
           ${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${i + 1 === m ? ' selected' : ''}>${monthName(i + 1)}</option>`).join('\n          ')}
         </select>
+        <a class="finder-allyear" href="seasons/">${tr('span', 'finder_allyear')}</a>
         <button type="submit" class="btn" id="f-go">${tr('span', 'finder_go')}</button>
       </form>
       <div class="finder-out" id="finder-out" style="--c:${COLOR[r.key]}">
@@ -1597,6 +1598,8 @@ assert.deepStrictEqual(tripPicks(ITEMS, SEASONS, 'seoul', null, 3).map((p) => p.
   const html = regionPage(REGIONS.find((r) => r.key === 'gyeongju'));
   assert.strictEqual((html.match(/data-track="start_here_click"/g) || []).length, 3, 'region page: Start here top 3');
   assert(html.indexOf('class="nearby starthere"') < html.indexOf('id="list"') && /<section class="nearby recent" id="recent" aria-labelledby="recent-h" hidden>/.test(html), 'region page: Start here above the list, recent row hidden');
+  // phones: the odd-last-card rule made the 3rd Start here card full width and laid out differently; all 3 share it
+  assert(/\.starthere \.grid > \.card a \{ display: grid;/.test(fs.readFileSync(path.join(ROOT, 'site.css'), 'utf8')), 'site.css: Start here cards one layout on phones');
 }
 
 // The whole site in one indexing mode: generated pages + sitemap.xml
@@ -1777,6 +1780,13 @@ for (const f of [...out.map(([L, rel]) => fileOf(L, rel)), 'index.html', ...STAT
   assert.deepStrictEqual([...fin.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]), [...REGIONS.map((r) => r.key), ...Array.from({ length: 12 }, (_, i) => String(i + 1))], 'korea.html: finder options');
   assert.deepStrictEqual([...fin.matchAll(/data-track="trip_pick_click" data-key="(\w+)" data-rank="(\d)"/g)].map((m) => m[1] + m[2]), tripPicks(ITEMS, SEASONS, FINDER_DEFAULT, new Date().getMonth() + 1).map((p, i) => p.it.key + (i + 1)), 'korea.html: finder picks');
   assert(fin.includes(`href="regions/${FINDER_DEFAULT}.html" data-guide="regions/${FINDER_DEFAULT}.html" data-track="trip_guide_click"`), 'korea.html: finder full-guide link');
+  // the month select is hidden (korea.js, .allyear) exactly for the regions where the month changes no pick
+  for (const r of REGIONS) {
+    const byMonth = new Set(Array.from({ length: 12 }, (_, i) => JSON.stringify(tripPicks(ITEMS, SEASONS, r.key, i + 1))));
+    assert.strictEqual(hasSeasonPicks(ITEMS, SEASONS, r.key), byMonth.size > 1, `finder: hasSeasonPicks(${r.key}) disagrees with tripPicks`);
+  }
+  assert(fin.includes('<a class="finder-allyear" href="seasons/"><span data-i18n="finder_allyear">') && /\.finder-form\.allyear #f-month/.test(fs.readFileSync(path.join(ROOT, 'korea.css'), 'utf8')), 'korea.html: all-year note for regions without season picks');
+  assert(/\.bar\.solid \{ background: var\(--bg\);/.test(fs.readFileSync(path.join(ROOT, 'korea.css'), 'utf8')), 'korea.css: scrolled top bar must be opaque (hero text showed through the logo)');
   for (const im of imgs) {
     const src = im.match(/src="([^"]+)"/)[1];
     assert(fs.existsSync(path.join(ROOT, src)) && /width="1200" height="630" loading="lazy"/.test(im) && /alt="[^"]{8,}"/.test(im), `korea.html: ${src} missing, or no size / lazy / alt`);

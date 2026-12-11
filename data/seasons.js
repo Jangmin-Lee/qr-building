@@ -177,3 +177,5 @@ window.tripPicks = (items, seasons, region, month, n = 4) => {
   return items.map((it, i) => [it, score(it) * 1000 + i]).filter(([it]) => it.region === region).sort((a, b) => a[1] - b[1]).slice(0, n)
     .map(([it]) => ({ it, why: picked.includes(it.key) ? 'season' : it.unesco ? 'unesco' : '' }));
 };
+// does any season pick a place in this region? If not, the finder's month changes nothing: korea.js hides it
+window.hasSeasonPicks = (items, seasons, region) => seasons.some((s) => s.picks.some((p) => items.some((it) => it.key === p[0] && it.region === region)));

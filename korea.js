@@ -107,6 +107,7 @@
           <span class="go">${esc(ui('open_guide'))} <span aria-hidden="true">→</span></span></span></a></li>`;
   function buildFinder() {
     const r = fRegion.value;
+    fForm.classList.toggle('allyear', !window.hasSeasonPicks(ITEMS, window.SEASONS, r)); // CSS swaps the month for the note
     fOut.style.setProperty('--c', COLORS[r]);
     fOut.querySelector('ul').innerHTML = window.tripPicks(ITEMS, window.SEASONS, r, +fMonth.value).map(pickCard).join('');
     fFull.dataset.guide = `regions/${r}.html`;

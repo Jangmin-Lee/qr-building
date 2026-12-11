@@ -147,11 +147,12 @@ code { font: 12px var(--mono); color: var(--muted); }
   .wide .card a { grid-template-columns: 1fr; }
   .wide .thumb { grid-row: auto; aspect-ratio: 16 / 9; margin-bottom: 2px; }
   .wide .num { margin-top: 4px; }
-  /* two-column card grids: an odd last card takes the full row (thumbnail beside the text) instead of leaving a hole */
-  .grid:not(.wide) > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .grid:not(.wide) > .card:last-child:nth-child(odd) a { display: grid; grid-template-columns: 46% 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 14px; align-content: start; }
-  .grid:not(.wide) > .card:last-child:nth-child(odd) .thumb { grid-row: 1 / 5; margin: 0; align-self: center; }
-  .grid:not(.wide) > .card:last-child:nth-child(odd) .num { margin-top: 10px; }
+  /* two-column card grids: an odd last card takes the full row (thumbnail beside the text) instead of leaving a hole;
+     "Start here" puts all 3 cards in that layout so the 3rd does not look different */
+  .grid:not(.wide) > .card:last-child:nth-child(odd), .starthere .grid > .card { grid-column: 1 / -1; }
+  .grid:not(.wide) > .card:last-child:nth-child(odd) a, .starthere .grid > .card a { display: grid; grid-template-columns: 46% 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 14px; align-content: start; }
+  .grid:not(.wide) > .card:last-child:nth-child(odd) .thumb, .starthere .card .thumb { grid-row: 1 / 5; margin: 0; align-self: center; }
+  .grid:not(.wide) > .card:last-child:nth-child(odd) .num, .starthere .card .num { margin-top: 10px; }
 }
 /* Region guides: "Start here" top 3 + recently viewed (site.js) */
 .go { margin-top: auto; padding-top: 8px; font: 700 12px/1.4 var(--mono); color: var(--c); }
